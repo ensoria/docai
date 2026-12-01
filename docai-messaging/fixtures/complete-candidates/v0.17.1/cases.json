@@ -110,8 +110,14 @@
     },
     {
       "id": "R8-COMPLETE-009",
-      "facets_complete": false,
-      "facets": []
+      "facets_complete": true,
+      "facets": [
+        "configured-domain-and-priority",
+        "fallback-and-known-absence",
+        "equal-authority-exact-agreement",
+        "equal-authority-conflict",
+        "unresolved-priority"
+      ]
     },
     {
       "id": "R8-COMPLETE-010",
@@ -244,8 +250,13 @@
     },
     {
       "id": "R8-COMPLETE-027",
-      "facets_complete": false,
-      "facets": []
+      "facets_complete": true,
+      "facets": [
+        "missing-field-local-fallback",
+        "retained-nullability-and-sibling",
+        "known-unrepresentable-field",
+        "missing-wire-identity"
+      ]
     },
     {
       "id": "R8-COMPLETE-028",
@@ -300,8 +311,16 @@
     },
     {
       "id": "R8-COMPLETE-035",
-      "facets_complete": false,
-      "facets": []
+      "facets_complete": true,
+      "facets": [
+        "purpose-and-success-present",
+        "missing-purpose",
+        "missing-success",
+        "withheld-purpose",
+        "withheld-success",
+        "unrepresentable-purpose",
+        "unrepresentable-success"
+      ]
     },
     {
       "id": "R8-COMPLETE-036",
@@ -2421,6 +2440,484 @@
         {
           "requirement": "R8-COMPLETE-011",
           "facet": "localized-format"
+        }
+      ]
+    },
+    {
+      "id": "source-input-precedence-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/source-input-precedence-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-INC-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-009",
+          "facet": "configured-domain-and-priority"
+        },
+        {
+          "requirement": "R8-COMPLETE-009",
+          "facet": "fallback-and-known-absence"
+        },
+        {
+          "requirement": "R8-COMPLETE-009",
+          "facet": "equal-authority-exact-agreement"
+        },
+        {
+          "requirement": "R8-COMPLETE-009",
+          "facet": "equal-authority-conflict"
+        },
+        {
+          "requirement": "R8-COMPLETE-009",
+          "facet": "unresolved-priority"
+        }
+      ]
+    },
+    {
+      "id": "source-input-precedence-higher-fact-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-input-precedence-higher-fact-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-INC-001"
+      ],
+      "rule_ids": [
+        "DM-INC-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-009",
+          "facet": "configured-domain-and-priority"
+        }
+      ]
+    },
+    {
+      "id": "source-input-precedence-fallback-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-input-precedence-fallback-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-INC-001"
+      ],
+      "rule_ids": [
+        "DM-INC-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-009",
+          "facet": "fallback-and-known-absence"
+        }
+      ]
+    },
+    {
+      "id": "source-input-precedence-known-absence-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-input-precedence-known-absence-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-INC-001"
+      ],
+      "rule_ids": [
+        "DM-INC-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-009",
+          "facet": "fallback-and-known-absence"
+        }
+      ]
+    },
+    {
+      "id": "source-input-precedence-exact-agreement-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-input-precedence-exact-agreement-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-INC-001"
+      ],
+      "rule_ids": [
+        "DM-INC-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-009",
+          "facet": "equal-authority-exact-agreement"
+        }
+      ]
+    },
+    {
+      "id": "source-input-precedence-conflict-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-input-precedence-conflict-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-INC-001"
+      ],
+      "rule_ids": [
+        "DM-INC-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-009",
+          "facet": "equal-authority-conflict"
+        }
+      ]
+    },
+    {
+      "id": "source-input-precedence-unranked-class-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-input-precedence-unranked-class-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-INC-001"
+      ],
+      "rule_ids": [
+        "DM-INC-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-009",
+          "facet": "unresolved-priority"
+        }
+      ]
+    },
+    {
+      "id": "source-polymorphic-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/source-polymorphic-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-INC-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-027",
+          "facet": "missing-field-local-fallback"
+        },
+        {
+          "requirement": "R8-COMPLETE-027",
+          "facet": "retained-nullability-and-sibling"
+        },
+        {
+          "requirement": "R8-COMPLETE-027",
+          "facet": "known-unrepresentable-field"
+        },
+        {
+          "requirement": "R8-COMPLETE-027",
+          "facet": "missing-wire-identity"
+        }
+      ]
+    },
+    {
+      "id": "source-polymorphic-partial-variant-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-polymorphic-partial-variant-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-INC-005"
+      ],
+      "rule_ids": [
+        "DM-INC-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-027",
+          "facet": "missing-field-local-fallback"
+        }
+      ]
+    },
+    {
+      "id": "source-polymorphic-dropped-sibling-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-polymorphic-dropped-sibling-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-INC-005"
+      ],
+      "rule_ids": [
+        "DM-INC-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-027",
+          "facet": "retained-nullability-and-sibling"
+        }
+      ]
+    },
+    {
+      "id": "source-polymorphic-known-name-as-unknown-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-polymorphic-known-name-as-unknown-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-INC-005"
+      ],
+      "rule_ids": [
+        "DM-INC-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-027",
+          "facet": "known-unrepresentable-field"
+        }
+      ]
+    },
+    {
+      "id": "source-polymorphic-wire-identity-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-polymorphic-wire-identity-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-INC-005"
+      ],
+      "rule_ids": [
+        "DM-INC-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-027",
+          "facet": "missing-wire-identity"
+        }
+      ]
+    },
+    {
+      "id": "source-workflow-introduction-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/source-workflow-introduction-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-035",
+          "facet": "purpose-and-success-present"
+        },
+        {
+          "requirement": "R8-COMPLETE-035",
+          "facet": "missing-purpose"
+        },
+        {
+          "requirement": "R8-COMPLETE-035",
+          "facet": "missing-success"
+        },
+        {
+          "requirement": "R8-COMPLETE-035",
+          "facet": "withheld-purpose"
+        },
+        {
+          "requirement": "R8-COMPLETE-035",
+          "facet": "withheld-success"
+        },
+        {
+          "requirement": "R8-COMPLETE-035",
+          "facet": "unrepresentable-purpose"
+        },
+        {
+          "requirement": "R8-COMPLETE-035",
+          "facet": "unrepresentable-success"
+        }
+      ]
+    },
+    {
+      "id": "source-workflow-missing-purpose-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-workflow-missing-purpose-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-004"
+      ],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-035",
+          "facet": "missing-purpose"
+        }
+      ]
+    },
+    {
+      "id": "source-workflow-missing-success-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-workflow-missing-success-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-004"
+      ],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-035",
+          "facet": "missing-success"
+        }
+      ]
+    },
+    {
+      "id": "source-workflow-withheld-purpose-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-workflow-withheld-purpose-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-004"
+      ],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-035",
+          "facet": "withheld-purpose"
+        }
+      ]
+    },
+    {
+      "id": "source-workflow-withheld-success-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-workflow-withheld-success-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-004"
+      ],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-035",
+          "facet": "withheld-success"
+        }
+      ]
+    },
+    {
+      "id": "source-workflow-unrepresentable-purpose-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-workflow-unrepresentable-purpose-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-004"
+      ],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-035",
+          "facet": "unrepresentable-purpose"
+        }
+      ]
+    },
+    {
+      "id": "source-workflow-unrepresentable-success-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-workflow-unrepresentable-success-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-004"
+      ],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-035",
+          "facet": "unrepresentable-success"
+        }
+      ]
+    },
+    {
+      "id": "source-workflow-authorized-introduction-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-workflow-authorized-introduction-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-004"
+      ],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-035",
+          "facet": "purpose-and-success-present"
+        }
+      ]
+    },
+    {
+      "id": "document-polymorphic-fallback-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/document-polymorphic-fallback-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-027",
+          "facet": "missing-field-local-fallback"
+        },
+        {
+          "requirement": "R8-COMPLETE-027",
+          "facet": "retained-nullability-and-sibling"
+        }
+      ]
+    },
+    {
+      "id": "document-polymorphic-sibling-drift-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/document-polymorphic-sibling-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-027",
+          "facet": "retained-nullability-and-sibling"
+        }
+      ]
+    },
+    {
+      "id": "document-polymorphic-partial-variant-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/document-polymorphic-partial-variant-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-004"
+      ],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-027",
+          "facet": "missing-field-local-fallback"
+        }
+      ]
+    },
+    {
+      "id": "document-workflow-source-introduction-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/document-workflow-source-introduction-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-035",
+          "facet": "purpose-and-success-present"
         }
       ]
     }

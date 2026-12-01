@@ -1,0 +1,58 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "input-precedence",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "class-unconfigured",
+        "factDomain": "operation",
+        "precedence": {
+          "operation": [
+            [
+              "source",
+              "annotations"
+            ],
+            [
+              "defaults"
+            ]
+          ],
+          "delivery": [
+            [
+              "defaults"
+            ],
+            [
+              "source",
+              "annotations"
+            ]
+          ]
+        },
+        "inputs": [
+          {
+            "sourceId": "a",
+            "inputClass": "new-source",
+            "valueSource": "true"
+          }
+        ],
+        "projected": {
+          "outcome": "resolved",
+          "reason": "precedence-unresolved",
+          "sourceIds": [],
+          "valueSource": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/inputPrecedenceExpectations/0",
+      "equals": {
+        "caseId": "class-unconfigured",
+        "outcome": "generation-failure",
+        "reason": "precedence-unresolved",
+        "sourceIds": [],
+        "valueSource": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "workflow-introduction",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "both-facts-authorized",
+        "purpose": {
+          "publishable": true,
+          "sentence": "Coordinate the synthetic order."
+        },
+        "successfulOutcome": {
+          "publishable": true,
+          "sentence": "The synthetic order is confirmed."
+        },
+        "projected": {
+          "outcome": "introduction-ready",
+          "reason": null,
+          "fact": null,
+          "introduction": "An invented result is reported."
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/workflowIntroductionExpectations/0",
+      "equals": {
+        "caseId": "both-facts-authorized",
+        "outcome": "introduction-ready",
+        "reason": null,
+        "fact": null,
+        "introduction": "Coordinate the synthetic order. The synthetic order is confirmed."
+      }
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "workflow-introduction",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "both-facts-authorized",
+        "purpose": {
+          "publishable": true,
+          "sentence": "Coordinate the synthetic order."
+        },
+        "successfulOutcome": {
+          "publishable": true,
+          "sentence": "The synthetic order is confirmed."
+        },
+        "projected": {
+          "outcome": "introduction-ready",
+          "reason": null,
+          "fact": null,
+          "introduction": "Coordinate the synthetic order. The synthetic order is confirmed."
+        }
+      },
+      {
+        "caseId": "missing-purpose",
+        "purpose": null,
+        "successfulOutcome": {
+          "publishable": true,
+          "sentence": "The synthetic order is confirmed."
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "missing-fact",
+          "fact": "purpose",
+          "introduction": null
+        }
+      },
+      {
+        "caseId": "missing-success",
+        "purpose": {
+          "publishable": true,
+          "sentence": "Coordinate the synthetic order."
+        },
+        "successfulOutcome": null,
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "missing-fact",
+          "fact": "successful-outcome",
+          "introduction": null
+        }
+      },
+      {
+        "caseId": "withheld-purpose",
+        "purpose": {
+          "publishable": false,
+          "sentence": "Synthetic withheld intent."
+        },
+        "successfulOutcome": {
+          "publishable": true,
+          "sentence": "The synthetic order is confirmed."
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "publication-prohibited",
+          "fact": "purpose",
+          "introduction": null
+        }
+      },
+      {
+        "caseId": "withheld-success",
+        "purpose": {
+          "publishable": true,
+          "sentence": "Coordinate the synthetic order."
+        },
+        "successfulOutcome": {
+          "publishable": false,
+          "sentence": "Synthetic withheld result."
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "publication-prohibited",
+          "fact": "successful-outcome",
+          "introduction": null
+        }
+      },
+      {
+        "caseId": "unrepresentable-purpose",
+        "purpose": {
+          "publishable": true,
+          "sentence": null
+        },
+        "successfulOutcome": {
+          "publishable": true,
+          "sentence": "The synthetic order is confirmed."
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "unrepresentable-introduction",
+          "fact": "purpose",
+          "introduction": null
+        }
+      },
+      {
+        "caseId": "unrepresentable-success",
+        "purpose": {
+          "publishable": true,
+          "sentence": "Coordinate the synthetic order."
+        },
+        "successfulOutcome": {
+          "publishable": true,
+          "sentence": "This approved wording\nneeds another line."
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "unrepresentable-introduction",
+          "fact": "successful-outcome",
+          "introduction": null
+        }
+      },
+      {
+        "caseId": "non-prose-purpose",
+        "purpose": {
+          "publishable": true,
+          "sentence": "- Coordinate the order."
+        },
+        "successfulOutcome": {
+          "publishable": true,
+          "sentence": "The synthetic order is confirmed."
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "unrepresentable-introduction",
+          "fact": "purpose",
+          "introduction": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/workflowIntroductionExpectations/0",
+      "equals": {
+        "caseId": "both-facts-authorized",
+        "outcome": "introduction-ready",
+        "reason": null,
+        "fact": null,
+        "introduction": "Coordinate the synthetic order. The synthetic order is confirmed."
+      }
+    },
+    {
+      "pointer": "/workflowIntroductionExpectations/1",
+      "equals": {
+        "caseId": "missing-purpose",
+        "outcome": "generation-failure",
+        "reason": "missing-fact",
+        "fact": "purpose",
+        "introduction": null
+      }
+    },
+    {
+      "pointer": "/workflowIntroductionExpectations/2",
+      "equals": {
+        "caseId": "missing-success",
+        "outcome": "generation-failure",
+        "reason": "missing-fact",
+        "fact": "successful-outcome",
+        "introduction": null
+      }
+    },
+    {
+      "pointer": "/workflowIntroductionExpectations/3",
+      "equals": {
+        "caseId": "withheld-purpose",
+        "outcome": "generation-failure",
+        "reason": "publication-prohibited",
+        "fact": "purpose",
+        "introduction": null
+      }
+    },
+    {
+      "pointer": "/workflowIntroductionExpectations/4",
+      "equals": {
+        "caseId": "withheld-success",
+        "outcome": "generation-failure",
+        "reason": "publication-prohibited",
+        "fact": "successful-outcome",
+        "introduction": null
+      }
+    },
+    {
+      "pointer": "/workflowIntroductionExpectations/5",
+      "equals": {
+        "caseId": "unrepresentable-purpose",
+        "outcome": "generation-failure",
+        "reason": "unrepresentable-introduction",
+        "fact": "purpose",
+        "introduction": null
+      }
+    },
+    {
+      "pointer": "/workflowIntroductionExpectations/6",
+      "equals": {
+        "caseId": "unrepresentable-success",
+        "outcome": "generation-failure",
+        "reason": "unrepresentable-introduction",
+        "fact": "successful-outcome",
+        "introduction": null
+      }
+    },
+    {
+      "pointer": "/workflowIntroductionExpectations/7",
+      "equals": {
+        "caseId": "non-prose-purpose",
+        "outcome": "generation-failure",
+        "reason": "unrepresentable-introduction",
+        "fact": "purpose",
+        "introduction": null
+      }
+    }
+  ]
+}

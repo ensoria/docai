@@ -1,0 +1,66 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "input-precedence",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "omitted-higher-allows-fallback",
+        "factDomain": "operation",
+        "precedence": {
+          "operation": [
+            [
+              "source",
+              "annotations"
+            ],
+            [
+              "defaults"
+            ]
+          ],
+          "delivery": [
+            [
+              "defaults"
+            ],
+            [
+              "source",
+              "annotations"
+            ]
+          ]
+        },
+        "inputs": [
+          {
+            "sourceId": "higher",
+            "inputClass": "source"
+          },
+          {
+            "sourceId": "lower",
+            "inputClass": "defaults",
+            "valueSource": "null"
+          }
+        ],
+        "projected": {
+          "outcome": "unknown",
+          "reason": null,
+          "sourceIds": [
+            "lower"
+          ],
+          "valueSource": "null"
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/inputPrecedenceExpectations/0",
+      "equals": {
+        "caseId": "omitted-higher-allows-fallback",
+        "outcome": "resolved",
+        "reason": null,
+        "sourceIds": [
+          "lower"
+        ],
+        "valueSource": "null"
+      }
+    }
+  ]
+}

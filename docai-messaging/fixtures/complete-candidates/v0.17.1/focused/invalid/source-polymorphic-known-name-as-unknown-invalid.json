@@ -1,0 +1,152 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "polymorphic-fallback",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "known-unrepresentable-name",
+        "messageName": "tagged-message",
+        "direction": "SEND",
+        "payloadState": "yes",
+        "wireInput": "source.json#/payload",
+        "representations": [
+          {
+            "mediaType": "application/json",
+            "nullable": "no",
+            "adapter": "supported",
+            "sourceLocation": "source.json#/payload/tagged",
+            "variants": [
+              {
+                "label": "kind = \"created\"",
+                "fields": [
+                  "kind",
+                  "id"
+                ]
+              },
+              {
+                "label": "kind = \"rejected\"",
+                "fields": [
+                  "kind",
+                  "broken\nname"
+                ]
+              }
+            ]
+          },
+          {
+            "mediaType": "application/vnd.fixture+json",
+            "nullable": "no",
+            "adapter": "supported",
+            "sourceLocation": "source.json#/payload/sibling",
+            "variants": [
+              {
+                "label": "summary",
+                "fields": [
+                  "status"
+                ]
+              },
+              {
+                "label": "detail",
+                "fields": [
+                  "status",
+                  "message"
+                ]
+              }
+            ]
+          }
+        ],
+        "projected": {
+          "form": "representations",
+          "coverage": "requires-source",
+          "knowledge": "complete",
+          "markers": [
+            "**payload_required**: yes"
+          ],
+          "representations": [
+            {
+              "mediaType": "application/json",
+              "form": "field-collection-unknown",
+              "markers": [
+                "**media_type**: application/json",
+                "**payload_nullable**: no",
+                "unknown",
+                "**unknown**: payload field collection requires source.json#/payload/tagged"
+              ],
+              "variants": []
+            },
+            {
+              "mediaType": "application/vnd.fixture+json",
+              "form": "expanded",
+              "markers": [
+                "**media_type**: application/vnd.fixture+json",
+                "**payload_nullable**: no"
+              ],
+              "variants": [
+                {
+                  "label": "summary",
+                  "fields": [
+                    "status"
+                  ]
+                },
+                {
+                  "label": "detail",
+                  "fields": [
+                    "status",
+                    "message"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/polymorphicFallbackExpectations/0",
+      "equals": {
+        "caseId": "known-unrepresentable-name",
+        "form": "representations",
+        "coverage": "requires-source",
+        "knowledge": "complete",
+        "markers": [
+          "**payload_required**: yes"
+        ],
+        "representations": [
+          {
+            "mediaType": "application/json",
+            "form": "representation-unsupported",
+            "markers": [
+              "**unsupported**: replaces payload representation tagged-message 16:application/json: unrepresentable field name at source.json#/payload/tagged"
+            ],
+            "variants": []
+          },
+          {
+            "mediaType": "application/vnd.fixture+json",
+            "form": "expanded",
+            "markers": [
+              "**media_type**: application/vnd.fixture+json",
+              "**payload_nullable**: no"
+            ],
+            "variants": [
+              {
+                "label": "summary",
+                "fields": [
+                  "status"
+                ]
+              },
+              {
+                "label": "detail",
+                "fields": [
+                  "status",
+                  "message"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

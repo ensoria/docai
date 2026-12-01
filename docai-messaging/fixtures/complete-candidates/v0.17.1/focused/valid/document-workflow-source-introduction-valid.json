@@ -1,0 +1,25 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/state-none.md",
+      "operation": "replace",
+      "from": "Demonstrate an applicable workflow and finish without section-specific coordination.",
+      "to": "Coordinate the synthetic order. The synthetic order is confirmed."
+    },
+    {
+      "profile": "compact",
+      "path": "workflows/state-none.md",
+      "operation": "replace",
+      "from": "Demonstrate an applicable workflow and finish without section-specific coordination.",
+      "to": "Coordinate the synthetic order. The synthetic order is confirmed."
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/completeProfilePair/projection/docaiMessaging",
+      "equals": "0.17.1"
+    }
+  ]
+}

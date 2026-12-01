@@ -1,0 +1,67 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "input-precedence",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "higher-authority-wins",
+        "factDomain": "operation",
+        "precedence": {
+          "operation": [
+            [
+              "source",
+              "annotations"
+            ],
+            [
+              "defaults"
+            ]
+          ],
+          "delivery": [
+            [
+              "defaults"
+            ],
+            [
+              "source",
+              "annotations"
+            ]
+          ]
+        },
+        "inputs": [
+          {
+            "sourceId": "lower",
+            "inputClass": "defaults",
+            "valueSource": "\"low\""
+          },
+          {
+            "sourceId": "higher",
+            "inputClass": "source",
+            "valueSource": "\"high\""
+          }
+        ],
+        "projected": {
+          "outcome": "resolved",
+          "reason": null,
+          "sourceIds": [
+            "higher"
+          ],
+          "valueSource": "\"low\""
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/inputPrecedenceExpectations/0",
+      "equals": {
+        "caseId": "higher-authority-wins",
+        "outcome": "resolved",
+        "reason": null,
+        "sourceIds": [
+          "higher"
+        ],
+        "valueSource": "\"high\""
+      }
+    }
+  ]
+}
