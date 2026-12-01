@@ -48,7 +48,7 @@
 
 残り合計6–10のまとまったcheckpointを仮置きする（source / contract promotionを一成果物として進め、前回7–11から更新。全38 publication rowsはopenのまま、Headers新規範はTask 13 / 15のversion移行と統合）。1単位は関連する設計・実装・tests・review・証跡まで揃えた成果物で、返信回数や既存の細分化commit数ではない。実測生産性に基づく納期や上限ではなく、重要な新規gap / RCやり直し・利用制限・人手待ちで増える。現時点では経過日数 / 時間を確約しない。次はTask 13 coverage inventory確定時に再見積もり、各checkpoint終了時に成果物・残gap・見積変動を報告する。未検証を完了扱いせず、将来一般化だけの懸念を理由なく初版blockerへ追加しない。
 
-**次scopeの候補（実装未承認・未着手）:** 残るnaming / defaults / schema representability / generation outcomesの具体設計へ進む。併せて全38rowの既存・不足facetと完了条件を明示し、代表caseを増やすだけで終わらないclosure計画を作る。完了した基盤・source kind / 54recipes・Bindings境界を再実装しない。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
+**次scope:** [Task 13のfacet closure設計](#facet-closure-design--2026-12-01)と全38要件の[完了条件](fixtures/complete-candidates/v0.17.1/COVERAGE.md#facet-closure-plan--2026-12-01)をレビューする。最初の実装候補はstable namesとdefaults。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
 
 ## 共通の実装・公開制約
 
@@ -505,6 +505,25 @@
 **Final verification / complete:** 全suite2194件 / 2193 pass / 既存Python3.9 skip1 / fail0 / cancelled0、329228.19825 ms、exit0。focused117/117、failure-shape＋Task 6対応監査19/19成功。Core264 / invalid193 / one-invalidity193/193 / unused0 / gaps0、Complete17 paths等価、両explicit-manifest dry-run no-op。現39SHA / 両root identity照合、全156SHA行 / H reviewを含むtraceability全文、source / manifest / profile34files / Core / READMEのHEAD `c5ce52e`比bytes保持を確認。TODO local links13件・diffcheck成功。変更はvalidator / source audit二files・tests二files・本TODOの計五files、repository restamp / Git書込みなし。既知二境界を一成果物として完了し、残見通し8–12へ更新。Task 11全体 / 13–16・Headers新規範・公開readinessは未完了のまま、このcheckpointで停止。commit案: `fix(messaging): align binding syntax and source comparison`。
 
 ### Task 13: Complete Surface Focused Corpus を完成させる
+
+#### Facet Closure Design — 2026-12-01
+
+§8の各要件を、監査できるfacet、版管理された正負のcase、実行時の事実または一次診断へ結び付ける。[COVERAGE](fixtures/complete-candidates/v0.17.1/COVERAGE.md#facet-closure-plan--2026-12-01)に全38要件の既存recipe数と完了条件を記録した。75 recipesが20要件にリンクし、18要件は未結合。全38要件の `facets_complete` はfalse。first-1.x二件とHeaders一件は引き続きTask 13で証拠を設計し、Task 15で適用開始versionと同期する。
+
+**実装方式の選択肢**
+
+- **案A（推奨）**では既存の `complete-source-scenario` を使い、明示的なevaluatorごとに入力、実際の算出結果、想定投影を検証する。既存の普通の文書recipeで、出力文法とfull/compact同値性を別に確かめる。衝突・失敗・fallbackの理由まで検証できる。新しい入力契約と、source scenarioで確かめられる範囲のレビューが必要。
+- **案B**ではsynthetic sourceからstaging根を生成する経路を先に作る。sourceから文書・identityまでまとめて実測できる。生成経路が共有するロジックの誤りを見落とさないよう、独立した期待値と境界ごとの検証も必要。現candidateは有限のsource照合が中心で、§8の未実装機能を含む汎用生成経路は今回の初版スコープ外。
+
+案Aでは `complete-source-fixture-validator.mjs` の固定allowlistを使い、adapter専用のenvelope条件はadapter evaluatorに限定する。追加する有限evaluatorは入力の型・必須項目・case ID・versionを検証し、malformed入力をfixture setup failureとして扱う。成功・fallback・unsupported・generation failureはsourceから算出する。正例は正しい結果をliteralで照合し、負例は主張した結果を一つ変え、実際の算出結果と単一の一次診断を固定する。新規診断が必要なら `fixtures/rules.json` への登録理由と一次診断の境界を先にレビューする。既存candidateの39 pins、通常のpair/source gate、CLI契約を保持する。
+
+- [ ] **Names / Defaults（006、020）:** `tools/tests/complete-corpus.test.mjs` と名前・既定値の対象テストでREDを再現し、GREENにしてから `focused/{valid,invalid}/` と `cases.json` へ登録する。§3.5の四入力のUTF-8 byte長、SHA-256/base32、operation全体とprimary/reply共有message scopeを別々に確認する。正常導出、overrideの優先・検証・refactor前後の安定性、source ID再利用、欠落時のprimary/Reply別fallbackを固定する。最終名が同じでもoverride設定の変更がprojection identityへ反映されることを別に検証する。実SHAから得た衝突候補をsource IDとoverrideに使い、26→52文字展開と展開後衝突を再現する。導出同士のprefix衝突と全digest一致はfixture専用の決定論的digest入力で分岐を検証し、既知SHAベクトルによる実ハッシュの証拠と区別する。順序入替でも同じ名前集合・失敗理由になることを確かめる。既定値は既存 `validateSchemaFieldSourceExpectations` を活用し、Draft 07 annotationとAsyncAPI 3.0/3.1の有効値を分ける。Server VariableはCONVENTIONSの置換契約、Channel ParameterはChannel Parametersの送信・アドレス構成契約へ結び、exact-versionのsource定義と適用可否を先に確認する。defaultでRequired/Presenceを書き換えず、optionalの保持、値が定義域を外れる場合、明記された置換・送信規則の欠落を別々に検証する。AsyncAPI schemaの有効値をexact-version adapterが対象runtimeで維持できない場合は、規範どおり最小単位のunsupportedを期待し、annotationへの降格を拒否する。
+- [ ] **Schema / Generation（009、010、011、027、035）:** `tools/tests/document-set.test.mjs` と既存Core fixtureを出発点に、`validateSchemaFieldSourceExpectations` と `validateSchemaExampleSourceExpectations` が実際に算出する範囲から昇格する。後者は数値区間の一部とcapabilityの分岐を扱うため、`example-ready` を実exampleの検証成功と見なさない。§3.6の機能表をfacetへ分解し、source keyword/dialectからの実判定、参照・合成、exact constraint評価、局所replacementと兄弟保存をRED→GREENで追加。実際に検証した例、証明できる空集合、権威入力の矛盾、例の生成・検証能力不足、制約に適合する例でのbusiness知識不足を別に確かめる。優先順位は設定値とfact入力から評価し、既存 `evaluateIncompleteSourceExpectations` の `JSON.stringify` 比較をexact JSONの同値証拠に流用しない。polymorphic fallbackはmedia type・nullability・兄弟表現を保持し、例・表・全variantsを局所unknownに置く。Workflowはpurposeと成功結果それぞれの欠落・公開不可・表現不能をsource段で検証する。自然言語の忠実性は合成sourceと人手レビューの証拠を使い、文数validatorだけで決めない。
+- [ ] **残りのdocument / reader corpus:** COVERAGEの `Corpus` 行を実際のcase IDとfacetに展開し、既存Core・unit・candidateの証拠を再利用する。足りない文書grammar、retrieval、exact comparison、byte入力を個別に追加し、0.17.1のpaired rootsとsource inputsを保つ。0.17.1に適用しないfirst-1.x / Headersは条件付きで追跡する。新しいreader kindが必要なら入力と観測結果を別途確認する。Task 14の計測およびgate接続が必要な029、038と、019の計測facetを保留して境界を記録する。
+
+各実装単位でfocused RED→GREEN、Core・既定Complete・corpus mode、一次診断、対象の全suiteと入力不変を確認する。strictは適用行に不足があれば失敗することを確かめる。Task 13/14の全適用facetの正負証拠が揃ってからstrict成功を求め、RC/stableの公開判定はTask 15/16に委ねる。全体の残りは実装単位を暫定6–10とした見積もりを維持し、Names / Defaultsの実装結果から再見積もりする。
+
+このレビュー単位は `release/docai-messaging/v1.0.0` / `148420a` から設計・証拠棚卸しを実施し、案Aの承認待ちで停止。独立レビューの指摘を反映し、38行の集計と新規anchor、focused 58/58、Core 264/264、Complete 17 paths、corpus 75/75、strictの期待exit 1、差分を検証した。文書のみの変更のため全suiteは今回の検証対象外。commit案 `docs(messaging): plan complete fixture facet closure`。
 
 #### Source / Contract Corpus Promotion — 2026-11-02（案A承認済み）
 
