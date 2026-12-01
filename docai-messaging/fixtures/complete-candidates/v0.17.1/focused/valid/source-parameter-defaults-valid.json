@@ -1,0 +1,303 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "parameter-defaults",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "server-host-and-path",
+        "sourceSpecification": "AsyncAPI 3.0.0",
+        "kind": "server-variable",
+        "name": "env",
+        "template": "{env}.example.invalid/{env}",
+        "default": "dev",
+        "enum": [
+          "dev",
+          "test"
+        ],
+        "projected": {
+          "outcome": "default",
+          "reason": null,
+          "placement": "CONVENTIONS",
+          "defaultValue": "dev",
+          "resolvedTemplate": "dev.example.invalid/dev",
+          "required": null,
+          "sendDefault": true
+        }
+      },
+      {
+        "caseId": "server-explicit-alternate",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "kind": "server-variable",
+        "name": "env",
+        "template": "{env}.example.invalid",
+        "default": "dev",
+        "enum": [
+          "dev",
+          "test"
+        ],
+        "alternate": "test",
+        "projected": {
+          "outcome": "alternate",
+          "reason": null,
+          "placement": "CONVENTIONS",
+          "defaultValue": "dev",
+          "resolvedTemplate": "test.example.invalid",
+          "required": null,
+          "sendDefault": false
+        }
+      },
+      {
+        "caseId": "server-outside-enum",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "kind": "server-variable",
+        "name": "env",
+        "template": "{env}.example.invalid",
+        "default": "Dev",
+        "enum": [
+          "dev"
+        ],
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "invalid-default",
+          "placement": "CONVENTIONS",
+          "defaultValue": null,
+          "resolvedTemplate": null,
+          "required": null,
+          "sendDefault": false
+        }
+      },
+      {
+        "caseId": "channel-send-default",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "kind": "channel-parameter",
+        "name": "region",
+        "template": "orders/{region}",
+        "direction": "SEND",
+        "default": "east",
+        "projected": {
+          "outcome": "default",
+          "reason": null,
+          "placement": "Channel Parameters",
+          "defaultValue": "east",
+          "resolvedTemplate": "orders/east",
+          "required": true,
+          "sendDefault": true
+        }
+      },
+      {
+        "caseId": "channel-send-alternate",
+        "sourceSpecification": "AsyncAPI 3.0.0",
+        "kind": "channel-parameter",
+        "name": "region",
+        "template": "orders/{region}",
+        "direction": "SEND",
+        "default": "east",
+        "alternate": "west",
+        "projected": {
+          "outcome": "alternate",
+          "reason": null,
+          "placement": "Channel Parameters",
+          "defaultValue": "east",
+          "resolvedTemplate": "orders/west",
+          "required": true,
+          "sendDefault": false
+        }
+      },
+      {
+        "caseId": "channel-receive-routing",
+        "sourceSpecification": "AsyncAPI 3.0.0",
+        "kind": "channel-parameter",
+        "name": "region",
+        "template": "orders/{region}",
+        "direction": "RECEIVE",
+        "default": "east",
+        "projected": {
+          "outcome": "default",
+          "reason": null,
+          "placement": "Channel Parameters",
+          "defaultValue": "east",
+          "resolvedTemplate": "orders/east",
+          "required": true,
+          "sendDefault": false
+        }
+      },
+      {
+        "caseId": "channel-parameter-without-default",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "kind": "channel-parameter",
+        "name": "region",
+        "template": "orders/{region}",
+        "direction": "SEND",
+        "projected": {
+          "outcome": "no-default",
+          "reason": null,
+          "placement": "Channel Parameters",
+          "defaultValue": null,
+          "resolvedTemplate": null,
+          "required": true,
+          "sendDefault": false
+        }
+      },
+      {
+        "caseId": "channel-nonstring-default",
+        "sourceSpecification": "AsyncAPI 3.0.0",
+        "kind": "channel-parameter",
+        "name": "region",
+        "template": "orders/{region}",
+        "direction": "SEND",
+        "default": 1,
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "invalid-default",
+          "placement": "Channel Parameters",
+          "defaultValue": null,
+          "resolvedTemplate": null,
+          "required": true,
+          "sendDefault": false
+        }
+      },
+      {
+        "caseId": "channel-default-outside-enum",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "kind": "channel-parameter",
+        "name": "region",
+        "template": "orders/{region}",
+        "direction": "SEND",
+        "default": "north",
+        "enum": [
+          "east",
+          "west"
+        ],
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "invalid-default",
+          "placement": "Channel Parameters",
+          "defaultValue": null,
+          "resolvedTemplate": null,
+          "required": true,
+          "sendDefault": false
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/parameterDefaultExpectations/0",
+      "equals": {
+        "caseId": "server-host-and-path",
+        "outcome": "default",
+        "reason": null,
+        "placement": "CONVENTIONS",
+        "defaultValue": "dev",
+        "resolvedTemplate": "dev.example.invalid/dev",
+        "required": null,
+        "sendDefault": true
+      }
+    },
+    {
+      "pointer": "/parameterDefaultExpectations/1",
+      "equals": {
+        "caseId": "server-explicit-alternate",
+        "outcome": "alternate",
+        "reason": null,
+        "placement": "CONVENTIONS",
+        "defaultValue": "dev",
+        "resolvedTemplate": "test.example.invalid",
+        "required": null,
+        "sendDefault": false
+      }
+    },
+    {
+      "pointer": "/parameterDefaultExpectations/2",
+      "equals": {
+        "caseId": "server-outside-enum",
+        "outcome": "generation-failure",
+        "reason": "invalid-default",
+        "placement": "CONVENTIONS",
+        "defaultValue": null,
+        "resolvedTemplate": null,
+        "required": null,
+        "sendDefault": false
+      }
+    },
+    {
+      "pointer": "/parameterDefaultExpectations/3",
+      "equals": {
+        "caseId": "channel-send-default",
+        "outcome": "default",
+        "reason": null,
+        "placement": "Channel Parameters",
+        "defaultValue": "east",
+        "resolvedTemplate": "orders/east",
+        "required": true,
+        "sendDefault": true
+      }
+    },
+    {
+      "pointer": "/parameterDefaultExpectations/4",
+      "equals": {
+        "caseId": "channel-send-alternate",
+        "outcome": "alternate",
+        "reason": null,
+        "placement": "Channel Parameters",
+        "defaultValue": "east",
+        "resolvedTemplate": "orders/west",
+        "required": true,
+        "sendDefault": false
+      }
+    },
+    {
+      "pointer": "/parameterDefaultExpectations/5",
+      "equals": {
+        "caseId": "channel-receive-routing",
+        "outcome": "default",
+        "reason": null,
+        "placement": "Channel Parameters",
+        "defaultValue": "east",
+        "resolvedTemplate": "orders/east",
+        "required": true,
+        "sendDefault": false
+      }
+    },
+    {
+      "pointer": "/parameterDefaultExpectations/6",
+      "equals": {
+        "caseId": "channel-parameter-without-default",
+        "outcome": "no-default",
+        "reason": null,
+        "placement": "Channel Parameters",
+        "defaultValue": null,
+        "resolvedTemplate": null,
+        "required": true,
+        "sendDefault": false
+      }
+    },
+    {
+      "pointer": "/parameterDefaultExpectations/7",
+      "equals": {
+        "caseId": "channel-nonstring-default",
+        "outcome": "generation-failure",
+        "reason": "invalid-default",
+        "placement": "Channel Parameters",
+        "defaultValue": null,
+        "resolvedTemplate": null,
+        "required": true,
+        "sendDefault": false
+      }
+    },
+    {
+      "pointer": "/parameterDefaultExpectations/8",
+      "equals": {
+        "caseId": "channel-default-outside-enum",
+        "outcome": "generation-failure",
+        "reason": "invalid-default",
+        "placement": "Channel Parameters",
+        "defaultValue": null,
+        "resolvedTemplate": null,
+        "required": true,
+        "sendDefault": false
+      }
+    }
+  ]
+}

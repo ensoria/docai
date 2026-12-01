@@ -1,0 +1,274 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-defaults",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "draft07-annotation",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "direction": "RECEIVE",
+        "requiredness": "optional",
+        "valueSource": "\"east\"",
+        "runtimePreservesDefault": true,
+        "type": "string",
+        "projected": {
+          "coverage": "complete",
+          "fragment": "`default_annotation=\"east\"`",
+          "requiredBehavior": "annotation-only",
+          "requiredness": "optional"
+        }
+      },
+      {
+        "caseId": "send-optional",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "direction": "SEND",
+        "requiredness": "no",
+        "valueSource": "9007199254740993e0",
+        "runtimePreservesDefault": true,
+        "type": "integer",
+        "allowedValues": [
+          "9007199254740993"
+        ],
+        "projected": {
+          "coverage": "complete",
+          "fragment": "`default=9007199254740993e0`",
+          "requiredBehavior": "send-effective-value-when-omitted",
+          "requiredness": "no"
+        }
+      },
+      {
+        "caseId": "receive-optional",
+        "sourceSpecification": "AsyncAPI 3.0.0",
+        "direction": "RECEIVE",
+        "requiredness": "optional",
+        "valueSource": "\"east\"",
+        "runtimePreservesDefault": true,
+        "type": "string",
+        "allowedValues": [
+          "\"east\"",
+          "\"west\""
+        ],
+        "projected": {
+          "coverage": "complete",
+          "fragment": "`default=\"east\"`",
+          "requiredBehavior": "receive-effective-value-when-absent",
+          "requiredness": "optional"
+        }
+      },
+      {
+        "caseId": "send-required",
+        "sourceSpecification": "AsyncAPI 3.0.0",
+        "direction": "SEND",
+        "requiredness": "yes",
+        "valueSource": "false",
+        "runtimePreservesDefault": false,
+        "type": "boolean",
+        "projected": {
+          "coverage": "complete",
+          "fragment": "`default=false`",
+          "requiredBehavior": "requiredness-unchanged",
+          "requiredness": "yes"
+        }
+      },
+      {
+        "caseId": "receive-always",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "direction": "RECEIVE",
+        "requiredness": "always",
+        "valueSource": "0",
+        "runtimePreservesDefault": true,
+        "type": "integer",
+        "projected": {
+          "coverage": "complete",
+          "fragment": "`default=0`",
+          "requiredBehavior": "requiredness-unchanged",
+          "requiredness": "always"
+        }
+      },
+      {
+        "caseId": "receive-conditional",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "direction": "RECEIVE",
+        "requiredness": "Present when mode is fixed",
+        "valueSource": "null",
+        "runtimePreservesDefault": true,
+        "type": "null",
+        "projected": {
+          "coverage": "complete",
+          "fragment": "`default=null`",
+          "requiredBehavior": "receive-effective-value-when-absent",
+          "requiredness": "Present when mode is fixed"
+        }
+      },
+      {
+        "caseId": "incompatible-type",
+        "sourceSpecification": "AsyncAPI 3.0.0",
+        "direction": "SEND",
+        "requiredness": "no",
+        "valueSource": "2",
+        "runtimePreservesDefault": true,
+        "type": "string",
+        "projected": {
+          "coverage": "complete",
+          "fragment": null,
+          "requiredBehavior": "generation-failure",
+          "requiredness": "no"
+        }
+      },
+      {
+        "caseId": "beyond-ieee-enum-mismatch",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "direction": "RECEIVE",
+        "requiredness": "optional",
+        "valueSource": "9007199254740993",
+        "runtimePreservesDefault": true,
+        "type": "integer",
+        "allowedValues": [
+          "9007199254740992"
+        ],
+        "projected": {
+          "coverage": "complete",
+          "fragment": null,
+          "requiredBehavior": "generation-failure",
+          "requiredness": "optional"
+        }
+      },
+      {
+        "caseId": "unsupported-runtime-effective-value",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "direction": "RECEIVE",
+        "requiredness": "optional",
+        "valueSource": "\"east\"",
+        "runtimePreservesDefault": false,
+        "type": "string",
+        "projected": {
+          "coverage": "requires-source",
+          "fragment": null,
+          "requiredBehavior": "localized-unsupported",
+          "requiredness": "optional"
+        }
+      },
+      {
+        "caseId": "send-conditional",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "direction": "SEND",
+        "requiredness": "conditional",
+        "condition": "Required when mode is fixed.",
+        "valueSource": "false",
+        "runtimePreservesDefault": true,
+        "type": "boolean",
+        "projected": {
+          "coverage": "complete",
+          "fragment": "`default=false`",
+          "requiredBehavior": "send-effective-value-when-omitted",
+          "requiredness": "conditional",
+          "condition": "Required when mode is fixed."
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaDefaultExpectations/0",
+      "equals": {
+        "caseId": "draft07-annotation",
+        "coverage": "complete",
+        "fragment": "`default_annotation=\"east\"`",
+        "requiredBehavior": "annotation-only",
+        "requiredness": "optional"
+      }
+    },
+    {
+      "pointer": "/schemaDefaultExpectations/1",
+      "equals": {
+        "caseId": "send-optional",
+        "coverage": "complete",
+        "fragment": "`default=9007199254740993e0`",
+        "requiredBehavior": "send-effective-value-when-omitted",
+        "requiredness": "no"
+      }
+    },
+    {
+      "pointer": "/schemaDefaultExpectations/2",
+      "equals": {
+        "caseId": "receive-optional",
+        "coverage": "complete",
+        "fragment": "`default=\"east\"`",
+        "requiredBehavior": "receive-effective-value-when-absent",
+        "requiredness": "optional"
+      }
+    },
+    {
+      "pointer": "/schemaDefaultExpectations/3",
+      "equals": {
+        "caseId": "send-required",
+        "coverage": "complete",
+        "fragment": "`default=false`",
+        "requiredBehavior": "requiredness-unchanged",
+        "requiredness": "yes"
+      }
+    },
+    {
+      "pointer": "/schemaDefaultExpectations/4",
+      "equals": {
+        "caseId": "receive-always",
+        "coverage": "complete",
+        "fragment": "`default=0`",
+        "requiredBehavior": "requiredness-unchanged",
+        "requiredness": "always"
+      }
+    },
+    {
+      "pointer": "/schemaDefaultExpectations/5",
+      "equals": {
+        "caseId": "receive-conditional",
+        "coverage": "complete",
+        "fragment": "`default=null`",
+        "requiredBehavior": "receive-effective-value-when-absent",
+        "requiredness": "Present when mode is fixed"
+      }
+    },
+    {
+      "pointer": "/schemaDefaultExpectations/6",
+      "equals": {
+        "caseId": "incompatible-type",
+        "coverage": "complete",
+        "fragment": null,
+        "requiredBehavior": "generation-failure",
+        "requiredness": "no"
+      }
+    },
+    {
+      "pointer": "/schemaDefaultExpectations/7",
+      "equals": {
+        "caseId": "beyond-ieee-enum-mismatch",
+        "coverage": "complete",
+        "fragment": null,
+        "requiredBehavior": "generation-failure",
+        "requiredness": "optional"
+      }
+    },
+    {
+      "pointer": "/schemaDefaultExpectations/8",
+      "equals": {
+        "caseId": "unsupported-runtime-effective-value",
+        "coverage": "requires-source",
+        "fragment": null,
+        "requiredBehavior": "localized-unsupported",
+        "requiredness": "optional"
+      }
+    },
+    {
+      "pointer": "/schemaDefaultExpectations/9",
+      "equals": {
+        "caseId": "send-conditional",
+        "coverage": "complete",
+        "fragment": "`default=false`",
+        "requiredBehavior": "send-effective-value-when-omitted",
+        "requiredness": "conditional",
+        "condition": "Required when mode is fixed."
+      }
+    }
+  ]
+}

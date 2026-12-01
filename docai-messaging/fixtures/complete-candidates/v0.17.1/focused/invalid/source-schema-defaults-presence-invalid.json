@@ -1,0 +1,40 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-defaults",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "receive-optional",
+        "sourceSpecification": "AsyncAPI 3.0.0",
+        "direction": "RECEIVE",
+        "requiredness": "optional",
+        "valueSource": "\"east\"",
+        "runtimePreservesDefault": true,
+        "type": "string",
+        "allowedValues": [
+          "\"east\"",
+          "\"west\""
+        ],
+        "projected": {
+          "coverage": "complete",
+          "fragment": "`default=\"east\"`",
+          "requiredBehavior": "receive-effective-value-when-absent",
+          "requiredness": "always"
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaDefaultExpectations/0",
+      "equals": {
+        "caseId": "receive-optional",
+        "coverage": "complete",
+        "fragment": "`default=\"east\"`",
+        "requiredBehavior": "receive-effective-value-when-absent",
+        "requiredness": "optional"
+      }
+    }
+  ]
+}

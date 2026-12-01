@@ -114,10 +114,14 @@ export function deriveShortId(fullDigest) {
   }
 
   const digestBytes = Buffer.from(fullDigest.slice("sha256:".length), "hex").subarray(0, 16);
+  return `b32:${encodeBase32(digestBytes)}`;
+}
+
+export function encodeBase32(bytes) {
   let accumulator = 0;
   let bits = 0;
   let encoded = "";
-  for (const byte of digestBytes) {
+  for (const byte of bytes) {
     accumulator = (accumulator << 8) | byte;
     bits += 8;
     while (bits >= 5) {
@@ -127,7 +131,7 @@ export function deriveShortId(fullDigest) {
     }
   }
   if (bits > 0) encoded += BASE32_ALPHABET[(accumulator << (5 - bits)) & 31];
-  return `b32:${encoded}`;
+  return encoded;
 }
 
 function fileBytes(file) {
@@ -178,7 +182,7 @@ function replaceSetHandlesWithSelf(file) {
   ]);
 }
 
-function lengthPrefixed(bytes) {
+export function lengthPrefixed(bytes) {
   return Buffer.concat([Buffer.from(`${bytes.length}:`, "ascii"), bytes]);
 }
 

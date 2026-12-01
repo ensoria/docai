@@ -1,6 +1,18 @@
 {
   "rules": [
     {
+      "rule_id": "DM-NAME-001",
+      "readme_section": "§3.4 Output Profiles and Incomplete Information / §3.5 Canonical Syntax and Boundaries",
+      "description": "Source-scenario name projections preserve override priority, authoritative source identifiers, stable derivation, uniqueness-scope collision handling and the required missing-identity fallback.",
+      "scope": "complete"
+    },
+    {
+      "rule_id": "DM-DEFAULT-001",
+      "readme_section": "§3.6 Authoritative Input Resolution and Schema Representability / §4.1 Section Rules — Channel",
+      "description": "Source-scenario Server Variable and Channel Parameter defaults preserve the applicable substitution and send behavior, address requiredness, placement and source value domain.",
+      "scope": "complete"
+    },
+    {
       "rule_id": "DM-META-001",
       "readme_section": "§3 File Structure",
       "description": "Opening metadata uses the required standard keys in their defined order with valid standard values, separators, and value escapes.",

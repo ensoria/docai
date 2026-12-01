@@ -1,0 +1,39 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-defaults",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "beyond-ieee-enum-mismatch",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "direction": "RECEIVE",
+        "requiredness": "optional",
+        "valueSource": "9007199254740993",
+        "runtimePreservesDefault": true,
+        "type": "integer",
+        "allowedValues": [
+          "9007199254740992"
+        ],
+        "projected": {
+          "coverage": "complete",
+          "fragment": "`default=9007199254740993`",
+          "requiredBehavior": "generation-failure",
+          "requiredness": "optional"
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaDefaultExpectations/0",
+      "equals": {
+        "caseId": "beyond-ieee-enum-mismatch",
+        "coverage": "complete",
+        "fragment": null,
+        "requiredBehavior": "generation-failure",
+        "requiredness": "optional"
+      }
+    }
+  ]
+}

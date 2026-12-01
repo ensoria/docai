@@ -1,0 +1,36 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-defaults",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "unsupported-runtime-effective-value",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "direction": "RECEIVE",
+        "requiredness": "optional",
+        "valueSource": "\"east\"",
+        "runtimePreservesDefault": false,
+        "type": "string",
+        "projected": {
+          "coverage": "requires-source",
+          "fragment": null,
+          "requiredBehavior": "annotation-only",
+          "requiredness": "optional"
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaDefaultExpectations/0",
+      "equals": {
+        "caseId": "unsupported-runtime-effective-value",
+        "coverage": "requires-source",
+        "fragment": null,
+        "requiredBehavior": "localized-unsupported",
+        "requiredness": "optional"
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "parameter-defaults",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "server-host-and-path",
+        "sourceSpecification": "AsyncAPI 3.0.0",
+        "kind": "server-variable",
+        "name": "env",
+        "template": "{env}.example.invalid/{env}",
+        "default": "dev",
+        "enum": [
+          "dev",
+          "test"
+        ],
+        "projected": {
+          "outcome": "default",
+          "reason": null,
+          "placement": "CONVENTIONS",
+          "defaultValue": "dev",
+          "resolvedTemplate": null,
+          "required": null,
+          "sendDefault": true
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/parameterDefaultExpectations/0",
+      "equals": {
+        "caseId": "server-host-and-path",
+        "outcome": "default",
+        "reason": null,
+        "placement": "CONVENTIONS",
+        "defaultValue": "dev",
+        "resolvedTemplate": "dev.example.invalid/dev",
+        "required": null,
+        "sendDefault": true
+      }
+    }
+  ]
+}

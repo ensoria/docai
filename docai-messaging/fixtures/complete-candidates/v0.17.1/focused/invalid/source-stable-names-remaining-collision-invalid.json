@@ -1,0 +1,55 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "stable-names",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "complete-digest-collision",
+        "scope": "operations",
+        "members": [
+          {
+            "id": "a",
+            "sourceKind": "asyncapi-3.1",
+            "sourceDocument": "source/注文.json",
+            "sourceLocation": "/operations/受信"
+          },
+          {
+            "id": "b",
+            "sourceKind": "asyncapi-3.1",
+            "sourceDocument": "source/注文.json",
+            "sourceLocation": "/operations/a"
+          }
+        ],
+        "projected": {
+          "outcome": "resolved",
+          "reason": "remaining-name-collision",
+          "assignments": []
+        },
+        "collisionVectors": [
+          {
+            "id": "a",
+            "hex": "0000000000000000000000000000000001010101010101010101010101010101"
+          },
+          {
+            "id": "b",
+            "hex": "0000000000000000000000000000000001010101010101010101010101010101"
+          }
+        ]
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/stableNameExpectations/0",
+      "equals": {
+        "caseId": "complete-digest-collision",
+        "outcome": "generation-failure",
+        "reason": "remaining-name-collision",
+        "assignments": [],
+        "overrideProjectionId": "b32:npr33ybdq6667gpvyy2gjhs5ji",
+        "digestMode": "fixture-vectors"
+      }
+    }
+  ]
+}

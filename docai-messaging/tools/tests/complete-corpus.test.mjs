@@ -334,19 +334,20 @@ test("complete corpus CLI exposes incomplete coverage and strict failure without
   assert.equal(strict.status, 1);
   assert.deepEqual(snapshot(root), before);
 });
-test("initial versioned complete corpus exercises all fifteen complete rules with positive and negative evidence", () => {
+test("versioned complete corpus exercises every complete rule with positive and negative evidence", () => {
   const before = snapshot(candidate);
   const result = runCompleteFixtureCorpus(candidate);
   assert.equal(result.failed, 0, result.report);
   assert.equal(result.exitCode, 0, result.report);
   const rules = JSON.parse(fs.readFileSync(new URL("../../fixtures/rules.json", import.meta.url), "utf8"))
     .rules.filter(entry => entry.scope === "complete").map(entry => entry.rule_id);
-  assert.equal(rules.length, 15);
   for (const rule of rules) {
     assert.ok(result.ruleCoverage[rule].valid.length > 0, `${rule}: missing positive evidence`);
     assert.ok(result.ruleCoverage[rule].invalid.length > 0, `${rule}: missing negative evidence`);
   }
-  assert.equal(result.coverage.open.length, 38);
+  assert.equal(result.coverage.open.length, 36);
+  assert.deepEqual(result.coverage.rows.filter(row => row.covered).map(row => row.id),
+    ["R8-COMPLETE-006", "R8-COMPLETE-020"]);
   assert.equal(result.publicationReady, false);
   assert.deepEqual(snapshot(candidate), before);
 });
@@ -364,5 +365,5 @@ test("versioned source and document witnesses exercise promoted contract facets"
     assert.equal(result.cases.find(item => item.id === id)?.passed, true, `${id}\n${result.report}`);
   }
   assert.equal(result.failed, 0, result.report);
-  assert.equal(result.coverage.open.length, 38);
+  assert.equal(result.coverage.open.length, 36);
 });

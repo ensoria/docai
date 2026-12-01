@@ -1,0 +1,41 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "stable-names",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "invalid-override",
+        "scope": "operations",
+        "members": [
+          {
+            "id": "a",
+            "sourceKind": "asyncapi-3.1",
+            "sourceDocument": "source/注文.json",
+            "sourceLocation": "/operations/受信",
+            "sourceId": "usable",
+            "override": "bad name"
+          }
+        ],
+        "projected": {
+          "outcome": "resolved",
+          "reason": "invalid-override",
+          "assignments": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/stableNameExpectations/0",
+      "equals": {
+        "caseId": "invalid-override",
+        "outcome": "generation-failure",
+        "reason": "invalid-override",
+        "assignments": [],
+        "overrideProjectionId": "b32:pirbpk6xy3squglhkw5sagibu4",
+        "digestMode": "sha256"
+      }
+    }
+  ]
+}

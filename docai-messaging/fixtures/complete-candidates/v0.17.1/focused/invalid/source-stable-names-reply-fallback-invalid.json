@@ -1,0 +1,64 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "stable-names",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "missing-primary-and-reply-identities",
+        "scope": "messages",
+        "members": [
+          {
+            "id": "a",
+            "role": "primary",
+            "sourceKind": "asyncapi-3.1",
+            "sourceDocument": "source/orders.json"
+          },
+          {
+            "id": "b",
+            "role": "reply"
+          }
+        ],
+        "projected": {
+          "outcome": "fallback",
+          "reason": "missing-stable-source-identity",
+          "assignments": [],
+          "missing": [
+            {
+              "id": "a",
+              "fallback": "unprojected-operation"
+            },
+            {
+              "id": "b",
+              "fallback": "unprojected-operation"
+            }
+          ]
+        },
+        "operationLocation": "/operations/a"
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/stableNameExpectations/0",
+      "equals": {
+        "caseId": "missing-primary-and-reply-identities",
+        "outcome": "fallback",
+        "reason": "missing-stable-source-identity",
+        "assignments": [],
+        "missing": [
+          {
+            "id": "a",
+            "fallback": "unprojected-operation"
+          },
+          {
+            "id": "b",
+            "fallback": "whole-reply-unknown"
+          }
+        ],
+        "overrideProjectionId": "b32:npr33ybdq6667gpvyy2gjhs5ji",
+        "digestMode": "sha256"
+      }
+    }
+  ]
+}

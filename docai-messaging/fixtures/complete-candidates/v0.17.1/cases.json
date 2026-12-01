@@ -80,8 +80,14 @@
     },
     {
       "id": "R8-COMPLETE-006",
-      "facets_complete": false,
-      "facets": []
+      "facets_complete": true,
+      "facets": [
+        "override-stability",
+        "source-name-and-derivation",
+        "scoped-collision-expansion",
+        "remaining-name-collision",
+        "missing-stable-identity"
+      ]
     },
     {
       "id": "R8-COMPLETE-007",
@@ -169,8 +175,14 @@
     },
     {
       "id": "R8-COMPLETE-020",
-      "facets_complete": false,
-      "facets": []
+      "facets_complete": true,
+      "facets": [
+        "draft07-annotation",
+        "asyncapi-schema-defaults",
+        "effective-default-capability",
+        "server-variable-defaults",
+        "channel-parameter-defaults"
+      ]
     },
     {
       "id": "R8-COMPLETE-021",
@@ -1667,6 +1679,358 @@
         {
           "requirement": "R8-COMPLETE-007",
           "facet": "server-convention"
+        }
+      ]
+    },
+    {
+      "id": "source-stable-names-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/source-stable-names-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-NAME-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-006",
+          "facet": "override-stability"
+        },
+        {
+          "requirement": "R8-COMPLETE-006",
+          "facet": "source-name-and-derivation"
+        },
+        {
+          "requirement": "R8-COMPLETE-006",
+          "facet": "scoped-collision-expansion"
+        },
+        {
+          "requirement": "R8-COMPLETE-006",
+          "facet": "remaining-name-collision"
+        },
+        {
+          "requirement": "R8-COMPLETE-006",
+          "facet": "missing-stable-identity"
+        }
+      ]
+    },
+    {
+      "id": "source-stable-names-override-precedence-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-stable-names-override-precedence-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-NAME-001"
+      ],
+      "rule_ids": [
+        "DM-NAME-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-006",
+          "facet": "override-stability"
+        }
+      ]
+    },
+    {
+      "id": "source-stable-names-override-validation-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-stable-names-override-validation-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-NAME-001"
+      ],
+      "rule_ids": [
+        "DM-NAME-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-006",
+          "facet": "override-stability"
+        }
+      ]
+    },
+    {
+      "id": "source-stable-names-source-identifier-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-stable-names-source-identifier-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-NAME-001"
+      ],
+      "rule_ids": [
+        "DM-NAME-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-006",
+          "facet": "source-name-and-derivation"
+        }
+      ]
+    },
+    {
+      "id": "source-stable-names-truncated-collision-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-stable-names-truncated-collision-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-NAME-001"
+      ],
+      "rule_ids": [
+        "DM-NAME-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-006",
+          "facet": "scoped-collision-expansion"
+        }
+      ]
+    },
+    {
+      "id": "source-stable-names-remaining-collision-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-stable-names-remaining-collision-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-NAME-001"
+      ],
+      "rule_ids": [
+        "DM-NAME-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-006",
+          "facet": "remaining-name-collision"
+        }
+      ]
+    },
+    {
+      "id": "source-stable-names-reply-fallback-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-stable-names-reply-fallback-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-NAME-001"
+      ],
+      "rule_ids": [
+        "DM-NAME-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-006",
+          "facet": "missing-stable-identity"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-defaults-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/source-schema-defaults-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-020",
+          "facet": "draft07-annotation"
+        },
+        {
+          "requirement": "R8-COMPLETE-020",
+          "facet": "asyncapi-schema-defaults"
+        },
+        {
+          "requirement": "R8-COMPLETE-020",
+          "facet": "effective-default-capability"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-defaults-annotation-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-defaults-annotation-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-020",
+          "facet": "draft07-annotation"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-defaults-presence-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-defaults-presence-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-020",
+          "facet": "asyncapi-schema-defaults"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-defaults-source-value-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-defaults-source-value-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-020",
+          "facet": "asyncapi-schema-defaults"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-defaults-unsupported-runtime-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-defaults-unsupported-runtime-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-020",
+          "facet": "effective-default-capability"
+        }
+      ]
+    },
+    {
+      "id": "source-parameter-defaults-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/source-parameter-defaults-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-DEFAULT-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-020",
+          "facet": "server-variable-defaults"
+        },
+        {
+          "requirement": "R8-COMPLETE-020",
+          "facet": "channel-parameter-defaults"
+        }
+      ]
+    },
+    {
+      "id": "source-parameter-defaults-server-substitution-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-parameter-defaults-server-substitution-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-DEFAULT-001"
+      ],
+      "rule_ids": [
+        "DM-DEFAULT-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-020",
+          "facet": "server-variable-defaults"
+        }
+      ]
+    },
+    {
+      "id": "source-parameter-defaults-channel-send-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-parameter-defaults-channel-send-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-DEFAULT-001"
+      ],
+      "rule_ids": [
+        "DM-DEFAULT-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-020",
+          "facet": "channel-parameter-defaults"
+        }
+      ]
+    },
+    {
+      "id": "source-parameter-defaults-invalid-channel-source-accepted",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-parameter-defaults-invalid-channel-source-accepted.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-DEFAULT-001"
+      ],
+      "rule_ids": [
+        "DM-DEFAULT-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-020",
+          "facet": "channel-parameter-defaults"
+        }
+      ]
+    },
+    {
+      "id": "document-address-and-field-defaults-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/document-address-and-field-defaults-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-020",
+          "facet": "asyncapi-schema-defaults"
+        },
+        {
+          "requirement": "R8-COMPLETE-020",
+          "facet": "server-variable-defaults"
+        },
+        {
+          "requirement": "R8-COMPLETE-020",
+          "facet": "channel-parameter-defaults"
+        }
+      ]
+    },
+    {
+      "id": "document-channel-default-drift-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/document-channel-default-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-020",
+          "facet": "channel-parameter-defaults"
         }
       ]
     }

@@ -1,0 +1,65 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "stable-names",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "derived-vs-source",
+        "scope": "operations",
+        "members": [
+          {
+            "id": "a",
+            "sourceKind": "asyncapi-3.1",
+            "sourceDocument": "source/注文.json",
+            "sourceLocation": "/operations/受信"
+          },
+          {
+            "id": "b",
+            "sourceId": "op-br3pw6nk5gi5uwzrmp4ibtyb7y"
+          }
+        ],
+        "projected": {
+          "outcome": "resolved",
+          "reason": null,
+          "assignments": [
+            {
+              "id": "a",
+              "name": "op-br3pw6nk5gi5uwzrmp4ibtyb7y",
+              "method": "derived"
+            },
+            {
+              "id": "b",
+              "name": "op-br3pw6nk5gi5uwzrmp4ibtyb7y",
+              "method": "source-id"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/stableNameExpectations/0",
+      "equals": {
+        "caseId": "derived-vs-source",
+        "outcome": "resolved",
+        "reason": null,
+        "assignments": [
+          {
+            "id": "a",
+            "name": "op-br3pw6nk5gi5uwzrmp4ibtyb72lzutdvvfi4bzk6i3u3ofnkgpaq",
+            "method": "expanded"
+          },
+          {
+            "id": "b",
+            "name": "op-br3pw6nk5gi5uwzrmp4ibtyb7y",
+            "method": "source-id"
+          }
+        ],
+        "overrideProjectionId": "b32:npr33ybdq6667gpvyy2gjhs5ji",
+        "digestMode": "sha256"
+      }
+    }
+  ]
+}
