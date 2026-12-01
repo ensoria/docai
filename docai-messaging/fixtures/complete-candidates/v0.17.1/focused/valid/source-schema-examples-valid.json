@@ -1,0 +1,609 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "typed-map-and-collection",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":9007199254740993},\"flags\":{\"type\":\"array\",\"items\":{\"type\":\"boolean\"},\"minItems\":2,\"maxItems\":2,\"uniqueItems\":true}},\"required\":[\"id\",\"flags\"],\"additionalProperties\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":1},\"minProperties\":3,\"maxProperties\":3}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "{\"id\":9007199254740993,\"flags\":[true,false],\"x\":\"🌱\"}",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "{\"id\":9007199254740993,\"flags\":[true,false],\"x\":\"🌱\"}"
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "wrong-typed-map-value",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"properties\":{\"fixed\":{\"const\":true}},\"required\":[\"fixed\"],\"additionalProperties\":{\"type\":\"integer\"}}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "{\"fixed\":true,\"dynamic\":1.5}",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "typed-string-keyed-map",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"additionalProperties\":{\"type\":\"boolean\"}}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "{\"top\":false}",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "{\"top\":false}"
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "exact-combination",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"integer\",\"allOf\":[{\"exclusiveMinimum\":9007199254740992},{\"maximum\":9007199254740993},{\"multipleOf\":3},{\"enum\":[9007199254740993.0]}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "9007199254740992",
+        "syntheticExample": "9007199254740993",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "synthetic",
+            "valueSource": "9007199254740993"
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "resolved-required-reference",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"definitions\":{\"a/b\":{\"type\":\"string\",\"pattern\":\"^order_\"}},\"type\":\"object\",\"required\":[\"name\"],\"additionalProperties\":false,\"properties\":{\"name\":{\"$ref\":\"#/definitions/a~1b\"}}}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "{\"name\":\"order_x\"}",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "{\"name\":\"order_x\"}"
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "false-schema",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "false",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "provably-empty-supported-schema",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "explicit-any",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "true",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "[null,false]",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "[null,false]"
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "nullable-values-under-contradictory-numeric-bounds",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":[\"null\",\"number\"],\"minimum\":2,\"maximum\":1}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "null",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "null"
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "exact-empty-intersection",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"integer\",\"allOf\":[{\"minimum\":9007199254740993},{\"exclusiveMaximum\":9007199254740993.0}]}",
+        "capabilities": {
+          "produceExample": false,
+          "validateExample": false
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "provably-empty-supported-schema",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "empty-finite-enumeration",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"array\",\"enum\":[[1,1.0],[2,2e0]],\"uniqueItems\":true}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "provably-empty-supported-schema",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "authoritative-conflict",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"integer\",\"allOf\":[{\"minimum\":9007199254740993},{\"exclusiveMaximum\":9007199254740993.0}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "9007199254740993",
+        "sourceExampleClaimedValid": true,
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "authoritative-conflict",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "valid-illustrative-order-id",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"pattern\":\"^order_[A-Z]$\",\"minLength\":7,\"maxLength\":7}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "syntheticExample": "\"order_X\"",
+        "missingBusinessInput": "merchant-issued order ID",
+        "projected": {
+          "outcome": "illustrative-example",
+          "reason": "missing-business-values",
+          "example": {
+            "origin": "synthetic",
+            "valueSource": "\"order_X\""
+          },
+          "issues": [],
+          "unknown": "**unknown**: valid example values require merchant-issued order ID"
+        }
+      },
+      {
+        "caseId": "invalid-illustrative-order-id",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"pattern\":\"^order_\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "syntheticExample": "\"wrong\"",
+        "missingBusinessInput": "merchant-issued order ID",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "production-capability-failure",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\"}",
+        "capabilities": {
+          "produceExample": false,
+          "validateExample": true
+        },
+        "syntheticExample": "\"ignored\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "example-production-unavailable",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "validation-capability-failure",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": false
+        },
+        "sourceExample": "\"uncertified\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "example-validation-unavailable",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "valid-source-bypasses-synthetic-production",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"boolean\"}",
+        "capabilities": {
+          "produceExample": false,
+          "validateExample": true
+        },
+        "sourceExample": "false",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "false"
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "int64-without-rounding",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"integer\",\"format\":\"int64\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "9223372036854775808",
+        "syntheticExample": "9223372036854775807",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "synthetic",
+            "valueSource": "9223372036854775807"
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "unvalidated-asserting-format",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"date-time\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"invalid\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "example-validation-unavailable",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "draft07-nonasserting-format",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"email\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"illustrative\"",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "\"illustrative\""
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "variant-mapping-is-unverified",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"oneOf\":[{\"type\":\"string\"},{\"type\":\"integer\"}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"valid-in-branch\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "exact-variant-mapping-unavailable",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "oneOf",
+              "reason": "exact-variant-mapping-unavailable",
+              "placement": "unresolved"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "typed-map-and-collection",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "{\"id\":9007199254740993,\"flags\":[true,false],\"x\":\"🌱\"}"
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/1",
+      "equals": {
+        "caseId": "wrong-typed-map-value",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/2",
+      "equals": {
+        "caseId": "typed-string-keyed-map",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "{\"top\":false}"
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/3",
+      "equals": {
+        "caseId": "exact-combination",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "synthetic",
+          "valueSource": "9007199254740993"
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/4",
+      "equals": {
+        "caseId": "resolved-required-reference",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "{\"name\":\"order_x\"}"
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/5",
+      "equals": {
+        "caseId": "false-schema",
+        "outcome": "replacement-unsupported",
+        "reason": "provably-empty-supported-schema",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/6",
+      "equals": {
+        "caseId": "explicit-any",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "[null,false]"
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/7",
+      "equals": {
+        "caseId": "nullable-values-under-contradictory-numeric-bounds",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "null"
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/8",
+      "equals": {
+        "caseId": "exact-empty-intersection",
+        "outcome": "replacement-unsupported",
+        "reason": "provably-empty-supported-schema",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/9",
+      "equals": {
+        "caseId": "empty-finite-enumeration",
+        "outcome": "replacement-unsupported",
+        "reason": "provably-empty-supported-schema",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/10",
+      "equals": {
+        "caseId": "authoritative-conflict",
+        "outcome": "generation-failure",
+        "reason": "authoritative-conflict",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/11",
+      "equals": {
+        "caseId": "valid-illustrative-order-id",
+        "outcome": "illustrative-example",
+        "reason": "missing-business-values",
+        "example": {
+          "origin": "synthetic",
+          "valueSource": "\"order_X\""
+        },
+        "issues": [],
+        "unknown": "**unknown**: valid example values require merchant-issued order ID"
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/12",
+      "equals": {
+        "caseId": "invalid-illustrative-order-id",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/13",
+      "equals": {
+        "caseId": "production-capability-failure",
+        "outcome": "generation-failure",
+        "reason": "example-production-unavailable",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/14",
+      "equals": {
+        "caseId": "validation-capability-failure",
+        "outcome": "generation-failure",
+        "reason": "example-validation-unavailable",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/15",
+      "equals": {
+        "caseId": "valid-source-bypasses-synthetic-production",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "false"
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/16",
+      "equals": {
+        "caseId": "int64-without-rounding",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "synthetic",
+          "valueSource": "9223372036854775807"
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/17",
+      "equals": {
+        "caseId": "unvalidated-asserting-format",
+        "outcome": "generation-failure",
+        "reason": "example-validation-unavailable",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/18",
+      "equals": {
+        "caseId": "draft07-nonasserting-format",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "\"illustrative\""
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/19",
+      "equals": {
+        "caseId": "variant-mapping-is-unverified",
+        "outcome": "generation-failure",
+        "reason": "exact-variant-mapping-unavailable",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "oneOf",
+            "reason": "exact-variant-mapping-unavailable",
+            "placement": "unresolved"
+          }
+        ]
+      }
+    }
+  ]
+}

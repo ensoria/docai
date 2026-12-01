@@ -1,0 +1,44 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "exact-combination",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"integer\",\"allOf\":[{\"exclusiveMinimum\":9007199254740992},{\"maximum\":9007199254740993},{\"multipleOf\":3},{\"enum\":[9007199254740993.0]}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "9007199254740992",
+        "syntheticExample": "9007199254740993",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "9007199254740992"
+          },
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "exact-combination",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "synthetic",
+          "valueSource": "9007199254740993"
+        },
+        "issues": []
+      }
+    }
+  ]
+}

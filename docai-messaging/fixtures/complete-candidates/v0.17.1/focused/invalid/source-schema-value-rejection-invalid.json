@@ -1,0 +1,37 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "wrong-typed-map-value",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"properties\":{\"fixed\":{\"const\":true}},\"required\":[\"fixed\"],\"additionalProperties\":{\"type\":\"integer\"}}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "{\"fixed\":true,\"dynamic\":1.5}",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "wrong-typed-map-value",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    }
+  ]
+}

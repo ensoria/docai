@@ -577,7 +577,7 @@ function compareCountToExact(count, exact) {
   return compareExactJsonNumbers(value, exact);
 }
 
-function satisfiesConstraints(value, fragments) {
+export function satisfiesConstraints(value, fragments) {
   for (const fragment of fragments) {
     const constraint = fragment.value;
     if (fragment.keyword === "const" && !equalExactJson(value, constraint)) return false;
@@ -654,7 +654,7 @@ function constraintsCompatibleWithType(type, nullable, fragments) {
   return true;
 }
 
-function constraintsSatisfiable(fragments, nullable) {
+export function constraintsSatisfiable(fragments, nullable) {
   const byName = new Map(fragments.map((fragment) => [fragment.keyword, fragment]));
   const nullAllowedByConst = !byName.has("const") || byName.get("const").value === null;
   const nullAllowedByEnum = !byName.has("enum")

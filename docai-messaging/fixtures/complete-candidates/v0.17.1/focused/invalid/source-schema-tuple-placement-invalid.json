@@ -1,0 +1,50 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "source-tuple-items",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"properties\":{\"a/b\":{\"type\":\"array\",\"items\":[{\"type\":\"string\"},{\"type\":\"integer\"}]},\"sibling\":{\"type\":\"boolean\"}}}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "items",
+              "reason": "tuple-array",
+              "placement": "replacement"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "source-tuple-items",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#/properties/a~1b",
+            "keyword": "items",
+            "reason": "tuple-array",
+            "placement": "replacement"
+          }
+        ]
+      }
+    }
+  ]
+}

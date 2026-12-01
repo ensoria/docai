@@ -1,0 +1,38 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "authoritative-conflict",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"integer\",\"allOf\":[{\"minimum\":9007199254740993},{\"exclusiveMaximum\":9007199254740993.0}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "9007199254740993",
+        "sourceExampleClaimedValid": true,
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "authoritative-conflict",
+          "example": null,
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "authoritative-conflict",
+        "outcome": "generation-failure",
+        "reason": "authoritative-conflict",
+        "example": null,
+        "issues": []
+      }
+    }
+  ]
+}

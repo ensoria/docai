@@ -1,0 +1,43 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "resolved-required-reference",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"definitions\":{\"a/b\":{\"type\":\"string\",\"pattern\":\"^order_\"}},\"type\":\"object\",\"required\":[\"name\"],\"additionalProperties\":false,\"properties\":{\"name\":{\"$ref\":\"#/definitions/a~1b\"}}}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "{\"name\":\"order_x\"}",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "{}"
+          },
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "resolved-required-reference",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "{\"name\":\"order_x\"}"
+        },
+        "issues": []
+      }
+    }
+  ]
+}

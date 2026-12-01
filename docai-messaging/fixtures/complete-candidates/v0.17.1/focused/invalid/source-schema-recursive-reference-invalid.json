@@ -1,0 +1,50 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "indirect-recursion",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"definitions\":{\"a\":{\"type\":\"object\",\"properties\":{\"next\":{\"$ref\":\"#/definitions/b\"}}},\"b\":{\"type\":\"array\",\"items\":{\"$ref\":\"#/definitions/a\"}}},\"$ref\":\"#/definitions/a\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "validated-example",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#/definitions/b/items",
+              "keyword": "$ref",
+              "reason": "recursive-schema",
+              "placement": "replacement"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "indirect-recursion",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#/definitions/b/items",
+            "keyword": "$ref",
+            "reason": "recursive-schema",
+            "placement": "replacement"
+          }
+        ]
+      }
+    }
+  ]
+}

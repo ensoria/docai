@@ -1,0 +1,408 @@
+import { parseExactJson, compareExactJsonNumbers } from "./json-value.mjs";
+import { evaluateSchemaFieldSourceExpectations } from "./validators/core.mjs";
+import { constraintsSatisfiable, satisfiesConstraints } from "./validators/core-messages.mjs";
+import { objectKeys, requireValue } from "./complete-corpus-contract.mjs";
+
+const sourceVersions = new Set(["JSON Schema Draft 07", "AsyncAPI 3.0.0", "AsyncAPI 3.1.0"]);
+const domains = ["null", "boolean", "string", "object", "array", "integer", "number"];
+const constraintGroups = new Map([
+  ["number", ["minimum", "exclusiveMinimum", "maximum", "exclusiveMaximum", "multipleOf"]],
+  ["string", ["minLength", "maxLength", "pattern"]],
+  ["array", ["minItems", "maxItems", "uniqueItems"]],
+  ["object", ["minProperties", "maxProperties"]]
+]);
+const constraintKeywords = new Set(["const", "enum", ...[...constraintGroups.values()].flat()]);
+const annotations = new Set(["title", "description", "$comment", "$id", "examples", "default"]);
+const unsupportedKeywords = new Set(["if", "then", "else", "not", "patternProperties", "propertyNames",
+  "contains", "dependencies", "dependentRequired", "dependentSchemas", "unevaluatedProperties", "unevaluatedItems",
+  "additionalItems"]);
+const keywords = new Set(["type", "format", "properties", "required", "items", "additionalProperties",
+  "definitions", "$ref", "$schema", "allOf", "oneOf", "anyOf", "discriminator",
+  ...annotations, ...constraintKeywords, ...unsupportedKeywords]);
+const outcomes = ["validated-example", "illustrative-example", "replacement-unsupported",
+  "localized-unsupported", "generation-failure"];
+const identifier = value => typeof value === "string" && value.length > 0;
+const utf8Text = value => Buffer.from(value, "utf8").toString("utf8") === value;
+const singleLine = value => identifier(value) && value.trim() === value && !/[\r\n]/u.test(value)
+  && utf8Text(value);
+const asciiCompare = (left, right) => left < right ? -1 : left > right ? 1 : 0;
+const pointer = (base, key) => `${base}/${String(key).replaceAll("~", "~0").replaceAll("/", "~1")}`;
+const isExactNumber = value => value?.kind === "number";
+
+export function validateSchemaRepresentationProjection(projected) {
+  objectKeys(projected, ["outcome", "reason", "example", "issues"], ["unknown"], "projected schema representation");
+  requireValue(outcomes.includes(projected.outcome) && (projected.reason === null || identifier(projected.reason))
+    && Array.isArray(projected.issues), "invalid projected schema outcome");
+  if (projected.example !== null) {
+    objectKeys(projected.example, ["origin", "valueSource"], [], "projected schema example");
+    requireValue(["source", "synthetic"].includes(projected.example.origin)
+      && typeof projected.example.valueSource === "string" && utf8Text(projected.example.valueSource),
+      "invalid projected schema example");
+  }
+  for (const issue of projected.issues) {
+    objectKeys(issue, ["path", "keyword", "reason", "placement"], [], "projected schema issue");
+    requireValue(identifier(issue.path) && identifier(issue.keyword) && identifier(issue.reason)
+      && ["localized", "replacement", "unresolved"].includes(issue.placement), "invalid projected schema issue");
+  }
+  requireValue(projected.unknown === undefined || singleLine(projected.unknown), "invalid projected example unknown marker");
+}
+
+function scalarStrings(value) {
+  if (typeof value === "string") return utf8Text(value);
+  if (Array.isArray(value)) return value.every(scalarStrings);
+  if (value instanceof Map) return [...value].every(([key, child]) => utf8Text(key) && scalarStrings(child));
+  return true;
+}
+
+function sourceJson(value) {
+  try {
+    const parsed = parseExactJson(value);
+    return utf8Text(value) && scalarStrings(parsed) ? { valid: true, value: parsed } : { valid: false };
+  } catch {
+    return { valid: false };
+  }
+}
+
+function schemaObject(value) {
+  return value instanceof Map || typeof value === "boolean";
+}
+
+function validateFeatureShape(keyword, value, path) {
+  let valid;
+  if (["patternProperties", "dependentSchemas"].includes(keyword)) {
+    valid = value instanceof Map && [...value.values()].every(schemaObject);
+  } else if (["dependencies", "dependentRequired"].includes(keyword)) {
+    valid = value instanceof Map && [...value.values()].every(dependency =>
+      (Array.isArray(dependency) && dependency.every(name => typeof name === "string"))
+      || (keyword === "dependencies" && schemaObject(dependency)));
+  } else if (["oneOf", "anyOf"].includes(keyword)) {
+    valid = Array.isArray(value) && value.length > 0 && value.every(schemaObject);
+  } else if (keyword === "discriminator") {
+    valid = identifier(value);
+  } else {
+    valid = schemaObject(value);
+  }
+  requireValue(valid, `invalid schema feature ${keyword} at ${path}`);
+}
+
+function dataDomain(value) {
+  if (value === null) return "null";
+  if (value instanceof Map) return "object";
+  if (Array.isArray(value)) return "array";
+  if (isExactNumber(value)) return value.exponent >= 0n ? "integer" : "number";
+  return typeof value;
+}
+
+function typeAllows(types, domain) {
+  return types === null || types.includes(domain) || (domain === "integer" && types.includes("number"));
+}
+
+function applicableConstraints(fragments, domain) {
+  const group = constraintGroups.get(domain === "integer" ? "number" : domain) ?? [];
+  return fragments.filter(({ keyword, value }) => keyword === "const" || keyword === "enum"
+    || (group.includes(keyword) && (keyword !== "uniqueItems" || value)));
+}
+
+function validateConstraint(keyword, value, path) {
+  let valid = true;
+  if (keyword === "enum") valid = Array.isArray(value) && value.length > 0;
+  if (constraintGroups.get("number").includes(keyword)) {
+    valid = isExactNumber(value) && (keyword !== "multipleOf" || value.sign > 0);
+  }
+  if (/^(?:min|max)(?:Length|Items|Properties)$/u.test(keyword)) {
+    valid = isExactNumber(value) && value.sign >= 0 && value.exponent >= 0n;
+  }
+  if (keyword === "uniqueItems") valid = typeof value === "boolean";
+  if (keyword === "pattern") {
+    valid = typeof value === "string";
+    if (valid) {
+      try { new RegExp(value, "u"); } catch { valid = false; }
+    }
+  }
+  requireValue(valid, `invalid schema constraint ${keyword} at ${path}`);
+}
+
+function resolveReference(reference, root) {
+  if (!reference.startsWith("#")) return null;
+  let fragment;
+  try { fragment = decodeURIComponent(reference.slice(1)); } catch { return null; }
+  if (fragment === "") return { value: root, path: "#" };
+  if (!fragment.startsWith("/") || /~(?![01])/u.test(fragment)) return null;
+  const tokens = fragment.slice(1).split("/")
+    .map(encoded => encoded.replaceAll("~1", "/").replaceAll("~0", "~"));
+  let value = root;
+  let path = "#";
+  for (let index = 0; index < tokens.length; index += 1) {
+    if (!(value instanceof Map) || (value !== root && value.has("$id"))) return null;
+    const keyword = tokens[index];
+    const child = value.get(keyword);
+    path = pointer(path, keyword);
+    if (["properties", "definitions"].includes(keyword) && child instanceof Map && index + 1 < tokens.length) {
+      const key = tokens[++index];
+      value = child.get(key);
+      path = pointer(path, key);
+    } else if (["allOf", "oneOf", "anyOf"].includes(keyword) && Array.isArray(child) && index + 1 < tokens.length) {
+      const itemIndex = tokens[++index];
+      if (!/^(?:0|[1-9][0-9]*)$/u.test(itemIndex)) return null;
+      value = child[itemIndex];
+      path = pointer(path, itemIndex);
+    } else if (["items", "additionalProperties"].includes(keyword) && schemaObject(child)) {
+      value = child;
+    } else {
+      return null;
+    }
+  }
+  return schemaObject(value) ? { value, path } : null;
+}
+
+function recognizedFormat(format, sourceSpecification) {
+  const [expected] = evaluateSchemaFieldSourceExpectations({ cases: [{
+    caseId: "format", keyword: "format", sourceSpecification, valueSource: JSON.stringify(format)
+  }] });
+  return expected.requiredBehavior;
+}
+
+function inspectSchema(root, sourceSpecification) {
+  const issues = new Map();
+  const active = new Set();
+  function issue(path, keyword, reason, placement = "replacement") {
+    const item = { path, keyword, reason, placement };
+    issues.set(JSON.stringify(item), item);
+  }
+  function read(schema, path) {
+    requireValue(schemaObject(schema), `invalid subschema at ${path}`);
+    if (typeof schema === "boolean") return { boolean: schema };
+
+    active.add(schema);
+    try {
+      if (schema.has("$schema")) {
+        const dialect = schema.get("$schema");
+        requireValue(identifier(dialect), `invalid schema dialect at ${path}`);
+        if (dialect !== "http://json-schema.org/draft-07/schema#") {
+          issue(path, "$schema", "unsupported-schema-dialect");
+          return {};
+        }
+      }
+      if (schema.has("$ref")) {
+        const reference = schema.get("$ref");
+        requireValue(typeof reference === "string", `invalid schema reference at ${path}`);
+        if (path !== "#" && schema.has("$id")) {
+          issue(path, "$id", "nested-schema-resource", "unresolved");
+          return {};
+        }
+        const target = resolveReference(reference, root);
+        if (!target) issue(path, "$ref", "unresolved-schema-reference", "unresolved");
+        else if (active.has(target.value)) issue(path, "$ref", "recursive-schema");
+        else return read(target.value, target.path);
+        return {};
+      }
+      if (schema.has("$id")) {
+        requireValue(identifier(schema.get("$id")), `invalid schema ID at ${path}`);
+        if (path !== "#") {
+          issue(path, "$id", "nested-schema-resource", "unresolved");
+          return {};
+        }
+      }
+      for (const [keyword, value] of schema) {
+        if (unsupportedKeywords.has(keyword)) {
+          validateFeatureShape(keyword, value, path);
+          issue(path, keyword, "unsupported-schema-keyword");
+        }
+        else if (!keywords.has(keyword)) issue(path, keyword, "unknown-schema-keyword");
+      }
+      for (const keyword of ["oneOf", "anyOf", "discriminator"]) {
+        if (!schema.has(keyword)) continue;
+        if (keyword === "discriminator" && sourceSpecification === "JSON Schema Draft 07") {
+          issue(path, keyword, "unknown-schema-keyword");
+        } else {
+          validateFeatureShape(keyword, schema.get(keyword), path);
+          issue(path, keyword, "exact-variant-mapping-unavailable", "unresolved");
+        }
+      }
+      const declaredType = schema.get("type");
+      const types = schema.has("type") ? Array.isArray(declaredType) ? declaredType : [declaredType] : null;
+      if (types !== null) {
+        requireValue(types.length > 0 && types.every(type => domains.includes(type))
+          && new Set(types).size === types.length, `invalid schema type at ${path}`);
+        if (types.filter(type => type !== "null").length > 1) issue(path, "type", "multiple-non-null-types");
+      }
+      const fragments = [];
+      for (const [keyword, value] of schema) {
+        if (!constraintKeywords.has(keyword)) continue;
+        validateConstraint(keyword, value, path);
+        fragments.push({ keyword, value });
+      }
+      let format = null;
+      if (schema.has("format")) {
+        const value = schema.get("format");
+        requireValue(typeof value === "string", `invalid format at ${path}`);
+        const role = recognizedFormat(value, sourceSpecification);
+        if (role === "localized-unsupported") issue(path, "format", "unrecognized-format", "localized");
+        if (role === "constraint-catalog") format = value;
+      }
+      const properties = new Map();
+      if (schema.has("properties")) {
+        const fields = schema.get("properties");
+        requireValue(fields instanceof Map, `invalid schema properties at ${path}`);
+        for (const [name, child] of fields) {
+          const fieldPath = pointer(pointer(path, "properties"), name);
+          if (name === "" || /[\r\n]/u.test(name)) {
+            issue(fieldPath, "properties", "unrepresentable-field-name");
+          } else {
+            properties.set(name, read(child, fieldPath));
+          }
+        }
+      }
+      const required = schema.has("required") ? schema.get("required") : [];
+      requireValue(Array.isArray(required) && required.every(name => typeof name === "string")
+        && new Set(required).size === required.length, `invalid required property list at ${path}`);
+      let items = null;
+      if (schema.has("items")) {
+        const item = schema.get("items");
+        if (Array.isArray(item)) {
+          requireValue(item.length > 0 && item.every(schemaObject), `invalid tuple schema at ${path}`);
+          issue(path, "items", "tuple-array");
+        } else {
+          items = read(item, pointer(path, "items"));
+        }
+      }
+      const additional = schema.has("additionalProperties")
+        ? read(schema.get("additionalProperties"), pointer(path, "additionalProperties")) : null;
+      let allOf = [];
+      if (schema.has("allOf")) {
+        const branches = schema.get("allOf");
+        requireValue(Array.isArray(branches) && branches.length > 0, `invalid allOf at ${path}`);
+        allOf = branches.map((branch, index) => read(branch, pointer(pointer(path, "allOf"), index)));
+      }
+      return { types, fragments, format, properties, required, items, additional, allOf };
+    } finally {
+      active.delete(schema);
+    }
+  }
+
+  if (!sourceVersions.has(sourceSpecification)) {
+    issue("#", "$schema", "unsupported-schema-dialect");
+    return { schema: null, issues: [...issues.values()] };
+  }
+  const schema = read(root, "#");
+  const sortedIssues = [...issues.values()].sort((left, right) =>
+    asciiCompare(left.path, right.path) || asciiCompare(left.keyword, right.keyword));
+  return { schema, issues: sortedIssues };
+}
+
+function checkFormat(value, format, domain) {
+  if (format === null) return true;
+  if (["int32", "int64"].includes(format)) {
+    if (domain !== "integer" && domain !== "number") return true;
+    const minimum = parseExactJson(format === "int32" ? "-2147483648" : "-9223372036854775808");
+    const maximum = parseExactJson(format === "int32" ? "2147483647" : "9223372036854775807");
+    return domain === "integer" && compareExactJsonNumbers(value, minimum) >= 0
+      && compareExactJsonNumbers(value, maximum) <= 0;
+  }
+  // Exact adapter semantics for the other asserting formats are outside this evaluator.
+  if (["float", "double"].includes(format)) return domain === "integer" || domain === "number" ? null : true;
+  return domain === "string" ? null : true;
+}
+
+function matchSchema(value, schema) {
+  if (typeof schema.boolean === "boolean") return schema.boolean;
+  const domain = dataDomain(value);
+  if (!typeAllows(schema.types, domain)
+    || !satisfiesConstraints(value, applicableConstraints(schema.fragments, domain))) return false;
+  let result = checkFormat(value, schema.format, domain);
+  if (result === false) return false;
+  const children = schema.allOf.map(branch => [value, branch]);
+  if (domain === "object") {
+    if (schema.required.some(name => !value.has(name))) return false;
+    for (const [name, child] of value) {
+      const definition = schema.properties.get(name) ?? schema.additional;
+      if (definition !== null) children.push([child, definition]);
+    }
+  }
+  if (domain === "array" && schema.items !== null) {
+    for (const child of value) children.push([child, schema.items]);
+  }
+  for (const [child, definition] of children) {
+    const match = matchSchema(child, definition);
+    if (match === false) return false;
+    if (match === null) result = null;
+  }
+  return result;
+}
+
+function intersectionClauses(schema) {
+  return [schema, ...(schema.allOf ?? []).flatMap(intersectionClauses)];
+}
+
+function proveEmpty(schema) {
+  const clauses = intersectionClauses(schema);
+  if (clauses.some(clause => clause.boolean === false)) return true;
+  const fragments = clauses.flatMap(clause => clause.fragments ?? []);
+  const finite = fragments.find(({ keyword }) => keyword === "const" || keyword === "enum");
+  if (finite) {
+    const candidates = finite.keyword === "const" ? [finite.value] : finite.value;
+    return candidates.every(value => matchSchema(value, schema) === false);
+  }
+  return domains.every(domain => {
+    if (clauses.some(clause => clause.types !== undefined && !typeAllows(clause.types, domain))) return true;
+    const applicable = applicableConstraints(fragments, domain);
+    return applicable.some((left, index) => applicable.slice(index + 1).some(right =>
+      left.keyword !== right.keyword && !constraintsSatisfiable([left, right], "no")));
+  });
+}
+
+function readExample(text, schema) {
+  if (text === undefined) return false;
+  const decoded = sourceJson(text);
+  return decoded.valid ? matchSchema(decoded.value, schema) : false;
+}
+
+export function evaluateSchemaRepresentationCase(entry) {
+  objectKeys(entry, ["caseId", "sourceSpecification", "schemaSource", "capabilities", "projected"],
+    ["sourceExample", "sourceExampleClaimedValid", "syntheticExample", "missingBusinessInput"], "schema representation case");
+  const { sourceSpecification, schemaSource, capabilities, sourceExample, syntheticExample, missingBusinessInput } = entry;
+  requireValue(identifier(sourceSpecification) && typeof schemaSource === "string", "invalid schema representation source");
+  objectKeys(capabilities, ["produceExample", "validateExample"], [], "schema example capabilities");
+  requireValue(Object.values(capabilities).every(value => typeof value === "boolean"), "schema example capabilities must be boolean");
+  requireValue([sourceExample, syntheticExample].every(value => value === undefined || typeof value === "string"),
+    "schema example must be exact JSON source text");
+  requireValue(entry.sourceExampleClaimedValid === undefined
+    || (typeof entry.sourceExampleClaimedValid === "boolean" && sourceExample !== undefined),
+  "a source example validity claim requires a source example");
+  requireValue(missingBusinessInput === undefined || singleLine(missingBusinessInput), "invalid missing business input");
+  const input = sourceJson(schemaSource);
+  requireValue(input.valid && schemaObject(input.value), "schema source must be an exact JSON schema object or boolean");
+  const { schema, issues } = inspectSchema(input.value, sourceSpecification);
+  const result = (outcome, reason, example = null) => ({ projected: { outcome, reason, example, issues } });
+  if (issues.length > 0) {
+    if (issues.some(item => item.placement === "replacement")) return result("replacement-unsupported", "unsupported-schema-feature");
+    if (issues.some(item => item.placement === "unresolved")) {
+      const referenceUnavailable = issues.some(item => item.placement === "unresolved" && ["$ref", "$id"].includes(item.keyword));
+      return result("generation-failure", referenceUnavailable
+        ? "schema-reference-resolution-unavailable" : "exact-variant-mapping-unavailable");
+    }
+    return result("localized-unsupported", "unrecognized-format");
+  }
+  if (proveEmpty(schema)) {
+    return entry.sourceExampleClaimedValid
+      ? result("generation-failure", "authoritative-conflict")
+      : result("replacement-unsupported", "provably-empty-supported-schema");
+  }
+  if (!capabilities.validateExample) return result("generation-failure", "example-validation-unavailable");
+  const sourceMatch = readExample(sourceExample, schema);
+  if (sourceMatch === false && entry.sourceExampleClaimedValid) return result("generation-failure", "authoritative-conflict");
+  if (sourceMatch === true) return result("validated-example", null, { origin: "source", valueSource: sourceExample });
+  if (!capabilities.produceExample) {
+    return result("generation-failure", sourceMatch === null ? "example-validation-unavailable" : "example-production-unavailable");
+  }
+  const syntheticMatch = readExample(syntheticExample, schema);
+  if (syntheticMatch !== true) {
+    return result("generation-failure", sourceMatch === null || syntheticMatch === null
+      ? "example-validation-unavailable" : "no-constraint-valid-example");
+  }
+  const example = { origin: "synthetic", valueSource: syntheticExample };
+  if (missingBusinessInput === undefined) return result("validated-example", null, example);
+  const illustrative = result("illustrative-example", "missing-business-values", example);
+  illustrative.projected.unknown = `**unknown**: valid example values require ${missingBusinessInput}`;
+  return illustrative;
+}

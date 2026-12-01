@@ -1,0 +1,659 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "source-conditional",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"integer\",\"if\":{\"minimum\":10},\"then\":{\"multipleOf\":2},\"else\":{\"const\":1}}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "else",
+              "reason": "unsupported-schema-keyword",
+              "placement": "replacement"
+            },
+            {
+              "path": "#",
+              "keyword": "if",
+              "reason": "unsupported-schema-keyword",
+              "placement": "replacement"
+            },
+            {
+              "path": "#",
+              "keyword": "then",
+              "reason": "unsupported-schema-keyword",
+              "placement": "replacement"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "source-pattern-key-map",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"patternProperties\":{\"^seq_\":{\"type\":\"integer\"}},\"additionalProperties\":false}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "patternProperties",
+              "reason": "unsupported-schema-keyword",
+              "placement": "replacement"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "source-tuple-items",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"properties\":{\"a/b\":{\"type\":\"array\",\"items\":[{\"type\":\"string\"},{\"type\":\"integer\"}]},\"sibling\":{\"type\":\"boolean\"}}}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#/properties/a~1b",
+              "keyword": "items",
+              "reason": "tuple-array",
+              "placement": "replacement"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "indirect-recursion",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"definitions\":{\"a\":{\"type\":\"object\",\"properties\":{\"next\":{\"$ref\":\"#/definitions/b\"}}},\"b\":{\"type\":\"array\",\"items\":{\"$ref\":\"#/definitions/a\"}}},\"$ref\":\"#/definitions/a\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#/definitions/b/items",
+              "keyword": "$ref",
+              "reason": "recursive-schema",
+              "placement": "replacement"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "explicit-unknown-dialect",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"string\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "$schema",
+              "reason": "unsupported-schema-dialect",
+              "placement": "replacement"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "unregistered-source-dialect",
+        "sourceSpecification": "Custom draft",
+        "schemaSource": "{\"type\":\"string\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "$schema",
+              "reason": "unsupported-schema-dialect",
+              "placement": "replacement"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "unregistered-source-extension",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"integer\",\"x-transform\":{\"factor\":2}}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "x-transform",
+              "reason": "unknown-schema-keyword",
+              "placement": "replacement"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "local-format-in-named-sibling",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"properties\":{\"currency\":{\"type\":\"string\",\"format\":\"custom-currency\"},\"active\":{\"type\":\"boolean\"}}}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "localized-unsupported",
+          "reason": "unrecognized-format",
+          "example": null,
+          "issues": [
+            {
+              "path": "#/properties/currency",
+              "keyword": "format",
+              "reason": "unrecognized-format",
+              "placement": "localized"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "feature-not",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"not\":{\"const\":1}}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "not",
+              "reason": "unsupported-schema-keyword",
+              "placement": "replacement"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "feature-contains",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"contains\":{\"const\":1}}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "contains",
+              "reason": "unsupported-schema-keyword",
+              "placement": "replacement"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "feature-propertyNames",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"propertyNames\":{\"pattern\":\"^[a-z]\"}}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "propertyNames",
+              "reason": "unsupported-schema-keyword",
+              "placement": "replacement"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "feature-dependencies",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"dependencies\":{\"parent\":[\"child\"]}}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "dependencies",
+              "reason": "unsupported-schema-keyword",
+              "placement": "replacement"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "feature-dependentRequired",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"dependentRequired\":{\"parent\":[\"child\"]}}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "dependentRequired",
+              "reason": "unsupported-schema-keyword",
+              "placement": "replacement"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "feature-dependentSchemas",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"dependentSchemas\":{\"parent\":{\"type\":\"object\"}}}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "dependentSchemas",
+              "reason": "unsupported-schema-keyword",
+              "placement": "replacement"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "feature-unevaluatedProperties",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"unevaluatedProperties\":false}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "unevaluatedProperties",
+              "reason": "unsupported-schema-keyword",
+              "placement": "replacement"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "feature-unevaluatedItems",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"unevaluatedItems\":false}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "unevaluatedItems",
+              "reason": "unsupported-schema-keyword",
+              "placement": "replacement"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "source-conditional",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "else",
+            "reason": "unsupported-schema-keyword",
+            "placement": "replacement"
+          },
+          {
+            "path": "#",
+            "keyword": "if",
+            "reason": "unsupported-schema-keyword",
+            "placement": "replacement"
+          },
+          {
+            "path": "#",
+            "keyword": "then",
+            "reason": "unsupported-schema-keyword",
+            "placement": "replacement"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/1",
+      "equals": {
+        "caseId": "source-pattern-key-map",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "patternProperties",
+            "reason": "unsupported-schema-keyword",
+            "placement": "replacement"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/2",
+      "equals": {
+        "caseId": "source-tuple-items",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#/properties/a~1b",
+            "keyword": "items",
+            "reason": "tuple-array",
+            "placement": "replacement"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/3",
+      "equals": {
+        "caseId": "indirect-recursion",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#/definitions/b/items",
+            "keyword": "$ref",
+            "reason": "recursive-schema",
+            "placement": "replacement"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/4",
+      "equals": {
+        "caseId": "explicit-unknown-dialect",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "$schema",
+            "reason": "unsupported-schema-dialect",
+            "placement": "replacement"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/5",
+      "equals": {
+        "caseId": "unregistered-source-dialect",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "$schema",
+            "reason": "unsupported-schema-dialect",
+            "placement": "replacement"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/6",
+      "equals": {
+        "caseId": "unregistered-source-extension",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "x-transform",
+            "reason": "unknown-schema-keyword",
+            "placement": "replacement"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/7",
+      "equals": {
+        "caseId": "local-format-in-named-sibling",
+        "outcome": "localized-unsupported",
+        "reason": "unrecognized-format",
+        "example": null,
+        "issues": [
+          {
+            "path": "#/properties/currency",
+            "keyword": "format",
+            "reason": "unrecognized-format",
+            "placement": "localized"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/8",
+      "equals": {
+        "caseId": "feature-not",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "not",
+            "reason": "unsupported-schema-keyword",
+            "placement": "replacement"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/9",
+      "equals": {
+        "caseId": "feature-contains",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "contains",
+            "reason": "unsupported-schema-keyword",
+            "placement": "replacement"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/10",
+      "equals": {
+        "caseId": "feature-propertyNames",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "propertyNames",
+            "reason": "unsupported-schema-keyword",
+            "placement": "replacement"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/11",
+      "equals": {
+        "caseId": "feature-dependencies",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "dependencies",
+            "reason": "unsupported-schema-keyword",
+            "placement": "replacement"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/12",
+      "equals": {
+        "caseId": "feature-dependentRequired",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "dependentRequired",
+            "reason": "unsupported-schema-keyword",
+            "placement": "replacement"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/13",
+      "equals": {
+        "caseId": "feature-dependentSchemas",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "dependentSchemas",
+            "reason": "unsupported-schema-keyword",
+            "placement": "replacement"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/14",
+      "equals": {
+        "caseId": "feature-unevaluatedProperties",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "unevaluatedProperties",
+            "reason": "unsupported-schema-keyword",
+            "placement": "replacement"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/15",
+      "equals": {
+        "caseId": "feature-unevaluatedItems",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "unevaluatedItems",
+            "reason": "unsupported-schema-keyword",
+            "placement": "replacement"
+          }
+        ]
+      }
+    }
+  ]
+}

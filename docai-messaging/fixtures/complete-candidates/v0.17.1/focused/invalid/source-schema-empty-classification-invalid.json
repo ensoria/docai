@@ -1,0 +1,36 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "exact-empty-intersection",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"integer\",\"allOf\":[{\"minimum\":9007199254740993},{\"exclusiveMaximum\":9007199254740993.0}]}",
+        "capabilities": {
+          "produceExample": false,
+          "validateExample": false
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "provably-empty-supported-schema",
+          "example": null,
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "exact-empty-intersection",
+        "outcome": "replacement-unsupported",
+        "reason": "provably-empty-supported-schema",
+        "example": null,
+        "issues": []
+      }
+    }
+  ]
+}

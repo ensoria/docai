@@ -1,0 +1,132 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import { validateCompleteSourceFixture } from "../lib/complete-source-fixture-validator.mjs";
+
+function verify(t, input, expected, projected = expected) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "docai-schema-source-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.writeFileSync(path.join(root, "schema.json"), JSON.stringify({
+    mode: "source-scenario", evaluator: "schema-representation",
+    scenario: { docaiMessagingVersion: "0.17.1", cases: [{
+      caseId: "schema", sourceSpecification: "JSON Schema Draft 07",
+      capabilities: { produceExample: true, validateExample: true },
+      ...input, projected
+    }] },
+    assertions: [{ pointer: "/schemaRepresentationExpectations/0", equals: { caseId: "schema", ...expected } }]
+  }));
+  return validateCompleteSourceFixture(root, { path: "schema.json" });
+}
+
+function result(outcome, reason = null, extra = {}) {
+  return { outcome, reason, example: null, issues: [], ...extra };
+}
+
+test("a source example is checked against the exact intersection and referenced fields", t => {
+  const input = {
+    schemaSource: '{"definitions":{"id":{"type":"integer","exclusiveMinimum":9007199254740992}},"type":"object","required":["id"],"properties":{"id":{"$ref":"#/definitions/id"}},"allOf":[{"minProperties":1},{"maxProperties":1}]}',
+    sourceExample: '{"id":9007199254740992}',
+    syntheticExample: '{"id":9007199254740993}'
+  };
+  const expected = result("validated-example", null, {
+    example: { origin: "synthetic", valueSource: '{"id":9007199254740993}' }
+  });
+  assert.deepEqual(verify(t, input, expected).diagnostics, []);
+});
+
+test("contradictory exact bounds across an intersection replace the representation", t => {
+  const input = {
+    schemaSource: '{"type":"number","allOf":[{"minimum":9007199254740993},{"exclusiveMaximum":9007199254740993.0}]}'
+  };
+  const expected = result("replacement-unsupported", "provably-empty-supported-schema");
+  assert.deepEqual(verify(t, input, expected, { ...expected, outcome: "generation-failure" })
+    .diagnostics.map(issue => issue.ruleId), ["DM-MSG-005"]);
+});
+
+test("nested unsupported keywords are attributed to the affected schema node", t => {
+  const input = {
+    schemaSource: '{"type":"object","properties":{"a/b":{"type":"array","items":[{"type":"string"}]},"neighbor":{"type":"number"}}}'
+  };
+  const expected = result("replacement-unsupported", "unsupported-schema-feature", {
+    issues: [{ path: "#/properties/a~1b", keyword: "items", reason: "tuple-array", placement: "replacement" }]
+  });
+  assert.deepEqual(verify(t, input, expected).diagnostics, []);
+});
+
+test("a reference cycle reports recursion without traversing it forever", t => {
+  const input = { schemaSource: '{"definitions":{"node":{"type":"object","properties":{"next":{"$ref":"#/definitions/node"}}}},"$ref":"#/definitions/node"}' };
+  const expected = result("replacement-unsupported", "unsupported-schema-feature", {
+    issues: [{ path: "#/definitions/node/properties/next", keyword: "$ref", reason: "recursive-schema", placement: "replacement" }]
+  });
+  assert.deepEqual(verify(t, input, expected).diagnostics, []);
+});
+
+test("an illustrative missing-business-value outcome requires a verified example", t => {
+  const input = { schemaSource: '{"type":"string","pattern":"^ord_","minLength":5}',
+    syntheticExample: '"bad"', missingBusinessInput: "merchant-issued identifier" };
+  const expected = result("generation-failure", "no-constraint-valid-example");
+  assert.deepEqual(verify(t, input, expected).diagnostics, []);
+  assert.deepEqual(verify(t, { ...input, syntheticExample: '"ord_X"' }, result("illustrative-example",
+    "missing-business-values", {
+      example: { origin: "synthetic", valueSource: '"ord_X"' },
+      unknown: "**unknown**: valid example values require merchant-issued identifier"
+    })).diagnostics, []);
+});
+
+test("nested schema IDs prevent a root reference from validating against the wrong resource", t => {
+  const input = { schemaSource: '{"definitions":{"value":{"type":"number"}},"type":"object","properties":{"p":{"$id":"child.json","definitions":{"value":{"type":"string"}},"properties":{"x":{"$ref":"#/definitions/value"}}}}}',
+    sourceExample: '{"p":{"x":1}}' };
+  const expected = result("generation-failure", "schema-reference-resolution-unavailable", {
+    issues: [{ path: "#/properties/p", keyword: "$id", reason: "nested-schema-resource", placement: "unresolved" }]
+  });
+  assert.deepEqual(verify(t, input, expected).diagnostics, []);
+});
+
+test("references cannot reinterpret a document example as a schema", t => {
+  const input = { schemaSource: '{"examples":[{"type":"number"}],"$ref":"#/examples/0"}', sourceExample: "123" };
+  const expected = result("generation-failure", "schema-reference-resolution-unavailable", {
+    issues: [{ path: "#", keyword: "$ref", reason: "unresolved-schema-reference", placement: "unresolved" }]
+  });
+  assert.deepEqual(verify(t, input, expected).diagnostics, []);
+});
+
+test("Draft 07 validation ignores assertions next to a reference", t => {
+  const input = { schemaSource: '{"definitions":{"value":{"type":"string"}},"$ref":"#/definitions/value","type":"number"}',
+    sourceExample: '"kept"' };
+  const expected = result("validated-example", null, {
+    example: { origin: "source", valueSource: '"kept"' }
+  });
+  assert.deepEqual(verify(t, input, expected).diagnostics, []);
+});
+
+test("non-applicable numeric constraints do not make a nullable schema empty", t => {
+  const input = { schemaSource: '{"type":["integer","null"],"minimum":10,"maximum":1}', sourceExample: "null" };
+  const expected = result("validated-example", null, { example: { origin: "source", valueSource: "null" } });
+  assert.deepEqual(verify(t, input, expected).diagnostics, []);
+});
+
+test("runtime capability flags cannot certify an unchecked asserting format", t => {
+  const input = { sourceSpecification: "AsyncAPI 3.1.0",
+    schemaSource: '{"type":"string","format":"date-time"}', sourceExample: '"wrong"' };
+  const expected = result("generation-failure", "example-validation-unavailable");
+  assert.deepEqual(verify(t, input, expected).diagnostics, []);
+});
+
+test("an isolated surrogate is never counted as a Unicode scalar value", t => {
+  for (const sourceExample of ['"\ud800"', '"\\ud800"']) {
+    const expected = result("generation-failure", "no-constraint-valid-example");
+    assert.deepEqual(verify(t, { schemaSource: '{"type":"string","minLength":1}', sourceExample }, expected).diagnostics, []);
+  }
+  const expected = result("validated-example", null, { example: { origin: "source", valueSource: '"🌱"' } });
+  assert.deepEqual(verify(t, { schemaSource: '{"type":"string","minLength":1,"maxLength":1}',
+    sourceExample: '"🌱"' }, expected).diagnostics, []);
+});
+
+test("a malformed recognized construct is a setup failure", t => {
+  assert.throws(() => verify(t, { schemaSource: '{"if":3}' }, result("generation-failure")),
+    /invalid schema feature if/);
+  assert.throws(() => verify(t, { schemaSource: '{"oneOf":false}' }, result("generation-failure")),
+    /invalid schema feature oneOf/);
+});

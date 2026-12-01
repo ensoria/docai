@@ -1,0 +1,38 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "invalid-illustrative-order-id",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"pattern\":\"^order_\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "syntheticExample": "\"wrong\"",
+        "missingBusinessInput": "merchant-issued order ID",
+        "projected": {
+          "outcome": "illustrative-example",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "invalid-illustrative-order-id",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    }
+  ]
+}
