@@ -171,3 +171,7 @@ export function canonicalizeMediaType(sourceValue) {
     invalid("canonical result is not valid UTF-8");
   }
 }
+
+export function formatPayloadRepresentationReplacement(messageName, mediaType, description) {
+  return `**unsupported**: replaces payload representation ${messageName} ${Buffer.byteLength(mediaType, "utf8")}:${mediaType}: ${description}`;
+}

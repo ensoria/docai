@@ -2,7 +2,7 @@ import { diagnostic } from "../diagnostics.mjs";
 import { isDeepStrictEqual } from "node:util";
 import { compareExactJsonNumbers, parseExactJson } from "../json-value.mjs";
 import { scanMarkdown } from "../markdown.mjs";
-import { canonicalizeMediaType } from "../media-type.mjs";
+import { canonicalizeMediaType, formatPayloadRepresentationReplacement } from "../media-type.mjs";
 import { parseDocsPath } from "../paths.mjs";
 import { validateCoreConventions, validateCoreFormatCatalog } from "./core-conventions.mjs";
 import { validateCoreMessages } from "./core-messages.mjs";
@@ -864,7 +864,8 @@ function schemaExampleSourceExpectation(entry) {
       caseId: entry.caseId,
       outcome: "replacement-unsupported",
       reason: "provably-empty-supported-schema",
-      replacement: `**unsupported**: replaces payload representation ${entry.messageName} ${Buffer.byteLength(mediaType, "utf8")}:${mediaType}: effective supported schema permits no valid decoded instance at ${entry.sourceLocation}`
+      replacement: formatPayloadRepresentationReplacement(entry.messageName, mediaType,
+        `effective supported schema permits no valid decoded instance at ${entry.sourceLocation}`)
     };
   }
   const capabilities = entry.generatorCapabilities ?? {};

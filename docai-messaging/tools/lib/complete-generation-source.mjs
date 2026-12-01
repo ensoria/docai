@@ -1,6 +1,6 @@
 import { objectKeys, requireValue, uniqueStrings } from "./complete-corpus-contract.mjs";
 import { equalExactJson, parseExactJson } from "./json-value.mjs";
-import { canonicalizeMediaType } from "./media-type.mjs";
+import { canonicalizeMediaType, formatPayloadRepresentationReplacement } from "./media-type.mjs";
 import { validateSentenceLine } from "./sentence.mjs";
 
 const utf8Text = value => typeof value === "string" && Buffer.from(value, "utf8").toString("utf8") === value;
@@ -130,7 +130,7 @@ function projectRepresentation(representation, messageName) {
   if (adapter === "incompatible" || invalidName) {
     const reason = adapter === "incompatible" ? "incompatible schema or wire adapter" : "unrepresentable field name";
     return { mediaType, form: "representation-unsupported", markers: [
-      `**unsupported**: replaces payload representation ${messageName} ${Buffer.byteLength(mediaType, "utf8")}:${mediaType}: ${reason} at ${sourceLocation}`
+      formatPayloadRepresentationReplacement(messageName, mediaType, `${reason} at ${sourceLocation}`)
     ], variants: [] };
   }
 

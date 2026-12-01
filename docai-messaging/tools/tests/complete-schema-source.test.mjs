@@ -303,3 +303,44 @@ test("malformed rule identities fail setup before selecting an annotation rule",
     annotationRule: { ...annotationRule, ruleVersion: "\ud800" } },
   result("validated-example", null, { example: annotationExample })), /invalid annotation rule identity/);
 });
+
+const replacementContext = {
+  messageName: "events", mediaType: 'application/json;title="雪: UTF-8"',
+  sourceLocation: "source.json#/payload"
+};
+
+test("an unrepresentable tuple names only its exact payload representation", t => {
+  const expected = result("replacement-unsupported", "unsupported-schema-feature", {
+    issues: [{ path: "#", keyword: "items", reason: "tuple-array", placement: "replacement" }],
+    replacement: '**unsupported**: replaces payload representation events 35:application/json;title="雪: UTF-8": tuple array at source.json#/payload'
+  });
+  assert.deepEqual(verify(t, { schemaSource: '{"type":"array","items":[{"type":"string"}]}', replacementContext },
+    expected).diagnostics, []);
+});
+
+test("a replacement without a publication-safe location fails generation", t => {
+  const expected = result("generation-failure", "publication-safe-source-location-unavailable", {
+    issues: [{ path: "#", keyword: "patternProperties", reason: "unsupported-schema-keyword", placement: "replacement" }]
+  });
+  assert.deepEqual(verify(t, {
+    schemaSource: '{"type":"object","patternProperties":{"^x":{"type":"string"}}}',
+    replacementContext: { ...replacementContext, sourceLocation: null }
+  }, expected).diagnostics, []);
+});
+
+test("a local format omission cannot expand to representation replacement", t => {
+  const expected = result("localized-unsupported", "unrecognized-format", {
+    issues: [{ path: "#", keyword: "format", reason: "unrecognized-format", placement: "localized" }]
+  });
+  const projected = { ...expected, replacement: "**unsupported**: replaces payload representation events 16:application/json: custom format at source.json#/payload" };
+  assert.deepEqual(verify(t, { schemaSource: '{"type":"string","format":"fixture-value"}', replacementContext },
+    expected, projected).diagnostics.map(item => item.ruleId), ["DM-MSG-005"]);
+});
+
+test("a type union without a verified mapping is an evaluator limitation", t => {
+  const expected = result("generation-failure", "exact-variant-mapping-unavailable", {
+    issues: [{ path: "#", keyword: "type", reason: "exact-variant-mapping-unavailable", placement: "unresolved" }]
+  });
+  assert.deepEqual(verify(t, { schemaSource: '{"type":["string","number"]}', replacementContext },
+    expected).diagnostics, []);
+});

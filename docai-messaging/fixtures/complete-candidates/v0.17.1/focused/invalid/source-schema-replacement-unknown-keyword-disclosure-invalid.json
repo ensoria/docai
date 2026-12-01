@@ -1,0 +1,57 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "non-disclosing-unknown-keyword",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"private\\nclause\":true}",
+        "replacementContext": {
+          "messageName": "tagged-message",
+          "mediaType": "application/json",
+          "sourceLocation": "source.json#/locations/public-extension"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "private\nclause",
+              "reason": "unknown-schema-keyword",
+              "placement": "replacement"
+            }
+          ],
+          "replacement": "**unsupported**: replaces payload representation tagged-message 16:application/json: private clause at source.json#/locations/public-extension"
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "non-disclosing-unknown-keyword",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "private\nclause",
+            "reason": "unknown-schema-keyword",
+            "placement": "replacement"
+          }
+        ],
+        "replacement": "**unsupported**: replaces payload representation tagged-message 16:application/json: unregistered schema keyword at source.json#/locations/public-extension"
+      }
+    }
+  ]
+}

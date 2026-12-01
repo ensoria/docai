@@ -1,0 +1,59 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "recursive-representation",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"definitions\":{\"node\":{\"type\":\"object\",\"properties\":{\"next\":{\"$ref\":\"#/definitions/node\"}}}},\"$ref\":\"#/definitions/node\"}",
+        "replacementContext": {
+          "messageName": "tagged-message",
+          "mediaType": "application/json",
+          "sourceLocation": "source.json#/definitions/node/properties/next"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "validated-example",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#/definitions/node/properties/next",
+              "keyword": "$ref",
+              "reason": "recursive-schema",
+              "placement": "replacement",
+              "useSite": "#/properties/next"
+            }
+          ],
+          "replacement": "**unsupported**: replaces payload representation tagged-message 16:application/json: recursive schema at source.json#/definitions/node/properties/next"
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "recursive-representation",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#/definitions/node/properties/next",
+            "keyword": "$ref",
+            "reason": "recursive-schema",
+            "placement": "replacement",
+            "useSite": "#/properties/next"
+          }
+        ],
+        "replacement": "**unsupported**: replaces payload representation tagged-message 16:application/json: recursive schema at source.json#/definitions/node/properties/next"
+      }
+    }
+  ]
+}

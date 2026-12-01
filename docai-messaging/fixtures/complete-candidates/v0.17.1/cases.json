@@ -135,7 +135,7 @@
     },
     {
       "id": "R8-COMPLETE-011",
-      "facets_complete": false,
+      "facets_complete": true,
       "facets": [
         "unsupported-conditionals",
         "pattern-key-maps",
@@ -146,7 +146,8 @@
         "referenced-feature-use-sites",
         "trusted-annotation-only-keyword",
         "exact-annotation-rule-identity",
-        "annotation-constraint-and-use-site-preservation"
+        "annotation-constraint-and-use-site-preservation",
+        "smallest-payload-schema-replacement"
       ]
     },
     {
@@ -3490,6 +3491,218 @@
         {
           "requirement": "R8-COMPLETE-011",
           "facet": "annotation-constraint-and-use-site-preservation"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-replacement-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/source-schema-replacement-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "smallest-payload-schema-replacement"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-replacement-whole-payload-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-replacement-whole-payload-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "smallest-payload-schema-replacement"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-replacement-character-count-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-replacement-character-count-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "smallest-payload-schema-replacement"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-replacement-recursive-loss-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-replacement-recursive-loss-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "smallest-payload-schema-replacement"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-replacement-unsafe-location-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-replacement-unsafe-location-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "smallest-payload-schema-replacement"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-replacement-local-overreach-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-replacement-local-overreach-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "smallest-payload-schema-replacement"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-replacement-unknown-keyword-disclosure-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-replacement-unknown-keyword-disclosure-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "smallest-payload-schema-replacement"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-replacement-unrecognized-dialect-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-replacement-unrecognized-dialect-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "smallest-payload-schema-replacement"
+        }
+      ]
+    },
+    {
+      "id": "document-schema-replacement-representations-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/document-schema-replacement-representations-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "smallest-payload-schema-replacement"
+        }
+      ]
+    },
+    {
+      "id": "document-schema-replacement-dropped-sibling-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/document-schema-replacement-dropped-sibling-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "smallest-payload-schema-replacement"
+        }
+      ]
+    },
+    {
+      "id": "document-schema-replacement-byte-length-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/document-schema-replacement-byte-length-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-004"
+      ],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "smallest-payload-schema-replacement"
+        }
+      ]
+    },
+    {
+      "id": "document-schema-replacement-retained-content-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/document-schema-replacement-retained-content-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-004"
+      ],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "smallest-payload-schema-replacement"
         }
       ]
     }

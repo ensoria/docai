@@ -4,6 +4,7 @@ import { constraintsSatisfiable, satisfiesConstraints } from "./validators/core-
 import { objectKeys, requireValue } from "./complete-corpus-contract.mjs";
 import { proveVariantMapping, schemaValueDomains, validateVariantMapping, validateVariantRule } from "./complete-schema-variants.mjs";
 import { resolveSchemaAnnotationRule } from "./complete-schema-annotation.mjs";
+import { canonicalizeMediaType, formatPayloadRepresentationReplacement } from "./media-type.mjs";
 
 const sourceVersions = new Set(["JSON Schema Draft 07", "AsyncAPI 3.0.0", "AsyncAPI 3.1.0"]);
 const constraintGroups = new Map([
@@ -36,7 +37,8 @@ const compareLocations = (left, right) =>
 const isExactNumber = value => value?.kind === "number";
 
 export function validateSchemaRepresentationProjection(projected) {
-  objectKeys(projected, ["outcome", "reason", "example", "issues"], ["unknown", "variantMapping", "annotations"], "projected schema representation");
+  objectKeys(projected, ["outcome", "reason", "example", "issues"],
+    ["unknown", "variantMapping", "annotations", "replacement"], "projected schema representation");
   requireValue(outcomes.includes(projected.outcome) && (projected.reason === null || identifier(projected.reason))
     && Array.isArray(projected.issues), "invalid projected schema outcome");
   if (projected.example !== null) {
@@ -54,6 +56,7 @@ export function validateSchemaRepresentationProjection(projected) {
     }
   }
   requireValue(projected.unknown === undefined || singleLine(projected.unknown), "invalid projected example unknown marker");
+  requireValue(projected.replacement === undefined || singleLine(projected.replacement), "invalid projected schema replacement marker");
   if (projected.variantMapping !== undefined) validateVariantMapping(projected.variantMapping, sourceJson);
   if (projected.annotations !== undefined) {
     requireValue(Array.isArray(projected.annotations) && projected.annotations.length > 0, "invalid projected schema annotations");
@@ -256,7 +259,9 @@ function inspectSchema(root, sourceSpecification, variantRule, selectors, annota
       if (types !== null) {
         requireValue(types.length > 0 && types.every(type => schemaValueDomains.includes(type))
           && new Set(types).size === types.length, `invalid schema type at ${path}`);
-        if (types.filter(type => type !== "null").length > 1) reportIssue("type", "multiple-non-null-types");
+        if (types.filter(type => type !== "null").length > 1) {
+          reportIssue("type", "exact-variant-mapping-unavailable", "unresolved");
+        }
       }
       const fragments = [];
       for (const [keyword, value] of schema) {
@@ -406,9 +411,30 @@ function readExample(text, schema) {
   return decoded.valid ? matchSchema(decoded.value, schema) : false;
 }
 
+function validateReplacementContext(context) {
+  if (context === undefined) return;
+  objectKeys(context, ["messageName", "mediaType", "sourceLocation"], [], "schema replacement context");
+  requireValue(typeof context.messageName === "string" && /^[A-Za-z0-9._-]+$/u.test(context.messageName),
+    "invalid replacement message name");
+  requireValue(singleLine(context.mediaType) && canonicalizeMediaType(context.mediaType) === context.mediaType,
+    "invalid canonical replacement media type");
+  requireValue(context.sourceLocation === null || singleLine(context.sourceLocation), "invalid publication-safe source location");
+}
+
+const replacementFeature = new Map([
+  ["tuple-array", "tuple array"],
+  ["recursive-schema", "recursive schema"],
+  ["unknown-schema-keyword", "unregistered schema keyword"],
+  ["unsupported-schema-dialect", "unregistered schema dialect"],
+  ["unrepresentable-field-name", "unrepresentable field name"],
+  ["unproved-annotation-value", "unproved annotation value"],
+  ["provably-empty-supported-schema", "effective supported schema permits no valid decoded instance"]
+]);
+
 export function evaluateSchemaRepresentationCase(entry, { docaiMessagingVersion } = {}) {
   objectKeys(entry, ["caseId", "sourceSpecification", "schemaSource", "capabilities", "projected"],
-    ["sourceExample", "sourceExampleClaimedValid", "syntheticExample", "missingBusinessInput", "variantRule", "annotationRule"], "schema representation case");
+    ["sourceExample", "sourceExampleClaimedValid", "syntheticExample", "missingBusinessInput", "variantRule", "annotationRule",
+      "replacementContext"], "schema representation case");
   const { sourceSpecification, schemaSource, capabilities, sourceExample, syntheticExample, missingBusinessInput, variantRule } = entry;
   requireValue(identifier(sourceSpecification) && typeof schemaSource === "string", "invalid schema representation source");
   objectKeys(capabilities, ["produceExample", "validateExample"], [], "schema example capabilities");
@@ -419,17 +445,32 @@ export function evaluateSchemaRepresentationCase(entry, { docaiMessagingVersion 
     || (typeof entry.sourceExampleClaimedValid === "boolean" && sourceExample !== undefined),
   "a source example validity claim requires a source example");
   requireValue(missingBusinessInput === undefined || singleLine(missingBusinessInput), "invalid missing business input");
+  validateReplacementContext(entry.replacementContext);
   const input = sourceJson(schemaSource);
   requireValue(input.valid && schemaObject(input.value), "schema source must be an exact JSON schema object or boolean");
   const selectors = variantRule === undefined ? null : validateVariantRule(variantRule);
   const annotationRule = resolveSchemaAnnotationRule(entry.annotationRule, sourceSpecification, docaiMessagingVersion);
   const { schema, issues, annotations } = inspectSchema(input.value, sourceSpecification, variantRule, selectors, annotationRule);
   let variantMapping;
-  const result = (outcome, reason, example = null) => ({ projected: { outcome, reason, example, issues,
+  const result = (outcome, reason, example = null, replacement) => ({ projected: { outcome, reason, example, issues,
     ...(annotations.length === 0 ? {} : { annotations }),
-    ...(variantMapping === undefined ? {} : { variantMapping }) } });
+    ...(variantMapping === undefined ? {} : { variantMapping }),
+    ...(replacement === undefined ? {} : { replacement }) } });
+  function replacementResult(reason, blockingIssues) {
+    const context = entry.replacementContext;
+    if (context === undefined) return result("replacement-unsupported", reason);
+    if (context.sourceLocation === null) return result("generation-failure", "publication-safe-source-location-unavailable");
+    const descriptions = blockingIssues.map(issue => issue.reason === "unsupported-schema-keyword"
+      ? `schema keyword ${issue.keyword}` : replacementFeature.get(issue.reason));
+    if (descriptions.length === 0) descriptions.push(replacementFeature.get(reason));
+    requireValue(descriptions.every(Boolean), "missing publication-safe replacement feature wording");
+    const replacement = formatPayloadRepresentationReplacement(context.messageName, context.mediaType,
+      `${[...new Set(descriptions)].join(", ")} at ${context.sourceLocation}`);
+    return result("replacement-unsupported", reason, null, replacement);
+  }
   if (issues.length > 0) {
-    if (issues.some(item => item.placement === "replacement")) return result("replacement-unsupported", "unsupported-schema-feature");
+    const blockingIssues = issues.filter(item => item.placement === "replacement");
+    if (blockingIssues.length > 0) return replacementResult("unsupported-schema-feature", blockingIssues);
     if (issues.some(item => item.placement === "unresolved")) {
       const referenceUnavailable = issues.some(item => item.placement === "unresolved" && ["$ref", "$id"].includes(item.keyword));
       return result("generation-failure", referenceUnavailable
@@ -440,7 +481,7 @@ export function evaluateSchemaRepresentationCase(entry, { docaiMessagingVersion 
   if (proveEmpty(schema)) {
     return entry.sourceExampleClaimedValid
       ? result("generation-failure", "authoritative-conflict")
-      : result("replacement-unsupported", "provably-empty-supported-schema");
+      : replacementResult("provably-empty-supported-schema", []);
   }
   if (!capabilities.validateExample) return result("generation-failure", "example-validation-unavailable");
   if (schema.union != null) {
