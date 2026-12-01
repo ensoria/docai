@@ -1,0 +1,67 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "conditional-still-requires-unsupported",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"minLength\":5,\"x-docai-fixture-display-label\":\"Choose a synthetic status\",\"if\":{\"minLength\":6}}",
+        "sourceExample": "\"ready\"",
+        "annotationRule": {
+          "publicationScope": "complete-fixture-annotation-v1",
+          "adapterClass": "schema",
+          "target": "application/vnd.docai.fixture-annotation+json;version=1.0.0",
+          "ruleId": "fixture-display-label",
+          "ruleVersion": "1.0.0"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [],
+          "annotations": [
+            {
+              "path": "#",
+              "keyword": "x-docai-fixture-display-label",
+              "ruleId": "fixture-display-label",
+              "ruleVersion": "1.0.0"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "conditional-still-requires-unsupported",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "if",
+            "reason": "unsupported-schema-keyword",
+            "placement": "replacement"
+          }
+        ],
+        "annotations": [
+          {
+            "path": "#",
+            "keyword": "x-docai-fixture-display-label",
+            "ruleId": "fixture-display-label",
+            "ruleVersion": "1.0.0"
+          }
+        ]
+      }
+    }
+  ]
+}

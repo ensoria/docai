@@ -143,7 +143,10 @@
         "recursive-schema",
         "unknown-keyword-or-dialect",
         "localized-format",
-        "referenced-feature-use-sites"
+        "referenced-feature-use-sites",
+        "trusted-annotation-only-keyword",
+        "exact-annotation-rule-identity",
+        "annotation-constraint-and-use-site-preservation"
       ]
     },
     {
@@ -3319,6 +3322,174 @@
         {
           "requirement": "R8-COMPLETE-011",
           "facet": "localized-format"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-annotation-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/source-schema-annotation-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "trusted-annotation-only-keyword"
+        },
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "exact-annotation-rule-identity"
+        },
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "annotation-constraint-and-use-site-preservation"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-annotation-rule-version-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-annotation-rule-version-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "exact-annotation-rule-identity"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-annotation-publication-scope-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-annotation-publication-scope-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "exact-annotation-rule-identity"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-annotation-target-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-annotation-target-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "exact-annotation-rule-identity"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-annotation-foreign-keyword-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-annotation-foreign-keyword-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "trusted-annotation-only-keyword"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-annotation-self-authorized-value-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-annotation-self-authorized-value-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "trusted-annotation-only-keyword"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-annotation-assertion-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-annotation-assertion-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "annotation-constraint-and-use-site-preservation"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-annotation-collapsed-use-sites-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-annotation-collapsed-use-sites-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "annotation-constraint-and-use-site-preservation"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-annotation-constraint-violation-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-annotation-constraint-violation-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "annotation-constraint-and-use-site-preservation"
         }
       ]
     }

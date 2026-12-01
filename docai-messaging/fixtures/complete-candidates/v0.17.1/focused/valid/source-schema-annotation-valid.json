@@ -1,0 +1,783 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "trusted-string-label",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"minLength\":5,\"x-docai-fixture-display-label\":\"Choose a synthetic status\"}",
+        "sourceExample": "\"ready\"",
+        "annotationRule": {
+          "publicationScope": "complete-fixture-annotation-v1",
+          "adapterClass": "schema",
+          "target": "application/vnd.docai.fixture-annotation+json;version=1.0.0",
+          "ruleId": "fixture-display-label",
+          "ruleVersion": "1.0.0"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "\"ready\""
+          },
+          "issues": [],
+          "annotations": [
+            {
+              "path": "#",
+              "keyword": "x-docai-fixture-display-label",
+              "ruleId": "fixture-display-label",
+              "ruleVersion": "1.0.0"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "selected-rule-without-label",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"minLength\":5}",
+        "sourceExample": "\"ready\"",
+        "annotationRule": {
+          "publicationScope": "complete-fixture-annotation-v1",
+          "adapterClass": "schema",
+          "target": "application/vnd.docai.fixture-annotation+json;version=1.0.0",
+          "ruleId": "fixture-display-label",
+          "ruleVersion": "1.0.0"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "\"ready\""
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "no-rule-selection",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"minLength\":5,\"x-docai-fixture-display-label\":\"Choose a synthetic status\"}",
+        "sourceExample": "\"ready\"",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "x-docai-fixture-display-label",
+              "reason": "unknown-schema-keyword",
+              "placement": "replacement"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "rule-version-mismatch",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"minLength\":5,\"x-docai-fixture-display-label\":\"Choose a synthetic status\"}",
+        "sourceExample": "\"ready\"",
+        "annotationRule": {
+          "publicationScope": "complete-fixture-annotation-v1",
+          "adapterClass": "schema",
+          "target": "application/vnd.docai.fixture-annotation+json;version=1.0.0",
+          "ruleId": "fixture-display-label",
+          "ruleVersion": "1.0.1"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "x-docai-fixture-display-label",
+              "reason": "unknown-schema-keyword",
+              "placement": "replacement"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "publication-scope-mismatch",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"minLength\":5,\"x-docai-fixture-display-label\":\"Choose a synthetic status\"}",
+        "sourceExample": "\"ready\"",
+        "annotationRule": {
+          "publicationScope": "other-scope",
+          "adapterClass": "schema",
+          "target": "application/vnd.docai.fixture-annotation+json;version=1.0.0",
+          "ruleId": "fixture-display-label",
+          "ruleVersion": "1.0.0"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "x-docai-fixture-display-label",
+              "reason": "unknown-schema-keyword",
+              "placement": "replacement"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "target-case-mismatch",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"minLength\":5,\"x-docai-fixture-display-label\":\"Choose a synthetic status\"}",
+        "sourceExample": "\"ready\"",
+        "annotationRule": {
+          "publicationScope": "complete-fixture-annotation-v1",
+          "adapterClass": "schema",
+          "target": "APPLICATION/VND.DOCAI.FIXTURE-ANNOTATION+JSON;VERSION=1.0.0",
+          "ruleId": "fixture-display-label",
+          "ruleVersion": "1.0.0"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "x-docai-fixture-display-label",
+              "reason": "unknown-schema-keyword",
+              "placement": "replacement"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "wire-adapter-is-ineligible",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"minLength\":5,\"x-docai-fixture-display-label\":\"Choose a synthetic status\"}",
+        "sourceExample": "\"ready\"",
+        "annotationRule": {
+          "publicationScope": "complete-fixture-annotation-v1",
+          "adapterClass": "payload-wire",
+          "target": "application/vnd.docai.fixture-annotation+json;version=1.0.0",
+          "ruleId": "fixture-display-label",
+          "ruleVersion": "1.0.0"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "x-docai-fixture-display-label",
+              "reason": "unknown-schema-keyword",
+              "placement": "replacement"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "rule-id-mismatch",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"minLength\":5,\"x-docai-fixture-display-label\":\"Choose a synthetic status\"}",
+        "sourceExample": "\"ready\"",
+        "annotationRule": {
+          "publicationScope": "complete-fixture-annotation-v1",
+          "adapterClass": "schema",
+          "target": "application/vnd.docai.fixture-annotation+json;version=1.0.0",
+          "ruleId": "someone-else",
+          "ruleVersion": "1.0.0"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "x-docai-fixture-display-label",
+              "reason": "unknown-schema-keyword",
+              "placement": "replacement"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "different-normalized-dialect",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"minLength\":5,\"x-docai-fixture-display-label\":\"Choose a synthetic status\"}",
+        "sourceExample": "\"ready\"",
+        "annotationRule": {
+          "publicationScope": "complete-fixture-annotation-v1",
+          "adapterClass": "schema",
+          "target": "application/vnd.docai.fixture-annotation+json;version=1.0.0",
+          "ruleId": "fixture-display-label",
+          "ruleVersion": "1.0.0"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "x-docai-fixture-display-label",
+              "reason": "unknown-schema-keyword",
+              "placement": "replacement"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "native-rule-cannot-override-the-trusted-target",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"minLength\":5,\"x-docai-fixture-display-label\":\"Choose a synthetic status\"}",
+        "sourceExample": "\"ready\"",
+        "annotationRule": {
+          "publicationScope": "complete-fixture-annotation-v1",
+          "adapterClass": "schema",
+          "target": "application/schema+json;version=draft-07",
+          "ruleId": "direct-json-schema-draft-07",
+          "ruleVersion": "0.17.1"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "x-docai-fixture-display-label",
+              "reason": "unknown-schema-keyword",
+              "placement": "replacement"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "unregistered-sibling-keyword",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"minLength\":5,\"x-docai-fixture-display-label\":\"Choose a synthetic status\",\"x-fixture-runtime-transform\":true}",
+        "sourceExample": "\"ready\"",
+        "annotationRule": {
+          "publicationScope": "complete-fixture-annotation-v1",
+          "adapterClass": "schema",
+          "target": "application/vnd.docai.fixture-annotation+json;version=1.0.0",
+          "ruleId": "fixture-display-label",
+          "ruleVersion": "1.0.0"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "x-fixture-runtime-transform",
+              "reason": "unknown-schema-keyword",
+              "placement": "replacement"
+            }
+          ],
+          "annotations": [
+            {
+              "path": "#",
+              "keyword": "x-docai-fixture-display-label",
+              "ruleId": "fixture-display-label",
+              "ruleVersion": "1.0.0"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "self-asserted-annotation-value",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"minLength\":5,\"x-docai-fixture-display-label\":{\"annotationOnly\":true,\"effect\":\"runtime\"}}",
+        "sourceExample": "\"ready\"",
+        "annotationRule": {
+          "publicationScope": "complete-fixture-annotation-v1",
+          "adapterClass": "schema",
+          "target": "application/vnd.docai.fixture-annotation+json;version=1.0.0",
+          "ruleId": "fixture-display-label",
+          "ruleVersion": "1.0.0"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "x-docai-fixture-display-label",
+              "reason": "unproved-annotation-value",
+              "placement": "replacement"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "conditional-still-requires-unsupported",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"minLength\":5,\"x-docai-fixture-display-label\":\"Choose a synthetic status\",\"if\":{\"minLength\":6}}",
+        "sourceExample": "\"ready\"",
+        "annotationRule": {
+          "publicationScope": "complete-fixture-annotation-v1",
+          "adapterClass": "schema",
+          "target": "application/vnd.docai.fixture-annotation+json;version=1.0.0",
+          "ruleId": "fixture-display-label",
+          "ruleVersion": "1.0.0"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "if",
+              "reason": "unsupported-schema-keyword",
+              "placement": "replacement"
+            }
+          ],
+          "annotations": [
+            {
+              "path": "#",
+              "keyword": "x-docai-fixture-display-label",
+              "ruleId": "fixture-display-label",
+              "ruleVersion": "1.0.0"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "same-rule-at-two-reference-occurrences",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"definitions\":{\"status\":{\"type\":\"string\",\"minLength\":5,\"x-docai-fixture-display-label\":\"Choose a synthetic status\"}},\"required\":[\"current\",\"previous\"],\"properties\":{\"previous\":{\"$ref\":\"#/definitions/status\"},\"current\":{\"$ref\":\"#/definitions/status\"}}}",
+        "sourceExample": "{\"current\":\"ready\",\"previous\":\"queued\"}",
+        "annotationRule": {
+          "publicationScope": "complete-fixture-annotation-v1",
+          "adapterClass": "schema",
+          "target": "application/vnd.docai.fixture-annotation+json;version=1.0.0",
+          "ruleId": "fixture-display-label",
+          "ruleVersion": "1.0.0"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "{\"current\":\"ready\",\"previous\":\"queued\"}"
+          },
+          "issues": [],
+          "annotations": [
+            {
+              "path": "#/definitions/status",
+              "keyword": "x-docai-fixture-display-label",
+              "ruleId": "fixture-display-label",
+              "ruleVersion": "1.0.0",
+              "useSite": "#/properties/current"
+            },
+            {
+              "path": "#/definitions/status",
+              "keyword": "x-docai-fixture-display-label",
+              "ruleId": "fixture-display-label",
+              "ruleVersion": "1.0.0",
+              "useSite": "#/properties/previous"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "annotation-exception-preserves-validation",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"definitions\":{\"status\":{\"type\":\"string\",\"minLength\":5,\"x-docai-fixture-display-label\":\"Choose a synthetic status\"}},\"required\":[\"current\",\"previous\"],\"properties\":{\"previous\":{\"$ref\":\"#/definitions/status\"},\"current\":{\"$ref\":\"#/definitions/status\"}}}",
+        "sourceExample": "{\"current\":\"ready\",\"previous\":\"no\"}",
+        "annotationRule": {
+          "publicationScope": "complete-fixture-annotation-v1",
+          "adapterClass": "schema",
+          "target": "application/vnd.docai.fixture-annotation+json;version=1.0.0",
+          "ruleId": "fixture-display-label",
+          "ruleVersion": "1.0.0"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": [],
+          "annotations": [
+            {
+              "path": "#/definitions/status",
+              "keyword": "x-docai-fixture-display-label",
+              "ruleId": "fixture-display-label",
+              "ruleVersion": "1.0.0",
+              "useSite": "#/properties/current"
+            },
+            {
+              "path": "#/definitions/status",
+              "keyword": "x-docai-fixture-display-label",
+              "ruleId": "fixture-display-label",
+              "ruleVersion": "1.0.0",
+              "useSite": "#/properties/previous"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "trusted-string-label",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "\"ready\""
+        },
+        "issues": [],
+        "annotations": [
+          {
+            "path": "#",
+            "keyword": "x-docai-fixture-display-label",
+            "ruleId": "fixture-display-label",
+            "ruleVersion": "1.0.0"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/1",
+      "equals": {
+        "caseId": "selected-rule-without-label",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "\"ready\""
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/2",
+      "equals": {
+        "caseId": "no-rule-selection",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "x-docai-fixture-display-label",
+            "reason": "unknown-schema-keyword",
+            "placement": "replacement"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/3",
+      "equals": {
+        "caseId": "rule-version-mismatch",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "x-docai-fixture-display-label",
+            "reason": "unknown-schema-keyword",
+            "placement": "replacement"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/4",
+      "equals": {
+        "caseId": "publication-scope-mismatch",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "x-docai-fixture-display-label",
+            "reason": "unknown-schema-keyword",
+            "placement": "replacement"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/5",
+      "equals": {
+        "caseId": "target-case-mismatch",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "x-docai-fixture-display-label",
+            "reason": "unknown-schema-keyword",
+            "placement": "replacement"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/6",
+      "equals": {
+        "caseId": "wire-adapter-is-ineligible",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "x-docai-fixture-display-label",
+            "reason": "unknown-schema-keyword",
+            "placement": "replacement"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/7",
+      "equals": {
+        "caseId": "rule-id-mismatch",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "x-docai-fixture-display-label",
+            "reason": "unknown-schema-keyword",
+            "placement": "replacement"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/8",
+      "equals": {
+        "caseId": "different-normalized-dialect",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "x-docai-fixture-display-label",
+            "reason": "unknown-schema-keyword",
+            "placement": "replacement"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/9",
+      "equals": {
+        "caseId": "native-rule-cannot-override-the-trusted-target",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "x-docai-fixture-display-label",
+            "reason": "unknown-schema-keyword",
+            "placement": "replacement"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/10",
+      "equals": {
+        "caseId": "unregistered-sibling-keyword",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "x-fixture-runtime-transform",
+            "reason": "unknown-schema-keyword",
+            "placement": "replacement"
+          }
+        ],
+        "annotations": [
+          {
+            "path": "#",
+            "keyword": "x-docai-fixture-display-label",
+            "ruleId": "fixture-display-label",
+            "ruleVersion": "1.0.0"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/11",
+      "equals": {
+        "caseId": "self-asserted-annotation-value",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "x-docai-fixture-display-label",
+            "reason": "unproved-annotation-value",
+            "placement": "replacement"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/12",
+      "equals": {
+        "caseId": "conditional-still-requires-unsupported",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "if",
+            "reason": "unsupported-schema-keyword",
+            "placement": "replacement"
+          }
+        ],
+        "annotations": [
+          {
+            "path": "#",
+            "keyword": "x-docai-fixture-display-label",
+            "ruleId": "fixture-display-label",
+            "ruleVersion": "1.0.0"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/13",
+      "equals": {
+        "caseId": "same-rule-at-two-reference-occurrences",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "{\"current\":\"ready\",\"previous\":\"queued\"}"
+        },
+        "issues": [],
+        "annotations": [
+          {
+            "path": "#/definitions/status",
+            "keyword": "x-docai-fixture-display-label",
+            "ruleId": "fixture-display-label",
+            "ruleVersion": "1.0.0",
+            "useSite": "#/properties/current"
+          },
+          {
+            "path": "#/definitions/status",
+            "keyword": "x-docai-fixture-display-label",
+            "ruleId": "fixture-display-label",
+            "ruleVersion": "1.0.0",
+            "useSite": "#/properties/previous"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/14",
+      "equals": {
+        "caseId": "annotation-exception-preserves-validation",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": [],
+        "annotations": [
+          {
+            "path": "#/definitions/status",
+            "keyword": "x-docai-fixture-display-label",
+            "ruleId": "fixture-display-label",
+            "ruleVersion": "1.0.0",
+            "useSite": "#/properties/current"
+          },
+          {
+            "path": "#/definitions/status",
+            "keyword": "x-docai-fixture-display-label",
+            "ruleId": "fixture-display-label",
+            "ruleVersion": "1.0.0",
+            "useSite": "#/properties/previous"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -48,11 +48,11 @@ function validateAdapterScenario(scenario, evaluator, file) {
   return evaluator.evaluate(scenario, { file });
 }
 
-function validateSourceScenario(cases, evaluator, file) {
+function validateSourceScenario(cases, evaluator, file, docaiMessagingVersion) {
   const diagnostics = [];
   const results = cases.map(item => {
     evaluator.validateProjected(item.projected);
-    const { projected, facts } = evaluator.evaluate(item);
+    const { projected, facts } = evaluator.evaluate(item, { docaiMessagingVersion });
     if (!isDeepStrictEqual(projected, item.projected)) {
       diagnostics.push(diagnostic(evaluator.rule, file, 1, `Source projection disagrees with the computed result for ${item.caseId}.`));
     }
@@ -78,7 +78,7 @@ export function validateCompleteSourceFixture(root, entry) {
   uniqueStrings(cases.map(item => item?.caseId), "source case IDs", { nonempty: true });
   requireValue(Array.isArray(recipe.assertions) && recipe.assertions.length > 0, "source recipe needs literal assertions");
   const result = adapterEvaluator ? validateAdapterScenario(scenario, adapterEvaluator, entry.path)
-    : validateSourceScenario(cases, sourceEvaluator, entry.path);
+    : validateSourceScenario(cases, sourceEvaluator, entry.path, scenario.docaiMessagingVersion);
   assertCorpusFacts(result.facts, recipe.assertions);
   return { ...result, mode: "source-scenario" };
 }

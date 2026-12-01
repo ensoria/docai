@@ -253,3 +253,53 @@ test("recursive references retain the source cycle and each affected use site", 
   ] });
   assert.deepEqual(verify(t, input, expected).diagnostics, []);
 });
+
+const annotationRule = {
+  publicationScope: "complete-fixture-annotation-v1", adapterClass: "schema",
+  target: "application/vnd.docai.fixture-annotation+json;version=1.0.0",
+  ruleId: "fixture-display-label", ruleVersion: "1.0.0"
+};
+const annotationKeyword = "x-docai-fixture-display-label";
+const annotationExample = { origin: "source", valueSource: '"ready"' };
+const annotationProof = { path: "#", keyword: annotationKeyword, ruleId: "fixture-display-label", ruleVersion: "1.0.0" };
+
+test("only the exact trusted annotation rule allows the fixture display label", t => {
+  const schemaSource = '{"type":"string","minLength":5,"x-docai-fixture-display-label":"Choose a status"}';
+  const input = { schemaSource, sourceExample: '"ready"' };
+  const accepted = result("validated-example", null, { example: annotationExample, annotations: [annotationProof] });
+  assert.deepEqual(verify(t, { ...input, annotationRule }, accepted).diagnostics, []);
+  const unsupported = result("replacement-unsupported", "unsupported-schema-feature", { issues: [
+    { path: "#", keyword: annotationKeyword, reason: "unknown-schema-keyword", placement: "replacement" }
+  ] });
+  for (const mismatch of [
+    undefined, { ...annotationRule, ruleVersion: "1.0.1" },
+    { ...annotationRule, target: annotationRule.target.toUpperCase() },
+    { ...annotationRule, adapterClass: "payload-wire" },
+    { ...annotationRule, publicationScope: "another-scope" }
+  ]) {
+    assert.deepEqual(verify(t, { ...input, annotationRule: mismatch }, unsupported).diagnostics, []);
+  }
+});
+
+test("accepting the label preserves standard assertions and per-use annotation provenance", t => {
+  const schemaSource = '{"type":"object","definitions":{"label":{"type":"string","minLength":5,"x-docai-fixture-display-label":"Label"}},"required":["a","b"],"properties":{"a":{"$ref":"#/definitions/label"},"b":{"$ref":"#/definitions/label"}}}';
+  const expected = result("generation-failure", "no-constraint-valid-example", { annotations: [
+    { ...annotationProof, path: "#/definitions/label", useSite: "#/properties/a" },
+    { ...annotationProof, path: "#/definitions/label", useSite: "#/properties/b" }
+  ] });
+  assert.deepEqual(verify(t, { schemaSource, annotationRule, sourceExample: '{"a":"short","b":"no"}' }, expected).diagnostics, []);
+});
+
+test("untrusted source data cannot broaden the selected rule's value domain", t => {
+  const schemaSource = '{"type":"string","x-docai-fixture-display-label":{"annotationOnly":true}}';
+  const expected = result("replacement-unsupported", "unsupported-schema-feature", { issues: [
+    { path: "#", keyword: annotationKeyword, reason: "unproved-annotation-value", placement: "replacement" }
+  ] });
+  assert.deepEqual(verify(t, { schemaSource, annotationRule, sourceExample: '"ready"' }, expected).diagnostics, []);
+});
+
+test("malformed rule identities fail setup before selecting an annotation rule", t => {
+  assert.throws(() => verify(t, { schemaSource: '{"type":"string"}', sourceExample: '"ready"',
+    annotationRule: { ...annotationRule, ruleVersion: "\ud800" } },
+  result("validated-example", null, { example: annotationExample })), /invalid annotation rule identity/);
+});

@@ -3,6 +3,7 @@ import { evaluateSchemaFieldSourceExpectations } from "./validators/core.mjs";
 import { constraintsSatisfiable, satisfiesConstraints } from "./validators/core-messages.mjs";
 import { objectKeys, requireValue } from "./complete-corpus-contract.mjs";
 import { proveVariantMapping, schemaValueDomains, validateVariantMapping, validateVariantRule } from "./complete-schema-variants.mjs";
+import { resolveSchemaAnnotationRule } from "./complete-schema-annotation.mjs";
 
 const sourceVersions = new Set(["JSON Schema Draft 07", "AsyncAPI 3.0.0", "AsyncAPI 3.1.0"]);
 const constraintGroups = new Map([
@@ -12,13 +13,13 @@ const constraintGroups = new Map([
   ["object", ["minProperties", "maxProperties"]]
 ]);
 const constraintKeywords = new Set(["const", "enum", ...[...constraintGroups.values()].flat()]);
-const annotations = new Set(["title", "description", "$comment", "$id", "examples", "default"]);
+const standardAnnotations = new Set(["title", "description", "$comment", "$id", "examples", "default"]);
 const unsupportedKeywords = new Set(["if", "then", "else", "not", "patternProperties", "propertyNames",
   "contains", "dependencies", "dependentRequired", "dependentSchemas", "unevaluatedProperties", "unevaluatedItems",
   "additionalItems"]);
 const keywords = new Set(["type", "format", "properties", "required", "items", "additionalProperties",
   "definitions", "$ref", "$schema", "allOf", "oneOf", "anyOf", "discriminator",
-  ...annotations, ...constraintKeywords, ...unsupportedKeywords]);
+  ...standardAnnotations, ...constraintKeywords, ...unsupportedKeywords]);
 const outcomes = ["validated-example", "validated-variants", "illustrative-example", "replacement-unsupported",
   "localized-unsupported", "generation-failure"];
 const identifier = value => typeof value === "string" && value.length > 0;
@@ -27,10 +28,15 @@ const singleLine = value => identifier(value) && value.trim() === value && !/[\r
   && utf8Text(value);
 const asciiCompare = (left, right) => left < right ? -1 : left > right ? 1 : 0;
 const pointer = (base, key) => `${base}/${String(key).replaceAll("~", "~0").replaceAll("/", "~1")}`;
+const schemaPointer = value => typeof value === "string" && (value === "#" || value.startsWith("#/"))
+  && !/~(?![01])/u.test(value) && utf8Text(value);
+const compareLocations = (left, right) =>
+  asciiCompare(left.path, right.path) || asciiCompare(left.useSite ?? left.path, right.useSite ?? right.path)
+    || asciiCompare(left.keyword, right.keyword);
 const isExactNumber = value => value?.kind === "number";
 
 export function validateSchemaRepresentationProjection(projected) {
-  objectKeys(projected, ["outcome", "reason", "example", "issues"], ["unknown", "variantMapping"], "projected schema representation");
+  objectKeys(projected, ["outcome", "reason", "example", "issues"], ["unknown", "variantMapping", "annotations"], "projected schema representation");
   requireValue(outcomes.includes(projected.outcome) && (projected.reason === null || identifier(projected.reason))
     && Array.isArray(projected.issues), "invalid projected schema outcome");
   if (projected.example !== null) {
@@ -44,12 +50,19 @@ export function validateSchemaRepresentationProjection(projected) {
     requireValue(identifier(issue.path) && identifier(issue.keyword) && identifier(issue.reason)
       && ["localized", "replacement", "unresolved"].includes(issue.placement), "invalid projected schema issue");
     if (issue.useSite !== undefined) {
-      requireValue(typeof issue.useSite === "string" && (issue.useSite === "#" || issue.useSite.startsWith("#/"))
-        && !/~(?![01])/u.test(issue.useSite), "invalid projected schema use-site pointer");
+      requireValue(schemaPointer(issue.useSite), "invalid projected schema use-site pointer");
     }
   }
   requireValue(projected.unknown === undefined || singleLine(projected.unknown), "invalid projected example unknown marker");
   if (projected.variantMapping !== undefined) validateVariantMapping(projected.variantMapping, sourceJson);
+  if (projected.annotations !== undefined) {
+    requireValue(Array.isArray(projected.annotations) && projected.annotations.length > 0, "invalid projected schema annotations");
+    for (const annotation of projected.annotations) {
+      objectKeys(annotation, ["path", "keyword", "ruleId", "ruleVersion"], ["useSite"], "projected schema annotation");
+      requireValue(schemaPointer(annotation.path) && (annotation.useSite === undefined || schemaPointer(annotation.useSite))
+        && [annotation.keyword, annotation.ruleId, annotation.ruleVersion].every(singleLine), "invalid projected schema annotation evidence");
+    }
+  }
 }
 
 function scalarStrings(value) {
@@ -167,8 +180,9 @@ function recognizedFormat(format, sourceSpecification) {
   return expected.requiredBehavior;
 }
 
-function inspectSchema(root, sourceSpecification, variantRule, selectors) {
+function inspectSchema(root, sourceSpecification, variantRule, selectors, annotationRule) {
   const issues = new Map();
+  const annotations = new Map();
   const active = new Set();
   function issue(path, keyword, reason, placement = "replacement", useSite = path) {
     const item = { path, keyword, reason, placement, ...(path === useSite ? {} : { useSite }) };
@@ -215,8 +229,14 @@ function inspectSchema(root, sourceSpecification, variantRule, selectors) {
         if (unsupportedKeywords.has(keyword)) {
           validateFeatureShape(keyword, value, path);
           reportIssue(keyword, "unsupported-schema-keyword");
+        } else if (!keywords.has(keyword)) {
+          if (annotationRule?.keyword !== keyword) reportIssue(keyword, "unknown-schema-keyword");
+          else if (typeof value !== "string") reportIssue(keyword, "unproved-annotation-value");
+          else {
+            const annotation = { path, ...annotationRule, ...(path === useSite ? {} : { useSite }) };
+            annotations.set(JSON.stringify(annotation), annotation);
+          }
         }
-        else if (!keywords.has(keyword)) reportIssue(keyword, "unknown-schema-keyword");
       }
       const unionKeywords = ["oneOf", "anyOf"].filter(keyword => schema.has(keyword));
       const canProveUnion = path === "#" && variantRule !== undefined && unionKeywords.length === 1 && !schema.has("discriminator");
@@ -302,16 +322,14 @@ function inspectSchema(root, sourceSpecification, variantRule, selectors) {
 
   if (!sourceVersions.has(sourceSpecification)) {
     issue("#", "$schema", "unsupported-schema-dialect");
-    return { schema: null, issues: [...issues.values()] };
+    return { schema: null, issues: [...issues.values()], annotations: [] };
   }
   const schema = read(root, "#");
   if (variantRule !== undefined && schema.union == null && issues.size === 0) {
     issue("#", "variantRule", "exact-variant-mapping-unavailable", "unresolved");
   }
-  const sortedIssues = [...issues.values()].sort((left, right) =>
-    asciiCompare(left.path, right.path) || asciiCompare(left.useSite ?? left.path, right.useSite ?? right.path)
-      || asciiCompare(left.keyword, right.keyword));
-  return { schema, issues: sortedIssues };
+  return { schema, issues: [...issues.values()].sort(compareLocations),
+    annotations: [...annotations.values()].sort(compareLocations) };
 }
 
 function checkFormat(value, format, domain) {
@@ -388,9 +406,9 @@ function readExample(text, schema) {
   return decoded.valid ? matchSchema(decoded.value, schema) : false;
 }
 
-export function evaluateSchemaRepresentationCase(entry) {
+export function evaluateSchemaRepresentationCase(entry, { docaiMessagingVersion } = {}) {
   objectKeys(entry, ["caseId", "sourceSpecification", "schemaSource", "capabilities", "projected"],
-    ["sourceExample", "sourceExampleClaimedValid", "syntheticExample", "missingBusinessInput", "variantRule"], "schema representation case");
+    ["sourceExample", "sourceExampleClaimedValid", "syntheticExample", "missingBusinessInput", "variantRule", "annotationRule"], "schema representation case");
   const { sourceSpecification, schemaSource, capabilities, sourceExample, syntheticExample, missingBusinessInput, variantRule } = entry;
   requireValue(identifier(sourceSpecification) && typeof schemaSource === "string", "invalid schema representation source");
   objectKeys(capabilities, ["produceExample", "validateExample"], [], "schema example capabilities");
@@ -404,9 +422,11 @@ export function evaluateSchemaRepresentationCase(entry) {
   const input = sourceJson(schemaSource);
   requireValue(input.valid && schemaObject(input.value), "schema source must be an exact JSON schema object or boolean");
   const selectors = variantRule === undefined ? null : validateVariantRule(variantRule);
-  const { schema, issues } = inspectSchema(input.value, sourceSpecification, variantRule, selectors);
+  const annotationRule = resolveSchemaAnnotationRule(entry.annotationRule, sourceSpecification, docaiMessagingVersion);
+  const { schema, issues, annotations } = inspectSchema(input.value, sourceSpecification, variantRule, selectors, annotationRule);
   let variantMapping;
   const result = (outcome, reason, example = null) => ({ projected: { outcome, reason, example, issues,
+    ...(annotations.length === 0 ? {} : { annotations }),
     ...(variantMapping === undefined ? {} : { variantMapping }) } });
   if (issues.length > 0) {
     if (issues.some(item => item.placement === "replacement")) return result("replacement-unsupported", "unsupported-schema-feature");

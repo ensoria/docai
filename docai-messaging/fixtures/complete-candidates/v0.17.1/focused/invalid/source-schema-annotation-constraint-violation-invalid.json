@@ -1,0 +1,76 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "annotation-exception-preserves-validation",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"definitions\":{\"status\":{\"type\":\"string\",\"minLength\":5,\"x-docai-fixture-display-label\":\"Choose a synthetic status\"}},\"required\":[\"current\",\"previous\"],\"properties\":{\"previous\":{\"$ref\":\"#/definitions/status\"},\"current\":{\"$ref\":\"#/definitions/status\"}}}",
+        "sourceExample": "{\"current\":\"ready\",\"previous\":\"no\"}",
+        "annotationRule": {
+          "publicationScope": "complete-fixture-annotation-v1",
+          "adapterClass": "schema",
+          "target": "application/vnd.docai.fixture-annotation+json;version=1.0.0",
+          "ruleId": "fixture-display-label",
+          "ruleVersion": "1.0.0"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "validated-example",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": [],
+          "annotations": [
+            {
+              "path": "#/definitions/status",
+              "keyword": "x-docai-fixture-display-label",
+              "ruleId": "fixture-display-label",
+              "ruleVersion": "1.0.0",
+              "useSite": "#/properties/current"
+            },
+            {
+              "path": "#/definitions/status",
+              "keyword": "x-docai-fixture-display-label",
+              "ruleId": "fixture-display-label",
+              "ruleVersion": "1.0.0",
+              "useSite": "#/properties/previous"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "annotation-exception-preserves-validation",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": [],
+        "annotations": [
+          {
+            "path": "#/definitions/status",
+            "keyword": "x-docai-fixture-display-label",
+            "ruleId": "fixture-display-label",
+            "ruleVersion": "1.0.0",
+            "useSite": "#/properties/current"
+          },
+          {
+            "path": "#/definitions/status",
+            "keyword": "x-docai-fixture-display-label",
+            "ruleId": "fixture-display-label",
+            "ruleVersion": "1.0.0",
+            "useSite": "#/properties/previous"
+          }
+        ]
+      }
+    }
+  ]
+}
