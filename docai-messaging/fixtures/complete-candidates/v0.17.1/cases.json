@@ -142,7 +142,8 @@
         "tuple-arrays",
         "recursive-schema",
         "unknown-keyword-or-dialect",
-        "localized-format"
+        "localized-format",
+        "referenced-feature-use-sites"
       ]
     },
     {
@@ -3150,6 +3151,174 @@
         {
           "requirement": "R8-COMPLETE-026",
           "facet": "label"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-reference-use-sites-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/source-schema-reference-use-sites-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "referenced-feature-use-sites"
+        },
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "localized-format"
+        },
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "recursive-schema"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-reference-collapsed-use-sites-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-reference-collapsed-use-sites-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "referenced-feature-use-sites"
+        },
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "localized-format"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-reference-aliased-path-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-reference-aliased-path-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "referenced-feature-use-sites"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-reference-recursive-use-site-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-reference-recursive-use-site-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "referenced-feature-use-sites"
+        },
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "recursive-schema"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-reference-unresolved-use-site-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-reference-unresolved-use-site-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "referenced-feature-use-sites"
+        }
+      ]
+    },
+    {
+      "id": "document-referenced-format-sites-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/document-referenced-format-sites-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "referenced-feature-use-sites"
+        },
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "localized-format"
+        }
+      ]
+    },
+    {
+      "id": "document-referenced-format-marker-missing-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/document-referenced-format-marker-missing-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "referenced-feature-use-sites"
+        },
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "localized-format"
+        }
+      ]
+    },
+    {
+      "id": "document-referenced-format-sibling-drift-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/document-referenced-format-sibling-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "referenced-feature-use-sites"
+        },
+        {
+          "requirement": "R8-COMPLETE-011",
+          "facet": "localized-format"
         }
       ]
     }

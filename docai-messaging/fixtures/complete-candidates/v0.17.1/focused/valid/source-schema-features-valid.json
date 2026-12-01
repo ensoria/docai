@@ -97,6 +97,7 @@
           "issues": [
             {
               "path": "#/definitions/b/items",
+              "useSite": "#/properties/next/items",
               "keyword": "$ref",
               "reason": "recursive-schema",
               "placement": "replacement"
@@ -444,6 +445,7 @@
         "issues": [
           {
             "path": "#/definitions/b/items",
+            "useSite": "#/properties/next/items",
             "keyword": "$ref",
             "reason": "recursive-schema",
             "placement": "replacement"

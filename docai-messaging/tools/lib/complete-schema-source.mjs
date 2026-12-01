@@ -40,9 +40,13 @@ export function validateSchemaRepresentationProjection(projected) {
       "invalid projected schema example");
   }
   for (const issue of projected.issues) {
-    objectKeys(issue, ["path", "keyword", "reason", "placement"], [], "projected schema issue");
+    objectKeys(issue, ["path", "keyword", "reason", "placement"], ["useSite"], "projected schema issue");
     requireValue(identifier(issue.path) && identifier(issue.keyword) && identifier(issue.reason)
       && ["localized", "replacement", "unresolved"].includes(issue.placement), "invalid projected schema issue");
+    if (issue.useSite !== undefined) {
+      requireValue(typeof issue.useSite === "string" && (issue.useSite === "#" || issue.useSite.startsWith("#/"))
+        && !/~(?![01])/u.test(issue.useSite), "invalid projected schema use-site pointer");
+    }
   }
   requireValue(projected.unknown === undefined || singleLine(projected.unknown), "invalid projected example unknown marker");
   if (projected.variantMapping !== undefined) validateVariantMapping(projected.variantMapping, sourceJson);
@@ -166,21 +170,24 @@ function recognizedFormat(format, sourceSpecification) {
 function inspectSchema(root, sourceSpecification, variantRule, selectors) {
   const issues = new Map();
   const active = new Set();
-  function issue(path, keyword, reason, placement = "replacement") {
-    const item = { path, keyword, reason, placement };
+  function issue(path, keyword, reason, placement = "replacement", useSite = path) {
+    const item = { path, keyword, reason, placement, ...(path === useSite ? {} : { useSite }) };
     issues.set(JSON.stringify(item), item);
   }
-  function read(schema, path) {
+  function read(schema, path, useSite = path) {
     requireValue(schemaObject(schema), `invalid subschema at ${path}`);
     if (typeof schema === "boolean") return { boolean: schema };
 
+    const reportIssue = (keyword, reason, placement, ...segments) =>
+      issue(segments.reduce(pointer, path), keyword, reason, placement, segments.reduce(pointer, useSite));
+    const readChild = (child, ...segments) => read(child, segments.reduce(pointer, path), segments.reduce(pointer, useSite));
     active.add(schema);
     try {
       if (schema.has("$schema")) {
         const dialect = schema.get("$schema");
         requireValue(identifier(dialect), `invalid schema dialect at ${path}`);
         if (dialect !== "http://json-schema.org/draft-07/schema#") {
-          issue(path, "$schema", "unsupported-schema-dialect");
+          reportIssue("$schema", "unsupported-schema-dialect");
           return {};
         }
       }
@@ -188,39 +195,39 @@ function inspectSchema(root, sourceSpecification, variantRule, selectors) {
         const reference = schema.get("$ref");
         requireValue(typeof reference === "string", `invalid schema reference at ${path}`);
         if (path !== "#" && schema.has("$id")) {
-          issue(path, "$id", "nested-schema-resource", "unresolved");
+          reportIssue("$id", "nested-schema-resource", "unresolved");
           return {};
         }
         const target = resolveReference(reference, root);
-        if (!target) issue(path, "$ref", "unresolved-schema-reference", "unresolved");
-        else if (active.has(target.value)) issue(path, "$ref", "recursive-schema");
-        else return read(target.value, target.path);
+        if (!target) reportIssue("$ref", "unresolved-schema-reference", "unresolved");
+        else if (active.has(target.value)) reportIssue("$ref", "recursive-schema");
+        else return read(target.value, target.path, useSite);
         return {};
       }
       if (schema.has("$id")) {
         requireValue(identifier(schema.get("$id")), `invalid schema ID at ${path}`);
         if (path !== "#") {
-          issue(path, "$id", "nested-schema-resource", "unresolved");
+          reportIssue("$id", "nested-schema-resource", "unresolved");
           return {};
         }
       }
       for (const [keyword, value] of schema) {
         if (unsupportedKeywords.has(keyword)) {
           validateFeatureShape(keyword, value, path);
-          issue(path, keyword, "unsupported-schema-keyword");
+          reportIssue(keyword, "unsupported-schema-keyword");
         }
-        else if (!keywords.has(keyword)) issue(path, keyword, "unknown-schema-keyword");
+        else if (!keywords.has(keyword)) reportIssue(keyword, "unknown-schema-keyword");
       }
       const unionKeywords = ["oneOf", "anyOf"].filter(keyword => schema.has(keyword));
       const canProveUnion = path === "#" && variantRule !== undefined && unionKeywords.length === 1 && !schema.has("discriminator");
       for (const keyword of [...unionKeywords, "discriminator"]) {
         if (!schema.has(keyword)) continue;
         if (keyword === "discriminator" && sourceSpecification === "JSON Schema Draft 07") {
-          issue(path, keyword, "unknown-schema-keyword");
+          reportIssue(keyword, "unknown-schema-keyword");
         } else {
           validateFeatureShape(keyword, schema.get(keyword), path);
           if (keyword === "discriminator" || !canProveUnion) {
-            issue(path, keyword, "exact-variant-mapping-unavailable", "unresolved");
+            reportIssue(keyword, "exact-variant-mapping-unavailable", "unresolved");
           }
         }
       }
@@ -229,7 +236,7 @@ function inspectSchema(root, sourceSpecification, variantRule, selectors) {
       if (types !== null) {
         requireValue(types.length > 0 && types.every(type => schemaValueDomains.includes(type))
           && new Set(types).size === types.length, `invalid schema type at ${path}`);
-        if (types.filter(type => type !== "null").length > 1) issue(path, "type", "multiple-non-null-types");
+        if (types.filter(type => type !== "null").length > 1) reportIssue("type", "multiple-non-null-types");
       }
       const fragments = [];
       for (const [keyword, value] of schema) {
@@ -242,7 +249,7 @@ function inspectSchema(root, sourceSpecification, variantRule, selectors) {
         const value = schema.get("format");
         requireValue(typeof value === "string", `invalid format at ${path}`);
         const role = recognizedFormat(value, sourceSpecification);
-        if (role === "localized-unsupported") issue(path, "format", "unrecognized-format", "localized");
+        if (role === "localized-unsupported") reportIssue("format", "unrecognized-format", "localized");
         if (role === "constraint-catalog") format = value;
       }
       const properties = new Map();
@@ -250,11 +257,10 @@ function inspectSchema(root, sourceSpecification, variantRule, selectors) {
         const fields = schema.get("properties");
         requireValue(fields instanceof Map, `invalid schema properties at ${path}`);
         for (const [name, child] of fields) {
-          const fieldPath = pointer(pointer(path, "properties"), name);
           if (name === "" || /[\r\n]/u.test(name)) {
-            issue(fieldPath, "properties", "unrepresentable-field-name");
+            reportIssue("properties", "unrepresentable-field-name", "replacement", "properties", name);
           } else {
-            properties.set(name, read(child, fieldPath));
+            properties.set(name, readChild(child, "properties", name));
           }
         }
       }
@@ -266,26 +272,26 @@ function inspectSchema(root, sourceSpecification, variantRule, selectors) {
         const item = schema.get("items");
         if (Array.isArray(item)) {
           requireValue(item.length > 0 && item.every(schemaObject), `invalid tuple schema at ${path}`);
-          issue(path, "items", "tuple-array");
+          reportIssue("items", "tuple-array");
         } else {
-          items = read(item, pointer(path, "items"));
+          items = readChild(item, "items");
         }
       }
       const additional = schema.has("additionalProperties")
-        ? read(schema.get("additionalProperties"), pointer(path, "additionalProperties")) : null;
+        ? readChild(schema.get("additionalProperties"), "additionalProperties") : null;
       let allOf = [];
       if (schema.has("allOf")) {
         const branches = schema.get("allOf");
         requireValue(Array.isArray(branches) && branches.length > 0, `invalid allOf at ${path}`);
-        allOf = branches.map((branch, index) => read(branch, pointer(pointer(path, "allOf"), index)));
+        allOf = branches.map((branch, index) => readChild(branch, "allOf", index));
       }
       let union = null;
       if (canProveUnion) {
         const [keyword] = unionKeywords;
-        const branches = schema.get(keyword).map((branch, index) => read(branch, pointer(pointer(path, keyword), index)));
+        const branches = schema.get(keyword).map((branch, index) => readChild(branch, keyword, index));
         const mapping = proveVariantMapping(keyword, branches, variantRule, selectors,
           branchTypes => schemaValueDomains.filter(domain => typeAllows(branchTypes, domain)));
-        if (mapping === null) issue(path, keyword, "exact-variant-mapping-unavailable", "unresolved");
+        if (mapping === null) reportIssue(keyword, "exact-variant-mapping-unavailable", "unresolved");
         else union = { keyword, branches, mapping };
       }
       return { types, fragments, format, properties, required, items, additional, allOf, union };
@@ -303,7 +309,8 @@ function inspectSchema(root, sourceSpecification, variantRule, selectors) {
     issue("#", "variantRule", "exact-variant-mapping-unavailable", "unresolved");
   }
   const sortedIssues = [...issues.values()].sort((left, right) =>
-    asciiCompare(left.path, right.path) || asciiCompare(left.keyword, right.keyword));
+    asciiCompare(left.path, right.path) || asciiCompare(left.useSite ?? left.path, right.useSite ?? right.path)
+      || asciiCompare(left.keyword, right.keyword));
   return { schema, issues: sortedIssues };
 }
 

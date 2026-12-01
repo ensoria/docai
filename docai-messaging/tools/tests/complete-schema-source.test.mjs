@@ -58,7 +58,8 @@ test("nested unsupported keywords are attributed to the affected schema node", t
 test("a reference cycle reports recursion without traversing it forever", t => {
   const input = { schemaSource: '{"definitions":{"node":{"type":"object","properties":{"next":{"$ref":"#/definitions/node"}}}},"$ref":"#/definitions/node"}' };
   const expected = result("replacement-unsupported", "unsupported-schema-feature", {
-    issues: [{ path: "#/definitions/node/properties/next", keyword: "$ref", reason: "recursive-schema", placement: "replacement" }]
+    issues: [{ path: "#/definitions/node/properties/next", useSite: "#/properties/next",
+      keyword: "$ref", reason: "recursive-schema", placement: "replacement" }]
   });
   assert.deepEqual(verify(t, input, expected).diagnostics, []);
 });
@@ -216,4 +217,39 @@ test("malformed projected branch examples are setup failures", t => {
   ] } });
   assert.throws(() => verify(t, { schemaSource: taggedSchema, variantRule: taggedRule }, expected, projected),
     /invalid projected variant example/);
+});
+
+test("reused unsupported definitions attribute issues to each escaped use site", t => {
+  const input = {
+    schemaSource: '{"type":"object","definitions":{"amount/value":{"type":"string","format":"custom-amount"}},"properties":{"debit":{"$ref":"#/definitions/amount~1value"},"credit~pending":{"$ref":"#/definitions/amount~1value"},"note":{"type":"string"}}}'
+  };
+  const source = { path: "#/definitions/amount~1value", keyword: "format", reason: "unrecognized-format", placement: "localized" };
+  const expected = result("localized-unsupported", "unrecognized-format", { issues: [
+    { ...source, useSite: "#/properties/credit~0pending" },
+    { ...source, useSite: "#/properties/debit" }
+  ] });
+  assert.deepEqual(verify(t, input, expected).diagnostics, []);
+});
+
+test("use-site pointers accumulate through alias chains and container positions", t => {
+  const input = {
+    schemaSource: '{"definitions":{"record":{"type":"object","properties":{"unit/name":{"type":"string","format":"custom-unit"}}},"alias":{"$ref":"#/definitions/record"}},"type":"array","items":{"$ref":"#/definitions/alias"}}'
+  };
+  const expected = result("localized-unsupported", "unrecognized-format", { issues: [{
+    path: "#/definitions/record/properties/unit~1name", useSite: "#/items/properties/unit~1name",
+    keyword: "format", reason: "unrecognized-format", placement: "localized"
+  }] });
+  assert.deepEqual(verify(t, input, expected).diagnostics, []);
+});
+
+test("recursive references retain the source cycle and each affected use site", t => {
+  const input = {
+    schemaSource: '{"definitions":{"node":{"type":"object","properties":{"next":{"$ref":"#/definitions/node"}}}},"type":"object","properties":{"left":{"$ref":"#/definitions/node"},"right":{"$ref":"#/definitions/node"}}}'
+  };
+  const source = { path: "#/definitions/node/properties/next", keyword: "$ref", reason: "recursive-schema", placement: "replacement" };
+  const expected = result("replacement-unsupported", "unsupported-schema-feature", { issues: [
+    { ...source, useSite: "#/properties/left/properties/next" },
+    { ...source, useSite: "#/properties/right/properties/next" }
+  ] });
+  assert.deepEqual(verify(t, input, expected).diagnostics, []);
 });

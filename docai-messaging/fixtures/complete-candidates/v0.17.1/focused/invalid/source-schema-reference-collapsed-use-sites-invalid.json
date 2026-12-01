@@ -1,0 +1,58 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "reused-order-clock",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"definitions\":{\"clock\":{\"type\":\"string\",\"format\":\"custom-order-clock\"}},\"required\":[\"createdAt\",\"orderId\",\"status\"],\"properties\":{\"createdAt\":{\"$ref\":\"#/definitions/clock\"},\"updatedAt\":{\"$ref\":\"#/definitions/clock\"},\"orderId\":{\"type\":\"string\",\"pattern\":\"^ord_[A-Za-z0-9]+$\"},\"status\":{\"const\":\"created\"}}}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "localized-unsupported",
+          "reason": "unrecognized-format",
+          "example": null,
+          "issues": [
+            {
+              "path": "#/definitions/clock",
+              "keyword": "format",
+              "reason": "unrecognized-format",
+              "placement": "localized"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "reused-order-clock",
+        "outcome": "localized-unsupported",
+        "reason": "unrecognized-format",
+        "example": null,
+        "issues": [
+          {
+            "path": "#/definitions/clock",
+            "useSite": "#/properties/createdAt",
+            "keyword": "format",
+            "reason": "unrecognized-format",
+            "placement": "localized"
+          },
+          {
+            "path": "#/definitions/clock",
+            "useSite": "#/properties/updatedAt",
+            "keyword": "format",
+            "reason": "unrecognized-format",
+            "placement": "localized"
+          }
+        ]
+      }
+    }
+  ]
+}
