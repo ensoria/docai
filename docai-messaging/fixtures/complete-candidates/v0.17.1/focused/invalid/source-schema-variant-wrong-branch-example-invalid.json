@@ -1,0 +1,50 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "wrong-branch-example",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"oneOf\":[{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"kind\",\"id\"],\"properties\":{\"kind\":{\"type\":\"integer\",\"const\":9007199254740992},\"id\":{\"type\":\"string\"}}},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"kind\",\"reason\"],\"properties\":{\"kind\":{\"type\":\"integer\",\"const\":9007199254740993},\"reason\":{\"type\":\"string\"}}}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "tagged",
+          "field": "kind",
+          "branches": [
+            {
+              "selector": "9007199254740992.0",
+              "exampleSource": "{\"kind\":9007199254740992,\"id\":\"evt_01\"}"
+            },
+            {
+              "selector": "9007199254740993",
+              "exampleSource": "{\"kind\":9007199254740992,\"id\":\"evt_01\"}"
+            }
+          ]
+        },
+        "projected": {
+          "outcome": "validated-variants",
+          "reason": "no-constraint-valid-variant-example",
+          "example": null,
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "wrong-branch-example",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-variant-example",
+        "example": null,
+        "issues": []
+      }
+    }
+  ]
+}

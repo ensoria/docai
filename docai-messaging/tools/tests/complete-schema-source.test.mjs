@@ -130,3 +130,90 @@ test("a malformed recognized construct is a setup failure", t => {
   assert.throws(() => verify(t, { schemaSource: '{"oneOf":false}' }, result("generation-failure")),
     /invalid schema feature oneOf/);
 });
+
+const taggedSchema = '{"oneOf":[{"type":"object","required":["kind"],"properties":{"kind":{"const":9007199254740992}}},{"type":"object","required":["kind"],"properties":{"kind":{"const":9007199254740993}}}]}';
+const taggedRule = { kind: "tagged", field: "kind", branches: [
+  { selector: "9007199254740992.0", exampleSource: '{"kind":9007199254740992}' },
+  { selector: "9007199254740993", exampleSource: '{"kind":9007199254740993}' }
+] };
+const taggedMapping = { keyword: "oneOf", kind: "tagged", field: "kind", branches: [
+  { path: "#/oneOf/0", selector: "9007199254740992.0", exampleSource: '{"kind":9007199254740992}' },
+  { path: "#/oneOf/1", selector: "9007199254740993", exampleSource: '{"kind":9007199254740993}' }
+] };
+
+test("tagged oneOf can prove and report exact branch mapping beyond IEEE 754", t => {
+  const expected = result("validated-example", null, {
+    example: { origin: "source", valueSource: '{"kind":9007199254740993}' },
+    variantMapping: taggedMapping
+  });
+  assert.deepEqual(verify(t, { schemaSource: taggedSchema, variantRule: taggedRule,
+    sourceExample: '{"kind":9007199254740993}' }, expected).diagnostics, []);
+});
+
+test("a branch example that satisfies a different branch cannot certify the mapping", t => {
+  const rule = { ...taggedRule, branches: [taggedRule.branches[0], {
+    ...taggedRule.branches[1], exampleSource: '{"kind":9007199254740992}'
+  }] };
+  const expected = result("generation-failure", "no-constraint-valid-variant-example");
+  assert.deepEqual(verify(t, { schemaSource: taggedSchema, variantRule: rule,
+    sourceExample: '{"kind":9007199254740993}' }, expected).diagnostics, []);
+});
+
+test("untagged anyOf requires disjoint decoded root types", t => {
+  const rule = { kind: "untagged", branches: [
+    { selector: "quantity", exampleSource: "1" }, { selector: "label", exampleSource: '"ready"' }
+  ] };
+  const expected = result("validated-example", null, {
+    example: { origin: "source", valueSource: '"ready"' },
+    variantMapping: { kind: "untagged", keyword: "anyOf", branches: [
+      { path: "#/anyOf/0", ...rule.branches[0], domains: ["integer"] },
+      { path: "#/anyOf/1", ...rule.branches[1], domains: ["string"] }
+    ] }
+  });
+  assert.deepEqual(verify(t, { schemaSource: '{"anyOf":[{"type":"integer"},{"type":"string"}]}',
+    variantRule: rule, sourceExample: '"ready"' }, expected).diagnostics, []);
+  const unresolved = result("generation-failure", "exact-variant-mapping-unavailable", {
+    issues: [{ path: "#", keyword: "anyOf", reason: "exact-variant-mapping-unavailable", placement: "unresolved" }]
+  });
+  assert.deepEqual(verify(t, { schemaSource: '{"anyOf":[{"type":"integer"},{"type":"number"}]}',
+    variantRule: rule, sourceExample: "1" }, unresolved).diagnostics, []);
+});
+
+test("valid examples in every branch suffice without a common example", t => {
+  const expected = result("validated-variants", null, { variantMapping: taggedMapping });
+  assert.deepEqual(verify(t, { schemaSource: taggedSchema, variantRule: taggedRule }, expected).diagnostics, []);
+});
+
+test("numerically equal discriminator values cannot distinguish two branches", t => {
+  const schemaSource = taggedSchema.replace("9007199254740993", "9007199254740992e0");
+  const rule = { ...taggedRule, branches: [taggedRule.branches[0], {
+    selector: "9007199254740992e0", exampleSource: '{"kind":9007199254740992}'
+  }] };
+  const expected = result("generation-failure", "exact-variant-mapping-unavailable", {
+    issues: [{ path: "#", keyword: "oneOf", reason: "exact-variant-mapping-unavailable", placement: "unresolved" }]
+  });
+  assert.deepEqual(verify(t, { schemaSource, variantRule: rule }, expected).diagnostics, []);
+});
+
+test("a variant example must satisfy surrounding root constraints as well as its branch", t => {
+  const schemaSource = taggedSchema.replace('{"oneOf":', '{"minProperties":2,"oneOf":');
+  const expected = result("generation-failure", "no-constraint-valid-variant-example");
+  assert.deepEqual(verify(t, { schemaSource, variantRule: taggedRule }, expected).diagnostics, []);
+});
+
+test("an untagged rule cannot reuse the exact tagged delimiter", t => {
+  const rule = { kind: "untagged", branches: [
+    { selector: "kind = 1", exampleSource: "1" }, { selector: "label", exampleSource: '"ready"' }
+  ] };
+  assert.throws(() => verify(t, { schemaSource: '{"anyOf":[{"type":"integer"},{"type":"string"}]}', variantRule: rule },
+    result("generation-failure")), /invalid untagged variant label/);
+});
+
+test("malformed projected branch examples are setup failures", t => {
+  const expected = result("validated-variants", null, { variantMapping: taggedMapping });
+  const projected = result("validated-variants", null, { variantMapping: { ...taggedMapping, branches: [
+    { ...taggedMapping.branches[0], exampleSource: "not JSON" }, taggedMapping.branches[1]
+  ] } });
+  assert.throws(() => verify(t, { schemaSource: taggedSchema, variantRule: taggedRule }, expected, projected),
+    /invalid projected variant example/);
+});

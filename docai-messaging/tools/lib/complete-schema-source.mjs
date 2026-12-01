@@ -2,9 +2,9 @@ import { parseExactJson, compareExactJsonNumbers } from "./json-value.mjs";
 import { evaluateSchemaFieldSourceExpectations } from "./validators/core.mjs";
 import { constraintsSatisfiable, satisfiesConstraints } from "./validators/core-messages.mjs";
 import { objectKeys, requireValue } from "./complete-corpus-contract.mjs";
+import { proveVariantMapping, schemaValueDomains, validateVariantMapping, validateVariantRule } from "./complete-schema-variants.mjs";
 
 const sourceVersions = new Set(["JSON Schema Draft 07", "AsyncAPI 3.0.0", "AsyncAPI 3.1.0"]);
-const domains = ["null", "boolean", "string", "object", "array", "integer", "number"];
 const constraintGroups = new Map([
   ["number", ["minimum", "exclusiveMinimum", "maximum", "exclusiveMaximum", "multipleOf"]],
   ["string", ["minLength", "maxLength", "pattern"]],
@@ -19,7 +19,7 @@ const unsupportedKeywords = new Set(["if", "then", "else", "not", "patternProper
 const keywords = new Set(["type", "format", "properties", "required", "items", "additionalProperties",
   "definitions", "$ref", "$schema", "allOf", "oneOf", "anyOf", "discriminator",
   ...annotations, ...constraintKeywords, ...unsupportedKeywords]);
-const outcomes = ["validated-example", "illustrative-example", "replacement-unsupported",
+const outcomes = ["validated-example", "validated-variants", "illustrative-example", "replacement-unsupported",
   "localized-unsupported", "generation-failure"];
 const identifier = value => typeof value === "string" && value.length > 0;
 const utf8Text = value => Buffer.from(value, "utf8").toString("utf8") === value;
@@ -30,7 +30,7 @@ const pointer = (base, key) => `${base}/${String(key).replaceAll("~", "~0").repl
 const isExactNumber = value => value?.kind === "number";
 
 export function validateSchemaRepresentationProjection(projected) {
-  objectKeys(projected, ["outcome", "reason", "example", "issues"], ["unknown"], "projected schema representation");
+  objectKeys(projected, ["outcome", "reason", "example", "issues"], ["unknown", "variantMapping"], "projected schema representation");
   requireValue(outcomes.includes(projected.outcome) && (projected.reason === null || identifier(projected.reason))
     && Array.isArray(projected.issues), "invalid projected schema outcome");
   if (projected.example !== null) {
@@ -45,6 +45,7 @@ export function validateSchemaRepresentationProjection(projected) {
       && ["localized", "replacement", "unresolved"].includes(issue.placement), "invalid projected schema issue");
   }
   requireValue(projected.unknown === undefined || singleLine(projected.unknown), "invalid projected example unknown marker");
+  if (projected.variantMapping !== undefined) validateVariantMapping(projected.variantMapping, sourceJson);
 }
 
 function scalarStrings(value) {
@@ -162,7 +163,7 @@ function recognizedFormat(format, sourceSpecification) {
   return expected.requiredBehavior;
 }
 
-function inspectSchema(root, sourceSpecification) {
+function inspectSchema(root, sourceSpecification, variantRule, selectors) {
   const issues = new Map();
   const active = new Set();
   function issue(path, keyword, reason, placement = "replacement") {
@@ -210,19 +211,23 @@ function inspectSchema(root, sourceSpecification) {
         }
         else if (!keywords.has(keyword)) issue(path, keyword, "unknown-schema-keyword");
       }
-      for (const keyword of ["oneOf", "anyOf", "discriminator"]) {
+      const unionKeywords = ["oneOf", "anyOf"].filter(keyword => schema.has(keyword));
+      const canProveUnion = path === "#" && variantRule !== undefined && unionKeywords.length === 1 && !schema.has("discriminator");
+      for (const keyword of [...unionKeywords, "discriminator"]) {
         if (!schema.has(keyword)) continue;
         if (keyword === "discriminator" && sourceSpecification === "JSON Schema Draft 07") {
           issue(path, keyword, "unknown-schema-keyword");
         } else {
           validateFeatureShape(keyword, schema.get(keyword), path);
-          issue(path, keyword, "exact-variant-mapping-unavailable", "unresolved");
+          if (keyword === "discriminator" || !canProveUnion) {
+            issue(path, keyword, "exact-variant-mapping-unavailable", "unresolved");
+          }
         }
       }
       const declaredType = schema.get("type");
       const types = schema.has("type") ? Array.isArray(declaredType) ? declaredType : [declaredType] : null;
       if (types !== null) {
-        requireValue(types.length > 0 && types.every(type => domains.includes(type))
+        requireValue(types.length > 0 && types.every(type => schemaValueDomains.includes(type))
           && new Set(types).size === types.length, `invalid schema type at ${path}`);
         if (types.filter(type => type !== "null").length > 1) issue(path, "type", "multiple-non-null-types");
       }
@@ -274,7 +279,16 @@ function inspectSchema(root, sourceSpecification) {
         requireValue(Array.isArray(branches) && branches.length > 0, `invalid allOf at ${path}`);
         allOf = branches.map((branch, index) => read(branch, pointer(pointer(path, "allOf"), index)));
       }
-      return { types, fragments, format, properties, required, items, additional, allOf };
+      let union = null;
+      if (canProveUnion) {
+        const [keyword] = unionKeywords;
+        const branches = schema.get(keyword).map((branch, index) => read(branch, pointer(pointer(path, keyword), index)));
+        const mapping = proveVariantMapping(keyword, branches, variantRule, selectors,
+          branchTypes => schemaValueDomains.filter(domain => typeAllows(branchTypes, domain)));
+        if (mapping === null) issue(path, keyword, "exact-variant-mapping-unavailable", "unresolved");
+        else union = { keyword, branches, mapping };
+      }
+      return { types, fragments, format, properties, required, items, additional, allOf, union };
     } finally {
       active.delete(schema);
     }
@@ -285,6 +299,9 @@ function inspectSchema(root, sourceSpecification) {
     return { schema: null, issues: [...issues.values()] };
   }
   const schema = read(root, "#");
+  if (variantRule !== undefined && schema.union == null && issues.size === 0) {
+    issue("#", "variantRule", "exact-variant-mapping-unavailable", "unresolved");
+  }
   const sortedIssues = [...issues.values()].sort((left, right) =>
     asciiCompare(left.path, right.path) || asciiCompare(left.keyword, right.keyword));
   return { schema, issues: sortedIssues };
@@ -327,6 +344,13 @@ function matchSchema(value, schema) {
     if (match === false) return false;
     if (match === null) result = null;
   }
+  if (schema.union !== null) {
+    const matches = schema.union.branches.map(branch => matchSchema(value, branch));
+    const matched = matches.filter(match => match === true).length;
+    if (schema.union.keyword === "oneOf" && matched > 1) return false;
+    if (matched === 0) return matches.includes(null) ? null : false;
+    if (schema.union.keyword === "oneOf" && matches.includes(null)) return null;
+  }
   return result;
 }
 
@@ -343,7 +367,7 @@ function proveEmpty(schema) {
     const candidates = finite.keyword === "const" ? [finite.value] : finite.value;
     return candidates.every(value => matchSchema(value, schema) === false);
   }
-  return domains.every(domain => {
+  return schemaValueDomains.every(domain => {
     if (clauses.some(clause => clause.types !== undefined && !typeAllows(clause.types, domain))) return true;
     const applicable = applicableConstraints(fragments, domain);
     return applicable.some((left, index) => applicable.slice(index + 1).some(right =>
@@ -359,8 +383,8 @@ function readExample(text, schema) {
 
 export function evaluateSchemaRepresentationCase(entry) {
   objectKeys(entry, ["caseId", "sourceSpecification", "schemaSource", "capabilities", "projected"],
-    ["sourceExample", "sourceExampleClaimedValid", "syntheticExample", "missingBusinessInput"], "schema representation case");
-  const { sourceSpecification, schemaSource, capabilities, sourceExample, syntheticExample, missingBusinessInput } = entry;
+    ["sourceExample", "sourceExampleClaimedValid", "syntheticExample", "missingBusinessInput", "variantRule"], "schema representation case");
+  const { sourceSpecification, schemaSource, capabilities, sourceExample, syntheticExample, missingBusinessInput, variantRule } = entry;
   requireValue(identifier(sourceSpecification) && typeof schemaSource === "string", "invalid schema representation source");
   objectKeys(capabilities, ["produceExample", "validateExample"], [], "schema example capabilities");
   requireValue(Object.values(capabilities).every(value => typeof value === "boolean"), "schema example capabilities must be boolean");
@@ -372,8 +396,11 @@ export function evaluateSchemaRepresentationCase(entry) {
   requireValue(missingBusinessInput === undefined || singleLine(missingBusinessInput), "invalid missing business input");
   const input = sourceJson(schemaSource);
   requireValue(input.valid && schemaObject(input.value), "schema source must be an exact JSON schema object or boolean");
-  const { schema, issues } = inspectSchema(input.value, sourceSpecification);
-  const result = (outcome, reason, example = null) => ({ projected: { outcome, reason, example, issues } });
+  const selectors = variantRule === undefined ? null : validateVariantRule(variantRule);
+  const { schema, issues } = inspectSchema(input.value, sourceSpecification, variantRule, selectors);
+  let variantMapping;
+  const result = (outcome, reason, example = null) => ({ projected: { outcome, reason, example, issues,
+    ...(variantMapping === undefined ? {} : { variantMapping }) } });
   if (issues.length > 0) {
     if (issues.some(item => item.placement === "replacement")) return result("replacement-unsupported", "unsupported-schema-feature");
     if (issues.some(item => item.placement === "unresolved")) {
@@ -389,6 +416,20 @@ export function evaluateSchemaRepresentationCase(entry) {
       : result("replacement-unsupported", "provably-empty-supported-schema");
   }
   if (!capabilities.validateExample) return result("generation-failure", "example-validation-unavailable");
+  if (schema.union != null) {
+    const matches = schema.union.mapping.branches.map(({ exampleSource }, index) => {
+      const decoded = sourceJson(exampleSource);
+      if (!decoded.valid) return false;
+      const branchMatch = matchSchema(decoded.value, schema.union.branches[index]);
+      return branchMatch === true ? matchSchema(decoded.value, schema) : branchMatch;
+    });
+    if (matches.includes(false)) return result("generation-failure", "no-constraint-valid-variant-example");
+    if (matches.includes(null)) return result("generation-failure", "example-validation-unavailable");
+    variantMapping = schema.union.mapping;
+    if (sourceExample === undefined && syntheticExample === undefined && missingBusinessInput === undefined) {
+      return result("validated-variants", null);
+    }
+  }
   const sourceMatch = readExample(sourceExample, schema);
   if (sourceMatch === false && entry.sourceExampleClaimedValid) return result("generation-failure", "authoritative-conflict");
   if (sourceMatch === true) return result("validated-example", null, { origin: "source", valueSource: sourceExample });

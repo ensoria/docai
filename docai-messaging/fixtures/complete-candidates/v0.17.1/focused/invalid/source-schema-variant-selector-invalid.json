@@ -1,0 +1,84 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "disjoint-exact-integer-tags",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"oneOf\":[{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"kind\",\"id\"],\"properties\":{\"kind\":{\"type\":\"integer\",\"const\":9007199254740992},\"id\":{\"type\":\"string\"}}},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"kind\",\"reason\"],\"properties\":{\"kind\":{\"type\":\"integer\",\"const\":9007199254740993},\"reason\":{\"type\":\"string\"}}}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "tagged",
+          "field": "kind",
+          "branches": [
+            {
+              "selector": "9007199254740992.0",
+              "exampleSource": "{\"kind\":9007199254740992,\"id\":\"evt_01\"}"
+            },
+            {
+              "selector": "9007199254740993",
+              "exampleSource": "{\"kind\":9007199254740993,\"reason\":\"invalid\"}"
+            }
+          ]
+        },
+        "projected": {
+          "outcome": "validated-variants",
+          "reason": null,
+          "example": null,
+          "issues": [],
+          "variantMapping": {
+            "keyword": "oneOf",
+            "kind": "tagged",
+            "field": "kind",
+            "branches": [
+              {
+                "path": "#/oneOf/0",
+                "selector": "9007199254740992.0",
+                "exampleSource": "{\"kind\":9007199254740992,\"id\":\"evt_01\"}"
+              },
+              {
+                "path": "#/oneOf/1",
+                "selector": "9007199254740992",
+                "exampleSource": "{\"kind\":9007199254740993,\"reason\":\"invalid\"}"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "disjoint-exact-integer-tags",
+        "outcome": "validated-variants",
+        "reason": null,
+        "example": null,
+        "issues": [],
+        "variantMapping": {
+          "keyword": "oneOf",
+          "kind": "tagged",
+          "field": "kind",
+          "branches": [
+            {
+              "path": "#/oneOf/0",
+              "selector": "9007199254740992.0",
+              "exampleSource": "{\"kind\":9007199254740992,\"id\":\"evt_01\"}"
+            },
+            {
+              "path": "#/oneOf/1",
+              "selector": "9007199254740993",
+              "exampleSource": "{\"kind\":9007199254740993,\"reason\":\"invalid\"}"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

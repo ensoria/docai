@@ -1,0 +1,49 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "uncertified-branch-format",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"oneOf\":[{\"type\":\"integer\"},{\"type\":\"string\",\"format\":\"date-time\"}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "quantity",
+              "exampleSource": "2"
+            },
+            {
+              "selector": "state",
+              "exampleSource": "\"ready\""
+            }
+          ]
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-variant-example",
+          "example": null,
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "uncertified-branch-format",
+        "outcome": "generation-failure",
+        "reason": "example-validation-unavailable",
+        "example": null,
+        "issues": []
+      }
+    }
+  ]
+}

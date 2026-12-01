@@ -224,7 +224,7 @@ function compactJson(source) {
   return true;
 }
 
-function parseCompactJson(source) {
+export function parseCompactJson(source) {
   if (!compactJson(source)) return null;
   try {
     return { value: parseExactJson(source) };
