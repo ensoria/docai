@@ -1,0 +1,40 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "double-precision-unavailable",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"number\",\"format\":\"double\",\"minimum\":0}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "9007199254740993",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "example-validation-unavailable",
+          "example": {
+            "origin": "source",
+            "valueSource": "9007199254740992"
+          },
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "double-precision-unavailable",
+        "outcome": "generation-failure",
+        "reason": "example-validation-unavailable",
+        "example": null,
+        "issues": []
+      }
+    }
+  ]
+}

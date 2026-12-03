@@ -1,0 +1,44 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "int64-overflow-synthetic",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"number\",\"format\":\"int64\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "9223372036854775808",
+        "syntheticExample": "9223372036854775807",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "9223372036854775808"
+          },
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "int64-overflow-synthetic",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "synthetic",
+          "valueSource": "9223372036854775807"
+        },
+        "issues": []
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { parseExactJson, compareExactJsonNumbers } from "./json-value.mjs";
+import { parseExactJson } from "./json-value.mjs";
 import { evaluateSchemaFieldSourceExpectations } from "./validators/core.mjs";
 import { constraintsSatisfiable, satisfiesConstraints } from "./validators/core-messages.mjs";
 import { objectKeys, requireValue } from "./complete-corpus-contract.mjs";
@@ -36,6 +36,13 @@ const compareLocations = (left, right) =>
   asciiCompare(left.path, right.path) || asciiCompare(left.useSite ?? left.path, right.useSite ?? right.path)
     || asciiCompare(left.keyword, right.keyword);
 const isExactNumber = value => value?.kind === "number";
+const integerFormatBounds = new Map([
+  ["int32", ["-2147483648", "2147483647"]],
+  ["int64", ["-9223372036854775808", "9223372036854775807"]]
+].map(([format, [minimum, maximum]]) => [format, [
+  { keyword: "minimum", value: parseExactJson(minimum) },
+  { keyword: "maximum", value: parseExactJson(maximum) }
+]]));
 
 export function validateSchemaRepresentationProjection(projected) {
   objectKeys(projected, ["outcome", "reason", "example", "issues"],
@@ -340,12 +347,10 @@ function inspectSchema(root, sourceSpecification, variantRule, selectors, annota
 
 function checkFormat(value, format, domain) {
   if (format === null) return true;
-  if (["int32", "int64"].includes(format)) {
+  const bounds = integerFormatBounds.get(format);
+  if (bounds !== undefined) {
     if (domain !== "integer" && domain !== "number") return true;
-    const minimum = parseExactJson(format === "int32" ? "-2147483648" : "-9223372036854775808");
-    const maximum = parseExactJson(format === "int32" ? "2147483647" : "9223372036854775807");
-    return domain === "integer" && compareExactJsonNumbers(value, minimum) >= 0
-      && compareExactJsonNumbers(value, maximum) <= 0;
+    return domain === "integer" && satisfiesConstraints(value, bounds);
   }
   if (["float", "double"].includes(format)) return domain === "integer" || domain === "number" ? null : true;
   if (domain !== "string") return true;
@@ -403,9 +408,13 @@ function proveEmpty(schema) {
     const candidates = finite.keyword === "const" ? [finite.value] : finite.value;
     return candidates.every(value => matchSchema(value, schema) === false);
   }
+  const formatBounds = clauses.flatMap(clause => integerFormatBounds.get(clause.format) ?? []);
   return schemaValueDomains.every(domain => {
     if (clauses.some(clause => clause.types !== undefined && !typeAllows(clause.types, domain))) return true;
+    // The number domain here contains only non-integers.
+    if (domain === "number" && formatBounds.length > 0) return true;
     const applicable = applicableConstraints(fragments, domain);
+    if (domain === "integer") applicable.push(...formatBounds);
     return applicable.some((left, index) => applicable.slice(index + 1).some(right =>
       left.keyword !== right.keyword && !constraintsSatisfiable([left, right], "no")));
   });

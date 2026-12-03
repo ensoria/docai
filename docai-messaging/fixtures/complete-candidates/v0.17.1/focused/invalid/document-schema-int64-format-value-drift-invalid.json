@@ -1,0 +1,48 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "CONVENTIONS.md",
+      "operation": "replace",
+      "from": "| \"date-time\" | constraint | An RFC 3339 date-time string with an explicit offset. |",
+      "to": "| \"date-time\" | constraint | An RFC 3339 date-time string with an explicit offset. |\n| \"int64\" | constraint | A signed 64-bit integer. |"
+    },
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "\"createdAt\": \"2026-01-02T03:05:00Z\",",
+      "to": "\"createdAt\": \"2026-01-02T03:05:00Z\",\n  \"exactSequence\": 9223372036854775807,"
+    },
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| createdAt | string | always | no | `format=\"date-time\"`; Order creation time. |",
+      "to": "| createdAt | string | always | no | `format=\"date-time\"`; Order creation time. |\n| exactSequence | int | optional | no | `format=\"int64\"`; Synthetic sequence number. |"
+    },
+    {
+      "profile": "compact",
+      "path": "CONVENTIONS.md",
+      "operation": "replace",
+      "from": "| \"date-time\" | constraint | An RFC 3339 date-time string with an explicit offset. |",
+      "to": "| \"date-time\" | constraint | An RFC 3339 date-time string with an explicit offset. |\n| \"int64\" | constraint | A signed 64-bit integer. |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "\"createdAt\":\"2026-01-02T03:05:00Z\",",
+      "to": "\"createdAt\":\"2026-01-02T03:05:00Z\",\"exactSequence\":9223372036854775806,"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| createdAt | string | always | no | `format=\"date-time\"`; Order creation time. |",
+      "to": "| createdAt | string | always | no | `format=\"date-time\"`; Order creation time. |\n| exactSequence | int | optional | no | `format=\"int64\"`; Synthetic sequence number. |"
+    }
+  ],
+  "assertions": []
+}

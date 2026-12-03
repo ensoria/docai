@@ -437,3 +437,52 @@ test("Draft 07 does not inherit the AsyncAPI byte format and password stays anno
     schemaSource: '{"type":"string","format":"password"}', sourceExample },
   result("validated-example", null, { example: { origin: "source", valueSource: sourceExample } })).diagnostics, []);
 });
+
+test("signed integer formats prove empty exact intersections", t => {
+  const expected = result("replacement-unsupported", "provably-empty-supported-schema");
+  for (const [sourceSpecification, schemaSource] of [
+    ["AsyncAPI 3.0.0", '{"type":"integer","format":"int32","minimum":2147483648}'],
+    ["AsyncAPI 3.1.0", '{"type":"number","format":"int64","exclusiveMaximum":-9223372036854775808}'],
+    ["AsyncAPI 3.1.0", '{"type":"number","allOf":[{"format":"int32"},{"format":"int64","exclusiveMinimum":2147483647}]}']
+  ]) {
+    assert.deepEqual(verify(t, { sourceSpecification, schemaSource }, expected).diagnostics, []);
+  }
+});
+
+test("signed integer format bounds accept exact endpoints, preserve other value domains and reject adjacent values", t => {
+  const sourceSpecification = "AsyncAPI 3.1.0";
+  for (const [format, minimum, maximum, below, above] of [
+    ["int32", "-2147483648", "2147483647", "-2147483649", "2147483648"],
+    ["int64", "-9223372036854775808", "9223372036854775807", "-9223372036854775809", "9223372036854775808"]
+  ]) {
+    const schemaSource = JSON.stringify({ type: "number", format });
+    for (const sourceExample of [minimum, maximum, maximum + ".0"]) {
+      assert.deepEqual(verify(t, { sourceSpecification, schemaSource, sourceExample },
+        result("validated-example", null, { example: { origin: "source", valueSource: sourceExample } })).diagnostics, []);
+    }
+    for (const sourceExample of [below, above, maximum + ".1", "0.5"]) {
+      assert.deepEqual(verify(t, { sourceSpecification, schemaSource, sourceExample },
+        result("generation-failure", "no-constraint-valid-example")).diagnostics, []);
+    }
+  }
+  for (const [schemaSource, sourceExample] of [
+    ['{"type":["integer","null"],"format":"int32","minimum":2147483648}', "null"],
+    ['{"format":"int64","exclusiveMaximum":-9223372036854775808}', '"outside the numeric domain"']
+  ]) {
+    assert.deepEqual(verify(t, { sourceSpecification, schemaSource, sourceExample },
+      result("validated-example", null, { example: { origin: "source", valueSource: sourceExample } })).diagnostics, []);
+  }
+});
+
+test("float and double keep exact validation unavailable after applicable constraints pass", t => {
+  for (const [sourceSpecification, format, sourceExample] of [
+    ["AsyncAPI 3.0.0", "float", "0.1"],
+    ["AsyncAPI 3.1.0", "double", "9007199254740993"]
+  ]) {
+    const schemaSource = JSON.stringify({ type: "number", format, minimum: 0 });
+    assert.deepEqual(verify(t, { sourceSpecification, schemaSource, sourceExample },
+      result("generation-failure", "example-validation-unavailable")).diagnostics, []);
+    assert.deepEqual(verify(t, { sourceSpecification, schemaSource, sourceExample: "-1" },
+      result("generation-failure", "no-constraint-valid-example")).diagnostics, []);
+  }
+});

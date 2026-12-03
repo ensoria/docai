@@ -138,7 +138,11 @@
         "asyncapi-byte-canonical-base64",
         "byte-string-constraint-composition",
         "binary-exact-octet-capability",
-        "binary-format-dialect-and-role"
+        "binary-format-dialect-and-role",
+        "asyncapi-signed-integer-bounds",
+        "signed-format-empty-intersection",
+        "floating-point-validation-capability",
+        "numeric-format-dialect-and-role"
       ]
     },
     {
@@ -4135,6 +4139,235 @@
         {
           "requirement": "R8-COMPLETE-010",
           "facet": "asyncapi-byte-canonical-base64"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-numeric-formats-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/source-schema-numeric-formats-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "asyncapi-signed-integer-bounds"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "signed-format-empty-intersection"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "floating-point-validation-capability"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "numeric-format-dialect-and-role"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-int32-below-minimum-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-int32-below-minimum-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "asyncapi-signed-integer-bounds"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-int64-overflow-synthetic-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-int64-overflow-synthetic-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "asyncapi-signed-integer-bounds"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-int64-fraction-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-int64-fraction-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "asyncapi-signed-integer-bounds"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-int64-empty-intersection-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-int64-empty-intersection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "signed-format-empty-intersection"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-int64-authoritative-conflict-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-int64-authoritative-conflict-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "signed-format-empty-intersection"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-float-precision-unavailable-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-float-precision-unavailable-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "floating-point-validation-capability"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-double-precision-unavailable-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-double-precision-unavailable-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "floating-point-validation-capability"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-draft-07-int64-unrecognized-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-draft-07-int64-unrecognized-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "numeric-format-dialect-and-role"
+        }
+      ]
+    },
+    {
+      "id": "document-schema-int64-format-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/document-schema-int64-format-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-CONV-003",
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "asyncapi-signed-integer-bounds"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "numeric-format-dialect-and-role"
+        }
+      ]
+    },
+    {
+      "id": "document-schema-int64-format-role-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/document-schema-int64-format-role-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-CONV-003"
+      ],
+      "rule_ids": [
+        "DM-CONV-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "numeric-format-dialect-and-role"
+        }
+      ]
+    },
+    {
+      "id": "document-schema-int64-format-value-drift-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/document-schema-int64-format-value-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "asyncapi-signed-integer-bounds"
         }
       ]
     }
