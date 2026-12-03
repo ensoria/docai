@@ -110,7 +110,7 @@ test("non-applicable numeric constraints do not make a nullable schema empty", t
 
 test("runtime capability flags cannot certify an unchecked asserting format", t => {
   const input = { sourceSpecification: "AsyncAPI 3.1.0",
-    schemaSource: '{"type":"string","format":"date-time"}', sourceExample: '"wrong"' };
+    schemaSource: '{"type":"string","format":"date-time"}', sourceExample: '"2016-12-31T23:59:60Z"' };
   const expected = result("generation-failure", "example-validation-unavailable");
   assert.deepEqual(verify(t, input, expected).diagnostics, []);
 });
@@ -342,5 +342,43 @@ test("a type union without a verified mapping is an evaluator limitation", t => 
     issues: [{ path: "#", keyword: "type", reason: "exact-variant-mapping-unavailable", placement: "unresolved" }]
   });
   assert.deepEqual(verify(t, { schemaSource: '{"type":["string","number"]}', replacementContext },
+    expected).diagnostics, []);
+});
+
+test("AsyncAPI date formats validate calendar days, including Gregorian century rules", t => {
+  const input = { sourceSpecification: "AsyncAPI 3.0.0",
+    schemaSource: '{"type":"string","format":"date"}', sourceExample: '"1900-02-29"', syntheticExample: '"2000-02-29"' };
+  const expected = result("validated-example", null, { example: { origin: "synthetic", valueSource: '"2000-02-29"' } });
+  assert.deepEqual(verify(t, input, expected).diagnostics, []);
+});
+
+test("AsyncAPI date-time requires valid time fields and an explicit RFC 3339 offset", t => {
+  const base = { sourceSpecification: "AsyncAPI 3.1.0", schemaSource: '{"type":"string","format":"date-time"}' };
+  const sample = '"2024-02-29t14:25:00.0000000001-00:00"';
+  const valid = result("validated-example", null, { example: { origin: "source", valueSource: sample } });
+  assert.deepEqual(verify(t, { ...base, sourceExample: sample }, valid).diagnostics, []);
+  for (const value of ["2024-02-29T14:25:00", "2024-02-29T24:00:00Z", "2024-02-29T14:25:00+23:60",
+    "2024-02-29 14:25:00Z", "2024-02-29T14:25:00.Z"]) {
+    assert.deepEqual(verify(t, { ...base, sourceExample: JSON.stringify(value) },
+      result("generation-failure", "no-constraint-valid-example")).diagnostics, []);
+  }
+});
+
+test("RFC 3339 leap-sensitive seconds are evaluated at their UTC instant", t => {
+  const base = { sourceSpecification: "AsyncAPI 3.1.0", schemaSource: '{"type":"string","format":"date-time"}' };
+  for (const value of ["2016-12-31T23:59:60z", "2017-01-01T05:29:60+05:30", "2016-12-31T23:59:59Z"]) {
+    assert.deepEqual(verify(t, { ...base, sourceExample: JSON.stringify(value) },
+      result("generation-failure", "example-validation-unavailable")).diagnostics, []);
+  }
+  for (const value of ["2016-12-31T23:59:60+05:30", "2016-12-30T23:59:60Z"]) {
+    assert.deepEqual(verify(t, { ...base, sourceExample: JSON.stringify(value) },
+      result("generation-failure", "no-constraint-valid-example")).diagnostics, []);
+  }
+});
+
+test("Draft 07 date-time annotation does not assert the AsyncAPI calendar constraint", t => {
+  const sourceExample = '"not a date-time"';
+  const expected = result("validated-example", null, { example: { origin: "source", valueSource: sourceExample } });
+  assert.deepEqual(verify(t, { schemaSource: '{"type":"string","format":"date-time"}', sourceExample },
     expected).diagnostics, []);
 });

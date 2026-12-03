@@ -314,7 +314,7 @@
           "produceExample": true,
           "validateExample": true
         },
-        "sourceExample": "\"invalid\"",
+        "sourceExample": "\"2016-12-31T23:59:60Z\"",
         "projected": {
           "outcome": "generation-failure",
           "reason": "example-validation-unavailable",

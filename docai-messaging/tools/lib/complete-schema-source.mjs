@@ -5,6 +5,7 @@ import { objectKeys, requireValue } from "./complete-corpus-contract.mjs";
 import { proveVariantMapping, schemaValueDomains, validateVariantMapping, validateVariantRule } from "./complete-schema-variants.mjs";
 import { resolveSchemaAnnotationRule } from "./complete-schema-annotation.mjs";
 import { canonicalizeMediaType, formatPayloadRepresentationReplacement } from "./media-type.mjs";
+import { validateDateTime, validateFullDate } from "./rfc3339-source-format.mjs";
 
 const sourceVersions = new Set(["JSON Schema Draft 07", "AsyncAPI 3.0.0", "AsyncAPI 3.1.0"]);
 const constraintGroups = new Map([
@@ -346,9 +347,12 @@ function checkFormat(value, format, domain) {
     return domain === "integer" && compareExactJsonNumbers(value, minimum) >= 0
       && compareExactJsonNumbers(value, maximum) <= 0;
   }
-  // Exact adapter semantics for the other asserting formats are outside this evaluator.
   if (["float", "double"].includes(format)) return domain === "integer" || domain === "number" ? null : true;
-  return domain === "string" ? null : true;
+  if (domain !== "string") return true;
+  if (format === "date") return validateFullDate(value);
+  if (format === "date-time") return validateDateTime(value);
+  // Remaining string assertions need exact adapter semantics.
+  return null;
 }
 
 function matchSchema(value, schema) {

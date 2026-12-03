@@ -48,7 +48,7 @@
 
 残り合計6–10のまとまったcheckpointを仮置きする（source / contract promotionを一成果物として進め、前回7–11から更新。全38 publication rowsはopenのまま、Headers新規範はTask 13 / 15のversion移行と統合）。1単位は関連する設計・実装・tests・review・証跡まで揃えた成果物で、返信回数や既存の細分化commit数ではない。実測生産性に基づく納期や上限ではなく、重要な新規gap / RCやり直し・利用制限・人手待ちで増える。現時点では経過日数 / 時間を確約しない。次はTask 13 coverage inventory確定時に再見積もり、各checkpoint終了時に成果物・残gap・見積変動を報告する。未検証を完了扱いせず、将来一般化だけの懸念を理由なく初版blockerへ追加しない。
 
-**次scope:** Payload Representation Replacementのレビュー後、[Task 13のfacet closure設計](#facet-closure-design--2026-12-01)に従って未充足の010 schema facetsとdocument / reader corpusを進める。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
+**次scope:** RFC 3339 Source Formatsのレビュー後、[Task 13のfacet closure設計](#facet-closure-design--2026-12-01)に従って未充足の010 schema facetsとdocument / reader corpusを進める。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
 
 ## 共通の実装・公開制約
 
@@ -524,6 +524,14 @@
 各実装単位でfocused RED→GREEN、Core・既定Complete・corpus mode、一次診断、対象の全suiteと入力不変を確認する。strictは適用行に不足があれば失敗することを確かめる。Task 13/14の全適用facetの正負証拠が揃ってからstrict成功を求め、RC/stableの公開判定はTask 15/16に委ねる。全体の残りは実装単位を暫定6–10とした見積もりを維持し、Names / Defaultsの実装結果から再見積もりする。
 
 設計のレビュー単位は `release/docai-messaging/v1.0.0` / `148420a` から設計・証拠棚卸しを実施し、案Aの承認待ちで停止。独立レビューの指摘を反映し、38行の集計と新規anchor、focused 58/58、Core 264/264、Complete 17 paths、corpus 75/75、strictの期待exit 1、差分を検証した。文書のみの変更のため全suiteは今回の検証対象外。commit案 `docs(messaging): plan complete fixture facet closure`。
+
+#### RFC 3339 Source Formats — 2026-12-03
+
+010のAsyncAPI `date` / `date-time` のsource example検証を進めた。暦日・時刻・明示offsetを検証し、UTCの月末最終分における59秒と60秒はうるう秒の権威データが必要なため検証不能に分類する。それ以外の位置の60秒は不正。Draft 07の注釈判定と例の元の表記を保つ。既存の検証不能を示す3 recipeは、うるう秒境界の入力へ更新した。
+
+10 recipesを追加した。source側で暦日・offset・うるう秒境界・注釈、文書側でformat catalogのroleとfull/compact例の同値を検証する。独立レビューを反映し、全suite 2305/2305（fail / skip 0）、Core 264/264、Complete 17 paths、corpus 187/187を確認した。strictは32 open＋conditional 3件で期待exit 1。6 source負例は誤投影だけを修正すると通過し、文書負例2件はcompactの単一変異に対応する一次診断だけを返した。39 pinsと既存177 manifest case entriesは一致し、両profileのexplicit-manifest dry-runは再スタンプ不要だった。
+
+010は部分証拠。権威うるう秒表と残りの数値・binary formatは後続。このまとまりで停止する。コミット案 `test(messaging): validate RFC 3339 source formats`。
 
 #### Payload Representation Replacement — 2026-12-01
 

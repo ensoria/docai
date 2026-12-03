@@ -328,7 +328,7 @@
             },
             {
               "selector": "state",
-              "exampleSource": "\"ready\""
+              "exampleSource": "\"2016-12-31T23:59:60Z\""
             }
           ]
         },

@@ -130,7 +130,11 @@
         "constraint-valid-illustration",
         "example-capability",
         "disjoint-variant-mapping",
-        "constraint-valid-branch-examples"
+        "constraint-valid-branch-examples",
+        "asyncapi-date-calendar",
+        "asyncapi-rfc3339-date-time",
+        "date-format-annotation-role",
+        "leap-sensitive-validation-boundary"
       ]
     },
     {
@@ -3703,6 +3707,198 @@
         {
           "requirement": "R8-COMPLETE-011",
           "facet": "smallest-payload-schema-replacement"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-date-format-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/source-schema-date-format-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "asyncapi-date-calendar"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "asyncapi-rfc3339-date-time"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "date-format-annotation-role"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "leap-sensitive-validation-boundary"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-date-format-century-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-date-format-century-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "asyncapi-date-calendar"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-date-format-missing-offset-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-date-format-missing-offset-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "asyncapi-rfc3339-date-time"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-date-format-offset-range-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-date-format-offset-range-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "asyncapi-rfc3339-date-time"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-date-format-leap-sensitive-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-date-format-leap-sensitive-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "leap-sensitive-validation-boundary"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-date-format-impossible-leap-second-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-date-format-impossible-leap-second-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "leap-sensitive-validation-boundary"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-date-format-draft-annotation-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-date-format-draft-annotation-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "date-format-annotation-role"
+        }
+      ]
+    },
+    {
+      "id": "document-schema-date-formats-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/document-schema-date-formats-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-CONV-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "asyncapi-date-calendar"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "asyncapi-rfc3339-date-time"
+        }
+      ]
+    },
+    {
+      "id": "document-schema-date-formats-role-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/document-schema-date-formats-role-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-CONV-003"
+      ],
+      "rule_ids": [
+        "DM-CONV-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "asyncapi-date-calendar"
+        }
+      ]
+    },
+    {
+      "id": "document-schema-date-formats-drift-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/document-schema-date-formats-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "asyncapi-date-calendar"
         }
       ]
     }
