@@ -134,7 +134,11 @@
         "asyncapi-date-calendar",
         "asyncapi-rfc3339-date-time",
         "date-format-annotation-role",
-        "leap-sensitive-validation-boundary"
+        "leap-sensitive-validation-boundary",
+        "asyncapi-byte-canonical-base64",
+        "byte-string-constraint-composition",
+        "binary-exact-octet-capability",
+        "binary-format-dialect-and-role"
       ]
     },
     {
@@ -3899,6 +3903,238 @@
         {
           "requirement": "R8-COMPLETE-010",
           "facet": "asyncapi-date-calendar"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-byte-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/source-schema-byte-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "asyncapi-byte-canonical-base64"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "byte-string-constraint-composition"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "binary-exact-octet-capability"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "binary-format-dialect-and-role"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-byte-missing-padding-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-byte-missing-padding-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "asyncapi-byte-canonical-base64"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-byte-pad-bits-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-byte-pad-bits-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "asyncapi-byte-canonical-base64"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-byte-url-alphabet-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-byte-url-alphabet-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "asyncapi-byte-canonical-base64"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-byte-whitespace-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-byte-whitespace-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "asyncapi-byte-canonical-base64"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-byte-encoded-length-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-byte-encoded-length-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "byte-string-constraint-composition"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-byte-binary-inference-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-byte-binary-inference-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "binary-exact-octet-capability"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-byte-draft-namespace-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-byte-draft-namespace-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "binary-format-dialect-and-role"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-byte-annotation-as-constraint-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-byte-annotation-as-constraint-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "binary-format-dialect-and-role"
+        }
+      ]
+    },
+    {
+      "id": "document-schema-byte-format-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/document-schema-byte-format-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-CONV-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "asyncapi-byte-canonical-base64"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "byte-string-constraint-composition"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "binary-format-dialect-and-role"
+        }
+      ]
+    },
+    {
+      "id": "document-schema-byte-format-role-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/document-schema-byte-format-role-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-CONV-003"
+      ],
+      "rule_ids": [
+        "DM-CONV-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "binary-format-dialect-and-role"
+        }
+      ]
+    },
+    {
+      "id": "document-schema-byte-format-value-drift-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/document-schema-byte-format-value-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "asyncapi-byte-canonical-base64"
         }
       ]
     }

@@ -351,7 +351,9 @@ function checkFormat(value, format, domain) {
   if (domain !== "string") return true;
   if (format === "date") return validateFullDate(value);
   if (format === "date-time") return validateDateTime(value);
-  // Remaining string assertions need exact adapter semantics.
+  // Require canonical encoded text, including padding and zero pad bits.
+  if (format === "byte") return Buffer.from(value, "base64").toString("base64") === value;
+  // Binary needs an exact schema adapter mapping from strings to octets.
   return null;
 }
 

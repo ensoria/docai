@@ -1,0 +1,43 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "password-is-a-visibility-annotation",
+        "sourceSpecification": "AsyncAPI 3.0.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"password\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"synthetic label\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "\"synthetic label\""
+          },
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "password-is-a-visibility-annotation",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "\"synthetic label\""
+        },
+        "issues": []
+      }
+    }
+  ]
+}

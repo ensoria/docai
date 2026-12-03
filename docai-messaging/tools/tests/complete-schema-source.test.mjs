@@ -382,3 +382,58 @@ test("Draft 07 date-time annotation does not assert the AsyncAPI calendar constr
   assert.deepEqual(verify(t, { schemaSource: '{"type":"string","format":"date-time"}', sourceExample },
     expected).diagnostics, []);
 });
+
+test("AsyncAPI byte validates canonical RFC 4648 encodings while preserving source spelling", t => {
+  const base = { schemaSource: '{"type":"string","format":"byte"}' };
+  for (const [sourceSpecification, actual] of [
+    ["AsyncAPI 3.0.0", "Zg=="], ["AsyncAPI 3.1.0", "Zm8="], ["AsyncAPI 3.1.0", "Zm9v"],
+    ["AsyncAPI 3.1.0", "+/8="], ["AsyncAPI 3.1.0", ""]
+  ]) {
+    const sourceExample = JSON.stringify(actual);
+    const expected = result("validated-example", null, { example: { origin: "source", valueSource: sourceExample } });
+    assert.deepEqual(verify(t, { ...base, sourceSpecification, sourceExample }, expected).diagnostics, []);
+  }
+});
+
+test("the byte checker rejects noncanonical spellings accepted by permissive decoders", t => {
+  const input = { sourceSpecification: "AsyncAPI 3.1.0", schemaSource: '{"type":"string","format":"byte"}' };
+  const expected = result("generation-failure", "no-constraint-valid-example");
+  for (const value of ["Zg", "Zg===", "Zg=Z", "Zg==\n", "Z g==", "Zh==", "Zm9=", "-_8=", "☃="]) {
+    assert.deepEqual(verify(t, { ...input, sourceExample: JSON.stringify(value) }, expected).diagnostics, []);
+  }
+  assert.deepEqual(verify(t, { ...input, sourceExample: '"Zh=="', syntheticExample: '"Zg=="' },
+    result("validated-example", null, { example: { origin: "synthetic", valueSource: '"Zg=="' } })).diagnostics, []);
+});
+
+test("byte validation composes with string constraints and nullable values", t => {
+  const sourceSpecification = "AsyncAPI 3.1.0";
+  const schemaSource = '{"type":["string","null"],"format":"byte","minLength":4,"maxLength":4}';
+  for (const sourceExample of ['"Zg=="', 'null']) {
+    assert.deepEqual(verify(t, { sourceSpecification, schemaSource, sourceExample },
+      result("validated-example", null, { example: { origin: "source", valueSource: sourceExample } })).diagnostics, []);
+  }
+  for (const sourceExample of ['""', '"Zm9vYg=="']) {
+    assert.deepEqual(verify(t, { sourceSpecification, schemaSource, sourceExample },
+      result("generation-failure", "no-constraint-valid-example")).diagnostics, []);
+  }
+});
+
+test("binary needs exact octet mapping even when its example happens to be base64", t => {
+  const sourceSpecification = "AsyncAPI 3.1.0";
+  for (const sourceExample of ['"Zg=="', '"literal text"']) {
+    assert.deepEqual(verify(t, { sourceSpecification, schemaSource: '{"type":"string","format":"binary"}', sourceExample },
+      result("generation-failure", "example-validation-unavailable")).diagnostics, []);
+  }
+});
+
+test("Draft 07 does not inherit the AsyncAPI byte format and password stays annotation-only", t => {
+  const expected = result("localized-unsupported", "unrecognized-format", { issues: [
+    { path: "#", keyword: "format", reason: "unrecognized-format", placement: "localized" }
+  ] });
+  assert.deepEqual(verify(t, { schemaSource: '{"type":"string","format":"byte"}', sourceExample: '"AA=="' },
+    expected).diagnostics, []);
+  const sourceExample = '"synthetic label"';
+  assert.deepEqual(verify(t, { sourceSpecification: "AsyncAPI 3.0.0",
+    schemaSource: '{"type":"string","format":"password"}', sourceExample },
+  result("validated-example", null, { example: { origin: "source", valueSource: sourceExample } })).diagnostics, []);
+});
