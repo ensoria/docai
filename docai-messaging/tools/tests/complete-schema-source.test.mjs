@@ -553,3 +553,51 @@ test("source preserves valid multipleOf witnesses and alternative value domains"
       result("validated-example", null, { example: { origin: "source", valueSource: sourceExample } })).diagnostics, []);
   }
 });
+
+for (const [label, schemaSource] of [
+  ["required child false", '{"type":"object","required":["id"],"properties":{"id":false}}'],
+  ["required child constraints intersected through a reference",
+    '{"type":"object","definitions":{"id":{"type":"integer","minimum":2}},"required":["id"],"properties":{"id":{"$ref":"#/definitions/id"}},"allOf":[{"properties":{"id":{"maximum":1}}}]}'],
+  ["required names split across clauses exceed maxProperties",
+    '{"type":"object","maxProperties":1,"allOf":[{"required":["a"]},{"required":["b"]}]}'],
+  ["closed allOf branch excludes a required name even when another branch declares it",
+    '{"type":"object","required":["id"],"properties":{"id":true},"allOf":[{"additionalProperties":false}]}'],
+  ["intersection of typed additional properties gives a finite key set",
+    '{"type":"object","minProperties":2,"properties":{"ok":true},"additionalProperties":{"type":"string"},"allOf":[{"properties":{"ok":true},"additionalProperties":{"type":"integer"}}]}'],
+  ["positive minimum with empty item schema",
+    '{"type":"array","minItems":1,"allOf":[{"items":{"type":"integer"}},{"items":{"type":"string"}}]}'],
+  ["uniqueItems counts recursively equivalent exact enum values only once",
+    '{"type":"array","minItems":3,"uniqueItems":true,"items":{"enum":[{"n":9007199254740993},{"n":9007199254740993.0},{"n":9007199254740992}]}}'],
+  ["uniqueItems uses the effective finite item domain from allOf",
+    '{"type":"array","minItems":2,"uniqueItems":true,"allOf":[{"items":{"enum":[1,2,3]}},{"items":{"maximum":1}}]}']
+]) {
+  test(`source proves an empty container domain with ${label}`, t => {
+    assert.deepEqual(verify(t, { schemaSource },
+      result("replacement-unsupported", "provably-empty-supported-schema")).diagnostics, []);
+  });
+}
+
+test("source preserves valid container instances and alternative domains", t => {
+  for (const [schemaSource, sourceExample] of [
+    ['{"type":"object","properties":{"omitted":false}}', '{}'],
+    ['{"type":"object","maxProperties":1,"allOf":[{"required":["id"]},{"required":["id"]}]}', '{"id":1}'],
+    ['{"type":"object","required":["id"],"properties":{"id":true},"additionalProperties":false}', '{"id":1}'],
+    ['{"type":"object","minProperties":2,"properties":{"ok":true},"additionalProperties":true}', '{"ok":1,"extra":2}'],
+    ['{"type":"object","minProperties":2,"properties":{"a":true},"additionalProperties":{"type":"string"},"allOf":[{"properties":{"b":true},"additionalProperties":{"type":"integer"}}]}', '{"a":1,"b":"text"}'],
+    ['{"type":"object","required":["id"],"properties":{"id":{"type":"integer","minimum":2}},"allOf":[{"additionalProperties":{"maximum":2}}]}', '{"id":2}'],
+    ['{"type":"array","items":false,"minItems":0}', '[]'],
+    ['{"type":"array","minItems":2,"items":{"const":1}}', '[1,1]'],
+    ['{"type":"array","minItems":2,"uniqueItems":true,"items":{"enum":[9007199254740992,9007199254740993]}}', '[9007199254740992,9007199254740993]'],
+    ['{"type":["array","null"],"minItems":1,"items":false}', 'null']
+  ]) {
+    assert.deepEqual(verify(t, { schemaSource, sourceExample },
+      result("validated-example", null, { example: { origin: "source", valueSource: sourceExample } })).diagnostics, []);
+  }
+});
+
+test("unavailable item validation is not proof of an empty array", t => {
+  assert.deepEqual(verify(t, { sourceSpecification: "AsyncAPI 3.1.0",
+    schemaSource: '{"type":"array","minItems":2,"uniqueItems":true,"items":{"type":"number","format":"double","enum":[0.1,0.2]}}',
+    sourceExample: '[0.1,0.2]' },
+  result("generation-failure", "example-validation-unavailable")).diagnostics, []);
+});

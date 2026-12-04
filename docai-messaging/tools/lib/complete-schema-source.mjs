@@ -1,4 +1,4 @@
-import { compareExactJsonNumbers, parseExactJson, proveNoExactMultipleInInterval } from "./json-value.mjs";
+import { compareExactJsonNumbers, equalExactJson, parseExactJson, proveNoExactMultipleInInterval } from "./json-value.mjs";
 import { evaluateSchemaFieldSourceExpectations } from "./validators/core.mjs";
 import { constraintsSatisfiable, satisfiesConstraints } from "./validators/core-messages.mjs";
 import { objectKeys, requireValue } from "./complete-corpus-contract.mjs";
@@ -363,6 +363,10 @@ function checkFormat(value, format, domain) {
   return null;
 }
 
+function propertySchema(schema, name) {
+  return schema.properties.get(name) ?? schema.additional;
+}
+
 function matchSchema(value, schema) {
   if (typeof schema.boolean === "boolean") return schema.boolean;
   const domain = dataDomain(value);
@@ -374,7 +378,7 @@ function matchSchema(value, schema) {
   if (domain === "object") {
     if (schema.required.some(name => !value.has(name))) return false;
     for (const [name, child] of value) {
-      const definition = schema.properties.get(name) ?? schema.additional;
+      const definition = propertySchema(schema, name);
       if (definition !== null) children.push([child, definition]);
     }
   }
@@ -454,25 +458,79 @@ function hasEmptyNumericInterval(fragments, integersOnly) {
   return proveNoExactMultipleInInterval(minimum, maximum, divisors);
 }
 
-function proveEmpty(schema) {
-  const clauses = intersectionClauses(schema);
-  if (clauses.some(clause => clause.boolean === false)) return true;
-  const fragments = clauses.flatMap(clause => clause.fragments ?? []);
+function finiteCandidates(fragments) {
   const finite = fragments.find(({ keyword }) => keyword === "const" || keyword === "enum");
-  if (finite) {
-    const candidates = finite.keyword === "const" ? [finite.value] : finite.value;
-    return candidates.every(value => matchSchema(value, schema) === false);
+  if (finite === undefined) return null;
+  return finite.keyword === "const" ? [finite.value] : finite.value;
+}
+
+function couldMatch(value, schemas) {
+  return schemas.every(schema => matchSchema(value, schema) !== false);
+}
+
+function violatesCountBound(fragments, keyword, count, direction) {
+  const exact = parseExactJson(String(count));
+  return fragments.some(fragment => fragment.keyword === keyword
+    && compareExactJsonNumbers(exact, fragment.value) === direction);
+}
+
+function hasEmptyObjectDomain(clauses, fragments) {
+  const required = new Set(clauses.flatMap(clause => clause.required));
+  if (violatesCountBound(fragments, "maxProperties", required.size, 1)) return true;
+  const excludesProperty = name =>
+    proveEmpty(clauses.map(clause => propertySchema(clause, name)).filter(schema => schema !== null));
+  if ([...required].some(excludesProperty)) return true;
+  if (!violatesCountBound(fragments, "minProperties", required.size, -1)) return false;
+
+  // Unlisted names are all governed by the intersection of the additional
+  // property schemas. If that intersection is empty, only named keys can count.
+  const additional = clauses.map(clause => clause.additional).filter(schema => schema !== null);
+  if (!proveEmpty(additional)) return false;
+  const names = new Set(clauses.flatMap(clause => [...clause.properties.keys()]));
+  let possible = required.size;
+  for (const name of names) {
+    if (required.has(name) || excludesProperty(name)) continue;
+    possible += 1;
+    if (!violatesCountBound(fragments, "minProperties", possible, -1)) return false;
   }
+  return true;
+}
+
+function hasEmptyArrayDomain(clauses, fragments) {
+  if (!violatesCountBound(fragments, "minItems", 0, -1)) return false;
+  const items = clauses.map(clause => clause.items).filter(schema => schema !== null);
+  const unique = fragments.some(fragment => fragment.keyword === "uniqueItems");
+  if (!unique) return proveEmpty(items);
+  const candidates = finiteCandidates(items.flatMap(intersectionClauses).flatMap(clause => clause.fragments ?? []));
+  if (candidates === null) return proveEmpty(items);
+  const possible = [];
+  for (const candidate of candidates) {
+    if (possible.some(value => equalExactJson(value, candidate)) || !couldMatch(candidate, items)) continue;
+    possible.push(candidate);
+    if (!violatesCountBound(fragments, "minItems", possible.length, -1)) return false;
+  }
+  return true;
+}
+
+function proveEmpty(schemas) {
+  const clauses = schemas.flatMap(intersectionClauses).filter(clause => clause.boolean !== true);
+  if (clauses.length === 0) return false;
+  if (clauses.some(clause => clause.boolean === false)) return true;
+  const fragments = clauses.flatMap(clause => clause.fragments);
+  const candidates = finiteCandidates(fragments);
+  if (candidates !== null) return candidates.every(value => !couldMatch(value, schemas));
   const formatBounds = clauses.flatMap(clause => integerFormatBounds.get(clause.format) ?? []);
   return schemaValueDomains.every(domain => {
-    if (clauses.some(clause => clause.types !== undefined && !typeAllows(clause.types, domain))) return true;
+    if (clauses.some(clause => !typeAllows(clause.types, domain))) return true;
     // The number domain here contains only non-integers.
     if (domain === "number" && formatBounds.length > 0) return true;
     const applicable = applicableConstraints(fragments, domain);
     if (domain === "integer") return hasEmptyNumericInterval([...applicable, ...formatBounds], true);
     if (domain === "number") return hasEmptyNumericInterval(applicable, false);
-    return applicable.some((left, index) => applicable.slice(index + 1).some(right =>
-      left.keyword !== right.keyword && !constraintsSatisfiable([left, right], "no")));
+    if (applicable.some((left, index) => applicable.slice(index + 1).some(right =>
+      left.keyword !== right.keyword && !constraintsSatisfiable([left, right], "no")))) return true;
+    if (domain === "object") return hasEmptyObjectDomain(clauses, applicable);
+    return domain === "array" && hasEmptyArrayDomain(clauses, applicable);
   });
 }
 
@@ -549,7 +607,7 @@ export function evaluateSchemaRepresentationCase(entry, { docaiMessagingVersion 
     }
     return result("localized-unsupported", "unrecognized-format");
   }
-  if (proveEmpty(schema)) {
+  if (proveEmpty([schema])) {
     return entry.sourceExampleClaimedValid
       ? result("generation-failure", "authoritative-conflict")
       : replacementResult("provably-empty-supported-schema", []);

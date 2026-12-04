@@ -1,0 +1,43 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "container-closed-names-in-different-clauses",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"minProperties\":2,\"properties\":{\"a\":true},\"additionalProperties\":{\"type\":\"string\"},\"allOf\":[{\"properties\":{\"b\":true},\"additionalProperties\":{\"type\":\"integer\"}}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "{\"a\":1,\"b\":\"text\"}",
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "{\"a\":1,\"b\":\"text\"}"
+          },
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "container-closed-names-in-different-clauses",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "{\"a\":1,\"b\":\"text\"}"
+        },
+        "issues": []
+      }
+    }
+  ]
+}

@@ -144,7 +144,8 @@
         "floating-point-validation-capability",
         "numeric-format-dialect-and-role",
         "exact-integer-interval",
-        "exact-multipleof-intersection"
+        "exact-multipleof-intersection",
+        "exact-container-emptiness"
       ]
     },
     {
@@ -4672,6 +4673,202 @@
         {
           "requirement": "R8-COMPLETE-010",
           "facet": "exact-multipleof-intersection"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-container-constraints-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/source-schema-container-constraints-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-container-emptiness"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-container-required-child-empty-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-container-required-child-empty-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-container-emptiness"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-container-required-ref-intersection-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-container-required-ref-intersection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-container-emptiness"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-container-required-count-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-container-required-count-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-container-emptiness"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-container-required-closed-branch-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-container-required-closed-branch-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-container-emptiness"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-container-typed-additional-minproperties-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-container-typed-additional-minproperties-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-container-emptiness"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-container-allof-empty-items-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-container-allof-empty-items-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-container-emptiness"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-container-unique-exact-enum-cap-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-container-unique-exact-enum-cap-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-container-emptiness"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-container-unique-filtered-item-domain-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-container-unique-filtered-item-domain-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-container-emptiness"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-container-unique-format-unavailable-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-container-unique-format-unavailable-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-container-emptiness"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-container-closed-names-in-different-clauses-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-container-closed-names-in-different-clauses-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-container-emptiness"
         }
       ]
     }
