@@ -1,5 +1,5 @@
 import { diagnostic } from "../diagnostics.mjs";
-import { compareExactJsonNumbers, equalExactJson, parseExactJson } from "../json-value.mjs";
+import { compareExactJsonNumbers, equalExactJson, greatestCommonDivisor, parseExactJson } from "../json-value.mjs";
 import { scanMarkdown } from "../markdown.mjs";
 import { canonicalizeMediaType } from "../media-type.mjs";
 import { validateSentenceLine } from "../sentence.mjs";
@@ -544,13 +544,7 @@ function exactMultipleOf(value, divisor) {
   if (exponentDifference < 0n) return false;
   let numerator = BigInt(value.coefficient);
   let denominator = BigInt(divisor.coefficient);
-  const gcd = (left, right) => {
-    let a = left;
-    let b = right;
-    while (b !== 0n) [a, b] = [b, a % b];
-    return a;
-  };
-  const common = gcd(numerator, denominator);
+  const common = greatestCommonDivisor(numerator, denominator);
   numerator /= common;
   denominator /= common;
   let twos = 0n;

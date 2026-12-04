@@ -143,7 +143,8 @@
         "signed-format-empty-intersection",
         "floating-point-validation-capability",
         "numeric-format-dialect-and-role",
-        "exact-integer-interval"
+        "exact-integer-interval",
+        "exact-multipleof-intersection"
       ]
     },
     {
@@ -4511,6 +4512,166 @@
         {
           "requirement": "R8-COMPLETE-010",
           "facet": "exact-integer-interval"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-multipleof-intersections-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/source-schema-multipleof-intersections-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-multipleof-intersection"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-multipleof-fractional-gap-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-multipleof-fractional-gap-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-multipleof-intersection"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-multipleof-negative-exclusive-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-multipleof-negative-exclusive-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-multipleof-intersection"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-multipleof-integer-domain-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-multipleof-integer-domain-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-multipleof-intersection"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-multipleof-allof-common-step-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-multipleof-allof-common-step-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-multipleof-intersection"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-multipleof-signed-format-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-multipleof-signed-format-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-multipleof-intersection"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-multipleof-authoritative-conflict-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-multipleof-authoritative-conflict-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-multipleof-intersection"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-multipleof-nullable-domain-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-multipleof-nullable-domain-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-multipleof-intersection"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-multipleof-huge-exponent-conservative-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-multipleof-huge-exponent-conservative-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-multipleof-intersection"
         }
       ]
     }

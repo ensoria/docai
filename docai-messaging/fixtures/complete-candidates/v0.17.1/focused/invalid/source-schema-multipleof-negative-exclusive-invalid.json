@@ -1,0 +1,36 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "multipleof-negative-exclusive",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"number\",\"exclusiveMinimum\":-0.6,\"exclusiveMaximum\":-0.3,\"multipleOf\":0.3}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "provably-empty-supported-schema",
+          "example": null,
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "multipleof-negative-exclusive",
+        "outcome": "replacement-unsupported",
+        "reason": "provably-empty-supported-schema",
+        "example": null,
+        "issues": []
+      }
+    }
+  ]
+}

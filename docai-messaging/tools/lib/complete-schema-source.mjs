@@ -1,4 +1,4 @@
-import { compareExactJsonNumbers, parseExactJson } from "./json-value.mjs";
+import { compareExactJsonNumbers, parseExactJson, proveNoExactMultipleInInterval } from "./json-value.mjs";
 import { evaluateSchemaFieldSourceExpectations } from "./validators/core.mjs";
 import { constraintsSatisfiable, satisfiesConstraints } from "./validators/core-messages.mjs";
 import { objectKeys, requireValue } from "./complete-corpus-contract.mjs";
@@ -36,6 +36,7 @@ const compareLocations = (left, right) =>
   asciiCompare(left.path, right.path) || asciiCompare(left.useSite ?? left.path, right.useSite ?? right.path)
     || asciiCompare(left.keyword, right.keyword);
 const isExactNumber = value => value?.kind === "number";
+const integerStep = parseExactJson("1");
 const integerFormatBounds = new Map([
   ["int32", ["-2147483648", "2147483647"]],
   ["int64", ["-9223372036854775808", "9223372036854775807"]]
@@ -399,8 +400,9 @@ function intersectionClauses(schema) {
   return [schema, ...(schema.allOf ?? []).flatMap(intersectionClauses)];
 }
 
-function integerEndpoint({ keyword, value }, direction) {
-  if (value.exponent >= 0n) return { value, excluded: keyword.startsWith("exclusive") };
+function integerEndpoint(bound, direction) {
+  const { value } = bound;
+  if (value.exponent >= 0n) return bound;
   const digits = BigInt(value.coefficient.length) + value.exponent;
   const magnitude = digits <= 0n ? 0n : BigInt(value.coefficient.slice(0, Number(digits)));
   const truncated = magnitude * BigInt(value.sign);
@@ -422,18 +424,34 @@ function areAdjacentIntegers(lower, upper) {
   return false;
 }
 
-function hasEmptyIntegerInterval(fragments) {
-  const minima = fragments.filter(({ keyword }) => keyword === "minimum" || keyword === "exclusiveMinimum");
-  const maxima = fragments.filter(({ keyword }) => keyword === "maximum" || keyword === "exclusiveMaximum");
-  if (minima.length === 0 || maxima.length === 0) return false;
-  const lower = minima.map(bound => integerEndpoint(bound, 1));
-  const upper = maxima.map(bound => integerEndpoint(bound, -1));
-  return lower.some(minimum => upper.some(maximum => {
-    const comparison = compareExactJsonNumbers(minimum.value, maximum.value);
-    if (comparison > 0) return true;
-    if (comparison === 0) return minimum.excluded || maximum.excluded;
-    return minimum.excluded && maximum.excluded && areAdjacentIntegers(minimum.value, maximum.value);
-  }));
+function strongestNumericBound(fragments, inclusive, exclusive, direction) {
+  let bound = null;
+  for (const { keyword, value } of fragments) {
+    if (keyword !== inclusive && keyword !== exclusive) continue;
+    const excluded = keyword === exclusive;
+    const comparison = bound === null ? direction : compareExactJsonNumbers(value, bound.value);
+    if (comparison === direction || (comparison === 0 && excluded)) bound = { value, excluded };
+  }
+  return bound;
+}
+
+function hasEmptyNumericInterval(fragments, integersOnly) {
+  let minimum = strongestNumericBound(fragments, "minimum", "exclusiveMinimum", 1);
+  let maximum = strongestNumericBound(fragments, "maximum", "exclusiveMaximum", -1);
+  if (minimum === null || maximum === null) return false;
+  if (integersOnly) {
+    minimum = integerEndpoint(minimum, 1);
+    maximum = integerEndpoint(maximum, -1);
+  }
+  const comparison = compareExactJsonNumbers(minimum.value, maximum.value);
+  if (comparison > 0 || (comparison === 0 && (minimum.excluded || maximum.excluded))) return true;
+  if (integersOnly && minimum.excluded && maximum.excluded
+    && areAdjacentIntegers(minimum.value, maximum.value)) return true;
+
+  const divisors = fragments.filter(({ keyword }) => keyword === "multipleOf").map(({ value }) => value);
+  if (divisors.length === 0) return false;
+  if (integersOnly) divisors.push(integerStep);
+  return proveNoExactMultipleInInterval(minimum, maximum, divisors);
 }
 
 function proveEmpty(schema) {
@@ -451,7 +469,8 @@ function proveEmpty(schema) {
     // The number domain here contains only non-integers.
     if (domain === "number" && formatBounds.length > 0) return true;
     const applicable = applicableConstraints(fragments, domain);
-    if (domain === "integer") return hasEmptyIntegerInterval([...applicable, ...formatBounds]);
+    if (domain === "integer") return hasEmptyNumericInterval([...applicable, ...formatBounds], true);
+    if (domain === "number") return hasEmptyNumericInterval(applicable, false);
     return applicable.some((left, index) => applicable.slice(index + 1).some(right =>
       left.keyword !== right.keyword && !constraintsSatisfiable([left, right], "no")));
   });

@@ -1,0 +1,284 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "multipleof-fractional-gap",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"number\",\"minimum\":0.21,\"maximum\":0.29,\"multipleOf\":0.1}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "provably-empty-supported-schema",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "multipleof-negative-exclusive",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"number\",\"exclusiveMinimum\":-0.6,\"exclusiveMaximum\":-0.3,\"multipleOf\":0.3}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "provably-empty-supported-schema",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "multipleof-integer-domain",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"integer\",\"minimum\":1,\"maximum\":2,\"multipleOf\":0.6}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "provably-empty-supported-schema",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "multipleof-allof-common-step",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"number\",\"minimum\":0.2,\"maximum\":0.29,\"allOf\":[{\"multipleOf\":0.03},{\"multipleOf\":0.2}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "provably-empty-supported-schema",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "multipleof-signed-format",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"number\",\"format\":\"int64\",\"minimum\":9223372036854775807,\"multipleOf\":2}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "provably-empty-supported-schema",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "multipleof-authoritative-conflict",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"number\",\"minimum\":0.21,\"maximum\":0.29,\"multipleOf\":0.1}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "0.25",
+        "sourceExampleClaimedValid": true,
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "authoritative-conflict",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "multipleof-inclusive-common-endpoint",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"number\",\"minimum\":0.2,\"maximum\":0.6,\"allOf\":[{\"multipleOf\":0.03},{\"multipleOf\":0.2}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "0.60",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "0.60"
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "multipleof-nullable-domain",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":[\"number\",\"null\"],\"minimum\":0.21,\"maximum\":0.29,\"multipleOf\":0.1}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "null",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "null"
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "multipleof-huge-exponent-conservative",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"number\",\"minimum\":1,\"maximum\":2,\"multipleOf\":1e-9999999999999999}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "multipleof-huge-exponent-valid-example",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"number\",\"minimum\":1,\"maximum\":2,\"multipleOf\":1e-9999999999999999}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "1.5",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "1.5"
+          },
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "multipleof-fractional-gap",
+        "outcome": "replacement-unsupported",
+        "reason": "provably-empty-supported-schema",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/1",
+      "equals": {
+        "caseId": "multipleof-negative-exclusive",
+        "outcome": "replacement-unsupported",
+        "reason": "provably-empty-supported-schema",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/2",
+      "equals": {
+        "caseId": "multipleof-integer-domain",
+        "outcome": "replacement-unsupported",
+        "reason": "provably-empty-supported-schema",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/3",
+      "equals": {
+        "caseId": "multipleof-allof-common-step",
+        "outcome": "replacement-unsupported",
+        "reason": "provably-empty-supported-schema",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/4",
+      "equals": {
+        "caseId": "multipleof-signed-format",
+        "outcome": "replacement-unsupported",
+        "reason": "provably-empty-supported-schema",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/5",
+      "equals": {
+        "caseId": "multipleof-authoritative-conflict",
+        "outcome": "generation-failure",
+        "reason": "authoritative-conflict",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/6",
+      "equals": {
+        "caseId": "multipleof-inclusive-common-endpoint",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "0.60"
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/7",
+      "equals": {
+        "caseId": "multipleof-nullable-domain",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "null"
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/8",
+      "equals": {
+        "caseId": "multipleof-huge-exponent-conservative",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/9",
+      "equals": {
+        "caseId": "multipleof-huge-exponent-valid-example",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "1.5"
+        },
+        "issues": []
+      }
+    }
+  ]
+}

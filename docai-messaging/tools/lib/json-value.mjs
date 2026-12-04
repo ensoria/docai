@@ -226,6 +226,43 @@ export function compareExactJsonNumbers(left, right) {
   return left.sign < 0 ? -magnitude : magnitude;
 }
 
+export function greatestCommonDivisor(left, right) {
+  let a = left;
+  let b = right;
+  while (b !== 0n) [a, b] = [b, a % b];
+  return a;
+}
+
+const maximumScaledDigits = 4096n;
+
+export function proveNoExactMultipleInInterval(minimum, maximum, divisors) {
+  // Scale all decimals by a common power of ten. Their common multiples then
+  // lie on the integer grid given by the least common multiple of the divisors.
+  const values = [minimum.value, maximum.value, ...divisors].filter(value => value.sign !== 0);
+  const exponent = values.reduce((lowest, value) => value.exponent < lowest ? value.exponent : lowest,
+    divisors[0].exponent);
+  if (values.some(value => BigInt(value.coefficient.length) + value.exponent - exponent > maximumScaledDigits)) {
+    return false;
+  }
+  const scale = value => value.sign === 0 ? 0n
+    : BigInt(value.sign) * BigInt(value.coefficient) * 10n ** (value.exponent - exponent);
+  let step = 1n;
+  for (const divisor of divisors) {
+    const scaled = scale(divisor);
+    step = (step / greatestCommonDivisor(step, scaled)) * scaled;
+    if (BigInt(step.toString().length) > maximumScaledDigits) return false;
+  }
+  const lower = scale(minimum.value);
+  const upper = scale(maximum.value);
+  const lowerRemainder = lower % step;
+  const upperRemainder = upper % step;
+  // BigInt division truncates toward zero. Round the quotient into the
+  // interval and step over an endpoint if it is both exact and excluded.
+  const first = lower / step + (lowerRemainder > 0n || (lowerRemainder === 0n && minimum.excluded) ? 1n : 0n);
+  const last = upper / step - (upperRemainder < 0n || (upperRemainder === 0n && maximum.excluded) ? 1n : 0n);
+  return first > last;
+}
+
 export function equalExactJson(left, right) {
   if (left === right) return true;
   if (isNumberTuple(left) || isNumberTuple(right)) {

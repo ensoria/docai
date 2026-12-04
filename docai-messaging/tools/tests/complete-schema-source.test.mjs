@@ -515,3 +515,41 @@ test("source keeps nonempty integer intervals and other value domains", t => {
       result("validated-example", null, { example: { origin: "source", valueSource: sourceExample } })).diagnostics, []);
   }
 });
+
+for (const [label, schemaSource] of [
+  ["fractional step",
+    '{"type":"number","minimum":0.21,"maximum":0.29,"multipleOf":0.1}'],
+  ["negative open bounds",
+    '{"type":"number","exclusiveMinimum":-0.6,"exclusiveMaximum":-0.3,"multipleOf":0.3}'],
+  ["fractional step with an integer type",
+    '{"type":"integer","minimum":1,"maximum":2,"multipleOf":0.6}'],
+  ["multiple independent steps",
+    '{"type":"number","minimum":5.9,"maximum":10,"allOf":[{"multipleOf":4},{"multipleOf":6}]}'],
+  ["steps with different decimal scales",
+    '{"type":"number","minimum":0.2,"maximum":0.29,"allOf":[{"multipleOf":0.03},{"multipleOf":0.2}]}'],
+  ["signed format limits",
+    '{"type":"number","format":"int64","minimum":9223372036854775807,"multipleOf":2}'],
+  ["exact bounds beyond safe integers",
+    '{"type":"number","minimum":9007199254740993.01,"maximum":9007199254740993.09,"multipleOf":0.1}']
+]) {
+  test(`source proves an empty multipleOf interval with ${label}`, t => {
+    assert.deepEqual(verify(t, { sourceSpecification: "AsyncAPI 3.1.0", schemaSource },
+      result("replacement-unsupported", "provably-empty-supported-schema")).diagnostics, []);
+  });
+}
+
+test("source preserves valid multipleOf witnesses and alternative value domains", t => {
+  for (const [schemaSource, sourceExample] of [
+    ['{"type":"number","minimum":-0.6,"exclusiveMaximum":-0.3,"multipleOf":0.3}', "-0.60"],
+    ['{"type":"integer","minimum":1,"maximum":3,"multipleOf":0.6}', "3"],
+    ['{"type":"number","minimum":0.2,"maximum":0.6,"allOf":[{"multipleOf":0.03},{"multipleOf":0.2}]}', "0.60"],
+    ['{"type":"number","minimum":0.21,"maximum":0.3,"multipleOf":0.1}', "0.3"],
+    ['{"type":"number","minimum":-0.4,"maximum":0,"multipleOf":1e9999999999999999}', "0"],
+    ['{"type":"number","minimum":0.1,"maximum":0.2,"multipleOf":1e-9999999999999999}', "0.2"],
+    ['{"type":"number","minimum":1,"multipleOf":3}', "3"],
+    ['{"type":["number","null"],"minimum":0.21,"maximum":0.29,"multipleOf":0.1}', "null"]
+  ]) {
+    assert.deepEqual(verify(t, { schemaSource, sourceExample },
+      result("validated-example", null, { example: { origin: "source", valueSource: sourceExample } })).diagnostics, []);
+  }
+});
