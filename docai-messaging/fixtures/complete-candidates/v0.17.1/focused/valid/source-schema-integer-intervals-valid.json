@@ -1,0 +1,291 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "integer-positive-fractional-gap",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"integer\",\"minimum\":0.1,\"maximum\":0.9}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "provably-empty-supported-schema",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "integer-negative-fractional-gap",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"integer\",\"minimum\":-2.9,\"maximum\":-2.1}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "provably-empty-supported-schema",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "integer-exclusive-adjacent-endpoints",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"integer\",\"exclusiveMinimum\":99,\"exclusiveMaximum\":100}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "provably-empty-supported-schema",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "integer-allof-fractional-gap",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"integer\",\"allOf\":[{\"minimum\":9007199254740992.1},{\"exclusiveMaximum\":9007199254740993.0}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "provably-empty-supported-schema",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "integer-authoritative-claim",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"integer\",\"minimum\":0.1,\"maximum\":0.9}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "0",
+        "sourceExampleClaimedValid": true,
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "authoritative-conflict",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "int64-fractional-gap",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"number\",\"format\":\"int64\",\"exclusiveMinimum\":9223372036854775806,\"maximum\":9223372036854775806.9}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "provably-empty-supported-schema",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "integer-inclusive-last-endpoint",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"integer\",\"exclusiveMinimum\":99,\"maximum\":100}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "100",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "100"
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "fractional-number-domain",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"number\",\"minimum\":0.1,\"maximum\":0.9}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "0.5",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "0.5"
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "integer-nullable-domain",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":[\"integer\",\"null\"],\"minimum\":0.1,\"maximum\":0.9}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "null",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "null"
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "integer-huge-exponent-interval",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"integer\",\"exclusiveMinimum\":1e9999999999999999,\"exclusiveMaximum\":3e9999999999999999}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "2e9999999999999999",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "2e9999999999999999"
+          },
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "integer-positive-fractional-gap",
+        "outcome": "replacement-unsupported",
+        "reason": "provably-empty-supported-schema",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/1",
+      "equals": {
+        "caseId": "integer-negative-fractional-gap",
+        "outcome": "replacement-unsupported",
+        "reason": "provably-empty-supported-schema",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/2",
+      "equals": {
+        "caseId": "integer-exclusive-adjacent-endpoints",
+        "outcome": "replacement-unsupported",
+        "reason": "provably-empty-supported-schema",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/3",
+      "equals": {
+        "caseId": "integer-allof-fractional-gap",
+        "outcome": "replacement-unsupported",
+        "reason": "provably-empty-supported-schema",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/4",
+      "equals": {
+        "caseId": "integer-authoritative-claim",
+        "outcome": "generation-failure",
+        "reason": "authoritative-conflict",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/5",
+      "equals": {
+        "caseId": "int64-fractional-gap",
+        "outcome": "replacement-unsupported",
+        "reason": "provably-empty-supported-schema",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/6",
+      "equals": {
+        "caseId": "integer-inclusive-last-endpoint",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "100"
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/7",
+      "equals": {
+        "caseId": "fractional-number-domain",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "0.5"
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/8",
+      "equals": {
+        "caseId": "integer-nullable-domain",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "null"
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/9",
+      "equals": {
+        "caseId": "integer-huge-exponent-interval",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "2e9999999999999999"
+        },
+        "issues": []
+      }
+    }
+  ]
+}

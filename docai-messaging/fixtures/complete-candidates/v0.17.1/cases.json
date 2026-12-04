@@ -142,7 +142,8 @@
         "asyncapi-signed-integer-bounds",
         "signed-format-empty-intersection",
         "floating-point-validation-capability",
-        "numeric-format-dialect-and-role"
+        "numeric-format-dialect-and-role",
+        "exact-integer-interval"
       ]
     },
     {
@@ -4368,6 +4369,148 @@
         {
           "requirement": "R8-COMPLETE-010",
           "facet": "asyncapi-signed-integer-bounds"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-integer-intervals-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/source-schema-integer-intervals-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-integer-interval"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-integer-positive-fractional-gap-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-integer-positive-fractional-gap-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-integer-interval"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-integer-exclusive-adjacent-endpoints-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-integer-exclusive-adjacent-endpoints-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-integer-interval"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-integer-allof-fractional-gap-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-integer-allof-fractional-gap-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-integer-interval"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-integer-authoritative-claim-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-integer-authoritative-claim-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-integer-interval"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-int64-fractional-gap-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-int64-fractional-gap-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-integer-interval"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-fractional-number-domain-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-fractional-number-domain-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-integer-interval"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-integer-nullable-domain-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-integer-nullable-domain-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "exact-integer-interval"
         }
       ]
     }

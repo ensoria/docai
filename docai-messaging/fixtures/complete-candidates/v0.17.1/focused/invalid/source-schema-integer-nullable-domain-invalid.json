@@ -1,0 +1,43 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "integer-nullable-domain",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":[\"integer\",\"null\"],\"minimum\":0.1,\"maximum\":0.9}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "null",
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "null"
+          },
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "integer-nullable-domain",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "null"
+        },
+        "issues": []
+      }
+    }
+  ]
+}

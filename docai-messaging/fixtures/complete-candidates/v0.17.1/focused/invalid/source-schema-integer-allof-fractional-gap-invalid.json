@@ -1,0 +1,36 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "integer-allof-fractional-gap",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"integer\",\"allOf\":[{\"minimum\":9007199254740992.1},{\"exclusiveMaximum\":9007199254740993.0}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "integer-allof-fractional-gap",
+        "outcome": "replacement-unsupported",
+        "reason": "provably-empty-supported-schema",
+        "example": null,
+        "issues": []
+      }
+    }
+  ]
+}

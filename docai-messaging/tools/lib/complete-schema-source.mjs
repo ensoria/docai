@@ -1,4 +1,4 @@
-import { parseExactJson } from "./json-value.mjs";
+import { compareExactJsonNumbers, parseExactJson } from "./json-value.mjs";
 import { evaluateSchemaFieldSourceExpectations } from "./validators/core.mjs";
 import { constraintsSatisfiable, satisfiesConstraints } from "./validators/core-messages.mjs";
 import { objectKeys, requireValue } from "./complete-corpus-contract.mjs";
@@ -399,6 +399,43 @@ function intersectionClauses(schema) {
   return [schema, ...(schema.allOf ?? []).flatMap(intersectionClauses)];
 }
 
+function integerEndpoint({ keyword, value }, direction) {
+  if (value.exponent >= 0n) return { value, excluded: keyword.startsWith("exclusive") };
+  const digits = BigInt(value.coefficient.length) + value.exponent;
+  const magnitude = digits <= 0n ? 0n : BigInt(value.coefficient.slice(0, Number(digits)));
+  const truncated = magnitude * BigInt(value.sign);
+  const rounded = value.sign === direction ? truncated + BigInt(direction) : truncated;
+  return { value: parseExactJson(rounded.toString()), excluded: false };
+}
+
+function areAdjacentIntegers(lower, upper) {
+  // Consecutive integers cannot both be multiples of ten. Step from the
+  // endpoint whose coefficient already expresses the integer without scaling.
+  if (lower.exponent === 0n) {
+    const successor = BigInt(lower.coefficient) * BigInt(lower.sign) + 1n;
+    return compareExactJsonNumbers(parseExactJson(successor.toString()), upper) === 0;
+  }
+  if (upper.exponent === 0n) {
+    const predecessor = BigInt(upper.coefficient) * BigInt(upper.sign) - 1n;
+    return compareExactJsonNumbers(lower, parseExactJson(predecessor.toString())) === 0;
+  }
+  return false;
+}
+
+function hasEmptyIntegerInterval(fragments) {
+  const minima = fragments.filter(({ keyword }) => keyword === "minimum" || keyword === "exclusiveMinimum");
+  const maxima = fragments.filter(({ keyword }) => keyword === "maximum" || keyword === "exclusiveMaximum");
+  if (minima.length === 0 || maxima.length === 0) return false;
+  const lower = minima.map(bound => integerEndpoint(bound, 1));
+  const upper = maxima.map(bound => integerEndpoint(bound, -1));
+  return lower.some(minimum => upper.some(maximum => {
+    const comparison = compareExactJsonNumbers(minimum.value, maximum.value);
+    if (comparison > 0) return true;
+    if (comparison === 0) return minimum.excluded || maximum.excluded;
+    return minimum.excluded && maximum.excluded && areAdjacentIntegers(minimum.value, maximum.value);
+  }));
+}
+
 function proveEmpty(schema) {
   const clauses = intersectionClauses(schema);
   if (clauses.some(clause => clause.boolean === false)) return true;
@@ -414,7 +451,7 @@ function proveEmpty(schema) {
     // The number domain here contains only non-integers.
     if (domain === "number" && formatBounds.length > 0) return true;
     const applicable = applicableConstraints(fragments, domain);
-    if (domain === "integer") applicable.push(...formatBounds);
+    if (domain === "integer") return hasEmptyIntegerInterval([...applicable, ...formatBounds]);
     return applicable.some((left, index) => applicable.slice(index + 1).some(right =>
       left.keyword !== right.keyword && !constraintsSatisfiable([left, right], "no")));
   });

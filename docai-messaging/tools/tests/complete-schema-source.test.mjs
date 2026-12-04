@@ -486,3 +486,32 @@ test("float and double keep exact validation unavailable after applicable constr
       result("generation-failure", "no-constraint-valid-example")).diagnostics, []);
   }
 });
+
+for (const [label, schemaSource] of [
+  ["positive fractional bounds", '{"type":"integer","minimum":0.1,"maximum":0.9}'],
+  ["negative fractional bounds", '{"type":"integer","minimum":-2.9,"maximum":-2.1}'],
+  ["adjacent exclusive integers", '{"type":"integer","exclusiveMinimum":-100,"exclusiveMaximum":-99}'],
+  ["exact bounds across allOf", '{"type":"integer","allOf":[{"minimum":9007199254740992.1},{"exclusiveMaximum":9007199254740993.0}]}'],
+  ["signed format at an exclusive endpoint", '{"type":"number","format":"int64","exclusiveMinimum":9223372036854775806,"exclusiveMaximum":9223372036854775807}'],
+  ["huge negative exponents", '{"type":"integer","minimum":1e-9999999999999999,"maximum":2e-9999999999999999}']
+]) {
+  test(`source proves an empty integer interval with ${label}`, t => {
+    assert.deepEqual(verify(t, { sourceSpecification: "AsyncAPI 3.1.0", schemaSource },
+      result("replacement-unsupported", "provably-empty-supported-schema")).diagnostics, []);
+  });
+}
+
+test("source keeps nonempty integer intervals and other value domains", t => {
+  for (const [schemaSource, sourceExample] of [
+    ['{"type":"integer","minimum":-2.1,"maximum":-1.9}', "-2"],
+    ['{"type":"integer","exclusiveMinimum":-1,"exclusiveMaximum":1}', "0"],
+    ['{"type":"integer","exclusiveMinimum":99,"maximum":100}', "100"],
+    ['{"type":"integer","minimum":99,"exclusiveMaximum":100}', "99"],
+    ['{"type":"integer","exclusiveMinimum":1e9999999999999999,"exclusiveMaximum":3e9999999999999999}', "2e9999999999999999"],
+    ['{"type":"number","minimum":0.1,"maximum":0.9}', "0.5"],
+    ['{"type":["integer","null"],"minimum":0.1,"maximum":0.9}', "null"]
+  ]) {
+    assert.deepEqual(verify(t, { schemaSource, sourceExample },
+      result("validated-example", null, { example: { origin: "source", valueSource: sourceExample } })).diagnostics, []);
+  }
+});
