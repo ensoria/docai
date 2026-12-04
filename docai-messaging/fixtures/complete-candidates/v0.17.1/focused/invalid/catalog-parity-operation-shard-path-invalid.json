@@ -1,0 +1,24 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "compact",
+      "path": "INDEX.md",
+      "operation": "replace",
+      "from": "indexes/operations-broad.md",
+      "to": "indexes/operations-broad-alternate.md"
+    },
+    {
+      "profile": "compact",
+      "path": "indexes/operations-broad.md",
+      "operation": "remove"
+    },
+    {
+      "profile": "compact",
+      "path": "indexes/operations-broad-alternate.md",
+      "operation": "add",
+      "content": "> docai-messaging: 0.17.1 | profile: compact | perspective: storefront-service | coverage: complete | knowledge: complete | source_refs: all\n\n# Messaging Operation Index\n\n## Operations\n\n### channels/alpha.md\n\n| Action | Channel | Operation | Message | Task | Summary | Required context | Supplemental context | Conventions |\n|---|---|---|---|---|---|---|---|---|\n| SEND | a.events | a-operation | a-message | alpha task | Handles the alpha event range | workflows/alpha-delivery.md | workflows/alpha-observability.md, workflows/state-none.md, workflows/state-unknown.md, workflows/state-unsupported.md | none |\n\n### channels/orders.md\n\n| Action | Channel | Operation | Message | Task | Summary | Required context | Supplemental context | Conventions |\n|---|---|---|---|---|---|---|---|---|\n| RECEIVE | orders.events | receiveOrderCreated | OrderCreated | update storefront order state | Update storefront state after an order is created. | none | none | all |\n| SEND | orders.commands | sendCreateOrder | CreateOrder; reply:OrderAccepted | submit an order | Submit an order and receive its acceptance reply. | none | none | all |\n\n### channels/representations.md\n\n| Action | Channel | Operation | Message | Task | Summary | Required context | Supplemental context | Conventions |\n|---|---|---|---|---|---|---|---|---|\n| SEND | representations.csv | r-csv-operation | csv-message | representation task | Sends one adapter-defined CSV record | none | none | Data Representation |\n| SEND | representations.json-original | r-json-original-operation | json-original-message | representation task | Sends the canonical reusable JSON record | none | none | Data Representation |\n| SEND | representations.json-reuse | r-json-reuse-operation | json-reuse-message | representation task | Sends the reused JSON record | none | none | Data Representation |\n| SEND | representations.raw | r-raw-operation | raw-message | representation task | Sends an opaque raw receipt | none | none | Data Representation |\n| SEND | representations.tagged | r-tagged-operation | tagged-message | representation task | Sends a tagged lifecycle event | none | none | Data Representation |\n| RECEIVE | representations.untagged | r-untagged-operation | untagged-message | representation task | Receives an untagged lifecycle event | none | none | Data Representation |\n\n### channels/zeta.md\n\n| Action | Channel | Operation | Message | Task | Summary | Required context | Supplemental context | Conventions |\n|---|---|---|---|---|---|---|---|---|\n| RECEIVE | z.events | z-operation | z-message | zeta task | Handles the zeta event range | none | none | none |\n\n> docai-identity: set_id: b32:54exbpg7qfzv2icycgrmwdmxnq | projection_id: b32:vjb6ukulldji3iam5c3fgnte3e\n"
+    }
+  ],
+  "assertions": []
+}

@@ -53,9 +53,19 @@
     },
     {
       "id": "R8-COMPLETE-002",
-      "facets_complete": false,
+      "facets_complete": true,
       "facets": [
-        "catalog-parity"
+        "catalog-parity",
+        "source-routing-form",
+        "source-shard-paths",
+        "operation-routing-form",
+        "operation-shard-paths",
+        "workflow-routing-form",
+        "workflow-shard-paths",
+        "unprojected-operation-routing-form",
+        "unprojected-operation-shard-paths",
+        "document-paths",
+        "workflow-details-paths"
       ]
     },
     {
@@ -4869,6 +4879,337 @@
         {
           "requirement": "R8-COMPLETE-010",
           "facet": "exact-container-emptiness"
+        }
+      ]
+    },
+    {
+      "id": "catalog-parity-direct-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/catalog-parity-direct-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-001",
+        "DM-PROFILE-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "catalog-parity"
+        },
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "source-routing-form"
+        },
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "operation-routing-form"
+        },
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "workflow-routing-form"
+        },
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "unprojected-operation-routing-form"
+        },
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "unprojected-operation-shard-paths"
+        },
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "document-paths"
+        },
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "workflow-details-paths"
+        }
+      ]
+    },
+    {
+      "id": "catalog-parity-sharded-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/catalog-parity-sharded-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-001",
+        "DM-PROFILE-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "catalog-parity"
+        },
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "source-routing-form"
+        },
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "source-shard-paths"
+        },
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "operation-routing-form"
+        },
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "operation-shard-paths"
+        },
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "workflow-routing-form"
+        },
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "workflow-shard-paths"
+        },
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "unprojected-operation-routing-form"
+        },
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "unprojected-operation-shard-paths"
+        },
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "document-paths"
+        },
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "workflow-details-paths"
+        }
+      ]
+    },
+    {
+      "id": "catalog-parity-unprojected-direct-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/catalog-parity-unprojected-direct-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-001",
+        "DM-PROFILE-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "catalog-parity"
+        },
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "source-routing-form"
+        },
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "source-shard-paths"
+        },
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "operation-routing-form"
+        },
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "operation-shard-paths"
+        },
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "workflow-routing-form"
+        },
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "unprojected-operation-routing-form"
+        },
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "document-paths"
+        },
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "workflow-details-paths"
+        }
+      ]
+    },
+    {
+      "id": "catalog-parity-source-form-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/catalog-parity-source-form-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-002"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "source-routing-form"
+        }
+      ]
+    },
+    {
+      "id": "catalog-parity-source-shard-path-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/catalog-parity-source-shard-path-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-002"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "source-shard-paths"
+        }
+      ]
+    },
+    {
+      "id": "catalog-parity-operation-form-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/catalog-parity-operation-form-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-002"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "operation-routing-form"
+        }
+      ]
+    },
+    {
+      "id": "catalog-parity-operation-shard-path-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/catalog-parity-operation-shard-path-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-002"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "operation-shard-paths"
+        }
+      ]
+    },
+    {
+      "id": "catalog-parity-workflow-form-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/catalog-parity-workflow-form-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-002"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "workflow-routing-form"
+        }
+      ]
+    },
+    {
+      "id": "catalog-parity-workflow-shard-path-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/catalog-parity-workflow-shard-path-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-002"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "workflow-shard-paths"
+        }
+      ]
+    },
+    {
+      "id": "catalog-parity-unprojected-operation-form-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/catalog-parity-unprojected-operation-form-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-002"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "unprojected-operation-routing-form"
+        }
+      ]
+    },
+    {
+      "id": "catalog-parity-unprojected-operation-shard-path-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/catalog-parity-unprojected-operation-shard-path-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-002"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "unprojected-operation-shard-paths"
+        }
+      ]
+    },
+    {
+      "id": "catalog-parity-workflow-details-path-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/catalog-parity-workflow-details-path-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-002"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "workflow-details-paths"
+        }
+      ]
+    },
+    {
+      "id": "catalog-parity-document-path-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/catalog-parity-document-path-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-001"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-002",
+          "facet": "document-paths"
         }
       ]
     }

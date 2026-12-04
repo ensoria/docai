@@ -1,0 +1,23 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "compact",
+      "path": "INDEX.md",
+      "operation": "replace",
+      "from": "## Sources\n\n### Source Shards\n\n| First ID | Last ID | Kinds | Summary | Details |\n|---|---|---|---|---|\n| complete-contexts | storefront-behavior | behavior-configuration | Complete contexts and behavior sources | indexes/sources-contexts-behavior.md |\n| storefront-asyncapi-3.1.0 | storefront-asyncapi-3.1.0 | asyncapi | AsyncAPI contract source | indexes/sources-asyncapi.md |",
+      "to": "## Sources\n\n| ID | Kind | Specification | API | Contract version | Location | Revision |\n|---|---|---|---|---|---|---|\n| complete-contexts | behavior-configuration | none | none | none | complete-contexts.json | fixture-1 |\n| complete-representations | behavior-configuration | none | none | none | complete-representations.json | fixture-1 |\n| storefront-asyncapi-3.1.0 | asyncapi | AsyncAPI 3.1.0 | urn:example:storefront-order-messaging | 1.0.0 | storefront.asyncapi.json | 1.0.0 |\n| storefront-behavior | behavior-configuration | none | none | none | storefront-behavior.json | fixture-1 |"
+    },
+    {
+      "profile": "compact",
+      "path": "indexes/sources-asyncapi.md",
+      "operation": "remove"
+    },
+    {
+      "profile": "compact",
+      "path": "indexes/sources-contexts-behavior.md",
+      "operation": "remove"
+    }
+  ],
+  "assertions": []
+}

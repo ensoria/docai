@@ -1,0 +1,175 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "INDEX.md",
+      "operation": "replace",
+      "from": "## Workflows\n\n| Name | Summary | Details |\n|---|---|---|\n| Alpha delivery | Deliver alpha and record the middle event | workflows/alpha-delivery.md |\n| Alpha observability | Observe alpha delivery with synthetic traces | workflows/alpha-observability.md |\n| State none | Exercise every workflow section's none state | workflows/state-none.md |\n| State unknown | Exercise every workflow section's whole-section unknown state | workflows/state-unknown.md |\n| State unsupported | Exercise every workflow section's replacement unsupported state | workflows/state-unsupported.md |",
+      "to": "## Workflows\n\n### Workflow Shards\n\n| First name | Last name | Summary | Details |\n|---|---|---|---|\n| Alpha delivery | State unsupported | All workflows | indexes/workflows-all.md |\n\n## Unprojected Operations\n\n### Unprojected Operation Shards\n\n| Source refs | Summary | Details |\n|---|---|---|\n| storefront-asyncapi-3.1.0 | Legacy operation requiring source inspection | indexes/unprojected-legacy.md |"
+    },
+    {
+      "profile": "full",
+      "path": "indexes/workflows-all.md",
+      "operation": "add",
+      "content": "> docai-messaging: 0.17.1 | profile: full | perspective: storefront-service | coverage: complete | knowledge: complete | source_refs: complete-contexts\n\n# Messaging Workflow Index\n\n## Workflows\n\n| Name | Summary | Details |\n|---|---|---|\n| Alpha delivery | Deliver alpha and record the middle event | workflows/alpha-delivery.md |\n| Alpha observability | Observe alpha delivery with synthetic traces | workflows/alpha-observability.md |\n| State none | Exercise every workflow section's none state | workflows/state-none.md |\n| State unknown | Exercise every workflow section's whole-section unknown state | workflows/state-unknown.md |\n| State unsupported | Exercise every workflow section's replacement unsupported state | workflows/state-unsupported.md |\n\n> docai-identity: set_id: b32:gfmi3or2obeyzaibo5dxqqyn6q | projection_id: b32:vjb6ukulldji3iam5c3fgnte3e\n"
+    },
+    {
+      "profile": "full",
+      "path": "indexes/unprojected-legacy.md",
+      "operation": "add",
+      "content": "> docai-messaging: 0.17.1 | profile: full | perspective: storefront-service | coverage: complete | knowledge: requires-input | source_refs: storefront-asyncapi-3.1.0\n\n# Messaging Unprojected Operation Index\n\n## Unprojected Operations\n\n**unknown**: source operation storefront-asyncapi-3.1.0 12:legacy-order: counterpart mapping requires projection configuration\n\n> docai-identity: set_id: b32:gfmi3or2obeyzaibo5dxqqyn6q | projection_id: b32:vjb6ukulldji3iam5c3fgnte3e\n"
+    },
+    {
+      "profile": "compact",
+      "path": "INDEX.md",
+      "operation": "replace",
+      "from": "## Workflows\n\n| Name | Summary | Details |\n|---|---|---|\n| Alpha delivery | Deliver alpha and record the middle event | workflows/alpha-delivery.md |\n| Alpha observability | Observe alpha delivery with synthetic traces | workflows/alpha-observability.md |\n| State none | Exercise every workflow section's none state | workflows/state-none.md |\n| State unknown | Exercise every workflow section's whole-section unknown state | workflows/state-unknown.md |\n| State unsupported | Exercise every workflow section's replacement unsupported state | workflows/state-unsupported.md |",
+      "to": "## Workflows\n\n### Workflow Shards\n\n| First name | Last name | Summary | Details |\n|---|---|---|---|\n| Alpha delivery | State unsupported | All workflows | indexes/workflows-all.md |\n\n## Unprojected Operations\n\n### Unprojected Operation Shards\n\n| Source refs | Summary | Details |\n|---|---|---|\n| storefront-asyncapi-3.1.0 | Legacy operation requiring source inspection | indexes/unprojected-legacy.md |"
+    },
+    {
+      "profile": "compact",
+      "path": "indexes/workflows-all.md",
+      "operation": "add",
+      "content": "> docai-messaging: 0.17.1 | profile: compact | perspective: storefront-service | coverage: complete | knowledge: complete | source_refs: complete-contexts\n\n# Messaging Workflow Index\n\n## Workflows\n\n| Name | Summary | Details |\n|---|---|---|\n| Alpha delivery | Deliver alpha and record the middle event | workflows/alpha-delivery.md |\n| Alpha observability | Observe alpha delivery with synthetic traces | workflows/alpha-observability.md |\n| State none | Exercise every workflow section's none state | workflows/state-none.md |\n| State unknown | Exercise every workflow section's whole-section unknown state | workflows/state-unknown.md |\n| State unsupported | Exercise every workflow section's replacement unsupported state | workflows/state-unsupported.md |\n\n> docai-identity: set_id: b32:54exbpg7qfzv2icycgrmwdmxnq | projection_id: b32:vjb6ukulldji3iam5c3fgnte3e\n"
+    },
+    {
+      "profile": "compact",
+      "path": "indexes/unprojected-legacy.md",
+      "operation": "add",
+      "content": "> docai-messaging: 0.17.1 | profile: compact | perspective: storefront-service | coverage: complete | knowledge: requires-input | source_refs: storefront-asyncapi-3.1.0\n\n# Messaging Unprojected Operation Index\n\n## Unprojected Operations\n\n**unknown**: source operation storefront-asyncapi-3.1.0 12:legacy-order: counterpart mapping requires projection configuration\n\n> docai-identity: set_id: b32:54exbpg7qfzv2icycgrmwdmxnq | projection_id: b32:vjb6ukulldji3iam5c3fgnte3e\n"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/completeProfilePair/paths",
+      "equals": [
+        "CONVENTIONS.md",
+        "INDEX.md",
+        "channels/alpha.md",
+        "channels/middle.md",
+        "channels/orders.md",
+        "channels/representations.md",
+        "channels/zeta.md",
+        "indexes/operations-broad.md",
+        "indexes/operations-middle.md",
+        "indexes/sources-asyncapi.md",
+        "indexes/sources-contexts-behavior.md",
+        "indexes/unprojected-legacy.md",
+        "indexes/workflows-all.md",
+        "references/middle-operations.md",
+        "workflows/alpha-delivery.md",
+        "workflows/alpha-observability.md",
+        "workflows/state-none.md",
+        "workflows/state-unknown.md",
+        "workflows/state-unsupported.md"
+      ]
+    },
+    {
+      "pointer": "/completeProfilePair/full/catalogs",
+      "equals": {
+        "sources": {
+          "form": "sharded",
+          "shardPaths": [
+            "indexes/sources-asyncapi.md",
+            "indexes/sources-contexts-behavior.md"
+          ]
+        },
+        "operations": {
+          "form": "sharded",
+          "shardPaths": [
+            "indexes/operations-broad.md",
+            "indexes/operations-middle.md"
+          ]
+        },
+        "workflows": {
+          "form": "sharded",
+          "shardPaths": [
+            "indexes/workflows-all.md"
+          ],
+          "routes": [
+            {
+              "name": "Alpha delivery",
+              "path": "workflows/alpha-delivery.md"
+            },
+            {
+              "name": "Alpha observability",
+              "path": "workflows/alpha-observability.md"
+            },
+            {
+              "name": "State none",
+              "path": "workflows/state-none.md"
+            },
+            {
+              "name": "State unknown",
+              "path": "workflows/state-unknown.md"
+            },
+            {
+              "name": "State unsupported",
+              "path": "workflows/state-unsupported.md"
+            }
+          ]
+        },
+        "unprojectedOperations": {
+          "form": "sharded",
+          "shardPaths": [
+            "indexes/unprojected-legacy.md"
+          ]
+        }
+      }
+    },
+    {
+      "pointer": "/completeProfilePair/compact/catalogs",
+      "equals": {
+        "sources": {
+          "form": "sharded",
+          "shardPaths": [
+            "indexes/sources-asyncapi.md",
+            "indexes/sources-contexts-behavior.md"
+          ]
+        },
+        "operations": {
+          "form": "sharded",
+          "shardPaths": [
+            "indexes/operations-broad.md",
+            "indexes/operations-middle.md"
+          ]
+        },
+        "workflows": {
+          "form": "sharded",
+          "shardPaths": [
+            "indexes/workflows-all.md"
+          ],
+          "routes": [
+            {
+              "name": "Alpha delivery",
+              "path": "workflows/alpha-delivery.md"
+            },
+            {
+              "name": "Alpha observability",
+              "path": "workflows/alpha-observability.md"
+            },
+            {
+              "name": "State none",
+              "path": "workflows/state-none.md"
+            },
+            {
+              "name": "State unknown",
+              "path": "workflows/state-unknown.md"
+            },
+            {
+              "name": "State unsupported",
+              "path": "workflows/state-unsupported.md"
+            }
+          ]
+        },
+        "unprojectedOperations": {
+          "form": "sharded",
+          "shardPaths": [
+            "indexes/unprojected-legacy.md"
+          ]
+        }
+      }
+    }
+  ]
+}

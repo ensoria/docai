@@ -345,9 +345,9 @@ test("versioned complete corpus exercises every complete rule with positive and 
     assert.ok(result.ruleCoverage[rule].valid.length > 0, `${rule}: missing positive evidence`);
     assert.ok(result.ruleCoverage[rule].invalid.length > 0, `${rule}: missing negative evidence`);
   }
-  assert.equal(result.coverage.open.length, 32);
+  assert.equal(result.coverage.open.length, 31);
   assert.deepEqual(result.coverage.rows.filter(row => row.covered).map(row => row.id),
-    ["R8-COMPLETE-006", "R8-COMPLETE-009", "R8-COMPLETE-011", "R8-COMPLETE-020",
+    ["R8-COMPLETE-002", "R8-COMPLETE-006", "R8-COMPLETE-009", "R8-COMPLETE-011", "R8-COMPLETE-020",
       "R8-COMPLETE-027", "R8-COMPLETE-035"]);
   assert.equal(result.publicationReady, false);
   assert.deepEqual(snapshot(candidate), before);
@@ -366,5 +366,13 @@ test("versioned source and document witnesses exercise promoted contract facets"
     assert.equal(result.cases.find(item => item.id === id)?.passed, true, `${id}\n${result.report}`);
   }
   assert.equal(result.failed, 0, result.report);
-  assert.equal(result.coverage.open.length, 32);
+  for (const catalog of ["source", "operation", "workflow", "unprojected-operation"]) {
+    for (const difference of ["form", "shard-path"]) {
+      const id = `catalog-parity-${catalog}-${difference}-invalid`;
+      const witness = result.cases.find(item => item.id === id);
+      assert.equal(witness?.rules, "DM-PROFILE-002", id);
+      assert.equal(witness.cascades, "DM-PROFILE-001", id);
+    }
+  }
+  assert.equal(result.coverage.open.length, 31);
 });
