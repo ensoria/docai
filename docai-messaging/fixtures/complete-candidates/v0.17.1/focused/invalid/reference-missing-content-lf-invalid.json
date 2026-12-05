@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "references/middle-operations.md",
+      "operation": "replace",
+      "from": "`````markdown\n# Middle operations notes\n\nUse only synthetic identifiers when recording examples.\nA literal ```` run remains data.\nCafé stays decomposed.\n\n`````",
+      "to": "````markdown\n````"
+    }
+  ],
+  "assertions": []
+}

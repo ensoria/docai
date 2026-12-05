@@ -49,8 +49,8 @@ function unicodeScalarCompare(left, right) {
   return leftScalars.length - rightScalars.length;
 }
 
-function routingDiagnostic(ruleId, file, line, message) {
-  return diagnostic(ruleId, file.path, line, message);
+function routingDiagnostic(ruleId, file, line, message, cascade = false) {
+  return diagnostic(ruleId, file.path, line, message, "error", cascade);
 }
 
 function sectionLines(markdown, headingText) {
@@ -587,18 +587,19 @@ function parseContextList(documentSet, file, line, value, kind) {
   const available = new Set(documentSet.paths);
   for (const relativePath of paths) {
     const parsed = parseDocsPath({ text: relativePath, file: file.path, line });
-    if (parsed.value === null
-      || parsed.value.kind !== "docs-root-relative"
-      || parsed.value.sentinelCollision
-      || !contextKindAllowed(relativePath, kind)
-      || !available.has(relativePath)) {
+    const eligible = parsed.value?.kind === "docs-root-relative"
+      && !parsed.value.sentinelCollision && contextKindAllowed(relativePath, kind);
+    if (!eligible || !available.has(relativePath)) {
+      const cascade = eligible && relativePath.endsWith(".md") && documentSet.diagnostics.some(issue =>
+        issue.ruleId === "DM-ID-004" && issue.file === relativePath);
       diagnostics.push(routingDiagnostic(
         "DM-IDX-005",
         file,
         line,
         kind === "required"
           ? "Required context paths must name existing workflow files."
-          : "Supplemental context paths must name existing workflow or Reference Material files."
+          : "Supplemental context paths must name existing workflow or Reference Material files.",
+        cascade
       ));
     }
   }

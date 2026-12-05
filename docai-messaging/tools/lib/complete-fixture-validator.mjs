@@ -15,6 +15,13 @@ function exactMutationText(text) {
   return text;
 }
 
+function decodeReplacementBytes(source) {
+  requireValue(typeof source === "string", "binary replacement requires canonical Base64");
+  const bytes = Buffer.from(source, "base64");
+  requireValue(bytes.toString("base64") === source, "binary replacement requires canonical Base64");
+  return bytes;
+}
+
 export function validateCompleteFixtureRecipe(root, entry) {
   const recipe = readCorpusJson(containedPath(root, entry.path));
   objectKeys(recipe, ["mode", "changes", "assertions"], ["workflowSemanticPaths"], "recipe");
@@ -32,18 +39,30 @@ export function validateCompleteFixtureRecipe(root, entry) {
   try {
     for (const profile of ["full", "compact"]) fs.cpSync(path.join(root, profile), path.join(temporary, profile), { recursive: true });
     for (const change of recipe.changes) {
-      objectKeys(change, ["profile", "path", "operation"], ["from", "to", "content"], "recipe change");
+      objectKeys(change, ["profile", "path", "operation"], ["from", "to", "toBase64", "content"], "recipe change");
       requireValue(["full", "compact"].includes(change.profile) && ["replace", "add", "remove"].includes(change.operation), "invalid change operation/profile");
       safeRelative(change.path);
       requireValue(change.path.endsWith(".md"), "recipe changes require document paths");
       if (entry.kind !== "complete-pair") requireValue(change.profile === entry.kind.slice("complete-".length), "change escapes selected profile");
       const target = containedPath(path.join(temporary, change.profile), change.path, { exists: change.operation !== "add" });
       if (change.operation === "replace") {
-        objectKeys(change, ["profile", "path", "operation", "from", "to"], [], "replace change");
-        requireValue(typeof change.from === "string" && change.from.length > 0 && typeof change.to === "string", "invalid replacement");
-        const original = fs.readFileSync(target, "utf8");
-        requireValue(original.split(change.from).length - 1 === 1, `exact anchor mismatch: ${change.profile}/${change.path}`);
-        fs.writeFileSync(target, original.replace(change.from, () => exactMutationText(change.to)));
+        objectKeys(change, ["profile", "path", "operation", "from"], ["to", "toBase64"], "replace change");
+        const binary = Object.hasOwn(change, "toBase64");
+        requireValue(binary !== Object.hasOwn(change, "to"), "replace requires exactly one replacement");
+        requireValue(typeof change.from === "string" && change.from.length > 0, "invalid replacement anchor");
+        const anchor = exactMutationText(change.from);
+        const original = decodeUtf8Bytes(fs.readFileSync(target));
+        const offset = original.indexOf(anchor);
+        requireValue(offset >= 0 && original.indexOf(anchor, offset + 1) === -1,
+          `exact anchor mismatch: ${change.profile}/${change.path}`);
+        const before = original.slice(0, offset);
+        const after = original.slice(offset + anchor.length);
+        if (binary) {
+          fs.writeFileSync(target, Buffer.concat([Buffer.from(before), decodeReplacementBytes(change.toBase64), Buffer.from(after)]));
+        } else {
+          requireValue(typeof change.to === "string", "invalid replacement text");
+          fs.writeFileSync(target, before + exactMutationText(change.to) + after);
+        }
       } else if (change.operation === "add") {
         objectKeys(change, ["profile", "path", "operation", "content"], [], "add change");
         requireValue(!fs.existsSync(target) && typeof change.content === "string", "add requires absent path and text content");

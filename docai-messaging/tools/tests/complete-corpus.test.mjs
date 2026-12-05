@@ -297,6 +297,39 @@ test("complete corpus reloads exact semantic mutations and preserves the origina
   assert.equal(result.passed, 1, result.report);
   assert.deepEqual(snapshot(root), before);
 });
+test("complete corpus replays malformed UTF-8 and reports its unusable reference as a cascade", (t) => {
+  const { root, recipe, manifest } = fixture(t);
+  const entry = { ...manifest.cases[0], kind: "complete-full", expected: "invalid" };
+  recipe.mode = "task-scoped";
+  recipe.changes = [{ profile: "full", path: "references/middle-operations.md", operation: "replace",
+    from: "Cafe", toBase64: "wyg=" }];
+  recipe.assertions = [];
+  write(root, entry.path, recipe);
+  const before = snapshot(root);
+  const result = validateCompleteFixtureRecipe(root, entry);
+  assert.deepEqual(result.diagnostics.map(({ ruleId, cascade }) => [ruleId, cascade]), [
+    ["DM-ID-004", false], ["DM-IDX-005", true]
+  ]);
+  assert.deepEqual(snapshot(root), before);
+});
+test("complete corpus rejects ambiguous and noncanonical binary replacements", (t) => {
+  const { root, recipe, manifest } = fixture(t);
+  const entry = { ...manifest.cases[0], kind: "complete-full" };
+  const change = { profile: "full", path: "references/middle-operations.md", operation: "replace", from: "Cafe" };
+  recipe.mode = "task-scoped";
+  recipe.changes = [{ ...change, to: "Cafe", toBase64: "wyg=" }];
+  write(root, entry.path, recipe);
+  assert.throws(() => validateCompleteFixtureRecipe(root, entry), /one replacement/);
+  recipe.changes = [{ ...change, toBase64: "wyh=" }];
+  write(root, entry.path, recipe);
+  assert.throws(() => validateCompleteFixtureRecipe(root, entry), /canonical Base64/);
+  recipe.changes = [{ ...change, to: "aaaaa" }, { ...change, from: "aaaa", toBase64: "wyg=" }];
+  write(root, entry.path, recipe);
+  assert.throws(() => validateCompleteFixtureRecipe(root, entry), /exact anchor mismatch/);
+  recipe.changes = [{ ...change, to: "🧪" }, { ...change, from: "\ud83e", toBase64: "wyg=" }];
+  write(root, entry.path, recipe);
+  assert.throws(() => validateCompleteFixtureRecipe(root, entry), /surrogate/);
+});
 for (const [name, mutate, pattern] of [
   ["unknown manifest fields", f => { f.manifest.surprise = true; }, /manifest/],
   ["missing requirement", f => { f.manifest.requirements.pop(); }, /requirement/],
@@ -356,10 +389,10 @@ test("versioned complete corpus exercises every complete rule with positive and 
     assert.ok(result.ruleCoverage[rule].valid.length > 0, `${rule}: missing positive evidence`);
     assert.ok(result.ruleCoverage[rule].invalid.length > 0, `${rule}: missing negative evidence`);
   }
-  assert.equal(result.coverage.open.length, 30);
+  assert.equal(result.coverage.open.length, 29);
   assert.deepEqual(result.coverage.rows.filter(row => row.covered).map(row => row.id),
-    ["R8-COMPLETE-002", "R8-COMPLETE-003", "R8-COMPLETE-006", "R8-COMPLETE-009", "R8-COMPLETE-011", "R8-COMPLETE-020",
-      "R8-COMPLETE-027", "R8-COMPLETE-035"]);
+    ["R8-COMPLETE-002", "R8-COMPLETE-003", "R8-COMPLETE-004", "R8-COMPLETE-006", "R8-COMPLETE-009",
+      "R8-COMPLETE-011", "R8-COMPLETE-020", "R8-COMPLETE-027", "R8-COMPLETE-035"]);
   assert.equal(result.publicationReady, false);
   assert.deepEqual(snapshot(candidate), before);
 });
@@ -385,5 +418,8 @@ test("versioned source and document witnesses exercise promoted contract facets"
       assert.equal(witness.cascades, "DM-PROFILE-001", id);
     }
   }
-  assert.equal(result.coverage.open.length, 30);
+  const reference = result.cases.find(item => item.id === "reference-malformed-utf8-invalid");
+  assert.equal(reference?.rules, "DM-ID-004");
+  assert.equal(reference.cascades, "DM-IDX-005");
+  assert.equal(result.coverage.open.length, 29);
 });

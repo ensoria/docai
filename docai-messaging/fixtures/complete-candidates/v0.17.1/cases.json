@@ -80,10 +80,13 @@
     },
     {
       "id": "R8-COMPLETE-004",
-      "facets_complete": false,
+      "facets_complete": true,
       "facets": [
         "reference-boundaries",
-        "reference-ownership"
+        "reference-ownership",
+        "reference-embedded-structure",
+        "reference-exact-content-bytes",
+        "reference-required-context-exclusion"
       ]
     },
     {
@@ -5406,6 +5409,200 @@
         {
           "requirement": "R8-COMPLETE-003",
           "facet": "sharded-workflow-names-and-bounds"
+        }
+      ]
+    },
+    {
+      "id": "reference-embedded-structure-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/reference-embedded-structure-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-REF-001",
+        "DM-REF-002",
+        "DM-REF-003",
+        "DM-ID-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-004",
+          "facet": "reference-embedded-structure"
+        },
+        {
+          "requirement": "R8-COMPLETE-004",
+          "facet": "reference-exact-content-bytes"
+        },
+        {
+          "requirement": "R8-COMPLETE-004",
+          "facet": "reference-required-context-exclusion"
+        }
+      ]
+    },
+    {
+      "id": "reference-exact-bytes-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/reference-exact-bytes-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-REF-001",
+        "DM-REF-002",
+        "DM-REF-003",
+        "DM-ID-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-004",
+          "facet": "reference-exact-content-bytes"
+        },
+        {
+          "requirement": "R8-COMPLETE-004",
+          "facet": "reference-required-context-exclusion"
+        }
+      ]
+    },
+    {
+      "id": "reference-stamped-arbitrary-markdown-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/reference-stamped-arbitrary-markdown-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-REF-001"
+      ],
+      "rule_ids": [
+        "DM-REF-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-004",
+          "facet": "reference-embedded-structure"
+        }
+      ]
+    },
+    {
+      "id": "reference-structural-escape-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/reference-structural-escape-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-REF-001"
+      ],
+      "rule_ids": [
+        "DM-REF-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-004",
+          "facet": "reference-embedded-structure"
+        }
+      ]
+    },
+    {
+      "id": "reference-embedded-backtick-bound-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/reference-embedded-backtick-bound-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-REF-002"
+      ],
+      "rule_ids": [
+        "DM-REF-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-004",
+          "facet": "reference-embedded-structure"
+        }
+      ]
+    },
+    {
+      "id": "reference-missing-content-lf-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/reference-missing-content-lf-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-REF-002"
+      ],
+      "rule_ids": [
+        "DM-REF-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-004",
+          "facet": "reference-exact-content-bytes"
+        }
+      ]
+    },
+    {
+      "id": "reference-crlf-content-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/reference-crlf-content-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-REF-002"
+      ],
+      "rule_ids": [
+        "DM-REF-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-004",
+          "facet": "reference-exact-content-bytes"
+        }
+      ]
+    },
+    {
+      "id": "reference-content-bom-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/reference-content-bom-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-REF-002"
+      ],
+      "rule_ids": [
+        "DM-REF-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-004",
+          "facet": "reference-exact-content-bytes"
+        }
+      ]
+    },
+    {
+      "id": "reference-malformed-utf8-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/reference-malformed-utf8-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ID-004"
+      ],
+      "rule_ids": [
+        "DM-ID-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-004",
+          "facet": "reference-exact-content-bytes"
+        }
+      ]
+    },
+    {
+      "id": "reference-required-context-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/reference-required-context-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-IDX-005"
+      ],
+      "rule_ids": [
+        "DM-IDX-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-004",
+          "facet": "reference-required-context-exclusion"
         }
       ]
     }
