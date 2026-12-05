@@ -4417,3 +4417,166 @@ test("audits every Task 9 invalid fixture as one primary concern", () => {
 
   assert.deepEqual(audit, { passed: true, audited: 193, errors: [] });
 });
+
+for (const [label, references, reason] of [
+  ["non-array selection", null, "invalid-explicit-reply-message-list"],
+  ["missing message", [{ $ref: "#/channels/replies/messages/Missing" }], "unresolved-explicit-reply-reference"],
+  ["unresolved alias", [{ $ref: "#/channels/replies/messages/Broken" }], "unresolved-explicit-reply-reference"],
+  ["wrong channel", [{ $ref: "#/channels/requests/messages/Request" }], "out-of-scope-explicit-reply-reference"],
+  ["duplicate reference", [{ $ref: "#/channels/replies/messages/Accepted" }, { $ref: "#/channels/replies/messages/Accepted" }],
+    "duplicate-explicit-reply-reference"]
+]) {
+  test(`DM-REPLY-003 rejects ${label} in explicit AsyncAPI Reply selection`, () => {
+    const source = {
+      asyncapi: "3.1.0",
+      channels: {
+        requests: { messages: { Request: {} } },
+        replies: { messages: { Accepted: {}, Broken: { $ref: "#/components/messages/Absent" } } }
+      },
+      operations: {
+        send: { channel: { $ref: "#/channels/requests" }, reply: {
+          channel: { $ref: "#/channels/replies" }, messages: references
+        } }
+      }
+    };
+    const checked = coreValidator.validateAsyncApiReplyMessageSelection({
+      source, projectedOperationIds: ["send"], projectedIndexReplyEntries: { send: [] }
+    });
+    assert.deepEqual(checked.diagnostics.map(issue => issue.ruleId), ["DM-REPLY-003"]);
+    assert.deepEqual(checked.facts.asyncApiReplyMessageSelection.selectionResolutionFailures,
+      [{ operationId: "send", reason }]);
+    assert.deepEqual(checked.facts.asyncApiReplyMessageSelection.operations[0].indexReplyEntries, []);
+  });
+}
+
+test("DM-REPLY-003 sorts multiple explicit Reply references and preserves independent operations", () => {
+  const source = {
+    asyncapi: "3.0.0",
+    components: { messages: { Accepted: {} } },
+    channels: {
+      requests: { messages: { Request: {} } },
+      replies: { messages: { Accepted: { $ref: "#/components/messages/Accepted" }, Rejected: {} } }
+    },
+    operations: {
+      send: { channel: { $ref: "#/channels/requests" }, reply: {
+        channel: { $ref: "#/channels/replies" },
+        messages: [{ $ref: "#/channels/replies/messages/Rejected" }, { $ref: "#/channels/replies/messages/Accepted" }]
+      } },
+      receive: { channel: { $ref: "#/channels/replies" } }
+    }
+  };
+  const checked = coreValidator.validateAsyncApiReplyMessageSelection({
+    source, projectedOperationIds: ["receive", "send"],
+    projectedIndexReplyEntries: { send: ["reply:Accepted", "reply:Rejected"] }
+  });
+  assert.deepEqual(checked.diagnostics, []);
+  assert.deepEqual(checked.facts.asyncApiReplyMessageSelection.operations[0].replyMessages, ["Accepted", "Rejected"]);
+});
+
+test("DM-REPLY-003 rejects reply INDEX entries when the primary operation is unprojected", () => {
+  const source = {
+    asyncapi: "3.1.0",
+    channels: { requests: { messages: {} }, replies: { messages: { Accepted: {} } } },
+    operations: {
+      send: { channel: { $ref: "#/channels/requests" }, reply: {
+        channel: { $ref: "#/channels/replies" }, messages: [{ $ref: "#/channels/replies/messages/Accepted" }]
+      } }
+    }
+  };
+  const result = coreValidator.validateAsyncApiReplyMessageSelection({
+    source, projectedOperationIds: [], projectedIndexReplyEntries: { send: ["reply:Accepted"] }
+  });
+  assert.deepEqual(result.diagnostics.map(issue => issue.ruleId), ["DM-REPLY-003"]);
+  assert.deepEqual(result.facts.asyncApiReplyMessageSelection.operations, []);
+  assert.deepEqual(result.facts.asyncApiReplyMessageSelection.indexRoutingMismatches,
+    [{ operationId: "send", expected: [], actual: ["reply:Accepted"] }]);
+});
+
+test("DM-REPLY-003 exposes invalid Reply selections even when the primary operation is unprojected", () => {
+  const source = {
+    asyncapi: "3.1.0",
+    channels: { requests: { messages: {} }, replies: { messages: { Accepted: {} } } },
+    operations: {
+      explicit: { channel: { $ref: "#/channels/requests" }, reply: {
+        channel: { $ref: "#/channels/replies" }, messages: [{ $ref: "#/channels/replies/messages/Missing" }]
+      } },
+      authoritative: { channel: { $ref: "#/channels/requests" }, reply: {
+        channel: { $ref: "#/channels/replies" }
+      } }
+    }
+  };
+  const result = coreValidator.validateAsyncApiReplyMessageSelection({
+    source, projectedOperationIds: [], projectedIndexReplyEntries: {},
+    authoritativeReplyMessageSelections: [
+      { targetOperationId: "authoritative", selectedIdentities: [] },
+      { targetOperationId: "authoritative", selectedIdentities: [] }
+    ]
+  });
+  assert.deepEqual(result.diagnostics.map(issue => issue.ruleId), ["DM-REPLY-003"]);
+  const facts = result.facts.asyncApiReplyMessageSelection;
+  assert.deepEqual(facts.operations, []);
+  assert.deepEqual(facts.selectionResolutionFailures, [
+    { operationId: "authoritative", reason: "duplicate-authoritative-selection-target" },
+    { operationId: "explicit", reason: "unresolved-explicit-reply-reference" }
+  ]);
+});
+
+test("DM-REPLY-003 resolves exact URI fragment pointers and rejects invalid pointer escapes", () => {
+  const source = {
+    asyncapi: "3.1.0",
+    channels: {
+      requests: { messages: { Request: {} } },
+      "replies/main": { messages: { Accepted: {}, "Broken~2": {} } },
+      "null": { messages: { Unrelated: {} } }
+    },
+    operations: {
+      escaped: { channel: { $ref: "#/channels/requests" }, reply: {
+        channel: { $ref: "#/channels/replies~1main" }, messages: [{ $ref: "#/channels/replies~1main/messages/%41ccepted" }]
+      } },
+      invalid: { channel: { $ref: "#/channels/requests" }, reply: {
+        channel: { $ref: "#/channels/replies~1main" }, messages: [{ $ref: "#/channels/replies~1main/messages/Broken~2" }]
+      } },
+      omitted: { channel: { $ref: "#/channels/requests" }, reply: {} }
+    }
+  };
+  const { operations } = coreValidator.evaluateAsyncApiReplyMessageSelection(source);
+  assert.deepEqual(operations[0].indexReplyEntries, ["reply:Accepted"]);
+  assert.equal(operations[1].reason, "unresolved-explicit-reply-reference");
+  assert.deepEqual(operations[2].candidateMessages, []);
+});
+
+test("DM-REPLY-003 rejects authoritative selections that spell the same reference differently", () => {
+  const source = {
+    asyncapi: "3.1.0",
+    channels: { requests: {messages: { Request: {} }}, replies: {messages: { Accepted: {} }} },
+    operations: { send: { channel: {$ref: "#/channels/requests"}, reply: { channel: {$ref: "#/channels/replies"} } } }
+  };
+  const { operations } = coreValidator.evaluateAsyncApiReplyMessageSelection(source, [{
+    targetOperationId: "send", sourceId: "reply-selection", selectedIdentities: [
+      { identity: "reply-a", sourceMessageRefs: ["#/channels/replies/messages/Accepted"] },
+      { identity: "reply-b", sourceMessageRefs: ["#/channels/replies/messages/%41ccepted"] }
+    ]
+  }]);
+  assert.equal(operations[0].reason, "duplicate-selected-identity");
+  assert.deepEqual(operations[0].indexReplyEntries, []);
+});
+
+test("DM-IDX-008 rejects an unresolved primary selection without emitting its Reply route", () => {
+  const source = {
+    asyncapi: "3.1.0",
+    channels: { requests: { messages: { Request: {} } }, replies: { messages: { Accepted: {} } } },
+    operations: {
+      send: {
+        channel: { $ref: "#/channels/requests" },
+        messages: [{ $ref: "#/channels/requests/messages/Absent" }],
+        reply: { channel: { $ref: "#/channels/replies" }, messages: [{ $ref: "#/channels/replies/messages/Accepted" }] }
+      }
+    }
+  };
+  const primary = coreValidator.validateAsyncApiOperationMessageSelection(source);
+  assert.deepEqual(primary.diagnostics.map(issue => issue.ruleId), ["DM-IDX-008"]);
+  assert.equal(primary.facts.asyncApiOperationMessageSelection.operations[0].reason, "unresolved-explicit-primary-reference");
+  const reply = coreValidator.evaluateAsyncApiReplyMessageSelection(source);
+  assert.deepEqual(reply.projectedOperationIds, []);
+  assert.deepEqual(reply.operations, []);
+});

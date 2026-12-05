@@ -1207,8 +1207,11 @@ export function validatePerspectiveSourceExpectations(cases, { file = "source-in
 }
 
 function localReferenceSegments(reference) {
-  if (typeof reference?.$ref !== "string" || !reference.$ref.startsWith("#/")) return [];
-  return reference.$ref.slice(2).split("/").map((segment) => (
+  if (typeof reference?.$ref !== "string" || !reference.$ref.startsWith("#")) return [];
+  let fragment;
+  try { fragment = decodeURIComponent(reference.$ref.slice(1)); } catch { return []; }
+  if (!fragment.startsWith("/") || /~(?![01])/u.test(fragment)) return [];
+  return fragment.slice(1).split("/").map((segment) => (
     segment.replaceAll("~1", "/").replaceAll("~0", "~")
   ));
 }
@@ -1221,19 +1224,20 @@ export function evaluateAsyncApiOperationMessageSelection(source) {
       const channelId = channelSegments.length === 2 && channelSegments[0] === "channels"
         ? channelSegments[1]
         : null;
-      const channelMessages = Object.keys(source.channels?.[channelId]?.messages ?? {}).sort();
       const explicit = Object.hasOwn(operation, "messages");
-      const primaryMessages = explicit
-        ? (operation.messages ?? []).map((reference) => {
-          const segments = localReferenceSegments(reference);
-          return segments.length === 4
-              && segments[0] === "channels"
-              && segments[1] === channelId
-              && segments[2] === "messages"
-            ? segments[3]
-            : null;
-        })
-        : channelMessages;
+      const { reason, names: primaryMessages } = explicit
+        ? resolveExplicitMessageNames(source, operation.messages, channelId, "primary")
+        : { names: channelId === null ? [] : Object.keys(source.channels?.[channelId]?.messages ?? {}).sort() };
+      if (reason !== undefined) {
+        return {
+          operationId,
+          outcome: "generation-failure",
+          reason,
+          selection: "explicit-invalid",
+          channelId,
+          primaryMessages: []
+        };
+      }
       if (primaryMessages.length === 0) {
         return {
           operationId,
@@ -1260,16 +1264,14 @@ export function evaluateAsyncApiOperationMessageSelection(source) {
 
 export function validateAsyncApiOperationMessageSelection(source, { file = "source-input.json" } = {}) {
   const selection = evaluateAsyncApiOperationMessageSelection(source);
-  const zeroMessageOperations = selection.operations.filter((entry) => (
-    entry.outcome === "emit-unprojected-unsupported"
-  ));
-  const diagnostics = zeroMessageOperations.length === 0
+  const unprojectableOperations = selection.operations.filter(entry => entry.outcome !== "emit-operation");
+  const diagnostics = unprojectableOperations.length === 0
     ? []
     : [diagnostic(
       "DM-IDX-008",
       file,
       1,
-      `AsyncAPI source contains ${zeroMessageOperations.length} known zero-message operation(s).`
+      `AsyncAPI source contains ${unprojectableOperations.length} unprojectable primary message selection(s).`
     )];
   return {
     diagnostics,
@@ -1277,7 +1279,7 @@ export function validateAsyncApiOperationMessageSelection(source, { file = "sour
   };
 }
 
-function authoritativeReplyMessageEntry(source, reference) {
+function localMessageEntry(source, reference) {
   const segments = localReferenceSegments({ $ref: reference });
   if (segments.length === 4 && segments[0] === "channels" && segments[2] === "messages") {
     const channelId = segments[1];
@@ -1297,9 +1299,9 @@ function authoritativeReplyMessageEntry(source, reference) {
   return null;
 }
 
-function resolveAuthoritativeReplyMessage(source, reference, seen = new Set()) {
+function resolveLocalMessage(source, reference, seen = new Set()) {
   if (typeof reference !== "string" || seen.has(reference)) return null;
-  const entry = authoritativeReplyMessageEntry(source, reference);
+  const entry = localMessageEntry(source, reference);
   if (entry === null || entry.value === null || typeof entry.value !== "object"
     || Array.isArray(entry.value)) {
     return null;
@@ -1308,9 +1310,24 @@ function resolveAuthoritativeReplyMessage(source, reference, seen = new Set()) {
     if (typeof entry.value.$ref !== "string") return null;
     const nextSeen = new Set(seen);
     nextSeen.add(reference);
-    if (resolveAuthoritativeReplyMessage(source, entry.value.$ref, nextSeen) === null) return null;
+    if (resolveLocalMessage(source, entry.value.$ref, nextSeen) === null) return null;
   }
   return { channelId: entry.channelId, messageId: entry.messageId };
+}
+
+function resolveExplicitMessageNames(source, references, channelId, kind) {
+  if (!Array.isArray(references)) return { reason: `invalid-explicit-${kind}-message-list` };
+  const names = new Set();
+  for (const reference of references) {
+    const message = resolveLocalMessage(source, reference?.$ref);
+    if (message === null) return { reason: `unresolved-explicit-${kind}-reference` };
+    if (channelId === null || message.channelId !== channelId) {
+      return { reason: `out-of-scope-explicit-${kind}-reference` };
+    }
+    if (names.has(message.messageId)) return { reason: `duplicate-explicit-${kind}-reference` };
+    names.add(message.messageId);
+  }
+  return { names: [...names] };
 }
 
 function authoritativeReplySelectionOutcome(source, operationId, channelId, selection) {
@@ -1356,7 +1373,7 @@ function authoritativeReplySelectionOutcome(source, operationId, channelId, sele
       break;
     }
     const reference = references[0];
-    const message = resolveAuthoritativeReplyMessage(source, reference);
+    const message = resolveLocalMessage(source, reference);
     if (message === null) {
       invalidReason = "unresolved-selected-identity";
       break;
@@ -1368,11 +1385,12 @@ function authoritativeReplySelectionOutcome(source, operationId, channelId, sele
       invalidReason = "out-of-scope-selected-identity";
       break;
     }
-    if (selectedReferences.has(reference)) {
+    const resolvedIdentity = JSON.stringify([message.channelId, message.messageId]);
+    if (selectedReferences.has(resolvedIdentity)) {
       invalidReason = "duplicate-selected-identity";
       break;
     }
-    selectedReferences.add(reference);
+    selectedReferences.add(resolvedIdentity);
     resolved.push(message.messageId);
   }
 
@@ -1406,6 +1424,7 @@ export function evaluateAsyncApiReplyMessageSelection(source, authoritativeSelec
   const projectedOperationIds = evaluateAsyncApiOperationMessageSelection(source).operations
     .filter((entry) => entry.outcome === "emit-operation")
     .map((entry) => entry.operationId);
+  const projectedOperations = new Set(projectedOperationIds);
   const replyOperations = Object.entries(source.operations ?? {})
     .filter(([, operation]) => operation.reply !== undefined);
   const replyOperationIds = new Set(replyOperations.map(([operationId]) => operationId));
@@ -1422,14 +1441,14 @@ export function evaluateAsyncApiReplyMessageSelection(source, authoritativeSelec
       operationId,
       reason: "unmatched-authoritative-selection-target"
     }));
-  const operations = replyOperations
+  const evaluatedReplies = replyOperations
     .sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0))
     .map(([operationId, operation]) => {
       const channelSegments = localReferenceSegments(operation.reply.channel);
       const channelId = channelSegments.length === 2 && channelSegments[0] === "channels"
         ? channelSegments[1]
         : null;
-      const candidateMessages = Object.keys(source.channels?.[channelId]?.messages ?? {}).sort();
+      const candidateMessages = channelId === null ? [] : Object.keys(source.channels?.[channelId]?.messages ?? {}).sort();
       const authoritativeForOperation = authoritativeByOperation.get(operationId) ?? [];
       if (authoritativeForOperation.length > 1) {
         return {
@@ -1464,15 +1483,18 @@ export function evaluateAsyncApiReplyMessageSelection(source, authoritativeSelec
           primaryOperationRetained: true
         };
       }
-      const replyMessages = (operation.reply.messages ?? []).map((reference) => {
-        const segments = localReferenceSegments(reference);
-        return segments.length === 4
-            && segments[0] === "channels"
-            && segments[1] === channelId
-            && segments[2] === "messages"
-          ? segments[3]
-          : null;
-      });
+      const { reason, names: replyMessages } = resolveExplicitMessageNames(source, operation.reply.messages, channelId, "reply");
+      if (reason !== undefined) {
+        return {
+          operationId,
+          outcome: "generation-failure",
+          reason,
+          selection: "explicit-invalid",
+          channelId,
+          replyMessages: [],
+          indexReplyEntries: []
+        };
+      }
       if (replyMessages.length === 0) {
         return {
           operationId,
@@ -1485,6 +1507,7 @@ export function evaluateAsyncApiReplyMessageSelection(source, authoritativeSelec
           primaryOperationRetained: true
         };
       }
+      replyMessages.sort();
       return {
         operationId,
         outcome: "emit-expanded-reply",
@@ -1495,6 +1518,12 @@ export function evaluateAsyncApiReplyMessageSelection(source, authoritativeSelec
         primaryOperationRetained: true
       };
     });
+  const operations = evaluatedReplies.filter(entry => projectedOperations.has(entry.operationId));
+  for (const entry of evaluatedReplies) {
+    if (!projectedOperations.has(entry.operationId) && entry.outcome === "generation-failure") {
+      selectionInputFailures.push({ operationId: entry.operationId, reason: entry.reason });
+    }
+  }
   return {
     sourceSpecification: `AsyncAPI ${source.asyncapi}`,
     projectedOperationIds,
@@ -1515,13 +1544,17 @@ export function validateAsyncApiReplyMessageSelection(scenario, { file = "source
     scenario.source,
     scenario.authoritativeReplyMessageSelections
   );
-  const indexRoutingMismatches = selection.operations.flatMap((entry) => {
-    const actual = scenario.projectedIndexReplyEntries?.[entry.operationId] ?? [];
-    return sameStringArray(actual, entry.indexReplyEntries)
+  const expectedIndex = new Map(selection.operations.map(entry => [entry.operationId, entry.indexReplyEntries]));
+  const actualIndex = new Map(Object.entries(scenario.projectedIndexReplyEntries ?? {}));
+  const indexOperationIds = new Set([...expectedIndex.keys(), ...actualIndex.keys()]);
+  const indexRoutingMismatches = [...indexOperationIds].sort().flatMap(operationId => {
+    const expected = expectedIndex.get(operationId) ?? [];
+    const actual = actualIndex.get(operationId) ?? [];
+    return sameStringArray(actual, expected)
       ? []
       : [{
-        operationId: entry.operationId,
-        expected: [...entry.indexReplyEntries],
+        operationId,
+        expected: [...expected],
         actual: Array.isArray(actual) ? [...actual] : actual
       }];
   });

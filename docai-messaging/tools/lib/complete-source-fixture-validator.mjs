@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
 import { validateAdapterSourceExpectations, validateAdapterPublicationExpectations,
-  validatePayloadMediaIdentityExpectations } from "./validators/core.mjs";
+  validatePayloadMediaIdentityExpectations, evaluateAsyncApiReplyMessageSelection } from "./validators/core.mjs";
 import { diagnostic } from "./diagnostics.mjs";
 import { evaluateParameterDefaultCase, evaluateSchemaDefaultCase,
   validateParameterDefaultProjection, validateSchemaDefaultProjection } from "./complete-default-source.mjs";
@@ -19,7 +19,51 @@ const adapterEvaluators = new Map([
   } }],
   ["payload-media-identity", { evaluate: validatePayloadMediaIdentityExpectations, groups: { cases: "projectedIdentity" } }]
 ]);
+
+function evaluateReplySelectionCase(entry) {
+  objectKeys(entry, ["caseId", "source", "projected"], [], "AsyncAPI Reply selection case");
+  const { source } = entry;
+  objectKeys(source, ["asyncapi", "channels", "operations"], ["components"], "AsyncAPI Reply selection source");
+  requireValue(["3.0.0", "3.1.0"].includes(source.asyncapi), "unregistered AsyncAPI Reply selection version");
+  requireValue([source.channels, source.operations].every(value =>
+    value !== null && typeof value === "object" && !Array.isArray(value)), "invalid AsyncAPI Reply selection catalogs");
+  for (const operation of Object.values(source.operations)) {
+    objectKeys(operation, ["channel"], ["messages", "reply"], "AsyncAPI Reply selection operation");
+    requireValue(!Object.hasOwn(operation, "messages") || Array.isArray(operation.messages),
+      "primary message selection must be an array");
+    if (Object.hasOwn(operation, "reply")) {
+      objectKeys(operation.reply, [], ["channel", "messages"], "AsyncAPI Reply selection facts");
+    }
+  }
+  const { sourceSpecification, ...projected } = evaluateAsyncApiReplyMessageSelection(source);
+  return { projected, facts: { sourceSpecification } };
+}
+
+function validateReplySelectionProjection(projected) {
+  objectKeys(projected, ["projectedOperationIds", "operations", "selectionInputFailures"], [],
+    "projected AsyncAPI Reply selection");
+  uniqueStrings(projected.projectedOperationIds, "projected operation IDs");
+  requireValue([projected.operations, projected.selectionInputFailures].every(Array.isArray),
+    "projected AsyncAPI Reply selection requires operation and failure lists");
+  uniqueStrings(projected.operations.map(operation => operation?.operationId), "projected Reply operation IDs");
+  for (const operation of projected.operations) {
+    objectKeys(operation, ["operationId", "outcome", "channelId", "replyMessages", "indexReplyEntries"],
+      ["reason", "selection", "resolution", "candidateMessages", "primaryOperationRetained"], "projected Reply operation");
+    requireValue(typeof operation.outcome === "string" && operation.outcome.length > 0
+      && (operation.channelId === null || typeof operation.channelId === "string"), "invalid projected Reply outcome or channel");
+    uniqueStrings(operation.replyMessages, "projected Reply message names");
+    uniqueStrings(operation.indexReplyEntries, "projected Reply INDEX entries");
+  }
+  for (const failure of projected.selectionInputFailures) {
+    objectKeys(failure, ["operationId", "reason"], [], "projected Reply selection failure");
+    requireValue([failure.operationId, failure.reason].every(value => typeof value === "string" && value.length > 0),
+      "invalid projected Reply selection failure values");
+  }
+}
+
 const sourceEvaluators = new Map([
+  ["asyncapi-reply-selection", { evaluate: evaluateReplySelectionCase, factKey: "replySelectionExpectations",
+    rule: "DM-REPLY-003", validateProjected: validateReplySelectionProjection }],
   ["stable-names", { evaluate: evaluateStableNameCase, factKey: "stableNameExpectations", rule: "DM-NAME-001",
     validateProjected: validateStableNameProjection }],
   ["schema-defaults", { evaluate: evaluateSchemaDefaultCase, factKey: "schemaDefaultExpectations", rule: "DM-MSG-005",

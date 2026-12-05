@@ -1,0 +1,108 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "asyncapi-reply-selection",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "explicit-sorted-replies",
+        "source": {
+          "asyncapi": "3.0.0",
+          "channels": {
+            "request": {
+              "messages": {
+                "Command": {}
+              }
+            },
+            "reply": {
+              "messages": {
+                "Accepted": {},
+                "Rejected": {}
+              }
+            }
+          },
+          "operations": {
+            "request": {
+              "channel": {
+                "$ref": "#/channels/request"
+              },
+              "reply": {
+                "channel": {
+                  "$ref": "#/channels/reply"
+                },
+                "messages": [
+                  {
+                    "$ref": "#/channels/reply/messages/Rejected"
+                  },
+                  {
+                    "$ref": "#/channels/reply/messages/%41ccepted"
+                  }
+                ]
+              }
+            },
+            "consume": {
+              "channel": {
+                "$ref": "#/channels/reply"
+              }
+            }
+          }
+        },
+        "projected": {
+          "projectedOperationIds": [
+            "consume",
+            "request"
+          ],
+          "operations": [
+            {
+              "operationId": "request",
+              "channelId": "reply",
+              "outcome": "emit-expanded-reply",
+              "resolution": "explicit-non-empty",
+              "replyMessages": [
+                "Accepted",
+                "Rejected"
+              ],
+              "indexReplyEntries": [
+                "reply:Rejected",
+                "reply:Accepted"
+              ],
+              "primaryOperationRetained": true
+            }
+          ],
+          "selectionInputFailures": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/replySelectionExpectations/0",
+      "equals": {
+        "caseId": "explicit-sorted-replies",
+        "projectedOperationIds": [
+          "consume",
+          "request"
+        ],
+        "operations": [
+          {
+            "operationId": "request",
+            "channelId": "reply",
+            "outcome": "emit-expanded-reply",
+            "resolution": "explicit-non-empty",
+            "replyMessages": [
+              "Accepted",
+              "Rejected"
+            ],
+            "indexReplyEntries": [
+              "reply:Accepted",
+              "reply:Rejected"
+            ],
+            "primaryOperationRetained": true
+          }
+        ],
+        "selectionInputFailures": [],
+        "sourceSpecification": "AsyncAPI 3.0.0"
+      }
+    }
+  ]
+}

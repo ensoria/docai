@@ -91,8 +91,16 @@
     },
     {
       "id": "R8-COMPLETE-005",
-      "facets_complete": false,
-      "facets": []
+      "facets_complete": true,
+      "facets": [
+        "expanded-reply-routing",
+        "unknown-reply-message-set",
+        "unknown-reply-identity",
+        "unknown-reply-channel",
+        "unknown-reply-selection",
+        "unsupported-reply-routing",
+        "primary-operation-independence"
+      ]
     },
     {
       "id": "R8-COMPLETE-006",
@@ -5603,6 +5611,369 @@
         {
           "requirement": "R8-COMPLETE-004",
           "facet": "reference-required-context-exclusion"
+        }
+      ]
+    },
+    {
+      "id": "reply-message-set-unknown-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/reply-message-set-unknown-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-REPLY-001",
+        "DM-REPLY-002",
+        "DM-REPLY-003",
+        "DM-MSG-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-005",
+          "facet": "unknown-reply-message-set"
+        }
+      ]
+    },
+    {
+      "id": "reply-message-set-unknown-routing-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/reply-message-set-unknown-routing-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-REPLY-003"
+      ],
+      "rule_ids": [
+        "DM-REPLY-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-005",
+          "facet": "unknown-reply-message-set"
+        }
+      ]
+    },
+    {
+      "id": "reply-message-identity-unknown-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/reply-message-identity-unknown-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-REPLY-001",
+        "DM-REPLY-002",
+        "DM-REPLY-003",
+        "DM-MSG-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-005",
+          "facet": "unknown-reply-identity"
+        }
+      ]
+    },
+    {
+      "id": "reply-message-identity-unknown-routing-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/reply-message-identity-unknown-routing-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-REPLY-003"
+      ],
+      "rule_ids": [
+        "DM-REPLY-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-005",
+          "facet": "unknown-reply-identity"
+        }
+      ]
+    },
+    {
+      "id": "reply-message-identity-unknown-pair-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/reply-message-identity-unknown-pair-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-REPLY-001",
+        "DM-REPLY-002",
+        "DM-REPLY-003",
+        "DM-MSG-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-005",
+          "facet": "unknown-reply-identity"
+        }
+      ]
+    },
+    {
+      "id": "reply-channel-unknown-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/reply-channel-unknown-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-REPLY-001",
+        "DM-REPLY-002",
+        "DM-REPLY-003",
+        "DM-MSG-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-005",
+          "facet": "unknown-reply-channel"
+        }
+      ]
+    },
+    {
+      "id": "reply-channel-unknown-routing-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/reply-channel-unknown-routing-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-REPLY-003"
+      ],
+      "rule_ids": [
+        "DM-REPLY-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-005",
+          "facet": "unknown-reply-channel"
+        }
+      ]
+    },
+    {
+      "id": "reply-selection-rules-unknown-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/reply-selection-rules-unknown-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-REPLY-001",
+        "DM-REPLY-002",
+        "DM-REPLY-003",
+        "DM-MSG-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-005",
+          "facet": "unknown-reply-selection"
+        }
+      ]
+    },
+    {
+      "id": "reply-selection-rules-unknown-routing-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/reply-selection-rules-unknown-routing-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-REPLY-003"
+      ],
+      "rule_ids": [
+        "DM-REPLY-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-005",
+          "facet": "unknown-reply-selection"
+        }
+      ]
+    },
+    {
+      "id": "reply-expanded-two-messages-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/reply-expanded-two-messages-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-REPLY-001",
+        "DM-REPLY-002",
+        "DM-REPLY-003",
+        "DM-MSG-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-005",
+          "facet": "expanded-reply-routing"
+        }
+      ]
+    },
+    {
+      "id": "reply-expanded-missing-index-message-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/reply-expanded-missing-index-message-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-REPLY-003"
+      ],
+      "rule_ids": [
+        "DM-REPLY-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-005",
+          "facet": "expanded-reply-routing"
+        }
+      ]
+    },
+    {
+      "id": "reply-expanded-primary-identity-mismatch-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/reply-expanded-primary-identity-mismatch-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-003"
+      ],
+      "rule_ids": [
+        "DM-MSG-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-005",
+          "facet": "expanded-reply-routing"
+        },
+        {
+          "requirement": "R8-COMPLETE-005",
+          "facet": "primary-operation-independence"
+        }
+      ]
+    },
+    {
+      "id": "reply-zero-message-replacement-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/reply-zero-message-replacement-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-REPLY-001",
+        "DM-REPLY-002",
+        "DM-REPLY-003",
+        "DM-MSG-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-005",
+          "facet": "unsupported-reply-routing"
+        }
+      ]
+    },
+    {
+      "id": "source-reply-selection-routing-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/source-reply-selection-routing-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-REPLY-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-005",
+          "facet": "expanded-reply-routing"
+        },
+        {
+          "requirement": "R8-COMPLETE-005",
+          "facet": "unknown-reply-message-set"
+        },
+        {
+          "requirement": "R8-COMPLETE-005",
+          "facet": "unsupported-reply-routing"
+        },
+        {
+          "requirement": "R8-COMPLETE-005",
+          "facet": "primary-operation-independence"
+        }
+      ]
+    },
+    {
+      "id": "source-reply-explicit-sorted-replies-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-reply-explicit-sorted-replies-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-REPLY-003"
+      ],
+      "rule_ids": [
+        "DM-REPLY-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-005",
+          "facet": "expanded-reply-routing"
+        }
+      ]
+    },
+    {
+      "id": "source-reply-omitted-reply-selection-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-reply-omitted-reply-selection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-REPLY-003"
+      ],
+      "rule_ids": [
+        "DM-REPLY-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-005",
+          "facet": "unknown-reply-message-set"
+        }
+      ]
+    },
+    {
+      "id": "source-reply-zero-message-reply-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-reply-zero-message-reply-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-REPLY-003"
+      ],
+      "rule_ids": [
+        "DM-REPLY-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-005",
+          "facet": "unsupported-reply-routing"
+        }
+      ]
+    },
+    {
+      "id": "source-reply-missing-explicit-reply-reference-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-reply-missing-explicit-reply-reference-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-REPLY-003"
+      ],
+      "rule_ids": [
+        "DM-REPLY-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-005",
+          "facet": "expanded-reply-routing"
+        }
+      ]
+    },
+    {
+      "id": "source-reply-unprojected-primary-with-explicit-reply-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-reply-unprojected-primary-with-explicit-reply-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-REPLY-003"
+      ],
+      "rule_ids": [
+        "DM-REPLY-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-005",
+          "facet": "primary-operation-independence"
         }
       ]
     }

@@ -1,0 +1,522 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "asyncapi-reply-selection",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "explicit-sorted-replies",
+        "source": {
+          "asyncapi": "3.0.0",
+          "channels": {
+            "request": {
+              "messages": {
+                "Command": {}
+              }
+            },
+            "reply": {
+              "messages": {
+                "Accepted": {},
+                "Rejected": {}
+              }
+            }
+          },
+          "operations": {
+            "request": {
+              "channel": {
+                "$ref": "#/channels/request"
+              },
+              "reply": {
+                "channel": {
+                  "$ref": "#/channels/reply"
+                },
+                "messages": [
+                  {
+                    "$ref": "#/channels/reply/messages/Rejected"
+                  },
+                  {
+                    "$ref": "#/channels/reply/messages/%41ccepted"
+                  }
+                ]
+              }
+            },
+            "consume": {
+              "channel": {
+                "$ref": "#/channels/reply"
+              }
+            }
+          }
+        },
+        "projected": {
+          "projectedOperationIds": [
+            "consume",
+            "request"
+          ],
+          "operations": [
+            {
+              "operationId": "request",
+              "channelId": "reply",
+              "outcome": "emit-expanded-reply",
+              "resolution": "explicit-non-empty",
+              "replyMessages": [
+                "Accepted",
+                "Rejected"
+              ],
+              "indexReplyEntries": [
+                "reply:Accepted",
+                "reply:Rejected"
+              ],
+              "primaryOperationRetained": true
+            }
+          ],
+          "selectionInputFailures": []
+        }
+      },
+      {
+        "caseId": "omitted-reply-selection",
+        "source": {
+          "asyncapi": "3.1.0",
+          "channels": {
+            "request": {
+              "messages": {
+                "Command": {}
+              }
+            },
+            "reply": {
+              "messages": {
+                "Accepted": {},
+                "Rejected": {}
+              }
+            }
+          },
+          "operations": {
+            "request": {
+              "channel": {
+                "$ref": "#/channels/request"
+              },
+              "reply": {
+                "channel": {
+                  "$ref": "#/channels/reply"
+                }
+              }
+            }
+          }
+        },
+        "projected": {
+          "projectedOperationIds": [
+            "request"
+          ],
+          "operations": [
+            {
+              "operationId": "request",
+              "channelId": "reply",
+              "outcome": "emit-whole-reply-unknown",
+              "reason": "reply message set",
+              "selection": "omitted",
+              "candidateMessages": [
+                "Accepted",
+                "Rejected"
+              ],
+              "replyMessages": [],
+              "indexReplyEntries": [],
+              "primaryOperationRetained": true
+            }
+          ],
+          "selectionInputFailures": []
+        }
+      },
+      {
+        "caseId": "zero-message-reply",
+        "source": {
+          "asyncapi": "3.1.0",
+          "channels": {
+            "request": {
+              "messages": {
+                "Command": {}
+              }
+            },
+            "reply": {
+              "messages": {
+                "Accepted": {},
+                "Rejected": {}
+              }
+            }
+          },
+          "operations": {
+            "request": {
+              "channel": {
+                "$ref": "#/channels/request"
+              },
+              "reply": {
+                "channel": {
+                  "$ref": "#/channels/reply"
+                },
+                "messages": []
+              }
+            }
+          }
+        },
+        "projected": {
+          "projectedOperationIds": [
+            "request"
+          ],
+          "operations": [
+            {
+              "operationId": "request",
+              "channelId": "reply",
+              "outcome": "emit-whole-reply-unsupported",
+              "reason": "zero-message reply",
+              "selection": "explicit-empty",
+              "replyMessages": [],
+              "indexReplyEntries": [],
+              "primaryOperationRetained": true
+            }
+          ],
+          "selectionInputFailures": []
+        }
+      },
+      {
+        "caseId": "missing-explicit-reply-reference",
+        "source": {
+          "asyncapi": "3.1.0",
+          "channels": {
+            "request": {
+              "messages": {
+                "Command": {}
+              }
+            },
+            "reply": {
+              "messages": {
+                "Accepted": {},
+                "Rejected": {}
+              }
+            }
+          },
+          "operations": {
+            "request": {
+              "channel": {
+                "$ref": "#/channels/request"
+              },
+              "reply": {
+                "channel": {
+                  "$ref": "#/channels/reply"
+                },
+                "messages": [
+                  {
+                    "$ref": "#/channels/reply/messages/Absent"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "projected": {
+          "projectedOperationIds": [
+            "request"
+          ],
+          "operations": [
+            {
+              "operationId": "request",
+              "channelId": "reply",
+              "outcome": "generation-failure",
+              "reason": "unresolved-explicit-reply-reference",
+              "selection": "explicit-invalid",
+              "replyMessages": [],
+              "indexReplyEntries": []
+            }
+          ],
+          "selectionInputFailures": []
+        }
+      },
+      {
+        "caseId": "duplicate-explicit-reply-reference",
+        "source": {
+          "asyncapi": "3.1.0",
+          "channels": {
+            "request": {
+              "messages": {
+                "Command": {}
+              }
+            },
+            "reply": {
+              "messages": {
+                "Accepted": {},
+                "Rejected": {}
+              }
+            }
+          },
+          "operations": {
+            "request": {
+              "channel": {
+                "$ref": "#/channels/request"
+              },
+              "reply": {
+                "channel": {
+                  "$ref": "#/channels/reply"
+                },
+                "messages": [
+                  {
+                    "$ref": "#/channels/reply/messages/Accepted"
+                  },
+                  {
+                    "$ref": "#/channels/reply/messages/Accepted"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "projected": {
+          "projectedOperationIds": [
+            "request"
+          ],
+          "operations": [
+            {
+              "operationId": "request",
+              "channelId": "reply",
+              "outcome": "generation-failure",
+              "reason": "duplicate-explicit-reply-reference",
+              "selection": "explicit-invalid",
+              "replyMessages": [],
+              "indexReplyEntries": []
+            }
+          ],
+          "selectionInputFailures": []
+        }
+      },
+      {
+        "caseId": "unprojected-primary-with-explicit-reply",
+        "source": {
+          "asyncapi": "3.1.0",
+          "channels": {
+            "request": {
+              "messages": {}
+            },
+            "reply": {
+              "messages": {
+                "Accepted": {},
+                "Rejected": {}
+              }
+            }
+          },
+          "operations": {
+            "request": {
+              "channel": {
+                "$ref": "#/channels/request"
+              },
+              "reply": {
+                "channel": {
+                  "$ref": "#/channels/reply"
+                },
+                "messages": [
+                  {
+                    "$ref": "#/channels/reply/messages/Accepted"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "projected": {
+          "projectedOperationIds": [],
+          "operations": [],
+          "selectionInputFailures": []
+        }
+      },
+      {
+        "caseId": "invalid-reply-on-unprojected-primary",
+        "source": {
+          "asyncapi": "3.1.0",
+          "channels": {
+            "request": {
+              "messages": {}
+            },
+            "reply": {
+              "messages": {
+                "Accepted": {},
+                "Rejected": {}
+              }
+            }
+          },
+          "operations": {
+            "request": {
+              "channel": {
+                "$ref": "#/channels/request"
+              },
+              "reply": {
+                "channel": {
+                  "$ref": "#/channels/reply"
+                },
+                "messages": [
+                  {
+                    "$ref": "#/channels/reply/messages/Absent"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "projected": {
+          "projectedOperationIds": [],
+          "operations": [],
+          "selectionInputFailures": [
+            {
+              "operationId": "request",
+              "reason": "unresolved-explicit-reply-reference"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/replySelectionExpectations/0",
+      "equals": {
+        "caseId": "explicit-sorted-replies",
+        "projectedOperationIds": [
+          "consume",
+          "request"
+        ],
+        "operations": [
+          {
+            "operationId": "request",
+            "channelId": "reply",
+            "outcome": "emit-expanded-reply",
+            "resolution": "explicit-non-empty",
+            "replyMessages": [
+              "Accepted",
+              "Rejected"
+            ],
+            "indexReplyEntries": [
+              "reply:Accepted",
+              "reply:Rejected"
+            ],
+            "primaryOperationRetained": true
+          }
+        ],
+        "selectionInputFailures": [],
+        "sourceSpecification": "AsyncAPI 3.0.0"
+      }
+    },
+    {
+      "pointer": "/replySelectionExpectations/1",
+      "equals": {
+        "caseId": "omitted-reply-selection",
+        "projectedOperationIds": [
+          "request"
+        ],
+        "operations": [
+          {
+            "operationId": "request",
+            "channelId": "reply",
+            "outcome": "emit-whole-reply-unknown",
+            "reason": "reply message set",
+            "selection": "omitted",
+            "candidateMessages": [
+              "Accepted",
+              "Rejected"
+            ],
+            "replyMessages": [],
+            "indexReplyEntries": [],
+            "primaryOperationRetained": true
+          }
+        ],
+        "selectionInputFailures": [],
+        "sourceSpecification": "AsyncAPI 3.1.0"
+      }
+    },
+    {
+      "pointer": "/replySelectionExpectations/2",
+      "equals": {
+        "caseId": "zero-message-reply",
+        "projectedOperationIds": [
+          "request"
+        ],
+        "operations": [
+          {
+            "operationId": "request",
+            "channelId": "reply",
+            "outcome": "emit-whole-reply-unsupported",
+            "reason": "zero-message reply",
+            "selection": "explicit-empty",
+            "replyMessages": [],
+            "indexReplyEntries": [],
+            "primaryOperationRetained": true
+          }
+        ],
+        "selectionInputFailures": [],
+        "sourceSpecification": "AsyncAPI 3.1.0"
+      }
+    },
+    {
+      "pointer": "/replySelectionExpectations/3",
+      "equals": {
+        "caseId": "missing-explicit-reply-reference",
+        "projectedOperationIds": [
+          "request"
+        ],
+        "operations": [
+          {
+            "operationId": "request",
+            "channelId": "reply",
+            "outcome": "generation-failure",
+            "reason": "unresolved-explicit-reply-reference",
+            "selection": "explicit-invalid",
+            "replyMessages": [],
+            "indexReplyEntries": []
+          }
+        ],
+        "selectionInputFailures": [],
+        "sourceSpecification": "AsyncAPI 3.1.0"
+      }
+    },
+    {
+      "pointer": "/replySelectionExpectations/4",
+      "equals": {
+        "caseId": "duplicate-explicit-reply-reference",
+        "projectedOperationIds": [
+          "request"
+        ],
+        "operations": [
+          {
+            "operationId": "request",
+            "channelId": "reply",
+            "outcome": "generation-failure",
+            "reason": "duplicate-explicit-reply-reference",
+            "selection": "explicit-invalid",
+            "replyMessages": [],
+            "indexReplyEntries": []
+          }
+        ],
+        "selectionInputFailures": [],
+        "sourceSpecification": "AsyncAPI 3.1.0"
+      }
+    },
+    {
+      "pointer": "/replySelectionExpectations/5",
+      "equals": {
+        "caseId": "unprojected-primary-with-explicit-reply",
+        "projectedOperationIds": [],
+        "operations": [],
+        "selectionInputFailures": [],
+        "sourceSpecification": "AsyncAPI 3.1.0"
+      }
+    },
+    {
+      "pointer": "/replySelectionExpectations/6",
+      "equals": {
+        "caseId": "invalid-reply-on-unprojected-primary",
+        "projectedOperationIds": [],
+        "operations": [],
+        "selectionInputFailures": [
+          {
+            "operationId": "request",
+            "reason": "unresolved-explicit-reply-reference"
+          }
+        ],
+        "sourceSpecification": "AsyncAPI 3.1.0"
+      }
+    }
+  ]
+}
