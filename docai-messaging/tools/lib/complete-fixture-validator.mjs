@@ -6,7 +6,8 @@ import { loadTrustedCompleteExampleAdapterOptions } from "./complete-example-ada
 import { validateCompleteDocumentSet } from "./validators/complete.mjs";
 import { validateCompleteProfilePair } from "./validators/complete-profiles.mjs";
 import { decodeUtf8Bytes } from "./identity.mjs";
-import { assertCorpusFacts, containedPath, objectKeys, readCorpusJson, requireValue, safeRelative } from "./complete-corpus-contract.mjs";
+import { assertCorpusFacts, containedPath, objectKeys, readCorpusJson, requireValue, safeRelative,
+  uniqueStrings } from "./complete-corpus-contract.mjs";
 
 function exactMutationText(text) {
   requireValue(decodeUtf8Bytes(Buffer.from(text, "utf8")) === text,
@@ -16,10 +17,17 @@ function exactMutationText(text) {
 
 export function validateCompleteFixtureRecipe(root, entry) {
   const recipe = readCorpusJson(containedPath(root, entry.path));
-  objectKeys(recipe, ["mode", "changes", "assertions"], [], "recipe");
+  objectKeys(recipe, ["mode", "changes", "assertions"], ["workflowSemanticPaths"], "recipe");
   requireValue(Array.isArray(recipe.changes) && Array.isArray(recipe.assertions), "recipe changes/assertions must be arrays");
   requireValue(recipe.mode === (recipe.changes.length === 0 ? "whole-set" : "task-scoped"), "recipe mode differs from mutation layer");
   requireValue(entry.expected !== "valid" || recipe.assertions.length > 0, "valid recipe needs a literal fact assertion");
+  if (Object.hasOwn(recipe, "workflowSemanticPaths")) {
+    requireValue(entry.kind !== "complete-pair", "workflow semantic selection requires one profile");
+    if (recipe.workflowSemanticPaths !== null) {
+      uniqueStrings(recipe.workflowSemanticPaths, "workflow semantic selection");
+      recipe.workflowSemanticPaths.forEach(safeRelative);
+    }
+  }
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "docai-complete-corpus-"));
   try {
     for (const profile of ["full", "compact"]) fs.cpSync(path.join(root, profile), path.join(temporary, profile), { recursive: true });
@@ -49,7 +57,8 @@ export function validateCompleteFixtureRecipe(root, entry) {
     }
     const full = loadDocumentSet(path.join(temporary, "full"));
     const compact = loadDocumentSet(path.join(temporary, "compact"));
-    const options = { ...loadTrustedCompleteExampleAdapterOptions(root, [full, compact]), wholeSet: recipe.mode === "whole-set" };
+    const options = { ...loadTrustedCompleteExampleAdapterOptions(root, [full, compact]),
+      wholeSet: recipe.mode === "whole-set", workflowSemanticPaths: recipe.workflowSemanticPaths };
     const result = entry.kind === "complete-pair" ? validateCompleteProfilePair(full, compact, options)
       : validateCompleteDocumentSet(entry.kind === "complete-full" ? full : compact, options);
     assertCorpusFacts(result.facts, recipe.assertions);

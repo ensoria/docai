@@ -314,6 +314,7 @@ for (const [name, mutate, pattern] of [
 });
 for (const [name, mutate, pattern] of [
   ["unknown recipe fields", r => { r.extra = true; }, /recipe/],
+  ["semantic selection on a profile pair", r => { r.workflowSemanticPaths = []; }, /one profile/],
   ["whole-set mutation masquerade", r => { r.changes = [{ profile: "full", path: "INDEX.md", operation: "remove" }]; }, /mode/],
   ["missing fact pointer", r => { r.assertions[0].pointer = "/missing"; }, /fact-mismatch/],
   ["escaping mutation path", r => { r.mode = "task-scoped"; r.changes = [{ profile: "full", path: "../outside.md", operation: "remove" }]; }, /path/],
@@ -323,6 +324,16 @@ for (const [name, mutate, pattern] of [
   const result = runCompleteFixtureCorpus(root);
   assert.equal(result.failed, 1);
   assert.match(result.report, pattern);
+});
+test("complete corpus rejects unsafe workflow semantic path input", (t) => {
+  const { root, manifest, recipe } = fixture(t);
+  manifest.cases[0].kind = "complete-full";
+  recipe.workflowSemanticPaths = ["../outside.md"];
+  write(root, "cases.json", manifest);
+  write(root, manifest.cases[0].path, recipe);
+  const result = runCompleteFixtureCorpus(root);
+  assert.equal(result.failed, 1);
+  assert.match(result.report, /unsafe path/);
 });
 test("complete corpus CLI exposes incomplete coverage and strict failure without writing inputs", (t) => {
   const { root } = fixture(t), before = snapshot(root);
@@ -345,9 +356,9 @@ test("versioned complete corpus exercises every complete rule with positive and 
     assert.ok(result.ruleCoverage[rule].valid.length > 0, `${rule}: missing positive evidence`);
     assert.ok(result.ruleCoverage[rule].invalid.length > 0, `${rule}: missing negative evidence`);
   }
-  assert.equal(result.coverage.open.length, 31);
+  assert.equal(result.coverage.open.length, 30);
   assert.deepEqual(result.coverage.rows.filter(row => row.covered).map(row => row.id),
-    ["R8-COMPLETE-002", "R8-COMPLETE-006", "R8-COMPLETE-009", "R8-COMPLETE-011", "R8-COMPLETE-020",
+    ["R8-COMPLETE-002", "R8-COMPLETE-003", "R8-COMPLETE-006", "R8-COMPLETE-009", "R8-COMPLETE-011", "R8-COMPLETE-020",
       "R8-COMPLETE-027", "R8-COMPLETE-035"]);
   assert.equal(result.publicationReady, false);
   assert.deepEqual(snapshot(candidate), before);
@@ -374,5 +385,5 @@ test("versioned source and document witnesses exercise promoted contract facets"
       assert.equal(witness.cascades, "DM-PROFILE-001", id);
     }
   }
-  assert.equal(result.coverage.open.length, 31);
+  assert.equal(result.coverage.open.length, 30);
 });

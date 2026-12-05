@@ -369,14 +369,33 @@ function workflowTrace(rows, loadedIndexPaths, selector, falsePositiveIndexPaths
   };
 }
 
-function directWorkflowRetrieval(rows) {
+function semanticWorkflowTrace(rows, routes, selectedPaths) {
+  const paths = Array.isArray(selectedPaths) ? [...new Set(selectedPaths)].sort() : [];
+  const byPath = new Map((routes ?? rows).map(entry => [entry.path, entry]));
+  const selected = paths.length > 0 && paths.every(path => byPath.has(path));
+  const matches = selected ? paths.map(path => byPath.get(path)) : (routes ?? rows);
+  const candidates = routes === null ? matches : matches.flatMap(route => route.rows);
   return {
+    selector: selected ? { selectedPaths: paths } : null,
+    loadedIndexPaths: routes === null ? ["INDEX.md"] : matches.map(route => route.path).sort(),
+    candidateWorkflowNames: candidates.map(row => row.name).sort(scalarCompare),
+    candidateWorkflowPaths: candidates.map(row => row.path).sort()
+  };
+}
+
+function directWorkflowRetrieval(rows, selectedPaths) {
+  const semanticFallback = workflowTrace(rows, ["INDEX.md"], null);
+  const retrieval = {
     exact: Object.fromEntries(rows.map((row) => [
       row.name,
       workflowTrace([row], ["INDEX.md"], { name: row.name })
     ])),
-    semanticFallback: workflowTrace(rows, ["INDEX.md"], null)
+    semanticFallback
   };
+  if (selectedPaths !== undefined) {
+    retrieval.semanticSelection = semanticWorkflowTrace(rows, null, selectedPaths);
+  }
+  return retrieval;
 }
 
 function nameInRoute(name, route) {
@@ -384,29 +403,30 @@ function nameInRoute(name, route) {
     && scalarCompare(name, route.lastName) <= 0;
 }
 
-function shardedWorkflowRetrieval(rows, routes) {
-  const exact = {};
-  for (const row of [...rows].sort((left, right) => scalarCompare(left.name, right.name))) {
+function shardedWorkflowRetrieval(rows, routes, selectedPaths) {
+  const exact = Object.fromEntries([...rows].sort((left, right) => scalarCompare(left.name, right.name)).map(row => {
     const loadedRoutes = routes.filter((route) => nameInRoute(row.name, route));
     const matches = loadedRoutes.flatMap((route) => route.rows)
       .filter((candidate) => candidate.name === row.name);
     const falsePositives = loadedRoutes
       .filter((route) => !route.rows.some((candidate) => candidate.name === row.name))
       .map((route) => route.path);
-    exact[row.name] = workflowTrace(
+    return [row.name, workflowTrace(
       matches,
       loadedRoutes.map((route) => route.path),
       { name: row.name },
       falsePositives
-    );
+    )];
+  }));
+  const semanticFallback = workflowTrace(rows, routes.map((route) => route.path), null);
+  const retrieval = { exact, semanticFallback };
+  if (selectedPaths !== undefined) {
+    retrieval.semanticSelection = semanticWorkflowTrace(rows, routes, selectedPaths);
   }
-  return {
-    exact,
-    semanticFallback: workflowTrace(rows, routes.map((route) => route.path), null)
-  };
+  return retrieval;
 }
 
-function validateCompleteWorkflowRouting(documentSet) {
+function validateCompleteWorkflowRouting(documentSet, selectedPaths) {
   const root = documentSet.files.find((file) => file.path === "INDEX.md");
   const emptyFacts = {
     workflows: null,
@@ -441,7 +461,7 @@ function validateCompleteWorkflowRouting(documentSet) {
       diagnostics,
       facts: {
         workflows: { form: "none", rows: [], shards: [] },
-        workflowRetrieval: { exact: {}, semanticFallback: workflowTrace([], ["INDEX.md"], null) }
+        workflowRetrieval: directWorkflowRetrieval([], selectedPaths)
       }
     };
   }
@@ -461,7 +481,7 @@ function validateCompleteWorkflowRouting(documentSet) {
       ],
       facts: {
         workflows: { form: "sharded", rows: loaded.rows, shards: routed.routes },
-        workflowRetrieval: shardedWorkflowRetrieval(loaded.rows, routed.routes)
+        workflowRetrieval: shardedWorkflowRetrieval(loaded.rows, routed.routes, selectedPaths)
       }
     };
   }
@@ -475,7 +495,7 @@ function validateCompleteWorkflowRouting(documentSet) {
     ],
     facts: {
       workflows: { form: "direct", rows: parsed.rows, shards: [] },
-      workflowRetrieval: directWorkflowRetrieval(parsed.rows)
+      workflowRetrieval: directWorkflowRetrieval(parsed.rows, selectedPaths)
     }
   };
 }
@@ -484,7 +504,7 @@ export function validateCompleteDocumentSet(documentSet, options = {}) {
   const fieldDefaults = validateCompleteFieldDefaults(documentSet);
   const sameAs = validateCompleteSameAs(fieldDefaults.expandedDocumentSet);
   const base = validateDocumentSet(sameAs.expandedDocumentSet, options);
-  const workflows = validateCompleteWorkflowRouting(documentSet);
+  const workflows = validateCompleteWorkflowRouting(documentSet, options.workflowSemanticPaths);
   const workflowDefinitions = workflows.diagnostics.length === 0
     ? validateCompleteWorkflowDefinitions(
       documentSet,

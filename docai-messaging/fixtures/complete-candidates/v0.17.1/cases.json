@@ -70,9 +70,12 @@
     },
     {
       "id": "R8-COMPLETE-003",
-      "facets_complete": false,
+      "facets_complete": true,
       "facets": [
-        "workflow-routing"
+        "workflow-routing",
+        "direct-workflow-names",
+        "sharded-workflow-names-and-bounds",
+        "workflow-semantic-selection"
       ]
     },
     {
@@ -5210,6 +5213,199 @@
         {
           "requirement": "R8-COMPLETE-002",
           "facet": "document-paths"
+        }
+      ]
+    },
+    {
+      "id": "workflow-direct-semantic-selection-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/workflow-direct-semantic-selection-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-003",
+          "facet": "direct-workflow-names"
+        },
+        {
+          "requirement": "R8-COMPLETE-003",
+          "facet": "workflow-semantic-selection"
+        }
+      ]
+    },
+    {
+      "id": "workflow-direct-semantic-fallback-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/workflow-direct-semantic-fallback-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-003",
+          "facet": "direct-workflow-names"
+        },
+        {
+          "requirement": "R8-COMPLETE-003",
+          "facet": "workflow-semantic-selection"
+        }
+      ]
+    },
+    {
+      "id": "workflow-sharded-semantic-selection-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/workflow-sharded-semantic-selection-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-002",
+        "DM-WF-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-003",
+          "facet": "sharded-workflow-names-and-bounds"
+        },
+        {
+          "requirement": "R8-COMPLETE-003",
+          "facet": "workflow-semantic-selection"
+        }
+      ]
+    },
+    {
+      "id": "workflow-sharded-semantic-uncertain-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/workflow-sharded-semantic-uncertain-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-002",
+        "DM-WF-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-003",
+          "facet": "sharded-workflow-names-and-bounds"
+        },
+        {
+          "requirement": "R8-COMPLETE-003",
+          "facet": "workflow-semantic-selection"
+        }
+      ]
+    },
+    {
+      "id": "workflow-sharded-semantic-no-match-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/workflow-sharded-semantic-no-match-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-002",
+        "DM-WF-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-003",
+          "facet": "sharded-workflow-names-and-bounds"
+        },
+        {
+          "requirement": "R8-COMPLETE-003",
+          "facet": "workflow-semantic-selection"
+        }
+      ]
+    },
+    {
+      "id": "workflow-direct-empty-normalized-name-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-direct-empty-normalized-name-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-002"
+      ],
+      "rule_ids": [
+        "DM-WF-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-003",
+          "facet": "direct-workflow-names"
+        }
+      ]
+    },
+    {
+      "id": "workflow-direct-duplicate-normalized-name-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-direct-duplicate-normalized-name-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-002"
+      ],
+      "rule_ids": [
+        "DM-WF-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-003",
+          "facet": "direct-workflow-names"
+        }
+      ]
+    },
+    {
+      "id": "workflow-sharded-duplicate-normalized-name-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-sharded-duplicate-normalized-name-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-002"
+      ],
+      "rule_ids": [
+        "DM-WF-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-003",
+          "facet": "sharded-workflow-names-and-bounds"
+        }
+      ]
+    },
+    {
+      "id": "workflow-sharded-missing-selection-summary-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-sharded-missing-selection-summary-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-003"
+      ],
+      "rule_ids": [
+        "DM-WF-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-003",
+          "facet": "workflow-semantic-selection"
+        }
+      ]
+    },
+    {
+      "id": "workflow-sharded-narrowed-range-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-sharded-narrowed-range-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-003"
+      ],
+      "rule_ids": [
+        "DM-WF-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-003",
+          "facet": "sharded-workflow-names-and-bounds"
         }
       ]
     }

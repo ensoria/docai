@@ -1,0 +1,64 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "INDEX.md",
+      "operation": "replace",
+      "from": "| Alpha delivery | Deliver alpha",
+      "to": "|  Alpha delivery   | Deliver alpha"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/complete/workflows/form",
+      "equals": "direct"
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/0/title",
+      "equals": "Alpha delivery across operation boundaries"
+    },
+    {
+      "pointer": "/complete/workflowRetrieval/exact/Alpha delivery",
+      "equals": {
+        "selector": {
+          "name": "Alpha delivery"
+        },
+        "loadedIndexPaths": [
+          "INDEX.md"
+        ],
+        "falsePositiveIndexPaths": [],
+        "matchedWorkflowNames": [
+          "Alpha delivery"
+        ],
+        "loadedWorkflowPaths": [
+          "workflows/alpha-delivery.md"
+        ]
+      }
+    },
+    {
+      "pointer": "/complete/workflowRetrieval/semanticSelection",
+      "equals": {
+        "selector": null,
+        "loadedIndexPaths": [
+          "INDEX.md"
+        ],
+        "candidateWorkflowNames": [
+          "Alpha delivery",
+          "Alpha observability",
+          "State none",
+          "State unknown",
+          "State unsupported"
+        ],
+        "candidateWorkflowPaths": [
+          "workflows/alpha-delivery.md",
+          "workflows/alpha-observability.md",
+          "workflows/state-none.md",
+          "workflows/state-unknown.md",
+          "workflows/state-unsupported.md"
+        ]
+      }
+    }
+  ],
+  "workflowSemanticPaths": []
+}
