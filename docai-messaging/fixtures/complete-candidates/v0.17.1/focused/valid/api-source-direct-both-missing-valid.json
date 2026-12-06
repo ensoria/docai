@@ -1,0 +1,62 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "INDEX.md",
+      "operation": "replace",
+      "from": "## Sources\n\n### Source Shards\n\n| First ID | Last ID | Kinds | Summary | Details |\n|---|---|---|---|---|\n| complete-contexts | storefront-behavior | behavior-configuration | Complete contexts and behavior sources | indexes/sources-contexts-behavior.md |\n| storefront-asyncapi-3.1.0 | storefront-asyncapi-3.1.0 | asyncapi | AsyncAPI contract source | indexes/sources-asyncapi.md |",
+      "to": "## Sources\n\n| ID | Kind | Specification | API | Contract version | Location | Revision |\n|---|---|---|---|---|---|---|\n| complete-contexts | behavior-configuration | none | none | none | complete-contexts.json | fixture-1 |\n| complete-representations | behavior-configuration | none | none | none | complete-representations.json | fixture-1 |\n| storefront-asyncapi-3.1.0 | asyncapi | AsyncAPI 3.1.0 | unknown | unknown | storefront.asyncapi.json | 1.0.0 |\n| storefront-behavior | behavior-configuration | none | none | none | storefront-behavior.json | fixture-1 |\n**unknown**: API contract version for source storefront-asyncapi-3.1.0 requires authoritative API contract version input\n**unknown**: API identity for source storefront-asyncapi-3.1.0 requires authoritative logical API identity input"
+    },
+    {
+      "profile": "full",
+      "path": "indexes/sources-asyncapi.md",
+      "operation": "remove"
+    },
+    {
+      "profile": "full",
+      "path": "indexes/sources-contexts-behavior.md",
+      "operation": "remove"
+    },
+    {
+      "profile": "full",
+      "path": "CONVENTIONS.md",
+      "operation": "replace",
+      "from": "| coverage: complete | knowledge: complete |",
+      "to": "| coverage: complete | knowledge: requires-input |"
+    },
+    {
+      "profile": "full",
+      "path": "CONVENTIONS.md",
+      "operation": "replace",
+      "from": "Additive optional fields are backward compatible. Removing or changing a required field requires a new contract version. The logical API is `urn:example:storefront-order-messaging`, and this corpus projects contract version `1.0.0`.",
+      "to": "Additive optional fields are backward compatible. Removing or changing a required field requires a new contract version.\n\n**unknown**: API contract version for source storefront-asyncapi-3.1.0 requires authoritative API contract version input\n**unknown**: API identity for source storefront-asyncapi-3.1.0 requires authoritative logical API identity input"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/core/sources/form",
+      "equals": "direct"
+    },
+    {
+      "pointer": "/core/sources/rows/2/id",
+      "equals": "storefront-asyncapi-3.1.0"
+    },
+    {
+      "pointer": "/core/sources/rows/2/specification",
+      "equals": "AsyncAPI 3.1.0"
+    },
+    {
+      "pointer": "/core/sources/rows/2/api",
+      "equals": "unknown"
+    },
+    {
+      "pointer": "/core/sources/rows/2/contractVersion",
+      "equals": "unknown"
+    },
+    {
+      "pointer": "/core/sources/rows/2/revision",
+      "equals": "1.0.0"
+    }
+  ]
+}

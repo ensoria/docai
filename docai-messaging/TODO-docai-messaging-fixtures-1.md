@@ -48,7 +48,7 @@
 
 残り合計6–10のまとまったcheckpointを仮置きする（source / contract promotionを一成果物として進め、前回7–11から更新。全38 publication rowsはopenのまま、Headers新規範はTask 13 / 15のversion移行と統合）。1単位は関連する設計・実装・tests・review・証跡まで揃えた成果物で、返信回数や既存の細分化commit数ではない。実測生産性に基づく納期や上限ではなく、重要な新規gap / RCやり直し・利用制限・人手待ちで増える。現時点では経過日数 / 時間を確約しない。次はTask 13 coverage inventory確定時に再見積もり、各checkpoint終了時に成果物・残gap・見積変動を報告する。未検証を完了扱いせず、将来一般化だけの懸念を理由なく初版blockerへ追加しない。
 
-**次scope:** Reply Selection and INDEX Routingのレビュー後、[Task 13のfacet closure設計](#facet-closure-design--2026-12-01)に従って残りのdocument / reader corpusと未充足の010 schema facetsを進める。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
+**次scope:** API Identity and Version Catalog Factsのレビュー後、[Task 13のfacet closure設計](#facet-closure-design--2026-12-01)に従って残りのdocument / reader corpusと未充足の010 schema facetsを進める。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
 
 ## 共通の実装・公開制約
 
@@ -524,6 +524,14 @@
 各実装単位でfocused RED→GREEN、Core・既定Complete・corpus mode、一次診断、対象の全suiteと入力不変を確認する。strictは適用行に不足があれば失敗することを確かめる。Task 13/14の全適用facetの正負証拠が揃ってからstrict成功を求め、RC/stableの公開判定はTask 15/16に委ねる。全体の残りは実装単位を暫定6–10とした見積もりを維持し、Names / Defaultsの実装結果から再見積もりする。
 
 設計のレビュー単位は `release/docai-messaging/v1.0.0` / `148420a` から設計・証拠棚卸しを実施し、案Aの承認待ちで停止。独立レビューの指摘を反映し、38行の集計と新規anchor、focused 58/58、Core 264/264、Complete 17 paths、corpus 75/75、strictの期待exit 1、差分を検証した。文書のみの変更のため全suiteは今回の検証対象外。commit案 `docs(messaging): plan complete fixture facet closure`。
+
+#### API Identity and Version Catalog Facts — 2026-12-06
+
+015のSources `Specification` / `API` / `Contract version` を、それぞれAsyncAPIの `asyncapi` / `id` / `info.version` から照合する。別々の入力が同じ版文字列を持つ場合も許容する。既存CoreのAPI identity評価を再使用し、fixture evaluatorは文書から得られる値を扱う。独立した権威入力の優先順位は既存Core証拠に従う。
+
+17 recipesを追加した。直接／シャードのSources、各欠落と両方の欠落、Schema Evolutionでの原文反復、出典IDと順序、full / compactの契約版差を検証し、015をcandidate coverageで完了とした。独立レビューに基づき、入力の予約値 `none` / `unknown` を既知のAPI値として受け付けないようにし、RED→GREENを確認した。source負例5件は誤投影1箇所の修正で通過。全suite 2358/2358（fail / skip 0）、Core 264/264、Complete 17 paths、corpus 308/308、strictは27 open＋conditional 3件で期待exit 1。39 pinsと既存291 case definitionsは一致し、両profileのexplicit-manifest dry-runは再スタンプ不要だった。
+
+このまとまりで停止する。コミット案 `test(messaging): distinguish API and AsyncAPI versions`。
 
 #### Reply Selection and INDEX Routing — 2026-12-05
 

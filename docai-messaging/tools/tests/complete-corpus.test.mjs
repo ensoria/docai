@@ -30,6 +30,42 @@ function saveSource(f) {
   write(f.root, "cases.json", f.manifest);
   write(f.root, f.manifest.cases[0].path, f.recipe);
 }
+test("source catalog keeps AsyncAPI specification separate when contract version is missing", t => {
+  const { root, manifest } = sourceFixture(t);
+  const entry = manifest.cases[0];
+  const expected = {
+    specification: "AsyncAPI 3.1.0",
+    api: "urn:example:shipping",
+    contractVersion: "unknown",
+    markers: ["**unknown**: API contract version for source shipping requires authoritative API contract version input"],
+    knowledge: "requires-input"
+  };
+  const recipe = { mode: "source-scenario", evaluator: "asyncapi-source-catalog", scenario: {
+    docaiMessagingVersion: "0.17.1",
+    cases: [{ caseId: "missing-contract", sourceId: "shipping",
+      source: { asyncapi: "3.1.0", id: "urn:example:shipping", info: { title: "Shipping" } },
+      projected: expected }]
+  }, assertions: [{ pointer: "/sourceCatalogExpectations/0", equals: { caseId: "missing-contract", ...expected } }] };
+  write(root, entry.path, recipe);
+  assert.deepEqual(validateCompleteSourceFixture(root, entry).diagnostics, []);
+  recipe.scenario.cases[0].projected = { ...expected, contractVersion: "3.1.0" };
+  write(root, entry.path, recipe);
+  assert.deepEqual(validateCompleteSourceFixture(root, entry).diagnostics.map(item => item.ruleId), ["DM-SRC-003"]);
+  recipe.scenario.cases[0].source.info.version = null;
+  write(root, entry.path, recipe);
+  assert.throws(() => validateCompleteSourceFixture(root, entry), /contract version/);
+  for (const reserved of ["unknown", "none"]) {
+    const { source } = recipe.scenario.cases[0];
+    source.info.version = reserved;
+    write(root, entry.path, recipe);
+    assert.throws(() => validateCompleteSourceFixture(root, entry), /contract version/);
+    delete source.info.version;
+    source.id = reserved;
+    write(root, entry.path, recipe);
+    assert.throws(() => validateCompleteSourceFixture(root, entry), /API identity/);
+    source.id = "urn:example:shipping";
+  }
+});
 test("source scenario derives adapter facts from source and preserves input bytes", t => {
   const f = sourceFixture(t); saveSource(f);
   const before = snapshot(f.root), result = runCompleteFixtureCorpus(f.root);
@@ -389,10 +425,10 @@ test("versioned complete corpus exercises every complete rule with positive and 
     assert.ok(result.ruleCoverage[rule].valid.length > 0, `${rule}: missing positive evidence`);
     assert.ok(result.ruleCoverage[rule].invalid.length > 0, `${rule}: missing negative evidence`);
   }
-  assert.equal(result.coverage.open.length, 28);
+  assert.equal(result.coverage.open.length, 27);
   assert.deepEqual(result.coverage.rows.filter(row => row.covered).map(row => row.id),
     ["R8-COMPLETE-002", "R8-COMPLETE-003", "R8-COMPLETE-004", "R8-COMPLETE-005", "R8-COMPLETE-006",
-      "R8-COMPLETE-009", "R8-COMPLETE-011", "R8-COMPLETE-020", "R8-COMPLETE-027", "R8-COMPLETE-035"]);
+      "R8-COMPLETE-009", "R8-COMPLETE-011", "R8-COMPLETE-015", "R8-COMPLETE-020", "R8-COMPLETE-027", "R8-COMPLETE-035"]);
   assert.equal(result.publicationReady, false);
   assert.deepEqual(snapshot(candidate), before);
 });
@@ -421,5 +457,5 @@ test("versioned source and document witnesses exercise promoted contract facets"
   const reference = result.cases.find(item => item.id === "reference-malformed-utf8-invalid");
   assert.equal(reference?.rules, "DM-ID-004");
   assert.equal(reference.cascades, "DM-IDX-005");
-  assert.equal(result.coverage.open.length, 28);
+  assert.equal(result.coverage.open.length, 27);
 });

@@ -214,8 +214,13 @@
     },
     {
       "id": "R8-COMPLETE-015",
-      "facets_complete": false,
-      "facets": []
+      "facets_complete": true,
+      "facets": [
+        "independent-specification-and-contract-versions",
+        "missing-api-identity",
+        "missing-api-contract-version",
+        "both-api-facts-missing"
+      ]
     },
     {
       "id": "R8-COMPLETE-016",
@@ -5974,6 +5979,310 @@
         {
           "requirement": "R8-COMPLETE-005",
           "facet": "primary-operation-independence"
+        }
+      ]
+    },
+    {
+      "id": "api-source-distinct-versions-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/api-source-distinct-versions-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-SRC-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-015",
+          "facet": "independent-specification-and-contract-versions"
+        }
+      ]
+    },
+    {
+      "id": "api-source-distinct-versions-pair-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/api-source-distinct-versions-pair-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-SRC-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-015",
+          "facet": "independent-specification-and-contract-versions"
+        }
+      ]
+    },
+    {
+      "id": "api-source-contract-version-profile-drift-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/api-source-contract-version-profile-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-015",
+          "facet": "independent-specification-and-contract-versions"
+        }
+      ]
+    },
+    {
+      "id": "api-source-missing-api-identity-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/api-source-missing-api-identity-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-SRC-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-015",
+          "facet": "missing-api-identity"
+        }
+      ]
+    },
+    {
+      "id": "api-source-missing-api-identity-evolution-marker-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/api-source-missing-api-identity-evolution-marker-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-SRC-003"
+      ],
+      "rule_ids": [
+        "DM-SRC-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-015",
+          "facet": "missing-api-identity"
+        }
+      ]
+    },
+    {
+      "id": "api-source-missing-api-contract-version-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/api-source-missing-api-contract-version-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-SRC-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-015",
+          "facet": "missing-api-contract-version"
+        }
+      ]
+    },
+    {
+      "id": "api-source-missing-api-contract-version-evolution-marker-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/api-source-missing-api-contract-version-evolution-marker-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-SRC-003"
+      ],
+      "rule_ids": [
+        "DM-SRC-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-015",
+          "facet": "missing-api-contract-version"
+        }
+      ]
+    },
+    {
+      "id": "api-source-both-api-facts-missing-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/api-source-both-api-facts-missing-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-SRC-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-015",
+          "facet": "both-api-facts-missing"
+        }
+      ]
+    },
+    {
+      "id": "api-source-both-api-facts-missing-evolution-marker-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/api-source-both-api-facts-missing-evolution-marker-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-SRC-003"
+      ],
+      "rule_ids": [
+        "DM-SRC-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-015",
+          "facet": "both-api-facts-missing"
+        }
+      ]
+    },
+    {
+      "id": "api-source-direct-both-missing-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/api-source-direct-both-missing-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-SRC-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-015",
+          "facet": "both-api-facts-missing"
+        }
+      ]
+    },
+    {
+      "id": "api-source-direct-post-table-marker-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/api-source-direct-post-table-marker-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-SRC-003"
+      ],
+      "rule_ids": [
+        "DM-SRC-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-015",
+          "facet": "both-api-facts-missing"
+        }
+      ]
+    },
+    {
+      "id": "source-api-catalog-version-facts-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/source-api-catalog-version-facts-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-SRC-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-015",
+          "facet": "independent-specification-and-contract-versions"
+        },
+        {
+          "requirement": "R8-COMPLETE-015",
+          "facet": "missing-api-identity"
+        },
+        {
+          "requirement": "R8-COMPLETE-015",
+          "facet": "missing-api-contract-version"
+        },
+        {
+          "requirement": "R8-COMPLETE-015",
+          "facet": "both-api-facts-missing"
+        }
+      ]
+    },
+    {
+      "id": "source-api-catalog-contract-as-specification-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-api-catalog-contract-as-specification-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-SRC-003"
+      ],
+      "rule_ids": [
+        "DM-SRC-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-015",
+          "facet": "independent-specification-and-contract-versions"
+        }
+      ]
+    },
+    {
+      "id": "source-api-catalog-specification-as-contract-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-api-catalog-specification-as-contract-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-SRC-003"
+      ],
+      "rule_ids": [
+        "DM-SRC-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-015",
+          "facet": "independent-specification-and-contract-versions"
+        }
+      ]
+    },
+    {
+      "id": "source-api-catalog-title-as-identity-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-api-catalog-title-as-identity-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-SRC-003"
+      ],
+      "rule_ids": [
+        "DM-SRC-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-015",
+          "facet": "missing-api-identity"
+        }
+      ]
+    },
+    {
+      "id": "source-api-catalog-invented-contract-version-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-api-catalog-invented-contract-version-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-SRC-003"
+      ],
+      "rule_ids": [
+        "DM-SRC-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-015",
+          "facet": "missing-api-contract-version"
+        }
+      ]
+    },
+    {
+      "id": "source-api-catalog-omitted-contract-version-marker-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-api-catalog-omitted-contract-version-marker-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-SRC-003"
+      ],
+      "rule_ids": [
+        "DM-SRC-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-015",
+          "facet": "both-api-facts-missing"
         }
       ]
     }

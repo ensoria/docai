@@ -1,6 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
 import { validateAdapterSourceExpectations, validateAdapterPublicationExpectations,
-  validatePayloadMediaIdentityExpectations, evaluateAsyncApiReplyMessageSelection } from "./validators/core.mjs";
+  validatePayloadMediaIdentityExpectations, evaluateAsyncApiReplyMessageSelection,
+  evaluateSourceApiIdentityExpectations } from "./validators/core.mjs";
 import { diagnostic } from "./diagnostics.mjs";
 import { evaluateParameterDefaultCase, evaluateSchemaDefaultCase,
   validateParameterDefaultProjection, validateSchemaDefaultProjection } from "./complete-default-source.mjs";
@@ -61,7 +62,51 @@ function validateReplySelectionProjection(projected) {
   }
 }
 
+function sourceCatalogText(value) {
+  return typeof value === "string" && value.length > 0 && value.trim() === value && !/[\r\n]/u.test(value);
+}
+
+function knownSourceCatalogCell(value) {
+  return sourceCatalogText(value) && value !== "unknown" && value !== "none";
+}
+
+function evaluateSourceCatalogCase(entry) {
+  objectKeys(entry, ["caseId", "sourceId", "source", "projected"], [], "AsyncAPI source catalog case");
+  requireValue(/^[A-Za-z0-9._-]+$/u.test(entry.sourceId ?? "") && typeof entry.sourceId === "string"
+    && entry.sourceId !== "all", "invalid source catalog ID");
+  const { source, sourceId } = entry;
+  objectKeys(source, ["asyncapi", "info"], ["id"], "AsyncAPI source catalog facts");
+  requireValue(["3.0.0", "3.1.0"].includes(source.asyncapi), "unregistered AsyncAPI source catalog version");
+  objectKeys(source.info, [], ["title", "version"], "AsyncAPI source catalog info");
+  requireValue(!Object.hasOwn(source, "id") || knownSourceCatalogCell(source.id), "invalid source API identity");
+  requireValue(!Object.hasOwn(source.info, "version") || knownSourceCatalogCell(source.info.version),
+    "invalid source API contract version");
+  const [identity] = evaluateSourceApiIdentityExpectations({ cases: [entry] });
+  const markers = [];
+  if (!Object.hasOwn(source.info, "version")) {
+    markers.push(`**unknown**: API contract version for source ${sourceId} requires authoritative API contract version input`);
+  }
+  if (identity.outcome === "emit-unknown") markers.push(identity.marker);
+  return { projected: {
+    specification: `AsyncAPI ${source.asyncapi}`,
+    api: identity.identity ?? identity.api,
+    contractVersion: source.info.version ?? "unknown",
+    markers,
+    knowledge: markers.length === 0 ? "complete" : "requires-input"
+  } };
+}
+
+function validateSourceCatalogProjection(projected) {
+  objectKeys(projected, ["specification", "api", "contractVersion", "markers", "knowledge"], [],
+    "projected AsyncAPI source catalog");
+  requireValue([projected.specification, projected.api, projected.contractVersion].every(sourceCatalogText)
+    && ["complete", "requires-input"].includes(projected.knowledge), "invalid projected source catalog cells or knowledge");
+  uniqueStrings(projected.markers, "projected source catalog markers");
+}
+
 const sourceEvaluators = new Map([
+  ["asyncapi-source-catalog", { evaluate: evaluateSourceCatalogCase, factKey: "sourceCatalogExpectations",
+    rule: "DM-SRC-003", validateProjected: validateSourceCatalogProjection }],
   ["asyncapi-reply-selection", { evaluate: evaluateReplySelectionCase, factKey: "replySelectionExpectations",
     rule: "DM-REPLY-003", validateProjected: validateReplySelectionProjection }],
   ["stable-names", { evaluate: evaluateStableNameCase, factKey: "stableNameExpectations", rule: "DM-NAME-001",
