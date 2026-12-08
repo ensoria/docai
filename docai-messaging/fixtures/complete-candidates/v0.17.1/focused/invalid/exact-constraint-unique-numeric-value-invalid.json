@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "#### Payload\n\n**payload_required**: yes\n\n**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\n  \"event_id\": \"evt_04\",\n  \"status\": \"created\"\n}\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| event_id | string | yes | no | Synthetic event identifier |\n| status | string | yes | no | Lifecycle status |\n\n",
+      "to": "#### Payload\n\n**payload_required**: yes\n\n**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\n  \"n\":9007199254740993.0,\n  \"m\":{\"é\":2.0,\"é\":1e0},\n  \"a\":[9007199254740993,9007199254740993.0]\n}\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| n | number | yes | no | `minimum=9007199254740993`; Synthetic offset |\n| m | map<string, int> | yes | no | `enum=[{\"é\":1,\"e\\u0301\":2}]`; Exact label counts |\n| m.{key} | int | yes | no | Count for a label |\n| a | int[] | yes | no | `uniqueItems=true`; Distinct synthetic sequence values |\n| a[] | int | yes | no | Sequence value |\n\n"
+    }
+  ],
+  "assertions": []
+}

@@ -48,7 +48,7 @@
 
 残り合計6–10のまとまったcheckpointを仮置きする（source / contract promotionを一成果物として進め、前回7–11から更新。全38 publication rowsはopenのまま、Headers新規範はTask 13 / 15のversion移行と統合）。1単位は関連する設計・実装・tests・review・証跡まで揃えた成果物で、返信回数や既存の細分化commit数ではない。実測生産性に基づく納期や上限ではなく、重要な新規gap / RCやり直し・利用制限・人手待ちで増える。現時点では経過日数 / 時間を確約しない。次はTask 13 coverage inventory確定時に再見積もり、各checkpoint終了時に成果物・残gap・見積変動を報告する。未検証を完了扱いせず、将来一般化だけの懸念を理由なく初版blockerへ追加しない。
 
-**次scope:** Wire and Schema Adapter Selectionのレビュー後、[Task 13のfacet closure設計](#facet-closure-design--2026-12-01)に従って残りのdocument / reader corpusと未充足の010 schema facetsを進める。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
+**次scope:** Exact JSON Comparison and Validationのレビュー後、[Task 13のfacet closure設計](#facet-closure-design--2026-12-01)に従って残りのdocument / reader corpusと未充足の010 schema facetsを進める。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
 
 ## 共通の実装・公開制約
 
@@ -524,6 +524,16 @@
 各実装単位でfocused RED→GREEN、Core・既定Complete・corpus mode、一次診断、対象の全suiteと入力不変を確認する。strictは適用行に不足があれば失敗することを確かめる。Task 13/14の全適用facetの正負証拠が揃ってからstrict成功を求め、RC/stableの公開判定はTask 15/16に委ねる。全体の残りは実装単位を暫定6–10とした見積もりを維持し、Names / Defaultsの実装結果から再見積もりする。
 
 設計のレビュー単位は `release/docai-messaging/v1.0.0` / `148420a` から設計・証拠棚卸しを実施し、案Aの承認待ちで停止。独立レビューの指摘を反映し、38行の集計と新規anchor、focused 58/58、Core 264/264、Complete 17 paths、corpus 75/75、strictの期待exit 1、差分を検証した。文書のみの変更のため全suiteは今回の検証対象外。commit案 `docs(messaging): plan complete fixture facet closure`。
+
+#### Exact JSON Comparison and Validation — 2026-12-08
+
+028のcandidate coverageに12 recipesを追加し、既存のvariantとsource exampleの4 recipesも該当facetに紐付けた。full/compactと `same_as` では、数値の等価な別表記と異なる大整数、オブジェクトのキー順と配列順、Unicodeの文字列とキー名を比較する。ordinary example validationではエスケープ後の重複キーや、数値境界・オブジェクト `enum`・`uniqueItems` の違反を個別に検出する。判定は既存のvalidatorを使う。
+
+独立レビューを反映し、安全整数範囲を超える指数について、等値の別表記と指数だけが1違う不等値を検証した。一時コピーのvalidatorで指数を `Number` に丸めると不等値の負例を見逃すことを確認した。新規12件の診断はすべて期待と一致し、負例9件は例の値を1箇所修正するだけで通過した。
+
+全suite 2368/2368（fail / skip 0）、Core 264/264、既定Completeは17 paths、corpus 368/368。strictは適用要件22件が未充足で期待どおりexit 1となり、条件付きのリリース要件3件も報告した。39 pinsと既存のレシピファイルは変更されておらず、両profileの再スタンプは不要だった。
+
+コミット案 `test(messaging): cover exact JSON comparison across profiles`。
 
 #### Wire and Schema Adapter Selection — 2026-12-08
 

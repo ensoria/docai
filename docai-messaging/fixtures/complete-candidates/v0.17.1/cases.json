@@ -323,7 +323,7 @@
     },
     {
       "id": "R8-COMPLETE-028",
-      "facets_complete": false,
+      "facets_complete": true,
       "facets": [
         "exact-pair-numeric-spelling",
         "exact-same-as",
@@ -331,7 +331,11 @@
         "exact-array-order",
         "exact-string-normalization",
         "exact-arbitrary-exponent",
-        "duplicate-names"
+        "duplicate-names",
+        "exact-object-members",
+        "exact-constraint-validation",
+        "exact-variant-values",
+        "exact-source-example-validation"
       ]
     },
     {
@@ -1669,6 +1673,10 @@
         {
           "requirement": "R8-COMPLETE-025",
           "facet": "numeric-spelling"
+        },
+        {
+          "requirement": "R8-COMPLETE-028",
+          "facet": "exact-variant-values"
         }
       ]
     },
@@ -1687,6 +1695,10 @@
         {
           "requirement": "R8-COMPLETE-025",
           "facet": "numeric-spelling"
+        },
+        {
+          "requirement": "R8-COMPLETE-028",
+          "facet": "exact-variant-values"
         }
       ]
     },
@@ -4211,6 +4223,10 @@
         {
           "requirement": "R8-COMPLETE-010",
           "facet": "numeric-format-dialect-and-role"
+        },
+        {
+          "requirement": "R8-COMPLETE-028",
+          "facet": "exact-source-example-validation"
         }
       ]
     },
@@ -4247,6 +4263,10 @@
         {
           "requirement": "R8-COMPLETE-010",
           "facet": "asyncapi-signed-integer-bounds"
+        },
+        {
+          "requirement": "R8-COMPLETE-028",
+          "facet": "exact-source-example-validation"
         }
       ]
     },
@@ -7224,6 +7244,242 @@
         {
           "requirement": "R8-COMPLETE-012",
           "facet": "independent-schema-selection"
+        }
+      ]
+    },
+    {
+      "id": "exact-object-key-order-and-escaping-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/exact-object-key-order-and-escaping-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-003",
+        "DM-PROFILE-005",
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-028",
+          "facet": "exact-object-members"
+        },
+        {
+          "requirement": "R8-COMPLETE-028",
+          "facet": "exact-same-as"
+        },
+        {
+          "requirement": "R8-COMPLETE-028",
+          "facet": "exact-pair-beyond-ieee"
+        },
+        {
+          "requirement": "R8-COMPLETE-028",
+          "facet": "exact-array-order"
+        },
+        {
+          "requirement": "R8-COMPLETE-028",
+          "facet": "exact-string-normalization"
+        },
+        {
+          "requirement": "R8-COMPLETE-028",
+          "facet": "duplicate-names"
+        }
+      ]
+    },
+    {
+      "id": "exact-object-member-name-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/exact-object-member-name-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-028",
+          "facet": "exact-object-members"
+        }
+      ]
+    },
+    {
+      "id": "exact-pair-numeric-inequality-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/exact-pair-numeric-inequality-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-028",
+          "facet": "exact-pair-numeric-spelling"
+        }
+      ]
+    },
+    {
+      "id": "exact-same-as-beyond-ieee-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/exact-same-as-beyond-ieee-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-005"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-028",
+          "facet": "exact-same-as"
+        }
+      ]
+    },
+    {
+      "id": "exact-same-as-array-order-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/exact-same-as-array-order-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-005"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-028",
+          "facet": "exact-same-as"
+        },
+        {
+          "requirement": "R8-COMPLETE-028",
+          "facet": "exact-array-order"
+        }
+      ]
+    },
+    {
+      "id": "exact-arbitrary-exponent-huge-spelling-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/exact-arbitrary-exponent-huge-spelling-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-028",
+          "facet": "exact-arbitrary-exponent"
+        }
+      ]
+    },
+    {
+      "id": "exact-arbitrary-exponent-unequal-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/exact-arbitrary-exponent-unequal-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-028",
+          "facet": "exact-arbitrary-exponent"
+        }
+      ]
+    },
+    {
+      "id": "exact-decoded-duplicate-member-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/exact-decoded-duplicate-member-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-028",
+          "facet": "duplicate-names"
+        }
+      ]
+    },
+    {
+      "id": "exact-constraint-values-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/exact-constraint-values-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-028",
+          "facet": "exact-constraint-validation"
+        }
+      ]
+    },
+    {
+      "id": "exact-constraint-bound-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/exact-constraint-bound-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-028",
+          "facet": "exact-constraint-validation"
+        }
+      ]
+    },
+    {
+      "id": "exact-constraint-enum-member-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/exact-constraint-enum-member-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-028",
+          "facet": "exact-constraint-validation"
+        }
+      ]
+    },
+    {
+      "id": "exact-constraint-unique-numeric-value-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/exact-constraint-unique-numeric-value-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-028",
+          "facet": "exact-constraint-validation"
         }
       ]
     }
