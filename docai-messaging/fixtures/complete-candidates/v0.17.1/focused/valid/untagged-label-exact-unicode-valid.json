@@ -1,0 +1,39 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**variant**: archived",
+      "to": "**variant**: Café"
+    },
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**variant**: restored",
+      "to": "**variant**: Café"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**variant**: archived",
+      "to": "**variant**: Café"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**variant**: restored",
+      "to": "**variant**: Café"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/completeProfilePair/projection/docaiMessaging",
+      "equals": "0.17.1"
+    }
+  ]
+}

@@ -281,22 +281,25 @@
     },
     {
       "id": "R8-COMPLETE-025",
-      "facets_complete": false,
+      "facets_complete": true,
       "facets": [
         "number",
         "boolean",
         "escaped-string",
         "marker-const",
         "marker-delimiter",
-        "numeric-spelling"
+        "numeric-spelling",
+        "distinct-decoded-tags",
+        "discriminator-path-and-tagged-order"
       ]
     },
     {
       "id": "R8-COMPLETE-026",
-      "facets_complete": false,
+      "facets_complete": true,
       "facets": [
         "label",
-        "order"
+        "order",
+        "exact-label-identity"
       ]
     },
     {
@@ -6283,6 +6286,268 @@
         {
           "requirement": "R8-COMPLETE-015",
           "facet": "both-api-facts-missing"
+        }
+      ]
+    },
+    {
+      "id": "tagged-first-delimiter-in-value-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/tagged-first-delimiter-in-value-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-025",
+          "facet": "marker-delimiter"
+        },
+        {
+          "requirement": "R8-COMPLETE-025",
+          "facet": "escaped-string"
+        },
+        {
+          "requirement": "R8-COMPLETE-025",
+          "facet": "discriminator-path-and-tagged-order"
+        }
+      ]
+    },
+    {
+      "id": "tagged-string-and-number-distinct-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/tagged-string-and-number-distinct-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-025",
+          "facet": "distinct-decoded-tags"
+        },
+        {
+          "requirement": "R8-COMPLETE-025",
+          "facet": "number"
+        },
+        {
+          "requirement": "R8-COMPLETE-025",
+          "facet": "discriminator-path-and-tagged-order"
+        }
+      ]
+    },
+    {
+      "id": "tagged-decoded-number-duplicate-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/tagged-decoded-number-duplicate-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-006"
+      ],
+      "rule_ids": [
+        "DM-MSG-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-025",
+          "facet": "distinct-decoded-tags"
+        }
+      ]
+    },
+    {
+      "id": "tagged-decoded-string-duplicate-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/tagged-decoded-string-duplicate-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-006"
+      ],
+      "rule_ids": [
+        "DM-MSG-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-025",
+          "facet": "distinct-decoded-tags"
+        }
+      ]
+    },
+    {
+      "id": "tagged-discriminator-path-drift-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/tagged-discriminator-path-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-006"
+      ],
+      "rule_ids": [
+        "DM-MSG-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-025",
+          "facet": "discriminator-path-and-tagged-order"
+        }
+      ]
+    },
+    {
+      "id": "tagged-marker-mixed-label-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/tagged-marker-mixed-label-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-006"
+      ],
+      "rule_ids": [
+        "DM-MSG-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-025",
+          "facet": "marker-delimiter"
+        }
+      ]
+    },
+    {
+      "id": "tagged-marker-numeric-sort-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/tagged-marker-numeric-sort-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-006"
+      ],
+      "rule_ids": [
+        "DM-MSG-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-025",
+          "facet": "discriminator-path-and-tagged-order"
+        }
+      ]
+    },
+    {
+      "id": "untagged-label-exact-unicode-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/untagged-label-exact-unicode-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-026",
+          "facet": "label"
+        },
+        {
+          "requirement": "R8-COMPLETE-026",
+          "facet": "order"
+        },
+        {
+          "requirement": "R8-COMPLETE-026",
+          "facet": "exact-label-identity"
+        }
+      ]
+    },
+    {
+      "id": "untagged-label-nonbreaking-space-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/untagged-label-nonbreaking-space-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-026",
+          "facet": "label"
+        },
+        {
+          "requirement": "R8-COMPLETE-026",
+          "facet": "order"
+        },
+        {
+          "requirement": "R8-COMPLETE-026",
+          "facet": "exact-label-identity"
+        }
+      ]
+    },
+    {
+      "id": "untagged-label-empty-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/untagged-label-empty-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-006"
+      ],
+      "rule_ids": [
+        "DM-MSG-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-026",
+          "facet": "label"
+        }
+      ]
+    },
+    {
+      "id": "untagged-label-leading-ascii-space-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/untagged-label-leading-ascii-space-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-006"
+      ],
+      "rule_ids": [
+        "DM-MSG-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-026",
+          "facet": "label"
+        }
+      ]
+    },
+    {
+      "id": "untagged-label-trailing-ascii-space-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/untagged-label-trailing-ascii-space-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-006"
+      ],
+      "rule_ids": [
+        "DM-MSG-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-026",
+          "facet": "label"
+        }
+      ]
+    },
+    {
+      "id": "untagged-label-duplicate-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/untagged-label-duplicate-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-006"
+      ],
+      "rule_ids": [
+        "DM-MSG-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-026",
+          "facet": "exact-label-identity"
+        },
+        {
+          "requirement": "R8-COMPLETE-026",
+          "facet": "order"
         }
       ]
     }

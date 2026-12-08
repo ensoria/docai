@@ -48,7 +48,7 @@
 
 残り合計6–10のまとまったcheckpointを仮置きする（source / contract promotionを一成果物として進め、前回7–11から更新。全38 publication rowsはopenのまま、Headers新規範はTask 13 / 15のversion移行と統合）。1単位は関連する設計・実装・tests・review・証跡まで揃えた成果物で、返信回数や既存の細分化commit数ではない。実測生産性に基づく納期や上限ではなく、重要な新規gap / RCやり直し・利用制限・人手待ちで増える。現時点では経過日数 / 時間を確約しない。次はTask 13 coverage inventory確定時に再見積もり、各checkpoint終了時に成果物・残gap・見積変動を報告する。未検証を完了扱いせず、将来一般化だけの懸念を理由なく初版blockerへ追加しない。
 
-**次scope:** API Identity and Version Catalog Factsのレビュー後、[Task 13のfacet closure設計](#facet-closure-design--2026-12-01)に従って残りのdocument / reader corpusと未充足の010 schema facetsを進める。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
+**次scope:** Variant Tag and Label Boundariesのレビュー後、[Task 13のfacet closure設計](#facet-closure-design--2026-12-01)に従って残りのdocument / reader corpusと未充足の010 schema facetsを進める。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
 
 ## 共通の実装・公開制約
 
@@ -524,6 +524,14 @@
 各実装単位でfocused RED→GREEN、Core・既定Complete・corpus mode、一次診断、対象の全suiteと入力不変を確認する。strictは適用行に不足があれば失敗することを確かめる。Task 13/14の全適用facetの正負証拠が揃ってからstrict成功を求め、RC/stableの公開判定はTask 15/16に委ねる。全体の残りは実装単位を暫定6–10とした見積もりを維持し、Names / Defaultsの実装結果から再見積もりする。
 
 設計のレビュー単位は `release/docai-messaging/v1.0.0` / `148420a` から設計・証拠棚卸しを実施し、案Aの承認待ちで停止。独立レビューの指摘を反映し、38行の集計と新規anchor、focused 58/58、Core 264/264、Complete 17 paths、corpus 75/75、strictの期待exit 1、差分を検証した。文書のみの変更のため全suiteは今回の検証対象外。commit案 `docs(messaging): plan complete fixture facet closure`。
+
+#### Variant Tag and Label Boundaries — 2026-12-08
+
+025と026の候補証拠を追加した。タグは最初の厳密な ` = ` で分類し、順序はコンパクトJSONの元表記で比較する。同じ値を指す別表記は既存の厳密なJSON同値判定で拒否する。数値 `1` / `1.0` とエスケープの異なる同一文字列の2件でRED→GREENを確認した。タグなしはラベルのUnicode表記をそのまま比較し、空、重複、先頭・末尾のASCII spaceを拒否する。
+
+13 recipesを追加し、両要件をcandidate coverageで完了とした。full / compactで文字列内の区切りと正規化しないラベルを検証した。追加負例9件はそれぞれ `DM-MSG-006` 一次診断のみ。全suite 2360/2360（fail / skip 0）、Core 264/264、Complete 17 paths、corpus 321/321、strictは25 open＋conditional 3件で期待exit 1。39 pinsと既存308 case definitionsは一致し、両profileのexplicit-manifest dry-runは再スタンプ不要だった。
+
+このまとまりで停止する。コミット案 `fix(messaging): reject duplicate decoded variant tags`。
 
 #### API Identity and Version Catalog Facts — 2026-12-06
 

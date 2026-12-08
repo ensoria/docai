@@ -857,6 +857,7 @@ function validateVariantBlocks(file, markdown, region, mediaType, direction, ope
   if (markers.length === 0) return { diagnostics: [], valid: false };
   const diagnostics = [];
   const identities = [];
+  const taggedValues = [];
   let taggedKind = null;
   let taggedDiscriminator = null;
   for (let index = 0; index < markers.length; index += 1) {
@@ -887,6 +888,10 @@ function validateVariantBlocks(file, markdown, region, mediaType, direction, ope
         diagnostics.push(...payloadDiagnostic("DM-MSG-006", file, marker.line, "Every tagged variant block in one representation uses the same discriminator field path."));
       }
       discriminatorValue = parsed.value;
+      if (taggedValues.some(previous => previous.source !== source && equalExactJson(previous.value, discriminatorValue))) {
+        diagnostics.push(...payloadDiagnostic("DM-MSG-006", file, marker.line, "Tagged variant values must be distinct even when their JSON spellings differ."));
+      }
+      taggedValues.push({ source, value: discriminatorValue });
     } else if (value.includes(" = ")) {
       diagnostics.push(...payloadDiagnostic("DM-MSG-006", file, marker.line, "An invalid tagged marker cannot fall back to an untagged label."));
       continue;

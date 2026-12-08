@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**variant**: restored",
+      "to": "**variant**: archived"
+    }
+  ],
+  "assertions": []
+}
