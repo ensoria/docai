@@ -1,7 +1,7 @@
 import { diagnostic } from "../diagnostics.mjs";
 import { compareExactJsonNumbers, equalExactJson, greatestCommonDivisor, parseExactJson } from "../json-value.mjs";
 import { scanMarkdown } from "../markdown.mjs";
-import { canonicalizeMediaType } from "../media-type.mjs";
+import { canonicalizeMediaType, jsonRepresentationMediaType, knownStructuredWireMediaType } from "../media-type.mjs";
 import { validateSentenceLine } from "../sentence.mjs";
 import { parsePipeTable } from "../tables.mjs";
 import { bindingCoreLines } from "./core-binding-extensions.mjs";
@@ -794,26 +794,6 @@ function canonicalMediaType(value) {
   }
 }
 
-function jsonRepresentationMediaType(mediaType) {
-  const base = mediaType.split(";", 1)[0];
-  const slash = base.indexOf("/");
-  return base === "application/json"
-    || (slash !== -1 && base.slice(slash + 1).endsWith("+json"));
-}
-
-function structuredRepresentationMediaType(mediaType) {
-  const base = mediaType.split(";", 1)[0];
-  const subtype = base.slice(base.indexOf("/") + 1);
-  return jsonRepresentationMediaType(mediaType)
-    || base.startsWith("text/")
-    || subtype.endsWith("+xml")
-    || subtype.endsWith("+yaml")
-    || [
-      "xml", "yaml", "x-yaml", "csv", "cbor", "msgpack", "protobuf", "avro",
-      "ndjson", "x-ndjson", "x-www-form-urlencoded"
-    ].includes(subtype);
-}
-
 function representationReplacementMediaType(text, name) {
   const prefix = `**unsupported**: replaces payload representation ${name} `;
   if (!text.startsWith(prefix)) return null;
@@ -942,7 +922,7 @@ function validateExpandedRepresentation(file, markdown, region, direction, opera
   }
   const content = region.slice(1).filter((line) => line.text !== "");
   if (!content[0]?.text.startsWith("**payload_nullable**: ")) {
-    const rawValid = !structuredRepresentationMediaType(mediaType)
+    const rawValid = !knownStructuredWireMediaType(mediaType)
       && content.length > 0
       && content.every((line) => !line.text.startsWith("**") && !line.text.startsWith("|") && !line.text.startsWith("```"))
       && validateSentenceLine({ text: content.map((line) => line.text).join(" "), file: file.path, line: content[0]?.line ?? mediaLine.line }, 1, 2).value !== null;

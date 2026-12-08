@@ -1,0 +1,25 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "Opaque receipt bytes are limited to 2 MiB and carry a SHA-256 integrity digest.",
+      "to": "Opaque receipt bytes are limited to 4 MiB and carry a SHA-512 integrity digest."
+    },
+    {
+      "profile": "compact",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "Opaque receipt bytes are limited to 2 MiB and carry a SHA-256 integrity digest.",
+      "to": "Opaque receipt bytes are limited to 4 MiB and carry a SHA-512 integrity digest."
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/completeProfilePair/projection/docaiMessaging",
+      "equals": "0.17.1"
+    }
+  ]
+}

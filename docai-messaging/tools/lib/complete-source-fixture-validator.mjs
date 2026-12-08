@@ -3,6 +3,7 @@ import { validateAdapterSourceExpectations, validateAdapterPublicationExpectatio
   validatePayloadMediaIdentityExpectations, evaluateAsyncApiReplyMessageSelection,
   evaluateSourceApiIdentityExpectations } from "./validators/core.mjs";
 import { diagnostic } from "./diagnostics.mjs";
+import { canonicalizeMediaType, knownStructuredWireMediaType } from "./media-type.mjs";
 import { evaluateParameterDefaultCase, evaluateSchemaDefaultCase,
   validateParameterDefaultProjection, validateSchemaDefaultProjection } from "./complete-default-source.mjs";
 import { evaluateStableNameCase, validateStableNameProjection } from "./complete-stable-name-source.mjs";
@@ -62,12 +63,12 @@ function validateReplySelectionProjection(projected) {
   }
 }
 
-function sourceCatalogText(value) {
+function singleLineText(value) {
   return typeof value === "string" && value.length > 0 && value.trim() === value && !/[\r\n]/u.test(value);
 }
 
 function knownSourceCatalogCell(value) {
-  return sourceCatalogText(value) && value !== "unknown" && value !== "none";
+  return singleLineText(value) && value !== "unknown" && value !== "none";
 }
 
 function evaluateSourceCatalogCase(entry) {
@@ -99,12 +100,42 @@ function evaluateSourceCatalogCase(entry) {
 function validateSourceCatalogProjection(projected) {
   objectKeys(projected, ["specification", "api", "contractVersion", "markers", "knowledge"], [],
     "projected AsyncAPI source catalog");
-  requireValue([projected.specification, projected.api, projected.contractVersion].every(sourceCatalogText)
+  requireValue([projected.specification, projected.api, projected.contractVersion].every(singleLineText)
     && ["complete", "requires-input"].includes(projected.knowledge), "invalid projected source catalog cells or knowledge");
   uniqueStrings(projected.markers, "projected source catalog markers");
 }
 
+const opaqueContractFields = ["description", "sizeLimit", "integrity"];
+
+function evaluateOpaqueWireCase(entry) {
+  objectKeys(entry, ["caseId", "source", "projected"], [], "opaque wire case");
+  const { source } = entry;
+  objectKeys(source, ["mediaType", "decodedValueModel", ...opaqueContractFields], [], "opaque wire source");
+  const { mediaType, decodedValueModel, ...contract } = source;
+  requireValue(typeof mediaType === "string" && canonicalizeMediaType(mediaType) === mediaType,
+    "invalid canonical opaque wire media type");
+  requireValue(["opaque-bytes", "structured", "text", null].includes(decodedValueModel), "invalid wire decoded-value model");
+  requireValue(opaqueContractFields.every(field => contract[field] === null
+    || (singleLineText(contract[field]) && contract[field] !== "unknown")),
+    "invalid opaque wire contract facts");
+  requireValue(contract.description !== "none", "opaque wire description must identify the content");
+  const rawEligible = decodedValueModel === "opaque-bytes" && !knownStructuredWireMediaType(mediaType)
+    && opaqueContractFields.every(field => contract[field] !== null);
+  return { projected: { mediaType, raw: rawEligible ? contract : null } };
+}
+
+function validateOpaqueWireProjection(projected) {
+  objectKeys(projected, ["mediaType", "raw"], [], "projected opaque wire contract");
+  requireValue(typeof projected.mediaType === "string" && canonicalizeMediaType(projected.mediaType) === projected.mediaType,
+    "invalid projected wire media type");
+  if (projected.raw === null) return;
+  objectKeys(projected.raw, opaqueContractFields, [], "projected raw contract");
+  requireValue(opaqueContractFields.every(field => singleLineText(projected.raw[field])), "invalid projected raw contract facts");
+}
+
 const sourceEvaluators = new Map([
+  ["opaque-wire-contract", { evaluate: evaluateOpaqueWireCase, factKey: "opaqueWireExpectations",
+    rule: "DM-MSG-004", validateProjected: validateOpaqueWireProjection }],
   ["asyncapi-source-catalog", { evaluate: evaluateSourceCatalogCase, factKey: "sourceCatalogExpectations",
     rule: "DM-SRC-003", validateProjected: validateSourceCatalogProjection }],
   ["asyncapi-reply-selection", { evaluate: evaluateReplySelectionCase, factKey: "replySelectionExpectations",

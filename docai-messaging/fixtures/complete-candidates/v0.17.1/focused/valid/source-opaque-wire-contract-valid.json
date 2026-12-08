@@ -1,0 +1,291 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "opaque-wire-contract",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "opaque-contract-established",
+        "source": {
+          "mediaType": "application/octet-stream",
+          "decodedValueModel": "opaque-bytes",
+          "description": "Opaque receipt bytes",
+          "sizeLimit": "4 MiB",
+          "integrity": "SHA-512 digest"
+        },
+        "projected": {
+          "mediaType": "application/octet-stream",
+          "raw": {
+            "description": "Opaque receipt bytes",
+            "sizeLimit": "4 MiB",
+            "integrity": "SHA-512 digest"
+          }
+        }
+      },
+      {
+        "caseId": "opaque-contract-unrestricted",
+        "source": {
+          "mediaType": "application/octet-stream",
+          "decodedValueModel": "opaque-bytes",
+          "description": "Opaque receipt bytes",
+          "sizeLimit": "none",
+          "integrity": "none"
+        },
+        "projected": {
+          "mediaType": "application/octet-stream",
+          "raw": {
+            "description": "Opaque receipt bytes",
+            "sizeLimit": "none",
+            "integrity": "none"
+          }
+        }
+      },
+      {
+        "caseId": "structured-octet-stream",
+        "source": {
+          "mediaType": "application/octet-stream",
+          "decodedValueModel": "structured",
+          "description": "Opaque receipt bytes",
+          "sizeLimit": "4 MiB",
+          "integrity": "SHA-512 digest"
+        },
+        "projected": {
+          "mediaType": "application/octet-stream",
+          "raw": null
+        }
+      },
+      {
+        "caseId": "textual-octet-stream",
+        "source": {
+          "mediaType": "application/octet-stream",
+          "decodedValueModel": "text",
+          "description": "Opaque receipt bytes",
+          "sizeLimit": "4 MiB",
+          "integrity": "SHA-512 digest"
+        },
+        "projected": {
+          "mediaType": "application/octet-stream",
+          "raw": null
+        }
+      },
+      {
+        "caseId": "unknown-decoded-model",
+        "source": {
+          "mediaType": "application/octet-stream",
+          "decodedValueModel": null,
+          "description": "Opaque receipt bytes",
+          "sizeLimit": "4 MiB",
+          "integrity": "SHA-512 digest"
+        },
+        "projected": {
+          "mediaType": "application/octet-stream",
+          "raw": null
+        }
+      },
+      {
+        "caseId": "unestablished-size-limit",
+        "source": {
+          "mediaType": "application/octet-stream",
+          "decodedValueModel": "opaque-bytes",
+          "description": "Opaque receipt bytes",
+          "sizeLimit": null,
+          "integrity": "SHA-512 digest"
+        },
+        "projected": {
+          "mediaType": "application/octet-stream",
+          "raw": null
+        }
+      },
+      {
+        "caseId": "unestablished-integrity-rule",
+        "source": {
+          "mediaType": "application/octet-stream",
+          "decodedValueModel": "opaque-bytes",
+          "description": "Opaque receipt bytes",
+          "sizeLimit": "4 MiB",
+          "integrity": null
+        },
+        "projected": {
+          "mediaType": "application/octet-stream",
+          "raw": null
+        }
+      },
+      {
+        "caseId": "unestablished-content-description",
+        "source": {
+          "mediaType": "application/octet-stream",
+          "decodedValueModel": "opaque-bytes",
+          "description": null,
+          "sizeLimit": "4 MiB",
+          "integrity": "SHA-512 digest"
+        },
+        "projected": {
+          "mediaType": "application/octet-stream",
+          "raw": null
+        }
+      },
+      {
+        "caseId": "opaque-claim-for-cbor",
+        "source": {
+          "mediaType": "application/vnd.example+cbor",
+          "decodedValueModel": "opaque-bytes",
+          "description": "Opaque receipt bytes",
+          "sizeLimit": "4 MiB",
+          "integrity": "SHA-512 digest"
+        },
+        "projected": {
+          "mediaType": "application/vnd.example+cbor",
+          "raw": null
+        }
+      },
+      {
+        "caseId": "opaque-claim-for-multipart-form",
+        "source": {
+          "mediaType": "multipart/form-data;boundary=sample",
+          "decodedValueModel": "opaque-bytes",
+          "description": "Opaque receipt bytes",
+          "sizeLimit": "4 MiB",
+          "integrity": "SHA-512 digest"
+        },
+        "projected": {
+          "mediaType": "multipart/form-data;boundary=sample",
+          "raw": null
+        }
+      },
+      {
+        "caseId": "opaque-claim-for-json-sequence",
+        "source": {
+          "mediaType": "application/json-seq",
+          "decodedValueModel": "opaque-bytes",
+          "description": "Opaque receipt bytes",
+          "sizeLimit": "4 MiB",
+          "integrity": "SHA-512 digest"
+        },
+        "projected": {
+          "mediaType": "application/json-seq",
+          "raw": null
+        }
+      },
+      {
+        "caseId": "opaque-claim-for-json-sequence-suffix",
+        "source": {
+          "mediaType": "application/vnd.example+json-seq",
+          "decodedValueModel": "opaque-bytes",
+          "description": "Opaque receipt bytes",
+          "sizeLimit": "4 MiB",
+          "integrity": "SHA-512 digest"
+        },
+        "projected": {
+          "mediaType": "application/vnd.example+json-seq",
+          "raw": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/opaqueWireExpectations/0",
+      "equals": {
+        "caseId": "opaque-contract-established",
+        "mediaType": "application/octet-stream",
+        "raw": {
+          "description": "Opaque receipt bytes",
+          "sizeLimit": "4 MiB",
+          "integrity": "SHA-512 digest"
+        }
+      }
+    },
+    {
+      "pointer": "/opaqueWireExpectations/1",
+      "equals": {
+        "caseId": "opaque-contract-unrestricted",
+        "mediaType": "application/octet-stream",
+        "raw": {
+          "description": "Opaque receipt bytes",
+          "sizeLimit": "none",
+          "integrity": "none"
+        }
+      }
+    },
+    {
+      "pointer": "/opaqueWireExpectations/2",
+      "equals": {
+        "caseId": "structured-octet-stream",
+        "mediaType": "application/octet-stream",
+        "raw": null
+      }
+    },
+    {
+      "pointer": "/opaqueWireExpectations/3",
+      "equals": {
+        "caseId": "textual-octet-stream",
+        "mediaType": "application/octet-stream",
+        "raw": null
+      }
+    },
+    {
+      "pointer": "/opaqueWireExpectations/4",
+      "equals": {
+        "caseId": "unknown-decoded-model",
+        "mediaType": "application/octet-stream",
+        "raw": null
+      }
+    },
+    {
+      "pointer": "/opaqueWireExpectations/5",
+      "equals": {
+        "caseId": "unestablished-size-limit",
+        "mediaType": "application/octet-stream",
+        "raw": null
+      }
+    },
+    {
+      "pointer": "/opaqueWireExpectations/6",
+      "equals": {
+        "caseId": "unestablished-integrity-rule",
+        "mediaType": "application/octet-stream",
+        "raw": null
+      }
+    },
+    {
+      "pointer": "/opaqueWireExpectations/7",
+      "equals": {
+        "caseId": "unestablished-content-description",
+        "mediaType": "application/octet-stream",
+        "raw": null
+      }
+    },
+    {
+      "pointer": "/opaqueWireExpectations/8",
+      "equals": {
+        "caseId": "opaque-claim-for-cbor",
+        "mediaType": "application/vnd.example+cbor",
+        "raw": null
+      }
+    },
+    {
+      "pointer": "/opaqueWireExpectations/9",
+      "equals": {
+        "caseId": "opaque-claim-for-multipart-form",
+        "mediaType": "multipart/form-data;boundary=sample",
+        "raw": null
+      }
+    },
+    {
+      "pointer": "/opaqueWireExpectations/10",
+      "equals": {
+        "caseId": "opaque-claim-for-json-sequence",
+        "mediaType": "application/json-seq",
+        "raw": null
+      }
+    },
+    {
+      "pointer": "/opaqueWireExpectations/11",
+      "equals": {
+        "caseId": "opaque-claim-for-json-sequence-suffix",
+        "mediaType": "application/vnd.example+json-seq",
+        "raw": null
+      }
+    }
+  ]
+}

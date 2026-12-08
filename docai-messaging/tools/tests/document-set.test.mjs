@@ -3573,6 +3573,12 @@ for (const [name, payload] of [
     "**payload_required**: yes", "", "**media_type**: application/yaml", "",
     "Opaque structured bytes are limited to 2 MiB and have no integrity metadata."
   ]],
+  ...["application/cbor-seq", "application/vnd.example+cbor", "application/vnd.example+cbor-seq",
+    "application/vnd.msgpack", "multipart/form-data;boundary=sample", "application/json-seq", "application/vnd.example+json-seq"]
+    .map(mediaType => [`structured ${mediaType} disguised as raw binary`, [
+      "**payload_required**: yes", "", `**media_type**: ${mediaType}`, "",
+      "Opaque receipt bytes are limited to 2 MiB and have no integrity metadata."
+    ]]),
   ["prose between payload nullability and its concrete example", [
     "**payload_required**: yes", "", "**media_type**: application/json", "",
     "**payload_nullable**: no", "", "Unexpected representation prose.", "",

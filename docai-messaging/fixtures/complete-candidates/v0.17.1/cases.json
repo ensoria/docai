@@ -207,9 +207,13 @@
     },
     {
       "id": "R8-COMPLETE-014",
-      "facets_complete": false,
+      "facets_complete": true,
       "facets": [
-        "opaque"
+        "opaque",
+        "opaque-source-authority",
+        "opaque-size",
+        "opaque-integrity",
+        "structured-binary-media-types"
       ]
     },
     {
@@ -6548,6 +6552,346 @@
         {
           "requirement": "R8-COMPLETE-026",
           "facet": "order"
+        }
+      ]
+    },
+    {
+      "id": "raw-opaque-size-integrity-pair-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/raw-opaque-size-integrity-pair-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-014",
+          "facet": "opaque-size"
+        },
+        {
+          "requirement": "R8-COMPLETE-014",
+          "facet": "opaque-integrity"
+        },
+        {
+          "requirement": "R8-COMPLETE-014",
+          "facet": "structured-binary-media-types"
+        }
+      ]
+    },
+    {
+      "id": "raw-opaque-size-drift-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/raw-opaque-size-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-014",
+          "facet": "opaque-size"
+        }
+      ]
+    },
+    {
+      "id": "raw-opaque-integrity-drift-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/raw-opaque-integrity-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-014",
+          "facet": "opaque-integrity"
+        }
+      ]
+    },
+    {
+      "id": "raw-cbor-sequence-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/raw-cbor-sequence-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-004"
+      ],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-014",
+          "facet": "structured-binary-media-types"
+        }
+      ]
+    },
+    {
+      "id": "raw-cbor-suffix-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/raw-cbor-suffix-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-004"
+      ],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-014",
+          "facet": "structured-binary-media-types"
+        }
+      ]
+    },
+    {
+      "id": "raw-cbor-sequence-suffix-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/raw-cbor-sequence-suffix-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-004"
+      ],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-014",
+          "facet": "structured-binary-media-types"
+        }
+      ]
+    },
+    {
+      "id": "raw-msgpack-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/raw-msgpack-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-004"
+      ],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-014",
+          "facet": "structured-binary-media-types"
+        }
+      ]
+    },
+    {
+      "id": "source-opaque-wire-contract-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/source-opaque-wire-contract-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-014",
+          "facet": "opaque-source-authority"
+        },
+        {
+          "requirement": "R8-COMPLETE-014",
+          "facet": "opaque-size"
+        },
+        {
+          "requirement": "R8-COMPLETE-014",
+          "facet": "opaque-integrity"
+        },
+        {
+          "requirement": "R8-COMPLETE-014",
+          "facet": "structured-binary-media-types"
+        }
+      ]
+    },
+    {
+      "id": "source-opaque-contract-established-projection-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-opaque-contract-established-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-004"
+      ],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-014",
+          "facet": "opaque-integrity"
+        }
+      ]
+    },
+    {
+      "id": "source-structured-octet-stream-projection-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-structured-octet-stream-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-004"
+      ],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-014",
+          "facet": "opaque-source-authority"
+        }
+      ]
+    },
+    {
+      "id": "source-textual-octet-stream-projection-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-textual-octet-stream-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-004"
+      ],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-014",
+          "facet": "opaque-source-authority"
+        }
+      ]
+    },
+    {
+      "id": "source-unknown-decoded-model-projection-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-unknown-decoded-model-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-004"
+      ],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-014",
+          "facet": "opaque-source-authority"
+        }
+      ]
+    },
+    {
+      "id": "source-unestablished-size-limit-projection-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-unestablished-size-limit-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-004"
+      ],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-014",
+          "facet": "opaque-size"
+        }
+      ]
+    },
+    {
+      "id": "source-unestablished-integrity-rule-projection-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-unestablished-integrity-rule-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-004"
+      ],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-014",
+          "facet": "opaque-integrity"
+        }
+      ]
+    },
+    {
+      "id": "source-opaque-claim-for-cbor-projection-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-opaque-claim-for-cbor-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-004"
+      ],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-014",
+          "facet": "structured-binary-media-types"
+        }
+      ]
+    },
+    {
+      "id": "raw-multipart-form-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/raw-multipart-form-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-004"
+      ],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-014",
+          "facet": "structured-binary-media-types"
+        }
+      ]
+    },
+    {
+      "id": "raw-json-sequence-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/raw-json-sequence-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-004"
+      ],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-014",
+          "facet": "structured-binary-media-types"
+        }
+      ]
+    },
+    {
+      "id": "raw-json-sequence-suffix-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/raw-json-sequence-suffix-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-004"
+      ],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-014",
+          "facet": "structured-binary-media-types"
         }
       ]
     }
