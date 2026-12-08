@@ -191,10 +191,15 @@
     },
     {
       "id": "R8-COMPLETE-012",
-      "facets_complete": false,
+      "facets_complete": true,
       "facets": [
         "source-adapter",
-        "source-payload-media-identity"
+        "source-payload-media-identity",
+        "wire-override-and-default",
+        "independent-schema-selection",
+        "absent-vs-unusable-wire",
+        "exact-wire-schema-composition",
+        "emitted-wire-marker"
       ]
     },
     {
@@ -6892,6 +6897,333 @@
         {
           "requirement": "R8-COMPLETE-014",
           "facet": "structured-binary-media-types"
+        }
+      ]
+    },
+    {
+      "id": "payload-wire-vendor-json-pair-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/payload-wire-vendor-json-pair-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-012",
+          "facet": "wire-override-and-default"
+        },
+        {
+          "requirement": "R8-COMPLETE-012",
+          "facet": "emitted-wire-marker"
+        }
+      ]
+    },
+    {
+      "id": "payload-schema-format-as-wire-marker-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/payload-schema-format-as-wire-marker-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-012",
+          "facet": "independent-schema-selection"
+        },
+        {
+          "requirement": "R8-COMPLETE-012",
+          "facet": "emitted-wire-marker"
+        }
+      ]
+    },
+    {
+      "id": "payload-wire-missing-identity-document-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/payload-wire-missing-identity-document-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-012",
+          "facet": "absent-vs-unusable-wire"
+        }
+      ]
+    },
+    {
+      "id": "payload-wire-known-target-replacement-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/payload-wire-known-target-replacement-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-012",
+          "facet": "absent-vs-unusable-wire"
+        },
+        {
+          "requirement": "R8-COMPLETE-012",
+          "facet": "exact-wire-schema-composition"
+        }
+      ]
+    },
+    {
+      "id": "payload-wire-missing-identity-leaked-marker-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/payload-wire-missing-identity-leaked-marker-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-004"
+      ],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-012",
+          "facet": "absent-vs-unusable-wire"
+        }
+      ]
+    },
+    {
+      "id": "payload-wire-known-target-invalid-length-marker-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/payload-wire-known-target-invalid-length-marker-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-004"
+      ],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-012",
+          "facet": "absent-vs-unusable-wire"
+        }
+      ]
+    },
+    {
+      "id": "source-wire-and-schema-independent-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/source-wire-and-schema-independent-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-ADAPTER-001",
+        "DM-ADAPTER-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-012",
+          "facet": "wire-override-and-default"
+        },
+        {
+          "requirement": "R8-COMPLETE-012",
+          "facet": "independent-schema-selection"
+        },
+        {
+          "requirement": "R8-COMPLETE-012",
+          "facet": "absent-vs-unusable-wire"
+        },
+        {
+          "requirement": "R8-COMPLETE-012",
+          "facet": "exact-wire-schema-composition"
+        },
+        {
+          "requirement": "R8-COMPLETE-012",
+          "facet": "emitted-wire-marker"
+        }
+      ]
+    },
+    {
+      "id": "source-message-overrides-root-projection-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-message-overrides-root-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-002"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-012",
+          "facet": "wire-override-and-default"
+        }
+      ]
+    },
+    {
+      "id": "source-root-default-with-explicit-schema-projection-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-root-default-with-explicit-schema-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-002"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-012",
+          "facet": "emitted-wire-marker"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-default-independent-projection-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-default-independent-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-001"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-012",
+          "facet": "independent-schema-selection"
+        }
+      ]
+    },
+    {
+      "id": "source-schema-alone-has-no-wire-projection-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-schema-alone-has-no-wire-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-002"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-012",
+          "facet": "absent-vs-unusable-wire"
+        }
+      ]
+    },
+    {
+      "id": "source-parameterized-json-unmapped-projection-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-parameterized-json-unmapped-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-002"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-012",
+          "facet": "absent-vs-unusable-wire"
+        }
+      ]
+    },
+    {
+      "id": "source-wire-mapping-compatible-projection-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-wire-mapping-compatible-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-002"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-012",
+          "facet": "emitted-wire-marker"
+        }
+      ]
+    },
+    {
+      "id": "source-wire-mapping-incompatible-projection-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-wire-mapping-incompatible-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-002"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-012",
+          "facet": "exact-wire-schema-composition"
+        }
+      ]
+    },
+    {
+      "id": "source-malformed-message-wire-no-fallback-projection-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-malformed-message-wire-no-fallback-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-002"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-012",
+          "facet": "wire-override-and-default"
+        }
+      ]
+    },
+    {
+      "id": "source-duplicate-schema-with-missing-wire-projection-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-duplicate-schema-with-missing-wire-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-001"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-012",
+          "facet": "absent-vs-unusable-wire"
+        }
+      ]
+    },
+    {
+      "id": "source-unsupported-schema-emission-projection-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/source-unsupported-schema-emission-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-001"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-012",
+          "facet": "independent-schema-selection"
         }
       ]
     }

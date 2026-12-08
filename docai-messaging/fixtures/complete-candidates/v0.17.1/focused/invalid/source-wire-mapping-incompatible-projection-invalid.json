@@ -1,0 +1,67 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "asyncapi-payload-adapters",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "wire-mapping-incompatible",
+        "source": {
+          "asyncapi": "3.1.0",
+          "message": {
+            "payload": {}
+          },
+          "defaultContentType": "application/json;charset=utf-8"
+        },
+        "projected": {
+          "outcome": "supported",
+          "wireSource": "root-default",
+          "wireTarget": "application/json;charset=utf-8",
+          "schemaTarget": "application/vnd.aai.asyncapi+json;version=3.1.0",
+          "schemaResolution": "source-default",
+          "emittedMediaType": null
+        },
+        "publicationMappings": [
+          {
+            "sourceId": "wire-rules",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "payload-wire",
+            "target": "application/json;charset=utf-8",
+            "ruleId": "utf8-parameter-normalization",
+            "ruleVersion": "1.0.0",
+            "defines": [
+              "byte-encoding",
+              "character-encoding",
+              "parameter-semantics",
+              "decoded-value-model",
+              "full-example",
+              "compact-example",
+              "canonical-comparison",
+              "schema-composition"
+            ],
+            "emittedMediaType": "application/json",
+            "parameterHandling": "normalize-proven",
+            "projectionDigestCovered": true,
+            "compatibleSchemaTargets": [
+              "application/schema+yaml;version=draft-07"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/payloadAdapterExpectations/0",
+      "equals": {
+        "caseId": "wire-mapping-incompatible",
+        "outcome": "emit-unsupported",
+        "wireSource": "root-default",
+        "wireTarget": "application/json;charset=utf-8",
+        "schemaTarget": "application/vnd.aai.asyncapi+json;version=3.1.0",
+        "schemaResolution": "source-default",
+        "emittedMediaType": null
+      }
+    }
+  ]
+}

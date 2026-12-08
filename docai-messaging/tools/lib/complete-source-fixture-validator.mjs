@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
 import { validateAdapterSourceExpectations, validateAdapterPublicationExpectations,
   validatePayloadMediaIdentityExpectations, evaluateAsyncApiReplyMessageSelection,
-  evaluateSourceApiIdentityExpectations } from "./validators/core.mjs";
+  evaluateSourceApiIdentityExpectations, evaluateAdapterSourceExpectations } from "./validators/core.mjs";
 import { diagnostic } from "./diagnostics.mjs";
 import { canonicalizeMediaType, knownStructuredWireMediaType } from "./media-type.mjs";
 import { evaluateParameterDefaultCase, evaluateSchemaDefaultCase,
@@ -133,7 +133,78 @@ function validateOpaqueWireProjection(projected) {
   requireValue(opaqueContractFields.every(field => singleLineText(projected.raw[field])), "invalid projected raw contract facts");
 }
 
+function validatePayloadAdapterMappings(mappings) {
+  requireValue(Array.isArray(mappings), "payload adapter mappings must be an array");
+  for (const mapping of mappings) {
+    const wire = mapping?.adapterClass === "payload-wire";
+    const identity = ["sourceId", "docaiMessagingVersion", "adapterClass", "target", "ruleId", "ruleVersion"];
+    const wireKeys = ["emittedMediaType", "parameterHandling", "compatibleSchemaTargets"];
+    objectKeys(mapping, [...identity, "defines", ...(wire ? wireKeys : [])],
+      wire ? ["projectionDigestCovered"] : [], "payload adapter mapping");
+    requireValue(["schema", "payload-wire"].includes(mapping.adapterClass)
+      && identity.every(key => singleLineText(mapping[key])), "invalid payload adapter identity");
+    uniqueStrings(mapping.defines, "payload adapter definitions");
+    if (wire) {
+      uniqueStrings(mapping.compatibleSchemaTargets, "compatible payload schema targets");
+      requireValue(singleLineText(mapping.emittedMediaType) && singleLineText(mapping.parameterHandling)
+        && (mapping.projectionDigestCovered === undefined || typeof mapping.projectionDigestCovered === "boolean"),
+      "invalid wire mapping normalization facts");
+    }
+  }
+}
+
+function evaluatePayloadAdapterCase(entry, { docaiMessagingVersion }) {
+  objectKeys(entry, ["caseId", "source", "projected"], ["publicationMappings"], "AsyncAPI payload adapter case");
+  const { caseId, source, publicationMappings = [] } = entry;
+  objectKeys(source, ["asyncapi", "message"], ["defaultContentType"], "AsyncAPI payload adapter source");
+  requireValue(["3.0.0", "3.1.0"].includes(source.asyncapi), "unregistered AsyncAPI payload adapter version");
+  const { message } = source;
+  objectKeys(message, ["payload"], ["contentType"], "AsyncAPI payload adapter message");
+  objectKeys(message.payload, [], ["schemaFormat"], "AsyncAPI payload schema selection");
+  for (const [object, key] of [[source, "defaultContentType"], [message, "contentType"], [message.payload, "schemaFormat"]]) {
+    requireValue(!Object.hasOwn(object, key) || typeof object[key] === "string", `invalid source ${key}`);
+  }
+  validatePayloadAdapterMappings(publicationMappings);
+
+  const [schema] = evaluateAdapterSourceExpectations({ docaiMessagingVersion, cases: [{
+    caseId, adapterClass: "schema", sourceSpecification: `AsyncAPI ${source.asyncapi}`,
+    schemaFormat: message.payload.schemaFormat ?? null, publicationMappings
+  }] });
+  const mediaType = message.contentType ?? source.defaultContentType;
+  const [wire] = evaluateAdapterSourceExpectations({ docaiMessagingVersion, cases: [{
+    caseId, adapterClass: "payload-wire", mediaType, schemaTarget: schema.effectiveTarget, publicationMappings
+  }] });
+  const wireSource = message.contentType !== undefined ? "message" : mediaType !== undefined ? "root-default" : null;
+  const outcome = schema.outcome === "generation-failure" || wire.outcome === "supported"
+    ? schema.outcome : wire.outcome;
+  const selectedMediaType = wire.emittedMediaType ?? wire.effectiveTarget;
+  const projected = {
+    outcome, wireSource, wireTarget: wire.effectiveTarget ?? null,
+    schemaTarget: schema.effectiveTarget ?? null, schemaResolution: schema.resolution ?? null,
+    emittedMediaType: outcome === "supported" ? selectedMediaType : null
+  };
+  const changed = Object.keys(projected).filter(key => projected[key] !== entry.projected[key]);
+  const schemaOutcomeMismatch = changed.includes("outcome") && outcome === schema.outcome && outcome !== wire.outcome;
+  const emittedDespiteSchema = schemaOutcomeMismatch && wire.outcome === "supported"
+    && entry.projected.outcome === "supported" && entry.projected.emittedMediaType === selectedMediaType;
+  const schemaMismatch = changed.every(key => ["schemaTarget", "schemaResolution"].includes(key)
+    || (key === "outcome" && schemaOutcomeMismatch) || (key === "emittedMediaType" && emittedDespiteSchema));
+  return { projected, mismatchRule: schemaMismatch ? "DM-ADAPTER-001" : "DM-ADAPTER-002" };
+}
+
+function validatePayloadAdapterProjection(projected) {
+  objectKeys(projected, ["outcome", "wireSource", "wireTarget", "schemaTarget", "schemaResolution", "emittedMediaType"], [],
+    "projected payload adapter facts");
+  requireValue(["supported", "emit-unknown", "emit-unsupported", "generation-failure"].includes(projected.outcome)
+    && ["message", "root-default", null].includes(projected.wireSource), "invalid projected payload adapter outcome");
+  requireValue((projected.schemaTarget === null || typeof projected.schemaTarget === "string")
+    && [projected.wireTarget, projected.schemaResolution, projected.emittedMediaType]
+    .every(value => value === null || singleLineText(value)), "invalid projected payload adapter facts");
+}
+
 const sourceEvaluators = new Map([
+  ["asyncapi-payload-adapters", { evaluate: evaluatePayloadAdapterCase, factKey: "payloadAdapterExpectations",
+    validateProjected: validatePayloadAdapterProjection }],
   ["opaque-wire-contract", { evaluate: evaluateOpaqueWireCase, factKey: "opaqueWireExpectations",
     rule: "DM-MSG-004", validateProjected: validateOpaqueWireProjection }],
   ["asyncapi-source-catalog", { evaluate: evaluateSourceCatalogCase, factKey: "sourceCatalogExpectations",
@@ -172,9 +243,9 @@ function validateSourceScenario(cases, evaluator, file, docaiMessagingVersion) {
   const diagnostics = [];
   const results = cases.map(item => {
     evaluator.validateProjected(item.projected);
-    const { projected, facts } = evaluator.evaluate(item, { docaiMessagingVersion });
+    const { projected, facts, mismatchRule = evaluator.rule } = evaluator.evaluate(item, { docaiMessagingVersion });
     if (!isDeepStrictEqual(projected, item.projected)) {
-      diagnostics.push(diagnostic(evaluator.rule, file, 1, `Source projection disagrees with the computed result for ${item.caseId}.`));
+      diagnostics.push(diagnostic(mismatchRule, file, 1, `Source projection disagrees with the computed result for ${item.caseId}.`));
     }
     return { caseId: item.caseId, ...projected, ...facts };
   });

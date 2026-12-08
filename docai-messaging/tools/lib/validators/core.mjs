@@ -1698,7 +1698,9 @@ function resolvePayloadWireMapping(entry, version) {
       const normalizes = emitted !== entry.mediaType
         && candidate.parameterHandling === "normalize-proven"
         && candidate.projectionDigestCovered === true;
-      return complete && canonicalMediaTypeSource(emitted) && (preserves || normalizes);
+      const compatible = entry.schemaTarget === undefined
+        || (Array.isArray(candidate.compatibleSchemaTargets) && candidate.compatibleSchemaTargets.includes(entry.schemaTarget));
+      return complete && compatible && canonicalMediaTypeSource(emitted) && (preserves || normalizes);
     }
   );
 }

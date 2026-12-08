@@ -1,0 +1,404 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "asyncapi-payload-adapters",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "message-overrides-root",
+        "source": {
+          "asyncapi": "3.0.0",
+          "message": {
+            "payload": {},
+            "contentType": "application/vnd.example.order+json"
+          },
+          "defaultContentType": "text/csv"
+        },
+        "projected": {
+          "outcome": "supported",
+          "wireSource": "message",
+          "wireTarget": "application/vnd.example.order+json",
+          "schemaTarget": "application/vnd.aai.asyncapi+json;version=3.0.0",
+          "schemaResolution": "source-default",
+          "emittedMediaType": "application/vnd.example.order+json"
+        }
+      },
+      {
+        "caseId": "root-default-with-explicit-schema",
+        "source": {
+          "asyncapi": "3.1.0",
+          "message": {
+            "payload": {
+              "schemaFormat": "application/vnd.aai.asyncapi+yaml;version=3.1.0"
+            }
+          },
+          "defaultContentType": "application/json"
+        },
+        "projected": {
+          "outcome": "supported",
+          "wireSource": "root-default",
+          "wireTarget": "application/json",
+          "schemaTarget": "application/vnd.aai.asyncapi+yaml;version=3.1.0",
+          "schemaResolution": "direct",
+          "emittedMediaType": "application/json"
+        }
+      },
+      {
+        "caseId": "schema-default-independent",
+        "source": {
+          "asyncapi": "3.1.0",
+          "message": {
+            "payload": {},
+            "contentType": "Application/JSON"
+          }
+        },
+        "projected": {
+          "outcome": "supported",
+          "wireSource": "message",
+          "wireTarget": "application/json",
+          "schemaTarget": "application/vnd.aai.asyncapi+json;version=3.1.0",
+          "schemaResolution": "source-default",
+          "emittedMediaType": "application/json"
+        }
+      },
+      {
+        "caseId": "schema-alone-has-no-wire",
+        "source": {
+          "asyncapi": "3.1.0",
+          "message": {
+            "payload": {
+              "schemaFormat": "application/schema+yaml;version=draft-07"
+            }
+          }
+        },
+        "projected": {
+          "outcome": "emit-unknown",
+          "wireSource": null,
+          "wireTarget": null,
+          "schemaTarget": "application/schema+yaml;version=draft-07",
+          "schemaResolution": "direct",
+          "emittedMediaType": null
+        }
+      },
+      {
+        "caseId": "parameterized-json-unmapped",
+        "source": {
+          "asyncapi": "3.1.0",
+          "message": {
+            "payload": {},
+            "contentType": "application/json;charset=utf-8"
+          },
+          "defaultContentType": "application/json"
+        },
+        "projected": {
+          "outcome": "emit-unsupported",
+          "wireSource": "message",
+          "wireTarget": "application/json;charset=utf-8",
+          "schemaTarget": "application/vnd.aai.asyncapi+json;version=3.1.0",
+          "schemaResolution": "source-default",
+          "emittedMediaType": null
+        }
+      },
+      {
+        "caseId": "known-wire-unregistered-schema",
+        "source": {
+          "asyncapi": "3.1.0",
+          "message": {
+            "payload": {
+              "schemaFormat": "application/x-example-schema"
+            }
+          },
+          "defaultContentType": "application/json"
+        },
+        "projected": {
+          "outcome": "emit-unsupported",
+          "wireSource": "root-default",
+          "wireTarget": "application/json",
+          "schemaTarget": "application/x-example-schema",
+          "schemaResolution": "no-exact-mapping",
+          "emittedMediaType": null
+        }
+      },
+      {
+        "caseId": "wire-mapping-compatible",
+        "source": {
+          "asyncapi": "3.1.0",
+          "message": {
+            "payload": {
+              "schemaFormat": "application/schema+yaml;version=draft-07"
+            }
+          },
+          "defaultContentType": "application/json;charset=utf-8"
+        },
+        "projected": {
+          "outcome": "supported",
+          "wireSource": "root-default",
+          "wireTarget": "application/json;charset=utf-8",
+          "schemaTarget": "application/schema+yaml;version=draft-07",
+          "schemaResolution": "direct",
+          "emittedMediaType": "application/json"
+        },
+        "publicationMappings": [
+          {
+            "sourceId": "wire-rules",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "payload-wire",
+            "target": "application/json;charset=utf-8",
+            "ruleId": "utf8-parameter-normalization",
+            "ruleVersion": "1.0.0",
+            "defines": [
+              "byte-encoding",
+              "character-encoding",
+              "parameter-semantics",
+              "decoded-value-model",
+              "full-example",
+              "compact-example",
+              "canonical-comparison",
+              "schema-composition"
+            ],
+            "emittedMediaType": "application/json",
+            "parameterHandling": "normalize-proven",
+            "projectionDigestCovered": true,
+            "compatibleSchemaTargets": [
+              "application/schema+yaml;version=draft-07"
+            ]
+          }
+        ]
+      },
+      {
+        "caseId": "wire-mapping-incompatible",
+        "source": {
+          "asyncapi": "3.1.0",
+          "message": {
+            "payload": {}
+          },
+          "defaultContentType": "application/json;charset=utf-8"
+        },
+        "projected": {
+          "outcome": "emit-unsupported",
+          "wireSource": "root-default",
+          "wireTarget": "application/json;charset=utf-8",
+          "schemaTarget": "application/vnd.aai.asyncapi+json;version=3.1.0",
+          "schemaResolution": "source-default",
+          "emittedMediaType": null
+        },
+        "publicationMappings": [
+          {
+            "sourceId": "wire-rules",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "payload-wire",
+            "target": "application/json;charset=utf-8",
+            "ruleId": "utf8-parameter-normalization",
+            "ruleVersion": "1.0.0",
+            "defines": [
+              "byte-encoding",
+              "character-encoding",
+              "parameter-semantics",
+              "decoded-value-model",
+              "full-example",
+              "compact-example",
+              "canonical-comparison",
+              "schema-composition"
+            ],
+            "emittedMediaType": "application/json",
+            "parameterHandling": "normalize-proven",
+            "projectionDigestCovered": true,
+            "compatibleSchemaTargets": [
+              "application/schema+yaml;version=draft-07"
+            ]
+          }
+        ]
+      },
+      {
+        "caseId": "malformed-message-wire-no-fallback",
+        "source": {
+          "asyncapi": "3.1.0",
+          "message": {
+            "payload": {},
+            "contentType": ""
+          },
+          "defaultContentType": "application/json"
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "wireSource": "message",
+          "wireTarget": null,
+          "schemaTarget": "application/vnd.aai.asyncapi+json;version=3.1.0",
+          "schemaResolution": "source-default",
+          "emittedMediaType": null
+        }
+      },
+      {
+        "caseId": "duplicate-schema-with-missing-wire",
+        "source": {
+          "asyncapi": "3.1.0",
+          "message": {
+            "payload": {
+              "schemaFormat": "application/x-example-schema"
+            }
+          }
+        },
+        "publicationMappings": [
+          {
+            "sourceId": "schema-mapping-one",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "schema",
+            "target": "application/x-example-schema",
+            "ruleId": "example-schema-one",
+            "ruleVersion": "1.0.0",
+            "defines": [
+              "constraint-mapping",
+              "example-value-projection",
+              "logical-types",
+              "runtime-schema-resolution"
+            ]
+          },
+          {
+            "sourceId": "schema-mapping-two",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "schema",
+            "target": "application/x-example-schema",
+            "ruleId": "example-schema-two",
+            "ruleVersion": "1.0.0",
+            "defines": [
+              "constraint-mapping",
+              "example-value-projection",
+              "logical-types",
+              "runtime-schema-resolution"
+            ]
+          }
+        ],
+        "projected": {
+          "outcome": "generation-failure",
+          "wireSource": null,
+          "wireTarget": null,
+          "schemaTarget": null,
+          "schemaResolution": null,
+          "emittedMediaType": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/payloadAdapterExpectations/0",
+      "equals": {
+        "caseId": "message-overrides-root",
+        "outcome": "supported",
+        "wireSource": "message",
+        "wireTarget": "application/vnd.example.order+json",
+        "schemaTarget": "application/vnd.aai.asyncapi+json;version=3.0.0",
+        "schemaResolution": "source-default",
+        "emittedMediaType": "application/vnd.example.order+json"
+      }
+    },
+    {
+      "pointer": "/payloadAdapterExpectations/1",
+      "equals": {
+        "caseId": "root-default-with-explicit-schema",
+        "outcome": "supported",
+        "wireSource": "root-default",
+        "wireTarget": "application/json",
+        "schemaTarget": "application/vnd.aai.asyncapi+yaml;version=3.1.0",
+        "schemaResolution": "direct",
+        "emittedMediaType": "application/json"
+      }
+    },
+    {
+      "pointer": "/payloadAdapterExpectations/2",
+      "equals": {
+        "caseId": "schema-default-independent",
+        "outcome": "supported",
+        "wireSource": "message",
+        "wireTarget": "application/json",
+        "schemaTarget": "application/vnd.aai.asyncapi+json;version=3.1.0",
+        "schemaResolution": "source-default",
+        "emittedMediaType": "application/json"
+      }
+    },
+    {
+      "pointer": "/payloadAdapterExpectations/3",
+      "equals": {
+        "caseId": "schema-alone-has-no-wire",
+        "outcome": "emit-unknown",
+        "wireSource": null,
+        "wireTarget": null,
+        "schemaTarget": "application/schema+yaml;version=draft-07",
+        "schemaResolution": "direct",
+        "emittedMediaType": null
+      }
+    },
+    {
+      "pointer": "/payloadAdapterExpectations/4",
+      "equals": {
+        "caseId": "parameterized-json-unmapped",
+        "outcome": "emit-unsupported",
+        "wireSource": "message",
+        "wireTarget": "application/json;charset=utf-8",
+        "schemaTarget": "application/vnd.aai.asyncapi+json;version=3.1.0",
+        "schemaResolution": "source-default",
+        "emittedMediaType": null
+      }
+    },
+    {
+      "pointer": "/payloadAdapterExpectations/5",
+      "equals": {
+        "caseId": "known-wire-unregistered-schema",
+        "outcome": "emit-unsupported",
+        "wireSource": "root-default",
+        "wireTarget": "application/json",
+        "schemaTarget": "application/x-example-schema",
+        "schemaResolution": "no-exact-mapping",
+        "emittedMediaType": null
+      }
+    },
+    {
+      "pointer": "/payloadAdapterExpectations/6",
+      "equals": {
+        "caseId": "wire-mapping-compatible",
+        "outcome": "supported",
+        "wireSource": "root-default",
+        "wireTarget": "application/json;charset=utf-8",
+        "schemaTarget": "application/schema+yaml;version=draft-07",
+        "schemaResolution": "direct",
+        "emittedMediaType": "application/json"
+      }
+    },
+    {
+      "pointer": "/payloadAdapterExpectations/7",
+      "equals": {
+        "caseId": "wire-mapping-incompatible",
+        "outcome": "emit-unsupported",
+        "wireSource": "root-default",
+        "wireTarget": "application/json;charset=utf-8",
+        "schemaTarget": "application/vnd.aai.asyncapi+json;version=3.1.0",
+        "schemaResolution": "source-default",
+        "emittedMediaType": null
+      }
+    },
+    {
+      "pointer": "/payloadAdapterExpectations/8",
+      "equals": {
+        "caseId": "malformed-message-wire-no-fallback",
+        "outcome": "generation-failure",
+        "wireSource": "message",
+        "wireTarget": null,
+        "schemaTarget": "application/vnd.aai.asyncapi+json;version=3.1.0",
+        "schemaResolution": "source-default",
+        "emittedMediaType": null
+      }
+    },
+    {
+      "pointer": "/payloadAdapterExpectations/9",
+      "equals": {
+        "caseId": "duplicate-schema-with-missing-wire",
+        "outcome": "generation-failure",
+        "wireSource": null,
+        "wireTarget": null,
+        "schemaTarget": null,
+        "schemaResolution": null,
+        "emittedMediaType": null
+      }
+    }
+  ]
+}

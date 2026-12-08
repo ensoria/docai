@@ -4580,3 +4580,27 @@ test("DM-IDX-008 rejects an unresolved primary selection without emitting its Re
   assert.deepEqual(reply.projectedOperationIds, []);
   assert.deepEqual(reply.operations, []);
 });
+
+test("DM-ADAPTER-002 rejects a wire mapping incompatible with the selected schema target", () => {
+  const mediaType = "application/json;charset=utf-8";
+  const schemaTarget = "application/schema+json;version=draft-07";
+  const [result] = coreValidator.evaluateAdapterSourceExpectations({
+    docaiMessagingVersion: "0.17.1",
+    cases: [{
+      caseId: "incompatible-composition",
+      adapterClass: "payload-wire",
+      mediaType,
+      schemaTarget,
+      publicationMappings: [{
+        sourceId: "adapter-catalog", docaiMessagingVersion: "0.17.1", adapterClass: "payload-wire", target: mediaType,
+        ruleId: "asyncapi-only-wire", ruleVersion: "1.0.0", emittedMediaType: mediaType, parameterHandling: "preserve",
+        defines: ["byte-encoding", "character-encoding", "parameter-semantics", "decoded-value-model", "full-example",
+          "compact-example", "canonical-comparison", "schema-composition"],
+        compatibleSchemaTargets: ["application/vnd.aai.asyncapi+json;version=3.1.0"]
+      }]
+    }]
+  });
+  assert.equal(result.outcome, "emit-unsupported");
+  assert.equal(result.effectiveTarget, mediaType);
+  assert.equal(result.projection, "replace-payload-representation");
+});

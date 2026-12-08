@@ -1,0 +1,72 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "asyncapi-payload-adapters",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "duplicate-schema-with-missing-wire",
+        "source": {
+          "asyncapi": "3.1.0",
+          "message": {
+            "payload": {
+              "schemaFormat": "application/x-example-schema"
+            }
+          }
+        },
+        "publicationMappings": [
+          {
+            "sourceId": "schema-mapping-one",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "schema",
+            "target": "application/x-example-schema",
+            "ruleId": "example-schema-one",
+            "ruleVersion": "1.0.0",
+            "defines": [
+              "constraint-mapping",
+              "example-value-projection",
+              "logical-types",
+              "runtime-schema-resolution"
+            ]
+          },
+          {
+            "sourceId": "schema-mapping-two",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "schema",
+            "target": "application/x-example-schema",
+            "ruleId": "example-schema-two",
+            "ruleVersion": "1.0.0",
+            "defines": [
+              "constraint-mapping",
+              "example-value-projection",
+              "logical-types",
+              "runtime-schema-resolution"
+            ]
+          }
+        ],
+        "projected": {
+          "outcome": "emit-unknown",
+          "wireSource": null,
+          "wireTarget": null,
+          "schemaTarget": null,
+          "schemaResolution": null,
+          "emittedMediaType": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/payloadAdapterExpectations/0",
+      "equals": {
+        "caseId": "duplicate-schema-with-missing-wire",
+        "outcome": "generation-failure",
+        "wireSource": null,
+        "wireTarget": null,
+        "schemaTarget": null,
+        "schemaResolution": null,
+        "emittedMediaType": null
+      }
+    }
+  ]
+}

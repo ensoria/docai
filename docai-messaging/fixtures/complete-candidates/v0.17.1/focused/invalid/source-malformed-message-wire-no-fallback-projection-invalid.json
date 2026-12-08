@@ -1,0 +1,42 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "asyncapi-payload-adapters",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "malformed-message-wire-no-fallback",
+        "source": {
+          "asyncapi": "3.1.0",
+          "message": {
+            "payload": {},
+            "contentType": ""
+          },
+          "defaultContentType": "application/json"
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "wireSource": "root-default",
+          "wireTarget": null,
+          "schemaTarget": "application/vnd.aai.asyncapi+json;version=3.1.0",
+          "schemaResolution": "source-default",
+          "emittedMediaType": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/payloadAdapterExpectations/0",
+      "equals": {
+        "caseId": "malformed-message-wire-no-fallback",
+        "outcome": "generation-failure",
+        "wireSource": "message",
+        "wireTarget": null,
+        "schemaTarget": "application/vnd.aai.asyncapi+json;version=3.1.0",
+        "schemaResolution": "source-default",
+        "emittedMediaType": null
+      }
+    }
+  ]
+}

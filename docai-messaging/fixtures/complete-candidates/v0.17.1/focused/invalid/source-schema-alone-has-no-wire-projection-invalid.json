@@ -1,0 +1,42 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "asyncapi-payload-adapters",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "schema-alone-has-no-wire",
+        "source": {
+          "asyncapi": "3.1.0",
+          "message": {
+            "payload": {
+              "schemaFormat": "application/schema+yaml;version=draft-07"
+            }
+          }
+        },
+        "projected": {
+          "outcome": "emit-unsupported",
+          "wireSource": null,
+          "wireTarget": null,
+          "schemaTarget": "application/schema+yaml;version=draft-07",
+          "schemaResolution": "direct",
+          "emittedMediaType": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/payloadAdapterExpectations/0",
+      "equals": {
+        "caseId": "schema-alone-has-no-wire",
+        "outcome": "emit-unknown",
+        "wireSource": null,
+        "wireTarget": null,
+        "schemaTarget": "application/schema+yaml;version=draft-07",
+        "schemaResolution": "direct",
+        "emittedMediaType": null
+      }
+    }
+  ]
+}
