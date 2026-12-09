@@ -1,0 +1,20 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "compact",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\"status\":\"created\",\"event_id\":\"evt_04\"}\n```\n\n**field_defaults**: Required=yes | Nullable=no\n\n| Field | Type | Constraints / Meaning |\n|---|---|---|\n| $ | object | Additional properties are forbidden. |\n| event_id | string | Synthetic event identifier |\n| status | string | Lifecycle status |",
+      "to": "**same_as**: Operation r-json-reuse-operation Message json-reuse-message Payload application/json"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**same_as**: Operation r-json-original-operation Message json-original-message Payload application/json",
+      "to": "**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\n  \"status\": \"created\",\n  \"event_id\": \"evt_04\"\n}\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| event_id | string | yes | no | Synthetic event identifier |\n| status | string | yes | no | Lifecycle status |"
+    }
+  ],
+  "assertions": []
+}

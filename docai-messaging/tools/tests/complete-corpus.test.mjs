@@ -425,12 +425,12 @@ test("versioned complete corpus exercises every complete rule with positive and 
     assert.ok(result.ruleCoverage[rule].valid.length > 0, `${rule}: missing positive evidence`);
     assert.ok(result.ruleCoverage[rule].invalid.length > 0, `${rule}: missing negative evidence`);
   }
-  assert.equal(result.coverage.open.length, 20);
+  assert.equal(result.coverage.open.length, 18);
   assert.deepEqual(result.coverage.rows.filter(row => row.covered).map(row => row.id),
     ["R8-COMPLETE-002", "R8-COMPLETE-003", "R8-COMPLETE-004", "R8-COMPLETE-005", "R8-COMPLETE-006",
       "R8-COMPLETE-009", "R8-COMPLETE-011", "R8-COMPLETE-012", "R8-COMPLETE-014", "R8-COMPLETE-015",
-      "R8-COMPLETE-018", "R8-COMPLETE-020", "R8-COMPLETE-021", "R8-COMPLETE-025", "R8-COMPLETE-026",
-      "R8-COMPLETE-027", "R8-COMPLETE-028", "R8-COMPLETE-035"]);
+      "R8-COMPLETE-018", "R8-COMPLETE-020", "R8-COMPLETE-021", "R8-COMPLETE-022", "R8-COMPLETE-025",
+      "R8-COMPLETE-026", "R8-COMPLETE-027", "R8-COMPLETE-028", "R8-COMPLETE-032", "R8-COMPLETE-035"]);
   assert.equal(result.publicationReady, false);
   assert.deepEqual(snapshot(candidate), before);
 });
@@ -450,6 +450,9 @@ test("versioned source and document witnesses exercise promoted contract facets"
     "table-escape-and-default-reconstruction-valid", "table-escape-structural-pipe-joins-cells-invalid",
     "table-escape-decoded-cell-drift-invalid", "table-default-reply-headers-and-payload-valid",
     "table-default-receive-literal-none-invalid", "table-default-keeps-unknown-cell-valid",
+    "same-as-fenced-csv-unknown-literal-valid", "same-as-retrieval-extension-pair-valid",
+    "same-as-local-field-collection-unknown-invalid", "same-as-named-field-collection-unknown-invalid",
+    "same-as-backward-reply-target-valid", "same-as-wrong-direction-invalid",
     "raw-xml-invalid", "raw-yaml-invalid", "raw-parameterized-json-invalid",
     "binding-server-valid", "binding-server-invalid"]) {
     assert.equal(result.cases.find(item => item.id === id)?.passed, true, `${id}\n${result.report}`);
@@ -466,5 +469,5 @@ test("versioned source and document witnesses exercise promoted contract facets"
   const reference = result.cases.find(item => item.id === "reference-malformed-utf8-invalid");
   assert.equal(reference?.rules, "DM-ID-004");
   assert.equal(reference.cascades, "DM-IDX-005");
-  assert.equal(result.coverage.open.length, 20);
+  assert.equal(result.coverage.open.length, 18);
 });

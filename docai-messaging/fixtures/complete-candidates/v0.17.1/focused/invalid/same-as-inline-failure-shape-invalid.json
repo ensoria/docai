@@ -1,0 +1,20 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "> docai-messaging: 0.17.1 | profile: compact | perspective: storefront-service | coverage: complete | knowledge: complete | source_refs: storefront-asyncapi-3.1.0, storefront-behavior",
+      "to": "> docai-messaging: 0.17.1 | profile: compact | perspective: storefront-service | coverage: complete | knowledge: complete | source_refs: storefront-asyncapi-3.1.0, storefront-behavior | x-retrieval-unit: channel-file"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| publish rejected | broker publish error | Authorization or channel configuration rejects the publish. | Do not retry with the same configuration; correct authorization or channel configuration before resending. |\n| reply timeout | no correlated reply within 5 seconds | The command publish may have succeeded but no acceptance reply arrived. | Resend with the same message-id when retrying so consumers deduplicate; escalate after five attempts. |",
+      "to": "| publish rejected | inline:audit-signal | Authorization or channel configuration rejects the publish. | Do not retry with the same configuration; correct authorization or channel configuration before resending. |\n| reply timeout | no correlated reply within 5 seconds | The command publish may have succeeded but no acceptance reply arrived. | Resend with the same message-id when retrying so consumers deduplicate; escalate after five attempts. |\n\n**message_shape**: audit-signal\n\n- Headers: none\n- Bindings: none\n\n#### Payload\n\n**same_as**: Operation receiveOrderCreated Message OrderCreated Payload application/json"
+    }
+  ],
+  "assertions": []
+}

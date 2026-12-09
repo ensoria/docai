@@ -1,0 +1,20 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "compact",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**media_type**: text/csv;charset=utf-8\n\n**payload_nullable**: no\n\n```csv\nevent_id,status\nevt_03,created\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| event_id | string | yes | no | Synthetic event identifier |\n| status | string | yes | no | Lifecycle status |",
+      "to": "**media_type**: application/octet-stream\n\nOpaque receipt bytes are limited to 2 MiB and carry a SHA-256 integrity digest."
+    },
+    {
+      "profile": "compact",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**same_as**: Operation r-json-original-operation Message json-original-message Payload application/json",
+      "to": "**same_as**: Operation r-csv-operation Message csv-message Payload application/octet-stream"
+    }
+  ],
+  "assertions": []
+}

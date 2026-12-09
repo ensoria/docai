@@ -1,0 +1,46 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "> docai-messaging: 0.17.1 | profile: compact | perspective: storefront-service | coverage: complete | knowledge: complete | source_refs: storefront-asyncapi-3.1.0, storefront-behavior",
+      "to": "> docai-messaging: 0.17.1 | profile: compact | perspective: storefront-service | coverage: complete | knowledge: complete | source_refs: storefront-asyncapi-3.1.0, storefront-behavior | x-retrieval-unit: channel-file"
+    },
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "#### Message OrderAccepted\n\n##### Headers\n\n| Name | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| correlation-id | string | always | no | `minLength=1`; Equals the command correlation-id. |\n| message-id | string | always | no | `minLength=1`; Reply message identifier. |\n\n##### Bindings\n\nnone\n\n##### Payload\n\n**payload_presence**: always\n\n**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\n  \"acceptedAt\": \"2026-01-02T03:04:05Z\",\n  \"orderId\": \"ord_01HXYZ\",\n  \"status\": \"accepted\"\n}\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | object | always | no | Additional properties are forbidden. |\n| acceptedAt | string | always | no | `format=\"date-time\"`; Command acceptance time. |\n| orderId | string | always | no | `pattern=\"^ord_[A-Za-z0-9]+$\"`; Order identifier. |\n| status | string | always | no | `const=\"accepted\"`; Accepted state. |",
+      "to": "#### Message OrderAccepted\n\nUse this reply when the standard order source reports acceptance.\n\n##### Headers\n\n| Name | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| correlation-id | string | always | no | `minLength=1`; Equals the command correlation-id. |\n| message-id | string | always | no | `minLength=1`; Reply message identifier. |\n\n##### Bindings\n\nnone\n\n##### Payload\n\n**payload_presence**: always\n\n**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\n  \"acceptedAt\": \"2026-01-02T03:04:05Z\",\n  \"orderId\": \"ord_01HXYZ\",\n  \"status\": \"accepted\"\n}\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | object | always | no | Additional properties are forbidden. |\n| acceptedAt | string | always | no | `format=\"date-time\"`; Command acceptance time. |\n| orderId | string | always | no | `pattern=\"^ord_[A-Za-z0-9]+$\"`; Order identifier. |\n| status | string | always | no | `const=\"accepted\"`; Accepted state. |\n\n#### Message OrderAcceptedLater\n\nUse this reply when the deferred order source reports acceptance.\n\n##### Headers\n\n| Name | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| correlation-id | string | always | no | `minLength=1`; Equals the command correlation-id. |\n| message-id | string | always | no | `minLength=1`; Reply message identifier. |\n\n##### Bindings\n\nnone\n\n##### Payload\n\n**payload_presence**: always\n\n**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\n  \"acceptedAt\": \"2026-01-02T03:04:05Z\",\n  \"orderId\": \"ord_01HXYZ\",\n  \"status\": \"accepted\"\n}\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | object | always | no | Additional properties are forbidden. |\n| acceptedAt | string | always | no | `format=\"date-time\"`; Command acceptance time. |\n| orderId | string | always | no | `pattern=\"^ord_[A-Za-z0-9]+$\"`; Order identifier. |\n| status | string | always | no | `const=\"accepted\"`; Accepted state. |"
+    },
+    {
+      "profile": "full",
+      "path": "indexes/operations-broad.md",
+      "operation": "replace",
+      "from": "CreateOrder; reply:OrderAccepted",
+      "to": "CreateOrder; reply:OrderAccepted; reply:OrderAcceptedLater"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "#### Message OrderAccepted\n\n##### Headers\n\n| Name | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| correlation-id | string | always | no | `minLength=1`; Equals the command correlation-id. |\n| message-id | string | always | no | `minLength=1`; Reply message identifier. |\n\n##### Bindings\n\nnone\n\n##### Payload\n\n**payload_presence**: always\n\n**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\"acceptedAt\":\"2026-01-02T03:04:05Z\",\"orderId\":\"ord_01HXYZ\",\"status\":\"accepted\"}\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | object | always | no | Additional properties are forbidden. |\n| acceptedAt | string | always | no | `format=\"date-time\"`; Command acceptance time. |\n| orderId | string | always | no | `pattern=\"^ord_[A-Za-z0-9]+$\"`; Order identifier. |\n| status | string | always | no | `const=\"accepted\"`; Accepted state. |",
+      "to": "#### Message OrderAccepted\n\nUse this reply when the standard order source reports acceptance.\n\n##### Headers\n\n| Name | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| correlation-id | string | always | no | `minLength=1`; Equals the command correlation-id. |\n| message-id | string | always | no | `minLength=1`; Reply message identifier. |\n\n##### Bindings\n\nnone\n\n##### Payload\n\n**payload_presence**: always\n\n**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\"acceptedAt\":\"2026-01-02T03:04:05Z\",\"orderId\":\"ord_01HXYZ\",\"status\":\"accepted\"}\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | object | always | no | Additional properties are forbidden. |\n| acceptedAt | string | always | no | `format=\"date-time\"`; Command acceptance time. |\n| orderId | string | always | no | `pattern=\"^ord_[A-Za-z0-9]+$\"`; Order identifier. |\n| status | string | always | no | `const=\"accepted\"`; Accepted state. |\n\n#### Message OrderAcceptedLater\n\nUse this reply when the deferred order source reports acceptance.\n\n##### Headers\n\n| Name | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| correlation-id | string | always | no | `minLength=1`; Equals the command correlation-id. |\n| message-id | string | always | no | `minLength=1`; Reply message identifier. |\n\n##### Bindings\n\nnone\n\n##### Payload\n\n**payload_presence**: always\n\n**same_as**: Operation sendCreateOrder Reply Message OrderAccepted Payload application/json"
+    },
+    {
+      "profile": "compact",
+      "path": "indexes/operations-broad.md",
+      "operation": "replace",
+      "from": "CreateOrder; reply:OrderAccepted",
+      "to": "CreateOrder; reply:OrderAccepted; reply:OrderAcceptedLater"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/completeProfilePair/projection/docaiMessaging",
+      "equals": "0.17.1"
+    }
+  ]
+}
