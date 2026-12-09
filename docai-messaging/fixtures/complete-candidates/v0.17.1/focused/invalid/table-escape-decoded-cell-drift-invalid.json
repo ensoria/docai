@@ -1,0 +1,20 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| Name | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| message-id | string | always | no | `minLength=1`; Message identifier retained across redelivery. |",
+      "to": "| Name | Type | Presence | Nullable | Meaning | x-source |\n|---|---|---|---|---|---|\n| message-id | string | always | no | Source labels alpha\\|beta and lane\\\\\\|west. Directory suffix \\\\| sample |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| Name | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| message-id | string | always | no | `minLength=1`; Message identifier retained across redelivery. |",
+      "to": "**field_defaults**: Presence=always | Nullable=no\n\n| Name | Type | Meaning | x-source |\n|---|---|---|---|\n| message-id | string | Source labels alpha\\|beta and lane\\|west. Directory suffix \\\\| sample |"
+    }
+  ],
+  "assertions": []
+}

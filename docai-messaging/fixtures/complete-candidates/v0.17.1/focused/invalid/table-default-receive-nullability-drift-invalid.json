@@ -1,0 +1,20 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| Name | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| message-id | string | always | no | `minLength=1`; Message identifier retained across redelivery. |",
+      "to": "| Name | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| message-id | string | optional | yes |  |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| Name | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| message-id | string | always | no | `minLength=1`; Message identifier retained across redelivery. |",
+      "to": "**field_defaults**: Presence=optional | Nullable=no | Meaning=none\n\n| Name | Type |\n|---|---|\n| message-id | string |"
+    }
+  ],
+  "assertions": []
+}

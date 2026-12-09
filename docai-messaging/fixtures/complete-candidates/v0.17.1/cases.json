@@ -243,8 +243,12 @@
     },
     {
       "id": "R8-COMPLETE-018",
-      "facets_complete": false,
-      "facets": []
+      "facets_complete": true,
+      "facets": [
+        "odd-pipe-escape",
+        "even-structural-pipe",
+        "decoded-cell-parity"
+      ]
     },
     {
       "id": "R8-COMPLETE-019",
@@ -266,9 +270,18 @@
     },
     {
       "id": "R8-COMPLETE-021",
-      "facets_complete": false,
+      "facets_complete": true,
       "facets": [
-        "field-defaults"
+        "field-defaults",
+        "default-order",
+        "receive-headers",
+        "send-headers",
+        "directional-values",
+        "scope-and-placement",
+        "applicable-columns",
+        "empty-meaning",
+        "reply-headers-and-payload",
+        "receive-payload"
       ]
     },
     {
@@ -525,6 +538,10 @@
         {
           "requirement": "R8-COMPLETE-022",
           "facet": "same-as"
+        },
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "default-order"
         }
       ]
     },
@@ -651,6 +668,10 @@
         {
           "requirement": "R8-COMPLETE-021",
           "facet": "field-defaults"
+        },
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "default-order"
         }
       ]
     },
@@ -7480,6 +7501,529 @@
         {
           "requirement": "R8-COMPLETE-028",
           "facet": "exact-constraint-validation"
+        }
+      ]
+    },
+    {
+      "id": "table-escape-and-default-reconstruction-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/table-escape-and-default-reconstruction-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-003",
+        "DM-PROFILE-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-018",
+          "facet": "odd-pipe-escape"
+        },
+        {
+          "requirement": "R8-COMPLETE-018",
+          "facet": "even-structural-pipe"
+        },
+        {
+          "requirement": "R8-COMPLETE-018",
+          "facet": "decoded-cell-parity"
+        },
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "receive-headers"
+        }
+      ]
+    },
+    {
+      "id": "table-escape-binding-boundaries-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/table-escape-binding-boundaries-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-OP-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-018",
+          "facet": "odd-pipe-escape"
+        },
+        {
+          "requirement": "R8-COMPLETE-018",
+          "facet": "even-structural-pipe"
+        }
+      ]
+    },
+    {
+      "id": "table-escape-literal-pipe-splits-row-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/table-escape-literal-pipe-splits-row-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-OP-004"
+      ],
+      "rule_ids": [
+        "DM-OP-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-018",
+          "facet": "odd-pipe-escape"
+        }
+      ]
+    },
+    {
+      "id": "table-escape-structural-pipe-joins-cells-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/table-escape-structural-pipe-joins-cells-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-OP-004"
+      ],
+      "rule_ids": [
+        "DM-OP-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-018",
+          "facet": "even-structural-pipe"
+        }
+      ]
+    },
+    {
+      "id": "table-escape-decoded-cell-drift-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/table-escape-decoded-cell-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-018",
+          "facet": "decoded-cell-parity"
+        }
+      ]
+    },
+    {
+      "id": "table-default-send-headers-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/table-default-send-headers-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "send-headers"
+        },
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "directional-values"
+        },
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "scope-and-placement"
+        },
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "applicable-columns"
+        },
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "default-order"
+        }
+      ]
+    },
+    {
+      "id": "table-default-send-headers-value-drift-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/table-default-send-headers-value-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "send-headers"
+        },
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "directional-values"
+        }
+      ]
+    },
+    {
+      "id": "table-default-receive-empty-meaning-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/table-default-receive-empty-meaning-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "receive-headers"
+        },
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "empty-meaning"
+        },
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "directional-values"
+        }
+      ]
+    },
+    {
+      "id": "table-default-receive-literal-none-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/table-default-receive-literal-none-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "empty-meaning"
+        }
+      ]
+    },
+    {
+      "id": "table-default-receive-nullability-drift-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/table-default-receive-nullability-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "receive-headers"
+        },
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "directional-values"
+        }
+      ]
+    },
+    {
+      "id": "table-default-reply-headers-and-payload-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/table-default-reply-headers-and-payload-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "reply-headers-and-payload"
+        },
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "scope-and-placement"
+        }
+      ]
+    },
+    {
+      "id": "table-default-reply-wrong-direction-invalid",
+      "kind": "complete-compact",
+      "path": "focused/invalid/table-default-reply-wrong-direction-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "reply-headers-and-payload"
+        },
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "applicable-columns"
+        }
+      ]
+    },
+    {
+      "id": "table-default-reply-payload-presence-drift-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/table-default-reply-payload-presence-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "reply-headers-and-payload"
+        },
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "directional-values"
+        }
+      ]
+    },
+    {
+      "id": "table-default-duplicate-column-invalid",
+      "kind": "complete-compact",
+      "path": "focused/invalid/table-default-duplicate-column-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "default-order"
+        }
+      ]
+    },
+    {
+      "id": "table-default-unknown-column-invalid",
+      "kind": "complete-compact",
+      "path": "focused/invalid/table-default-unknown-column-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "applicable-columns"
+        }
+      ]
+    },
+    {
+      "id": "table-default-send-meaning-invalid",
+      "kind": "complete-compact",
+      "path": "focused/invalid/table-default-send-meaning-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "applicable-columns"
+        }
+      ]
+    },
+    {
+      "id": "table-default-column-still-in-table-invalid",
+      "kind": "complete-compact",
+      "path": "focused/invalid/table-default-column-still-in-table-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "applicable-columns"
+        }
+      ]
+    },
+    {
+      "id": "table-default-in-full-profile-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/table-default-in-full-profile-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "scope-and-placement"
+        }
+      ]
+    },
+    {
+      "id": "table-default-before-none-invalid",
+      "kind": "complete-compact",
+      "path": "focused/invalid/table-default-before-none-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "scope-and-placement"
+        }
+      ]
+    },
+    {
+      "id": "table-default-conditional-required-invalid",
+      "kind": "complete-compact",
+      "path": "focused/invalid/table-default-conditional-required-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "directional-values"
+        }
+      ]
+    },
+    {
+      "id": "table-default-noncanonical-meaning-invalid",
+      "kind": "complete-compact",
+      "path": "focused/invalid/table-default-noncanonical-meaning-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "empty-meaning"
+        },
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "directional-values"
+        }
+      ]
+    },
+    {
+      "id": "table-default-receive-payload-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/table-default-receive-payload-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "receive-payload"
+        }
+      ]
+    },
+    {
+      "id": "table-default-receive-payload-wrong-column-invalid",
+      "kind": "complete-compact",
+      "path": "focused/invalid/table-default-receive-payload-wrong-column-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "receive-payload"
+        },
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "applicable-columns"
+        }
+      ]
+    },
+    {
+      "id": "table-default-conditional-presence-invalid",
+      "kind": "complete-compact",
+      "path": "focused/invalid/table-default-conditional-presence-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "directional-values"
+        }
+      ]
+    },
+    {
+      "id": "table-default-unknown-nullability-invalid",
+      "kind": "complete-compact",
+      "path": "focused/invalid/table-default-unknown-nullability-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "directional-values"
+        }
+      ]
+    },
+    {
+      "id": "table-default-keeps-unknown-cell-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/table-default-keeps-unknown-cell-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-021",
+          "facet": "directional-values"
         }
       ]
     }

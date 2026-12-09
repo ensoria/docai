@@ -1,0 +1,18 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | object | always | no | Additional properties are forbidden. |\n| createdAt | string | always | no | `format=\"date-time\"`; Order creation time. |\n| orderId | string | always | no | `pattern=\"^ord_[A-Za-z0-9]+$\"`; Order identifier. |\n| status | string | always | no | `const=\"created\"`; Created state. |",
+      "to": "**field_defaults**: Presence=always | Nullable=no\n\n| Field | Type | Meaning |\n|---|---|---|\n| $ | object | Additional properties are forbidden. |\n| createdAt | string | `format=\"date-time\"`; Order creation time. |\n| orderId | string | `pattern=\"^ord_[A-Za-z0-9]+$\"`; Order identifier. |\n| status | string | `const=\"created\"`; Created state. |"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/completeProfilePair/projection/docaiMessaging",
+      "equals": "0.17.1"
+    }
+  ]
+}

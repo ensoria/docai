@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "### Operation Bindings\n\nnone\n\n### Channel\n\n- Parameters: none\n- Bindings: none\n\n### Message OrderCreated",
+      "to": "### Operation Bindings\n\n| Protocol | Property | Value / Rule | x-source |\n|---|---|---|---|\n| kafka | client-role | Source labels alpha\\|beta and lane\\\\\\|west. Directory suffix \\\\\\| sample |\n\n### Channel\n\n- Parameters: none\n- Bindings: none\n\n### Message OrderCreated"
+    }
+  ],
+  "assertions": []
+}

@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| Name | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| correlation-id | string | yes | no | `minLength=1`; Correlates the acceptance reply. |\n| message-id | string | yes | no | `minLength=1`; Message identifier used for deduplication. |\n| reply-to | string | yes | no | `const=\"orders.replies\"`; Reply address. |",
+      "to": "**field_defaults**: Required=yes | Nullable=no\n\n| Name | Type | Constraints / Meaning |\n|---|---|---|\n| correlation-id | string | `minLength=1`; Correlates the acceptance reply. |\n| message-id | string | `minLength=1`; Message identifier used for deduplication. |\n| reply-to | string | `const=\"orders.replies\"`; Reply address. |"
+    }
+  ],
+  "assertions": []
+}

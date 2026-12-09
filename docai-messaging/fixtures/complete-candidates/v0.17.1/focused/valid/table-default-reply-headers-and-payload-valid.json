@@ -1,0 +1,25 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| Name | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| correlation-id | string | always | no | `minLength=1`; Equals the command correlation-id. |\n| message-id | string | always | no | `minLength=1`; Reply message identifier. |",
+      "to": "**field_defaults**: Presence=always | Nullable=no\n\n| Name | Type | Meaning |\n|---|---|---|\n| correlation-id | string | `minLength=1`; Equals the command correlation-id. |\n| message-id | string | `minLength=1`; Reply message identifier. |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | object | always | no | Additional properties are forbidden. |\n| acceptedAt | string | always | no | `format=\"date-time\"`; Command acceptance time. |\n| orderId | string | always | no | `pattern=\"^ord_[A-Za-z0-9]+$\"`; Order identifier. |\n| status | string | always | no | `const=\"accepted\"`; Accepted state. |",
+      "to": "**field_defaults**: Presence=always | Nullable=no\n\n| Field | Type | Meaning |\n|---|---|---|\n| $ | object | Additional properties are forbidden. |\n| acceptedAt | string | `format=\"date-time\"`; Command acceptance time. |\n| orderId | string | `pattern=\"^ord_[A-Za-z0-9]+$\"`; Order identifier. |\n| status | string | `const=\"accepted\"`; Accepted state. |"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/completeProfilePair/projection/docaiMessaging",
+      "equals": "0.17.1"
+    }
+  ]
+}

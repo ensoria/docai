@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| Name | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| message-id | string | always | no | `minLength=1`; Message identifier retained across redelivery. |",
+      "to": "**field_defaults**: Presence=optional | Nullable=yes | Meaning=blank\n\n| Name | Type |\n|---|---|\n| message-id | string |"
+    }
+  ],
+  "assertions": []
+}
