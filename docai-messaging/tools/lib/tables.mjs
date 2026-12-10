@@ -24,7 +24,7 @@ function pipeIsEscaped(text, index) {
   return backslashes % 2 === 1;
 }
 
-function hasRowBoundaries(text) {
+export function hasPipeRowBoundaries(text) {
   const trimmed = trimAsciiSpaces(text);
   return trimmed.startsWith("|")
     && trimmed.endsWith("|")
@@ -68,7 +68,7 @@ export function parsePipeTable(inputs) {
   const rows = [];
   let endLine = lines[1].line;
   for (const line of lines.slice(2)) {
-    if (!hasRowBoundaries(line.text)) break;
+    if (!hasPipeRowBoundaries(line.text)) break;
     const row = parseRow(line);
     if (row.cells.length !== separator.cells.length) {
       return failure(line, "Pipe-table body row has a different column count from the separator row.");

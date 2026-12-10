@@ -1,0 +1,18 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/alpha-delivery.md",
+      "operation": "replace",
+      "from": "Deliver the alpha event and record the correlated middle event.",
+      "to": "Deliver the alpha event. Record the correlated middle event."
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/complete/workflowDefinitions/0/introduction",
+      "equals": "Deliver the alpha event. Record the correlated middle event."
+    }
+  ]
+}

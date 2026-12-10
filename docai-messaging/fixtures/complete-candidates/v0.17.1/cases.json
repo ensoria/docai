@@ -394,9 +394,13 @@
     },
     {
       "id": "R8-COMPLETE-034",
-      "facets_complete": false,
+      "facets_complete": true,
       "facets": [
-        "workflow-introduction"
+        "workflow-introduction",
+        "introduction-source-line",
+        "introduction-terminators",
+        "introduction-paragraph",
+        "introduction-literal-punctuation"
       ]
     },
     {
@@ -421,9 +425,12 @@
     },
     {
       "id": "R8-COMPLETE-037",
-      "facets_complete": false,
+      "facets_complete": true,
       "facets": [
-        "workflow-lists"
+        "workflow-lists",
+        "workflow-list-physical-lines",
+        "workflow-list-prose-items",
+        "workflow-list-embedded-blocks"
       ]
     },
     {
@@ -8461,6 +8468,864 @@
         {
           "requirement": "R8-COMPLETE-022",
           "facet": "message-direction"
+        }
+      ]
+    },
+    {
+      "id": "workflow-intro-two-english-sentences-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/workflow-intro-two-english-sentences-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-034",
+          "facet": "introduction-source-line"
+        },
+        {
+          "requirement": "R8-COMPLETE-034",
+          "facet": "introduction-terminators"
+        },
+        {
+          "requirement": "R8-COMPLETE-034",
+          "facet": "introduction-paragraph"
+        }
+      ]
+    },
+    {
+      "id": "workflow-intro-adjacent-japanese-sentences-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/workflow-intro-adjacent-japanese-sentences-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-034",
+          "facet": "introduction-terminators"
+        }
+      ]
+    },
+    {
+      "id": "workflow-intro-literal-inline-terminator-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/workflow-intro-literal-inline-terminator-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-034",
+          "facet": "introduction-literal-punctuation"
+        }
+      ]
+    },
+    {
+      "id": "workflow-intro-leading-inline-code-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/workflow-intro-leading-inline-code-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-034",
+          "facet": "introduction-paragraph"
+        },
+        {
+          "requirement": "R8-COMPLETE-034",
+          "facet": "introduction-literal-punctuation"
+        }
+      ]
+    },
+    {
+      "id": "workflow-intro-inline-autolink-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/workflow-intro-inline-autolink-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-034",
+          "facet": "introduction-paragraph"
+        },
+        {
+          "requirement": "R8-COMPLETE-034",
+          "facet": "introduction-literal-punctuation"
+        }
+      ]
+    },
+    {
+      "id": "workflow-intro-literal-leading-pipe-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/workflow-intro-literal-leading-pipe-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-034",
+          "facet": "introduction-paragraph"
+        }
+      ]
+    },
+    {
+      "id": "workflow-intro-physical-line-wrap-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-intro-physical-line-wrap-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-004"
+      ],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-034",
+          "facet": "introduction-source-line"
+        }
+      ]
+    },
+    {
+      "id": "workflow-intro-multiple-paragraphs-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-intro-multiple-paragraphs-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-004"
+      ],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-034",
+          "facet": "introduction-source-line"
+        }
+      ]
+    },
+    {
+      "id": "workflow-intro-unterminated-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-intro-unterminated-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-004"
+      ],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-034",
+          "facet": "introduction-terminators"
+        }
+      ]
+    },
+    {
+      "id": "workflow-intro-three-sentences-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-intro-three-sentences-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-004"
+      ],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-034",
+          "facet": "introduction-terminators"
+        }
+      ]
+    },
+    {
+      "id": "workflow-intro-literal-abbreviation-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-intro-literal-abbreviation-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-004"
+      ],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-034",
+          "facet": "introduction-literal-punctuation"
+        }
+      ]
+    },
+    {
+      "id": "workflow-intro-literal-url-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-intro-literal-url-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-004"
+      ],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-034",
+          "facet": "introduction-literal-punctuation"
+        }
+      ]
+    },
+    {
+      "id": "workflow-intro-literal-inline-code-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-intro-literal-inline-code-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-004"
+      ],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-034",
+          "facet": "introduction-literal-punctuation"
+        }
+      ]
+    },
+    {
+      "id": "workflow-intro-bullet-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-intro-bullet-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-004"
+      ],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-034",
+          "facet": "introduction-paragraph"
+        }
+      ]
+    },
+    {
+      "id": "workflow-intro-marker-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-intro-marker-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-004"
+      ],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-034",
+          "facet": "introduction-paragraph"
+        }
+      ]
+    },
+    {
+      "id": "workflow-intro-quote-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-intro-quote-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-004"
+      ],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-034",
+          "facet": "introduction-paragraph"
+        }
+      ]
+    },
+    {
+      "id": "workflow-intro-indented-code-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-intro-indented-code-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-004"
+      ],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-034",
+          "facet": "introduction-paragraph"
+        }
+      ]
+    },
+    {
+      "id": "workflow-intro-subheading-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-intro-subheading-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-004"
+      ],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-034",
+          "facet": "introduction-paragraph"
+        }
+      ]
+    },
+    {
+      "id": "workflow-intro-link-definition-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-intro-link-definition-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-004"
+      ],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-034",
+          "facet": "introduction-paragraph"
+        }
+      ]
+    },
+    {
+      "id": "workflow-preconditions-one-line-inline-code-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/workflow-preconditions-one-line-inline-code-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-physical-lines"
+        },
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-prose-items"
+        },
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-embedded-blocks"
+        }
+      ]
+    },
+    {
+      "id": "workflow-preconditions-multiple-items-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/workflow-preconditions-multiple-items-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-physical-lines"
+        },
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-prose-items"
+        },
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-embedded-blocks"
+        }
+      ]
+    },
+    {
+      "id": "workflow-preconditions-empty-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-preconditions-empty-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-physical-lines"
+        }
+      ]
+    },
+    {
+      "id": "workflow-preconditions-empty-item-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-preconditions-empty-item-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-prose-items"
+        }
+      ]
+    },
+    {
+      "id": "workflow-preconditions-link-definition-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-preconditions-link-definition-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-prose-items"
+        }
+      ]
+    },
+    {
+      "id": "workflow-preconditions-nested-item-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-preconditions-nested-item-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-physical-lines"
+        }
+      ]
+    },
+    {
+      "id": "workflow-preconditions-nested-marker-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-preconditions-nested-marker-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-prose-items"
+        }
+      ]
+    },
+    {
+      "id": "workflow-preconditions-nested-ordered-marker-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-preconditions-nested-ordered-marker-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-prose-items"
+        }
+      ]
+    },
+    {
+      "id": "workflow-preconditions-continuation-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-preconditions-continuation-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-physical-lines"
+        }
+      ]
+    },
+    {
+      "id": "workflow-preconditions-soft-wrapped-item-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-preconditions-soft-wrapped-item-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-physical-lines"
+        }
+      ]
+    },
+    {
+      "id": "workflow-preconditions-heading-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-preconditions-heading-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-embedded-blocks"
+        }
+      ]
+    },
+    {
+      "id": "workflow-preconditions-table-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-preconditions-table-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-embedded-blocks"
+        }
+      ]
+    },
+    {
+      "id": "workflow-preconditions-fence-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-preconditions-fence-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-embedded-blocks"
+        }
+      ]
+    },
+    {
+      "id": "workflow-recovery-one-line-inline-code-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/workflow-recovery-one-line-inline-code-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-physical-lines"
+        },
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-prose-items"
+        },
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-embedded-blocks"
+        }
+      ]
+    },
+    {
+      "id": "workflow-recovery-inline-autolink-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/workflow-recovery-inline-autolink-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-prose-items"
+        },
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-embedded-blocks"
+        }
+      ]
+    },
+    {
+      "id": "workflow-recovery-multiple-items-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/workflow-recovery-multiple-items-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-physical-lines"
+        },
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-prose-items"
+        },
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-embedded-blocks"
+        }
+      ]
+    },
+    {
+      "id": "workflow-recovery-empty-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-recovery-empty-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-physical-lines"
+        }
+      ]
+    },
+    {
+      "id": "workflow-recovery-empty-item-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-recovery-empty-item-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-prose-items"
+        }
+      ]
+    },
+    {
+      "id": "workflow-recovery-link-definition-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-recovery-link-definition-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-prose-items"
+        }
+      ]
+    },
+    {
+      "id": "workflow-recovery-nested-item-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-recovery-nested-item-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-physical-lines"
+        }
+      ]
+    },
+    {
+      "id": "workflow-recovery-nested-marker-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-recovery-nested-marker-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-prose-items"
+        }
+      ]
+    },
+    {
+      "id": "workflow-recovery-nested-ordered-marker-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-recovery-nested-ordered-marker-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-prose-items"
+        }
+      ]
+    },
+    {
+      "id": "workflow-recovery-continuation-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-recovery-continuation-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-physical-lines"
+        }
+      ]
+    },
+    {
+      "id": "workflow-recovery-soft-wrapped-item-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-recovery-soft-wrapped-item-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-physical-lines"
+        }
+      ]
+    },
+    {
+      "id": "workflow-recovery-heading-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-recovery-heading-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-embedded-blocks"
+        }
+      ]
+    },
+    {
+      "id": "workflow-recovery-table-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-recovery-table-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-embedded-blocks"
+        }
+      ]
+    },
+    {
+      "id": "workflow-recovery-fence-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-recovery-fence-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-037",
+          "facet": "workflow-list-embedded-blocks"
         }
       ]
     }

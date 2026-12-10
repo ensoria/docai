@@ -48,7 +48,7 @@
 
 残り合計6–10のまとまったcheckpointを仮置きする（source / contract promotionを一成果物として進め、前回7–11から更新。全38 publication rowsはopenのまま、Headers新規範はTask 13 / 15のversion移行と統合）。1単位は関連する設計・実装・tests・review・証跡まで揃えた成果物で、返信回数や既存の細分化commit数ではない。実測生産性に基づく納期や上限ではなく、重要な新規gap / RCやり直し・利用制限・人手待ちで増える。現時点では経過日数 / 時間を確約しない。次はTask 13 coverage inventory確定時に再見積もり、各checkpoint終了時に成果物・残gap・見積変動を報告する。未検証を完了扱いせず、将来一般化だけの懸念を理由なく初版blockerへ追加しない。
 
-**次scope:** Same-as Targets and Retrieval Unitのレビュー後、[Task 13のfacet closure設計](#facet-closure-design--2026-12-01)に従って残りのdocument / reader corpusと未充足の010 schema facetsを進める。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
+**次scope:** Workflow Introduction and Bullet Listsのレビュー後、[Task 13のfacet closure設計](#facet-closure-design--2026-12-01)に従って残りのdocument / reader corpusと未充足の010 schema facetsを進める。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
 
 ## 共通の実装・公開制約
 
@@ -524,6 +524,18 @@
 各実装単位でfocused RED→GREEN、Core・既定Complete・corpus mode、一次診断、対象の全suiteと入力不変を確認する。strictは適用行に不足があれば失敗することを確かめる。Task 13/14の全適用facetの正負証拠が揃ってからstrict成功を求め、RC/stableの公開判定はTask 15/16に委ねる。全体の残りは実装単位を暫定6–10とした見積もりを維持し、Names / Defaultsの実装結果から再見積もりする。
 
 設計のレビュー単位は `release/docai-messaging/v1.0.0` / `148420a` から設計・証拠棚卸しを実施し、案Aの承認待ちで停止。独立レビューの指摘を反映し、38行の集計と新規anchor、focused 58/58、Core 264/264、Complete 17 paths、corpus 75/75、strictの期待exit 1、差分を検証した。文書のみの変更のため全suiteは今回の検証対象外。commit案 `docs(messaging): plan complete fixture facet closure`。
+
+#### Workflow Introduction and Bullet Lists — 2026-12-10
+
+034・037のcandidate coverageに46 recipesを追加した。導入は1物理行・1〜2個の終端文字を検証し、日本語の連続文、略語、URL、inline codeの記号を文字どおり数える。PreconditionsとFailure and Recoveryはそれぞれ1件・複数件の箇条書き、空、入れ子、継続行、見出し、表、fenceを検証する。
+
+箇条書き・引用・見出し・構造マーカーを導入文として、同じ行の内側のリストを項目本文として受理する不具合をRED→GREENで修正した。文書validatorと、作成時のsource evaluatorは同じ段落境界判定を使う。独立レビューを反映し、行頭のインラインリンク・閉じたコードスパン・表を形成しないpipeを許容し、リンク参照定義を拒否する。
+
+閉じ山括弧の直後に終端文字が続く文章を、リンク参照定義と誤認しないこともsource evaluatorでRED→GREENを確認した。追加46件を直接実行し、負例35件は変異した1箇所の修正で通過した。39 pinsと既存415 case definitionsは一致した。
+
+全suite 2368/2368（fail / skip 0）、対象テスト34/34、Core 264/264、既定Completeは17 paths、corpus 461/461。strictは適用要件16件が未充足で期待どおりexit 1となり、条件付きのリリース要件3件も報告した。両profileの再スタンプは不要だった。
+
+コミット案 `fix(messaging): enforce workflow prose and list boundaries`。
 
 #### Same-as Targets and Retrieval Unit — 2026-12-09
 

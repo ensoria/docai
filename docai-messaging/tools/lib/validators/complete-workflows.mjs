@@ -1,5 +1,5 @@
 import { diagnostic } from "../diagnostics.mjs";
-import { scanMarkdown } from "../markdown.mjs";
+import { isWorkflowProseLine, scanMarkdown } from "../markdown.mjs";
 import { validateSentenceLine } from "../sentence.mjs";
 import { parsePipeTable } from "../tables.mjs";
 
@@ -132,7 +132,7 @@ function parseSection(file, heading, lines, operationHeadings) {
   }
   if (heading.text === "Preconditions" || heading.text === "Failure and Recovery") {
     const invalid = core.find((line) => (
-      line.inFence || !/^- \S/.test(line.text)
+      line.inFence || !/^- \S/.test(line.text) || !isWorkflowProseLine(line.text.slice(2))
     ));
     if (invalid !== undefined) {
       return {
@@ -262,7 +262,7 @@ function parseWorkflowFile(file, operationHeadings) {
     file: file.path,
     line: leading[0]?.line ?? title.line
   }, 1, 2);
-  if (introResult.value === null || misplaced !== undefined) {
+  if (introResult.value === null || !isWorkflowProseLine(introduction) || misplaced !== undefined) {
     return {
       diagnostics: [workflowDiagnostic(
         "DM-WF-004",

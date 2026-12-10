@@ -103,6 +103,17 @@ test("leading list items and blockquotes cannot become a Workflow introductory p
     const input = { purpose: { ...purpose, sentence: prefix + purpose.sentence }, successfulOutcome };
     assert.deepEqual(verify(t, "workflow-introduction", "workflowIntroductionExpectations", input, expected).diagnostics, []);
   }
+  const definition = { ...purpose, sentence: "[recovery]: /workflow." };
+  assert.deepEqual(verify(t, "workflow-introduction", "workflowIntroductionExpectations",
+    { purpose: definition, successfulOutcome }, expected).diagnostics, []);
+  const link = { ...purpose, sentence: "<mailto:ops@example> coordinates the synthetic order." };
+  assert.deepEqual(verify(t, "workflow-introduction", "workflowIntroductionExpectations",
+    { purpose: link, successfulOutcome },
+    { ...success, introduction: `${link.sentence} ${successfulOutcome.sentence}` }).diagnostics, []);
+  const prose = { ...purpose, sentence: "[route]: <https://events/run>." };
+  assert.deepEqual(verify(t, "workflow-introduction", "workflowIntroductionExpectations",
+    { purpose: prose, successfulOutcome },
+    { ...success, introduction: `${prose.sentence} ${successfulOutcome.sentence}` }).diagnostics, []);
 });
 
 test("reserved Sources identifiers cannot appear as precedence provenance", t => {

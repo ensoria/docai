@@ -1,0 +1,20 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/alpha-delivery.md",
+      "operation": "replace",
+      "from": "- On timeout, retry with the retained alpha event identifier",
+      "to": "- <https://events.test/recovery> lists recovery checks for retryable events"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/complete/workflowDefinitions/0/sections/Failure and Recovery/items",
+      "equals": [
+        "<https://events.test/recovery> lists recovery checks for retryable events"
+      ]
+    }
+  ]
+}

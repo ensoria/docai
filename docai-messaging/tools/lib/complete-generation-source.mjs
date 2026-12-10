@@ -1,6 +1,7 @@
 import { objectKeys, requireValue, uniqueStrings } from "./complete-corpus-contract.mjs";
 import { equalExactJson, parseExactJson } from "./json-value.mjs";
 import { canonicalizeMediaType, formatPayloadRepresentationReplacement } from "./media-type.mjs";
+import { isWorkflowProseLine } from "./markdown.mjs";
 import { validateSentenceLine } from "./sentence.mjs";
 
 const utf8Text = value => typeof value === "string" && Buffer.from(value, "utf8").toString("utf8") === value;
@@ -184,8 +185,6 @@ export function validateWorkflowIntroductionProjection(projected) {
     "invalid projected Workflow introduction");
 }
 
-const introBlockStart = /^(?:#{1,6}[ \t]|\||`{3,}|~{3,}|>|[-+*][ \t]|\d{1,9}[.)][ \t]|<[A-Za-z!?/]|(?:Full|Compact) set: |\*\*[^*]+\*\*:)/u;
-
 export function evaluateWorkflowIntroductionCase(entry) {
   objectKeys(entry, ["caseId", "purpose", "successfulOutcome", "projected"], [], "Workflow source introduction case");
   const facts = [["purpose", entry.purpose], ["successful-outcome", entry.successfulOutcome]];
@@ -200,7 +199,7 @@ export function evaluateWorkflowIntroductionCase(entry) {
     if (fact === null) return [label, "missing-fact"];
     if (!fact.publishable) return [label, "publication-prohibited"];
     if (!singleLine(fact.sentence) || validateSentenceLine(fact.sentence, 1, 1).value === null
-      || (label === "purpose" && introBlockStart.test(fact.sentence))) {
+      || (label === "purpose" && !isWorkflowProseLine(fact.sentence))) {
       return [label, "unrepresentable-introduction"];
     }
     return null;
