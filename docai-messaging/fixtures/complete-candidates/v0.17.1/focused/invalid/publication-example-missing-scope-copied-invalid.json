@@ -1,0 +1,47 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "publication-example",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "policy-default-deny",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"pattern\":\"^evt_[a-z]+$\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "distributionPolicy": {
+          "authorizedExampleScopes": []
+        },
+        "sourceExample": {
+          "valueSource": "\"evt_source\"",
+          "scope": "public-example",
+          "classification": "non-secret"
+        },
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "\"evt_source\""
+          },
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/publicationExampleExpectations/0",
+      "equals": {
+        "caseId": "policy-default-deny",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    }
+  ]
+}

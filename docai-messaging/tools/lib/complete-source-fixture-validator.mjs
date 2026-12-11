@@ -8,6 +8,7 @@ import { evaluateParameterDefaultCase, evaluateSchemaDefaultCase,
   validateParameterDefaultProjection, validateSchemaDefaultProjection } from "./complete-default-source.mjs";
 import { evaluateStableNameCase, validateStableNameProjection } from "./complete-stable-name-source.mjs";
 import { evaluateSchemaRepresentationCase, validateSchemaRepresentationProjection } from "./complete-schema-source.mjs";
+import { evaluatePublicationExampleCase } from "./complete-publication-examples.mjs";
 import { evaluateInputPrecedenceCase, evaluatePolymorphicFallbackCase, evaluateWorkflowIntroductionCase,
   validateInputPrecedenceProjection, validatePolymorphicFallbackProjection,
   validateWorkflowIntroductionProjection } from "./complete-generation-source.mjs";
@@ -217,6 +218,8 @@ const sourceEvaluators = new Map([
     validateProjected: validateSchemaDefaultProjection }],
   ["schema-representation", { evaluate: evaluateSchemaRepresentationCase, factKey: "schemaRepresentationExpectations",
     rule: "DM-MSG-005", validateProjected: validateSchemaRepresentationProjection }],
+  ["publication-example", { evaluate: evaluatePublicationExampleCase, factKey: "publicationExampleExpectations",
+    validateProjected: validateSchemaRepresentationProjection }],
   ["parameter-defaults", { evaluate: evaluateParameterDefaultCase, factKey: "parameterDefaultExpectations", rule: "DM-DEFAULT-001",
     validateProjected: validateParameterDefaultProjection }],
   ["input-precedence", { evaluate: evaluateInputPrecedenceCase, factKey: "inputPrecedenceExpectations", rule: "DM-INC-001",
