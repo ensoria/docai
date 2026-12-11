@@ -262,8 +262,14 @@
     },
     {
       "id": "R8-COMPLETE-017",
-      "facets_complete": false,
-      "facets": []
+      "facets_complete": true,
+      "facets": [
+        "authorized-metadata",
+        "localized-withholding",
+        "mandatory-fact",
+        "authorized-override",
+        "localized-placement"
+      ]
     },
     {
       "id": "R8-COMPLETE-018",
@@ -12235,6 +12241,368 @@
         {
           "requirement": "R8-COMPLETE-016",
           "facet": "constraint-validity"
+        }
+      ]
+    },
+    {
+      "id": "publication-metadata-selection-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/publication-metadata-selection-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-017",
+          "facet": "authorized-metadata"
+        },
+        {
+          "requirement": "R8-COMPLETE-017",
+          "facet": "localized-withholding"
+        },
+        {
+          "requirement": "R8-COMPLETE-017",
+          "facet": "mandatory-fact"
+        },
+        {
+          "requirement": "R8-COMPLETE-017",
+          "facet": "authorized-override"
+        }
+      ]
+    },
+    {
+      "id": "publication-metadata-authorized-value-changed-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/publication-metadata-authorized-value-changed-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-017",
+          "facet": "authorized-metadata"
+        }
+      ]
+    },
+    {
+      "id": "publication-metadata-denied-scope-copied-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/publication-metadata-denied-scope-copied-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-017",
+          "facet": "authorized-metadata"
+        },
+        {
+          "requirement": "R8-COMPLETE-017",
+          "facet": "localized-withholding"
+        }
+      ]
+    },
+    {
+      "id": "publication-metadata-credential-copied-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/publication-metadata-credential-copied-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-017",
+          "facet": "localized-withholding"
+        }
+      ]
+    },
+    {
+      "id": "publication-metadata-personal-data-copied-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/publication-metadata-personal-data-copied-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-017",
+          "facet": "localized-withholding"
+        }
+      ]
+    },
+    {
+      "id": "publication-metadata-regulated-data-copied-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/publication-metadata-regulated-data-copied-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-017",
+          "facet": "localized-withholding"
+        }
+      ]
+    },
+    {
+      "id": "publication-metadata-optional-value-sanitized-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/publication-metadata-optional-value-sanitized-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-017",
+          "facet": "localized-withholding"
+        }
+      ]
+    },
+    {
+      "id": "publication-metadata-revealing-marker-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/publication-metadata-revealing-marker-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-017",
+          "facet": "localized-withholding"
+        }
+      ]
+    },
+    {
+      "id": "publication-metadata-unknown-marker-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/publication-metadata-unknown-marker-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-017",
+          "facet": "localized-withholding"
+        }
+      ]
+    },
+    {
+      "id": "publication-metadata-complete-coverage-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/publication-metadata-complete-coverage-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-017",
+          "facet": "localized-withholding"
+        }
+      ]
+    },
+    {
+      "id": "publication-metadata-no-safe-location-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/publication-metadata-no-safe-location-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-017",
+          "facet": "localized-withholding"
+        }
+      ]
+    },
+    {
+      "id": "publication-metadata-mandatory-localized-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/publication-metadata-mandatory-localized-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-017",
+          "facet": "mandatory-fact"
+        }
+      ]
+    },
+    {
+      "id": "publication-metadata-sources-cell-copied-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/publication-metadata-sources-cell-copied-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-017",
+          "facet": "mandatory-fact"
+        }
+      ]
+    },
+    {
+      "id": "publication-metadata-source-unauthorized-override-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/publication-metadata-source-unauthorized-override-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-017",
+          "facet": "authorized-override"
+        },
+        {
+          "requirement": "R8-COMPLETE-017",
+          "facet": "mandatory-fact"
+        }
+      ]
+    },
+    {
+      "id": "publication-metadata-policy-denied-override-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/publication-metadata-policy-denied-override-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-017",
+          "facet": "authorized-override"
+        }
+      ]
+    },
+    {
+      "id": "publication-metadata-revealing-override-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/publication-metadata-revealing-override-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-017",
+          "facet": "authorized-override"
+        }
+      ]
+    },
+    {
+      "id": "publication-metadata-reserved-sentinel-override-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/publication-metadata-reserved-sentinel-override-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "rule_ids": [
+        "DM-TRUST-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-017",
+          "facet": "authorized-override"
+        },
+        {
+          "requirement": "R8-COMPLETE-017",
+          "facet": "mandatory-fact"
+        }
+      ]
+    },
+    {
+      "id": "publication-metadata-paired-localized-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/publication-metadata-paired-localized-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-INC-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-017",
+          "facet": "localized-placement"
+        }
+      ]
+    },
+    {
+      "id": "publication-metadata-paired-coverage-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/publication-metadata-paired-coverage-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-INC-002"
+      ],
+      "rule_ids": [
+        "DM-INC-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-017",
+          "facet": "localized-placement"
         }
       ]
     }

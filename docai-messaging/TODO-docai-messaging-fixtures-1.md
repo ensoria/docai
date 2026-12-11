@@ -48,7 +48,7 @@
 
 残り合計6–10のまとまったcheckpointを仮置きする（source / contract promotionを一成果物として進め、前回7–11から更新。全38 publication rowsはopenのまま、Headers新規範はTask 13 / 15のversion移行と統合）。1単位は関連する設計・実装・tests・review・証跡まで揃えた成果物で、返信回数や既存の細分化commit数ではない。実測生産性に基づく納期や上限ではなく、重要な新規gap / RCやり直し・利用制限・人手待ちで増える。現時点では経過日数 / 時間を確約しない。次はTask 13 coverage inventory確定時に再見積もり、各checkpoint終了時に成果物・残gap・見積変動を報告する。未検証を完了扱いせず、将来一般化だけの懸念を理由なく初版blockerへ追加しない。
 
-**次scope:** Publication-Safe Example Selectionのレビュー後、[Task 13のfacet closure設計](#facet-closure-design--2026-12-01)に従って残りのdocument / reader corpusと未充足の010 schema facetsを進める。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
+**次scope:** Contract Metadata Publication and Withholdingのレビュー後、[Task 13のfacet closure設計](#facet-closure-design--2026-12-01)に従って残りのdocument / reader corpusと未充足の010 schema facetsを進める。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
 
 ## 共通の実装・公開制約
 
@@ -524,6 +524,16 @@
 各実装単位でfocused RED→GREEN、Core・既定Complete・corpus mode、一次診断、対象の全suiteと入力不変を確認する。strictは適用行に不足があれば失敗することを確かめる。Task 13/14の全適用facetの正負証拠が揃ってからstrict成功を求め、RC/stableの公開判定はTask 15/16に委ねる。全体の残りは実装単位を暫定6–10とした見積もりを維持し、Names / Defaultsの実装結果から再見積もりする。
 
 設計のレビュー単位は `release/docai-messaging/v1.0.0` / `148420a` から設計・証拠棚卸しを実施し、案Aの承認待ちで停止。独立レビューの指摘を反映し、38行の集計と新規anchor、focused 58/58、Core 264/264、Complete 17 paths、corpus 75/75、strictの期待exit 1、差分を検証した。文書のみの変更のため全suiteは今回の検証対象外。commit案 `docs(messaging): plan complete fixture facet closure`。
+
+#### Contract Metadata Publication and Withholding — 2026-12-12
+
+017に正例2件・負例17件を追加した。Coreの判定を再利用し、分類済みの契約値、公開用source location、sourceが認めた等価なoverrideの配布scopeを個別に検証する。許可済み値はそのまま保持し、既知の非公開値は安全な参照先付きの局所unsupportedにする。必須構造とSourcesセルは、公開できる等価値がなければ生成失敗になる。参照先と代替値はレビュー済みの非機密候補として与え、代替の意味上の等価性はsourceが保証する。
+
+独立レビューを受け、非公開値を別の入力欄へ移して再公開する経路と、必須セルに元の値として欠落センチネルを出す経路をRED→GREENで修正した。判定結果や診断に保護値を出さず、full/compactで影響する表の後の局所マーカーとcoverageを確認した。
+
+全suite 2373/2373（fail / skip 0）、対象テスト4/4、Core 264/264、既定Completeは17 paths、corpus 627/627、両profileの再スタンプは不要。strictは適用要件9件が未充足で期待exit 1、条件付き3件。追加19件の診断は期待と一致し、負例17件は対象を修正すると通過した。39 pinsと既存608 case definitionsは一致し、独立レビューの再確認で追加指摘はなかった。
+
+コミット案 `test(messaging): verify contract metadata publication and withholding`。
 
 #### Publication-Safe Example Selection — 2026-12-11
 

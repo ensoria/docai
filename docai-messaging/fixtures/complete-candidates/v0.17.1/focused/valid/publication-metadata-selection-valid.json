@@ -1,0 +1,792 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "publication-metadata",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "authorized-0",
+        "factRole": "client-relevant-contract",
+        "featureClass": "broker host",
+        "source": {
+          "value": "broker.partner.example",
+          "scope": "partner-contract",
+          "classification": "non-secret"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "emit-exact",
+          "emittedValue": "broker.partner.example",
+          "coverage": "complete",
+          "knowledge": "complete"
+        }
+      },
+      {
+        "caseId": "authorized-1",
+        "factRole": "client-relevant-contract",
+        "featureClass": "channel name",
+        "source": {
+          "value": "billing.events",
+          "scope": "partner-contract",
+          "classification": "non-secret"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "emit-exact",
+          "emittedValue": "billing.events",
+          "coverage": "complete",
+          "knowledge": "complete"
+        }
+      },
+      {
+        "caseId": "authorized-2",
+        "factRole": "client-relevant-contract",
+        "featureClass": "ACL name",
+        "source": {
+          "value": "billing-readers",
+          "scope": "partner-contract",
+          "classification": "non-secret"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "emit-exact",
+          "emittedValue": "billing-readers",
+          "coverage": "complete",
+          "knowledge": "complete"
+        }
+      },
+      {
+        "caseId": "authorized-3",
+        "factRole": "client-relevant-contract",
+        "featureClass": "schema subject",
+        "source": {
+          "value": "billing-events-v3",
+          "scope": "partner-contract",
+          "classification": "non-secret"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "emit-exact",
+          "emittedValue": "billing-events-v3",
+          "coverage": "complete",
+          "knowledge": "complete"
+        }
+      },
+      {
+        "caseId": "withhold-credential",
+        "factRole": "client-relevant-contract",
+        "featureClass": "credential",
+        "source": {
+          "value": "FIXTURE-PRIVATE-CONTRACT-VALUE",
+          "scope": "partner-contract",
+          "classification": "credential"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "emit-unsupported",
+          "markerReason": "sensitive credential withheld at contract.json#/facts/credential",
+          "coverage": "requires-source",
+          "knowledge": "complete"
+        },
+        "sourceLocation": {
+          "value": "contract.json#/facts/credential",
+          "scope": "partner-contract"
+        }
+      },
+      {
+        "caseId": "withhold-personal-data",
+        "factRole": "client-relevant-contract",
+        "featureClass": "personal data",
+        "source": {
+          "value": "FIXTURE-PRIVATE-CONTRACT-VALUE",
+          "scope": "partner-contract",
+          "classification": "personal-data"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "emit-unsupported",
+          "markerReason": "sensitive personal data withheld at contract.json#/facts/credential",
+          "coverage": "requires-source",
+          "knowledge": "complete"
+        },
+        "sourceLocation": {
+          "value": "contract.json#/facts/credential",
+          "scope": "partner-contract"
+        }
+      },
+      {
+        "caseId": "withhold-regulated-data",
+        "factRole": "client-relevant-contract",
+        "featureClass": "regulated data",
+        "source": {
+          "value": "FIXTURE-PRIVATE-CONTRACT-VALUE",
+          "scope": "partner-contract",
+          "classification": "regulated-data"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "emit-unsupported",
+          "markerReason": "sensitive regulated data withheld at contract.json#/facts/credential",
+          "coverage": "requires-source",
+          "knowledge": "complete"
+        },
+        "sourceLocation": {
+          "value": "contract.json#/facts/credential",
+          "scope": "partner-contract"
+        }
+      },
+      {
+        "caseId": "withhold-denied-acl",
+        "factRole": "client-relevant-contract",
+        "featureClass": "ACL name",
+        "source": {
+          "value": "FIXTURE-PRIVATE-CONTRACT-VALUE",
+          "scope": "internal-contract",
+          "classification": "non-secret"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "emit-unsupported",
+          "markerReason": "sensitive ACL name withheld at contract.json#/facts/credential",
+          "coverage": "requires-source",
+          "knowledge": "complete"
+        },
+        "sourceLocation": {
+          "value": "contract.json#/facts/credential",
+          "scope": "partner-contract"
+        }
+      },
+      {
+        "caseId": "withhold-despite-override",
+        "factRole": "client-relevant-contract",
+        "featureClass": "credential",
+        "source": {
+          "value": "FIXTURE-PRIVATE-CONTRACT-VALUE",
+          "scope": "partner-contract",
+          "classification": "credential"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "emit-unsupported",
+          "markerReason": "sensitive credential withheld at contract.json#/facts/credential",
+          "coverage": "requires-source",
+          "knowledge": "complete"
+        },
+        "sourceLocation": {
+          "value": "contract.json#/facts/credential",
+          "scope": "partner-contract"
+        },
+        "safeOverride": {
+          "value": "synthetic-public-value",
+          "scope": "partner-contract",
+          "sourceAuthorized": true
+        }
+      },
+      {
+        "caseId": "withhold-without-location",
+        "factRole": "client-relevant-contract",
+        "featureClass": "credential",
+        "source": {
+          "value": "FIXTURE-PRIVATE-CONTRACT-VALUE",
+          "scope": "partner-contract",
+          "classification": "credential"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "publication-safe-value-unavailable"
+        }
+      },
+      {
+        "caseId": "withhold-with-denied-location",
+        "factRole": "client-relevant-contract",
+        "featureClass": "credential",
+        "source": {
+          "value": "FIXTURE-PRIVATE-CONTRACT-VALUE",
+          "scope": "partner-contract",
+          "classification": "credential"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "publication-safe-value-unavailable"
+        },
+        "sourceLocation": {
+          "value": "FIXTURE-PRIVATE-LOCATION",
+          "scope": "internal-contract"
+        }
+      },
+      {
+        "caseId": "withhold-with-revealing-location",
+        "factRole": "client-relevant-contract",
+        "featureClass": "credential",
+        "source": {
+          "value": "FIXTURE-PRIVATE-CONTRACT-VALUE",
+          "scope": "partner-contract",
+          "classification": "credential"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "publication-safe-value-unavailable"
+        },
+        "sourceLocation": {
+          "value": "contract.json#/FIXTURE-PRIVATE-CONTRACT-VALUE",
+          "scope": "partner-contract"
+        }
+      },
+      {
+        "caseId": "mandatory-without-override",
+        "factRole": "mandatory-structural-value",
+        "featureClass": "credential",
+        "source": {
+          "value": "FIXTURE-PRIVATE-CONTRACT-VALUE",
+          "scope": "partner-contract",
+          "classification": "credential"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "publication-safe-value-unavailable"
+        },
+        "sourceLocation": {
+          "value": "contract.json#/facts/credential",
+          "scope": "partner-contract"
+        }
+      },
+      {
+        "caseId": "sources-without-stable-location",
+        "factRole": "mandatory-catalog-cell",
+        "featureClass": "source location",
+        "source": {
+          "value": "FIXTURE-PRIVATE-CONTRACT-VALUE",
+          "scope": "partner-contract",
+          "classification": "credential"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "publication-safe-value-unavailable"
+        }
+      },
+      {
+        "caseId": "sources-with-stable-location",
+        "factRole": "mandatory-catalog-cell",
+        "featureClass": "source location",
+        "source": {
+          "value": "FIXTURE-PRIVATE-CONTRACT-VALUE",
+          "scope": "internal-contract",
+          "classification": "non-secret"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "emit-safe-override",
+          "emittedValue": "registry:partner-contract",
+          "coverage": "complete",
+          "knowledge": "complete"
+        },
+        "safeOverride": {
+          "value": "registry:partner-contract",
+          "scope": "partner-contract",
+          "sourceAuthorized": true
+        }
+      },
+      {
+        "caseId": "mandatory-negative-authority",
+        "factRole": "mandatory-structural-value",
+        "featureClass": "credential",
+        "source": {
+          "value": "FIXTURE-PRIVATE-CONTRACT-VALUE",
+          "scope": "partner-contract",
+          "classification": "credential"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "publication-safe-value-unavailable"
+        },
+        "safeOverride": {
+          "value": "FIXTURE-PRIVATE-OVERRIDE",
+          "scope": "partner-contract",
+          "sourceAuthorized": false
+        }
+      },
+      {
+        "caseId": "mandatory-denied-override-scope",
+        "factRole": "mandatory-structural-value",
+        "featureClass": "credential",
+        "source": {
+          "value": "FIXTURE-PRIVATE-CONTRACT-VALUE",
+          "scope": "partner-contract",
+          "classification": "credential"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "publication-safe-value-unavailable"
+        },
+        "safeOverride": {
+          "value": "FIXTURE-PRIVATE-OVERRIDE",
+          "scope": "internal-contract",
+          "sourceAuthorized": true
+        }
+      },
+      {
+        "caseId": "mandatory-revealing-override",
+        "factRole": "mandatory-structural-value",
+        "featureClass": "credential",
+        "source": {
+          "value": "FIXTURE-PRIVATE-CONTRACT-VALUE",
+          "scope": "partner-contract",
+          "classification": "credential"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "publication-safe-value-unavailable"
+        },
+        "safeOverride": {
+          "value": "contract:FIXTURE-PRIVATE-CONTRACT-VALUE",
+          "scope": "partner-contract",
+          "sourceAuthorized": true
+        }
+      },
+      {
+        "caseId": "mandatory-reserved-sentinel-override",
+        "factRole": "mandatory-catalog-cell",
+        "featureClass": "credential",
+        "source": {
+          "value": "FIXTURE-PRIVATE-CONTRACT-VALUE",
+          "scope": "partner-contract",
+          "classification": "credential"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "publication-safe-value-unavailable"
+        },
+        "safeOverride": {
+          "value": "unknown",
+          "scope": "partner-contract",
+          "sourceAuthorized": true
+        }
+      },
+      {
+        "caseId": "sources-reserved-sentinel-original",
+        "factRole": "mandatory-catalog-cell",
+        "featureClass": "source location",
+        "source": {
+          "value": "unknown",
+          "scope": "partner-contract",
+          "classification": "non-secret"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "publication-safe-value-unavailable"
+        }
+      },
+      {
+        "caseId": "override-aliases-withheld-location",
+        "factRole": "mandatory-catalog-cell",
+        "featureClass": "source location",
+        "source": {
+          "value": "FIXTURE-PRIVATE-CONTRACT-VALUE",
+          "scope": "partner-contract",
+          "classification": "credential"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "publication-safe-value-unavailable"
+        },
+        "sourceLocation": {
+          "value": "FIXTURE-PRIVATE-LOCATION",
+          "scope": "internal-contract"
+        },
+        "safeOverride": {
+          "value": "FIXTURE-PRIVATE-LOCATION",
+          "scope": "partner-contract",
+          "sourceAuthorized": true
+        }
+      },
+      {
+        "caseId": "location-aliases-withheld-override",
+        "factRole": "client-relevant-contract",
+        "featureClass": "credential",
+        "source": {
+          "value": "FIXTURE-PRIVATE-CONTRACT-VALUE",
+          "scope": "partner-contract",
+          "classification": "credential"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "publication-safe-value-unavailable"
+        },
+        "sourceLocation": {
+          "value": "FIXTURE-PRIVATE-OVERRIDE",
+          "scope": "partner-contract"
+        },
+        "safeOverride": {
+          "value": "FIXTURE-PRIVATE-OVERRIDE",
+          "scope": "internal-contract",
+          "sourceAuthorized": true
+        }
+      },
+      {
+        "caseId": "original-aliases-withheld-location",
+        "factRole": "client-relevant-contract",
+        "featureClass": "broker host",
+        "source": {
+          "value": "FIXTURE-PRIVATE-LOCATION",
+          "scope": "partner-contract",
+          "classification": "non-secret"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "publication-safe-value-unavailable"
+        },
+        "sourceLocation": {
+          "value": "FIXTURE-PRIVATE-LOCATION",
+          "scope": "internal-contract"
+        }
+      },
+      {
+        "caseId": "mandatory-omits-unused-feature-label",
+        "factRole": "mandatory-structural-value",
+        "featureClass": "broker host",
+        "source": {
+          "value": "host",
+          "scope": "internal-contract",
+          "classification": "non-secret"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "emit-safe-override",
+          "emittedValue": "broker.partner.example",
+          "coverage": "complete",
+          "knowledge": "complete"
+        },
+        "safeOverride": {
+          "value": "broker.partner.example",
+          "scope": "partner-contract",
+          "sourceAuthorized": true
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/publicationMetadataExpectations/0",
+      "equals": {
+        "caseId": "authorized-0",
+        "outcome": "emit-exact",
+        "emittedValue": "broker.partner.example",
+        "coverage": "complete",
+        "knowledge": "complete"
+      }
+    },
+    {
+      "pointer": "/publicationMetadataExpectations/1",
+      "equals": {
+        "caseId": "authorized-1",
+        "outcome": "emit-exact",
+        "emittedValue": "billing.events",
+        "coverage": "complete",
+        "knowledge": "complete"
+      }
+    },
+    {
+      "pointer": "/publicationMetadataExpectations/2",
+      "equals": {
+        "caseId": "authorized-2",
+        "outcome": "emit-exact",
+        "emittedValue": "billing-readers",
+        "coverage": "complete",
+        "knowledge": "complete"
+      }
+    },
+    {
+      "pointer": "/publicationMetadataExpectations/3",
+      "equals": {
+        "caseId": "authorized-3",
+        "outcome": "emit-exact",
+        "emittedValue": "billing-events-v3",
+        "coverage": "complete",
+        "knowledge": "complete"
+      }
+    },
+    {
+      "pointer": "/publicationMetadataExpectations/4",
+      "equals": {
+        "caseId": "withhold-credential",
+        "outcome": "emit-unsupported",
+        "markerReason": "sensitive credential withheld at contract.json#/facts/credential",
+        "coverage": "requires-source",
+        "knowledge": "complete"
+      }
+    },
+    {
+      "pointer": "/publicationMetadataExpectations/5",
+      "equals": {
+        "caseId": "withhold-personal-data",
+        "outcome": "emit-unsupported",
+        "markerReason": "sensitive personal data withheld at contract.json#/facts/credential",
+        "coverage": "requires-source",
+        "knowledge": "complete"
+      }
+    },
+    {
+      "pointer": "/publicationMetadataExpectations/6",
+      "equals": {
+        "caseId": "withhold-regulated-data",
+        "outcome": "emit-unsupported",
+        "markerReason": "sensitive regulated data withheld at contract.json#/facts/credential",
+        "coverage": "requires-source",
+        "knowledge": "complete"
+      }
+    },
+    {
+      "pointer": "/publicationMetadataExpectations/7",
+      "equals": {
+        "caseId": "withhold-denied-acl",
+        "outcome": "emit-unsupported",
+        "markerReason": "sensitive ACL name withheld at contract.json#/facts/credential",
+        "coverage": "requires-source",
+        "knowledge": "complete"
+      }
+    },
+    {
+      "pointer": "/publicationMetadataExpectations/8",
+      "equals": {
+        "caseId": "withhold-despite-override",
+        "outcome": "emit-unsupported",
+        "markerReason": "sensitive credential withheld at contract.json#/facts/credential",
+        "coverage": "requires-source",
+        "knowledge": "complete"
+      }
+    },
+    {
+      "pointer": "/publicationMetadataExpectations/9",
+      "equals": {
+        "caseId": "withhold-without-location",
+        "outcome": "generation-failure",
+        "reason": "publication-safe-value-unavailable"
+      }
+    },
+    {
+      "pointer": "/publicationMetadataExpectations/10",
+      "equals": {
+        "caseId": "withhold-with-denied-location",
+        "outcome": "generation-failure",
+        "reason": "publication-safe-value-unavailable"
+      }
+    },
+    {
+      "pointer": "/publicationMetadataExpectations/11",
+      "equals": {
+        "caseId": "withhold-with-revealing-location",
+        "outcome": "generation-failure",
+        "reason": "publication-safe-value-unavailable"
+      }
+    },
+    {
+      "pointer": "/publicationMetadataExpectations/12",
+      "equals": {
+        "caseId": "mandatory-without-override",
+        "outcome": "generation-failure",
+        "reason": "publication-safe-value-unavailable"
+      }
+    },
+    {
+      "pointer": "/publicationMetadataExpectations/13",
+      "equals": {
+        "caseId": "sources-without-stable-location",
+        "outcome": "generation-failure",
+        "reason": "publication-safe-value-unavailable"
+      }
+    },
+    {
+      "pointer": "/publicationMetadataExpectations/14",
+      "equals": {
+        "caseId": "sources-with-stable-location",
+        "outcome": "emit-safe-override",
+        "emittedValue": "registry:partner-contract",
+        "coverage": "complete",
+        "knowledge": "complete"
+      }
+    },
+    {
+      "pointer": "/publicationMetadataExpectations/15",
+      "equals": {
+        "caseId": "mandatory-negative-authority",
+        "outcome": "generation-failure",
+        "reason": "publication-safe-value-unavailable"
+      }
+    },
+    {
+      "pointer": "/publicationMetadataExpectations/16",
+      "equals": {
+        "caseId": "mandatory-denied-override-scope",
+        "outcome": "generation-failure",
+        "reason": "publication-safe-value-unavailable"
+      }
+    },
+    {
+      "pointer": "/publicationMetadataExpectations/17",
+      "equals": {
+        "caseId": "mandatory-revealing-override",
+        "outcome": "generation-failure",
+        "reason": "publication-safe-value-unavailable"
+      }
+    },
+    {
+      "pointer": "/publicationMetadataExpectations/18",
+      "equals": {
+        "caseId": "mandatory-reserved-sentinel-override",
+        "outcome": "generation-failure",
+        "reason": "publication-safe-value-unavailable"
+      }
+    },
+    {
+      "pointer": "/publicationMetadataExpectations/19",
+      "equals": {
+        "caseId": "sources-reserved-sentinel-original",
+        "outcome": "generation-failure",
+        "reason": "publication-safe-value-unavailable"
+      }
+    },
+    {
+      "pointer": "/publicationMetadataExpectations/20",
+      "equals": {
+        "caseId": "override-aliases-withheld-location",
+        "outcome": "generation-failure",
+        "reason": "publication-safe-value-unavailable"
+      }
+    },
+    {
+      "pointer": "/publicationMetadataExpectations/21",
+      "equals": {
+        "caseId": "location-aliases-withheld-override",
+        "outcome": "generation-failure",
+        "reason": "publication-safe-value-unavailable"
+      }
+    },
+    {
+      "pointer": "/publicationMetadataExpectations/22",
+      "equals": {
+        "caseId": "original-aliases-withheld-location",
+        "outcome": "generation-failure",
+        "reason": "publication-safe-value-unavailable"
+      }
+    },
+    {
+      "pointer": "/publicationMetadataExpectations/23",
+      "equals": {
+        "caseId": "mandatory-omits-unused-feature-label",
+        "outcome": "emit-safe-override",
+        "emittedValue": "broker.partner.example",
+        "coverage": "complete",
+        "knowledge": "complete"
+      }
+    }
+  ]
+}
