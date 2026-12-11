@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "compact",
+      "path": "workflows/alpha-delivery.md",
+      "operation": "replace",
+      "from": "> docai-messaging: 0.17.1 | profile: compact | perspective: storefront-service | coverage: complete | knowledge: complete | source_refs: complete-contexts",
+      "to": "> docai-messaging: 0.17.1 | profile: compact | perspective: storefront-service | coverage: complete | knowledge: complete | source_refs: complete-contexts, storefront-behavior"
+    }
+  ],
+  "assertions": []
+}

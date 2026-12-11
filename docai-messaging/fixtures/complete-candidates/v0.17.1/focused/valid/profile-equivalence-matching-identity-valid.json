@@ -1,0 +1,57 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**media_type**: text/csv;charset=utf-8\n\n**payload_nullable**: no\n\n```csv\nevent_id,status\n\"evt_03\",\"created\"\n```",
+      "to": "**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\n  \"event_id\": \"evt_03\",\n  \"status\": \"created\"\n}\n```"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**media_type**: text/csv;charset=utf-8\n\n**payload_nullable**: no\n\n```csv\nevent_id,status\nevt_03,created\n```",
+      "to": "**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\"event_id\":\"evt_03\",\"status\":\"created\"}\n```"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/completeProfilePair/projection/projectionId",
+      "equals": "b32:vjb6ukulldji3iam5c3fgnte3e"
+    },
+    {
+      "pointer": "/completeProfilePair/projection/projectionDigest",
+      "equals": "sha256:aa43ea2a8b58d28da00ce8b6533664d9bd4614ac8b4f3e3711aa0cb179396628"
+    },
+    {
+      "pointer": "/completeProfilePair/projection/perspective",
+      "equals": "storefront-service"
+    },
+    {
+      "pointer": "/completeProfilePair/full/profileLink",
+      "equals": "../compact/"
+    },
+    {
+      "pointer": "/completeProfilePair/compact/profileLink",
+      "equals": "../full/"
+    },
+    {
+      "pointer": "/completeProfilePair/full/setId",
+      "equals": "b32:gfmi3or2obeyzaibo5dxqqyn6q"
+    },
+    {
+      "pointer": "/completeProfilePair/full/setDigest",
+      "equals": "sha256:31588dba3a70498c8101774778430df45d3f2dc92af95318452de3444a50aed8"
+    },
+    {
+      "pointer": "/completeProfilePair/compact/setId",
+      "equals": "b32:54exbpg7qfzv2icycgrmwdmxnq"
+    },
+    {
+      "pointer": "/completeProfilePair/compact/setDigest",
+      "equals": "sha256:ef0970bcdf81735d205811a2cb0d976cc72fc9fb9605aa8ab83d68a28c71dc0e"
+    }
+  ]
+}

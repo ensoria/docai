@@ -1,0 +1,27 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "compact",
+      "path": "INDEX.md",
+      "operation": "replace",
+      "from": "> docai-messaging: 0.17.1 | profile: compact | perspective: storefront-service | coverage: requires-source | knowledge: requires-input | source_refs: all",
+      "to": "> docai-messaging: 0.17.1 | profile: compact | perspective: storefront-service | coverage: requires-source | knowledge: requires-input | source_refs: all | x-review-mode: compact"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "### Related\n\nnone\n\n## SEND orders.commands",
+      "to": "### Related\n\nnone\n\n#### x-Operator note\n\nThis note records the compact presentation only.\n\n## SEND orders.commands"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "Submit one order command and await its acceptance reply.",
+      "to": "Submit one order command and wait for a completion receipt."
+    }
+  ],
+  "assertions": []
+}

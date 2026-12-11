@@ -76,7 +76,13 @@ export function validateCompleteFixtureRecipe(root, entry) {
     }
     const full = loadDocumentSet(path.join(temporary, "full"));
     const compact = loadDocumentSet(path.join(temporary, "compact"));
-    const options = { ...loadTrustedCompleteExampleAdapterOptions(root, [full, compact]),
+    const differentProjections = full.files.find(file => file.path === "INDEX.md")?.identity?.projection_digest
+      !== compact.files.find(file => file.path === "INDEX.md")?.identity?.projection_digest;
+    // Identity-drift recipes can compare ordinary documents without granting
+    // either projection access to publication-scoped example adapters.
+    const adapterOptions = recipe.mode === "task-scoped" && entry.kind === "complete-pair" && differentProjections
+      ? {} : loadTrustedCompleteExampleAdapterOptions(root, [full, compact]);
+    const options = { ...adapterOptions,
       wholeSet: recipe.mode === "whole-set", workflowSemanticPaths: recipe.workflowSemanticPaths };
     const result = entry.kind === "complete-pair" ? validateCompleteProfilePair(full, compact, options)
       : validateCompleteDocumentSet(entry.kind === "complete-full" ? full : compact, options);

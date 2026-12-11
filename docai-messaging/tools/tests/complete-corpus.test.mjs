@@ -142,6 +142,18 @@ test("repairing only the beyond-IEEE754 example restores pair equivalence", t =>
   write(root, entry.path, recipe);
   assert.deepEqual(validateCompleteFixtureRecipe(root, entry).diagnostics, []);
 });
+test("projection-drift recipes cannot use publication-scoped example adapters", t => {
+  const root = copyCandidate(t), manifest = readCorpusJson(path.join(root, "cases.json"));
+  const entry = manifest.cases.find(item => item.id === "profile-equivalence-projection-digest-only-invalid");
+  assert.deepEqual(validateCompleteFixtureRecipe(root, entry).diagnostics.map(item => item.ruleId), ["DM-PROFILE-001"]);
+  const recipe = readCorpusJson(path.join(root, entry.path));
+  recipe.changes = recipe.changes.filter(change => change.path === "INDEX.md");
+  write(root, entry.path, recipe);
+
+  const { diagnostics, facts } = validateCompleteFixtureRecipe(root, entry);
+  assert.deepEqual([...new Set(diagnostics.map(item => item.ruleId))], ["DM-MSG-004"]);
+  assert.equal(facts.completeProfilePair, null);
+});
 for (const [label, mutate, pattern] of [
   ["unknown evaluator", f => { f.recipe.evaluator = "constructor"; }, /evaluator/],
   ["wrong layer", f => { f.recipe.mode = "whole-set"; }, /mode/],
@@ -425,13 +437,14 @@ test("versioned complete corpus exercises every complete rule with positive and 
     assert.ok(result.ruleCoverage[rule].valid.length > 0, `${rule}: missing positive evidence`);
     assert.ok(result.ruleCoverage[rule].invalid.length > 0, `${rule}: missing negative evidence`);
   }
-  assert.equal(result.coverage.open.length, 14);
+  assert.equal(result.coverage.open.length, 12);
   assert.deepEqual(result.coverage.rows.filter(row => row.covered).map(row => row.id),
     ["R8-COMPLETE-002", "R8-COMPLETE-003", "R8-COMPLETE-004", "R8-COMPLETE-005", "R8-COMPLETE-006",
       "R8-COMPLETE-009", "R8-COMPLETE-011", "R8-COMPLETE-012", "R8-COMPLETE-014", "R8-COMPLETE-015",
       "R8-COMPLETE-018", "R8-COMPLETE-020", "R8-COMPLETE-021", "R8-COMPLETE-022", "R8-COMPLETE-025",
-      "R8-COMPLETE-026", "R8-COMPLETE-027", "R8-COMPLETE-028", "R8-COMPLETE-032", "R8-COMPLETE-033",
-      "R8-COMPLETE-034", "R8-COMPLETE-035", "R8-COMPLETE-036", "R8-COMPLETE-037"]);
+      "R8-COMPLETE-026", "R8-COMPLETE-027", "R8-COMPLETE-028", "R8-COMPLETE-030", "R8-COMPLETE-031",
+      "R8-COMPLETE-032", "R8-COMPLETE-033", "R8-COMPLETE-034", "R8-COMPLETE-035", "R8-COMPLETE-036",
+      "R8-COMPLETE-037"]);
   assert.equal(result.publicationReady, false);
   assert.deepEqual(snapshot(candidate), before);
 });
@@ -463,6 +476,9 @@ test("versioned source and document witnesses exercise promoted contract facets"
     "workflow-state-step-nested-inline-invalid", "workflow-deviation-after-unsupported-invalid",
     "workflow-state-transitions-header-gap-invalid", "workflow-state-transitions-body-gap-invalid",
     "workflow-deviation-unicode-scalar-order-valid", "workflow-deviation-utf16-order-invalid",
+    "profile-equivalence-ignorable-extensions-valid", "profile-equivalence-projection-digest-only-invalid",
+    "profile-equivalence-csv-adapter-rendering-valid", "profile-equivalence-invalid-csv-rendering-invalid",
+    "profile-equivalence-order-invalid", "profile-equivalence-standard-omission-invalid",
     "raw-xml-invalid", "raw-yaml-invalid", "raw-parameterized-json-invalid",
     "binding-server-valid", "binding-server-invalid"]) {
     assert.equal(result.cases.find(item => item.id === id)?.passed, true, `${id}\n${result.report}`);
@@ -479,5 +495,5 @@ test("versioned source and document witnesses exercise promoted contract facets"
   const reference = result.cases.find(item => item.id === "reference-malformed-utf8-invalid");
   assert.equal(reference?.rules, "DM-ID-004");
   assert.equal(reference.cascades, "DM-IDX-005");
-  assert.equal(result.coverage.open.length, 14);
+  assert.equal(result.coverage.open.length, 12);
 });

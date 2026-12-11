@@ -1,0 +1,18 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "compact",
+      "path": "CONVENTIONS.md",
+      "operation": "replace",
+      "from": "Use UTF-8 JSON with media type `application/json`. Schemas are fully projected inline; clients do not perform runtime schema lookup.",
+      "to": "Use UTF-8 JSON with media type `application/json`. Schemas are fully projected inline; clients do not perform runtime schema lookup.  "
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/completeProfilePair/projection/docaiMessaging",
+      "equals": "0.17.1"
+    }
+  ]
+}

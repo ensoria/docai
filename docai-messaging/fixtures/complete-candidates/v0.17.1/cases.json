@@ -365,16 +365,30 @@
     },
     {
       "id": "R8-COMPLETE-030",
-      "facets_complete": false,
+      "facets_complete": true,
       "facets": [
-        "equivalence-exclusions"
+        "equivalence-exclusions",
+        "same-as-expansion",
+        "field-default-expansion",
+        "projection-identity",
+        "perspective-parity",
+        "source-reference-parity",
+        "profile-identity-exclusion",
+        "incompleteness-parity",
+        "extension-exclusion",
+        "adapter-serialization"
       ]
     },
     {
       "id": "R8-COMPLETE-031",
-      "facets_complete": false,
+      "facets_complete": true,
       "facets": [
-        "standard-mismatch"
+        "standard-mismatch",
+        "canonical-example",
+        "standard-structure",
+        "standard-prose",
+        "adapter-rendering",
+        "standard-order"
       ]
     },
     {
@@ -1603,6 +1617,10 @@
         {
           "requirement": "R8-COMPLETE-028",
           "facet": "exact-pair-numeric-spelling"
+        },
+        {
+          "requirement": "R8-COMPLETE-031",
+          "facet": "canonical-example"
         }
       ]
     },
@@ -1641,6 +1659,10 @@
         {
           "requirement": "R8-COMPLETE-028",
           "facet": "exact-pair-beyond-ieee"
+        },
+        {
+          "requirement": "R8-COMPLETE-031",
+          "facet": "canonical-example"
         }
       ]
     },
@@ -7394,6 +7416,10 @@
         {
           "requirement": "R8-COMPLETE-022",
           "facet": "counterpart-comparison"
+        },
+        {
+          "requirement": "R8-COMPLETE-030",
+          "facet": "same-as-expansion"
         }
       ]
     },
@@ -7783,6 +7809,10 @@
         {
           "requirement": "R8-COMPLETE-021",
           "facet": "scope-and-placement"
+        },
+        {
+          "requirement": "R8-COMPLETE-030",
+          "facet": "field-default-expansion"
         }
       ]
     },
@@ -7827,6 +7857,10 @@
         {
           "requirement": "R8-COMPLETE-021",
           "facet": "directional-values"
+        },
+        {
+          "requirement": "R8-COMPLETE-030",
+          "facet": "field-default-expansion"
         }
       ]
     },
@@ -8134,6 +8168,10 @@
         {
           "requirement": "R8-COMPLETE-022",
           "facet": "counterpart-comparison"
+        },
+        {
+          "requirement": "R8-COMPLETE-030",
+          "facet": "same-as-expansion"
         }
       ]
     },
@@ -10401,6 +10439,517 @@
         {
           "requirement": "R8-COMPLETE-033",
           "facet": "core-unknown"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-matching-identity-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/profile-equivalence-matching-identity-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-001",
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-030",
+          "facet": "projection-identity"
+        },
+        {
+          "requirement": "R8-COMPLETE-030",
+          "facet": "perspective-parity"
+        },
+        {
+          "requirement": "R8-COMPLETE-030",
+          "facet": "source-reference-parity"
+        },
+        {
+          "requirement": "R8-COMPLETE-030",
+          "facet": "profile-identity-exclusion"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-projection-digest-only-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/profile-equivalence-projection-digest-only-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-001"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-030",
+          "facet": "projection-identity"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-projection-id-and-digest-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/profile-equivalence-projection-id-and-digest-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-001"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-030",
+          "facet": "projection-identity"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-perspective-drift-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/profile-equivalence-perspective-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-001"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-030",
+          "facet": "perspective-parity"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-source-reference-drift-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/profile-equivalence-source-reference-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-001"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-030",
+          "facet": "source-reference-parity"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-reciprocal-link-drift-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/profile-equivalence-reciprocal-link-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-001"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-030",
+          "facet": "profile-identity-exclusion"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-knowledge-drift-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/profile-equivalence-knowledge-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-001"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-030",
+          "facet": "incompleteness-parity"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-matching-knowledge-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/profile-equivalence-matching-knowledge-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-030",
+          "facet": "incompleteness-parity"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-coverage-drift-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/profile-equivalence-coverage-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-001"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-030",
+          "facet": "incompleteness-parity"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-matching-coverage-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/profile-equivalence-matching-coverage-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-030",
+          "facet": "incompleteness-parity"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-ignorable-extensions-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/profile-equivalence-ignorable-extensions-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-030",
+          "facet": "extension-exclusion"
+        },
+        {
+          "requirement": "R8-COMPLETE-031",
+          "facet": "standard-structure"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-extension-does-not-hide-prose-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/profile-equivalence-extension-does-not-hide-prose-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-030",
+          "facet": "extension-exclusion"
+        },
+        {
+          "requirement": "R8-COMPLETE-031",
+          "facet": "standard-prose"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-json-fence-info-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/profile-equivalence-json-fence-info-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-004"
+      ],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-031",
+          "facet": "adapter-rendering"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-invalid-json-rendering-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/profile-equivalence-invalid-json-rendering-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-031",
+          "facet": "adapter-rendering"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-csv-fence-info-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/profile-equivalence-csv-fence-info-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-004"
+      ],
+      "rule_ids": [
+        "DM-MSG-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-031",
+          "facet": "adapter-rendering"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-invalid-csv-rendering-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/profile-equivalence-invalid-csv-rendering-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-031",
+          "facet": "adapter-rendering"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-csv-adapter-rendering-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/profile-equivalence-csv-adapter-rendering-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-003",
+        "DM-MSG-004",
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-030",
+          "facet": "adapter-serialization"
+        },
+        {
+          "requirement": "R8-COMPLETE-031",
+          "facet": "adapter-rendering"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-standard-heading-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/profile-equivalence-standard-heading-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-031",
+          "facet": "standard-structure"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-marker-value-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/profile-equivalence-marker-value-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-031",
+          "facet": "standard-structure"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-fixed-behavior-value-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/profile-equivalence-fixed-behavior-value-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-031",
+          "facet": "standard-structure"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-logical-cell-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/profile-equivalence-logical-cell-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-031",
+          "facet": "standard-structure"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-order-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/profile-equivalence-order-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-031",
+          "facet": "standard-order"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-csv-decoded-value-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/profile-equivalence-csv-decoded-value-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-030",
+          "facet": "adapter-serialization"
+        },
+        {
+          "requirement": "R8-COMPLETE-031",
+          "facet": "canonical-example"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-standard-addition-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/profile-equivalence-standard-addition-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-031",
+          "facet": "standard-order"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-standard-omission-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/profile-equivalence-standard-omission-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-031",
+          "facet": "standard-order"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-matching-optional-row-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/profile-equivalence-matching-optional-row-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-031",
+          "facet": "standard-order"
+        },
+        {
+          "requirement": "R8-COMPLETE-031",
+          "facet": "standard-structure"
+        }
+      ]
+    },
+    {
+      "id": "profile-equivalence-prose-trailing-spaces-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/profile-equivalence-prose-trailing-spaces-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-031",
+          "facet": "standard-prose"
+        },
+        {
+          "requirement": "R8-COMPLETE-031",
+          "facet": "standard-order"
         }
       ]
     }
