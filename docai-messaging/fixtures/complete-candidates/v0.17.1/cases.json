@@ -129,8 +129,24 @@
     },
     {
       "id": "R8-COMPLETE-008",
-      "facets_complete": false,
-      "facets": []
+      "facets_complete": true,
+      "facets": [
+        "send-header-condition",
+        "header-nullability",
+        "receive-header-presence",
+        "preserved-conditions",
+        "send-field-condition",
+        "payload-nullability",
+        "receive-field-presence",
+        "ancestor-object",
+        "ancestor-array",
+        "ancestor-map",
+        "root-applicability",
+        "unknown-cell",
+        "ignored-unknown-extension",
+        "reply-direction",
+        "variant-applicability"
+      ]
     },
     {
       "id": "R8-COMPLETE-009",
@@ -10950,6 +10966,862 @@
         {
           "requirement": "R8-COMPLETE-031",
           "facet": "standard-order"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-send-header-conditional-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/message-presence-send-header-conditional-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "send-header-condition"
+        },
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "header-nullability"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-send-header-condition-removed-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/message-presence-send-header-condition-removed-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "send-header-condition"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-send-header-only-code-condition-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/message-presence-send-header-only-code-condition-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "send-header-condition"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-receive-header-conditional-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/message-presence-receive-header-conditional-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "receive-header-presence"
+        },
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "header-nullability"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-receive-header-optional-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/message-presence-receive-header-optional-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "receive-header-presence"
+        },
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "header-nullability"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-receive-header-bare-conditional-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/message-presence-receive-header-bare-conditional-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "receive-header-presence"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-send-header-wrong-nullability-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/message-presence-send-header-wrong-nullability-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "header-nullability"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-receive-header-lost-condition-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/message-presence-receive-header-lost-condition-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "receive-header-presence"
+        },
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "preserved-conditions"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-send-field-conditional-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/message-presence-send-field-conditional-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "send-field-condition"
+        },
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "payload-nullability"
+        },
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "preserved-conditions"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-send-field-condition-removed-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/message-presence-send-field-condition-removed-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "send-field-condition"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-send-field-lost-condition-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/message-presence-send-field-lost-condition-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "send-field-condition"
+        },
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "preserved-conditions"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-receive-field-conditional-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/message-presence-receive-field-conditional-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "receive-field-presence"
+        },
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "payload-nullability"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-receive-field-conditional-absent-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/message-presence-receive-field-conditional-absent-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "receive-field-presence"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-receive-field-bare-conditional-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/message-presence-receive-field-bare-conditional-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "receive-field-presence"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-receive-field-lost-condition-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/message-presence-receive-field-lost-condition-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "receive-field-presence"
+        },
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "preserved-conditions"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-receive-field-null-forbidden-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/message-presence-receive-field-null-forbidden-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "payload-nullability"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-send-object-absent-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/message-presence-send-object-absent-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "ancestor-object"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-send-object-null-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/message-presence-send-object-null-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "ancestor-object"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-send-object-missing-child-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/message-presence-send-object-missing-child-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "ancestor-object"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-send-array-null-item-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/message-presence-send-array-null-item-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "ancestor-array"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-send-array-missing-child-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/message-presence-send-array-missing-child-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "ancestor-array"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-send-map-null-value-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/message-presence-send-map-null-value-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "ancestor-map"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-send-map-missing-child-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/message-presence-send-map-missing-child-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "ancestor-map"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-send-null-root-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/message-presence-send-null-root-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-001",
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "root-applicability"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-send-null-root-forbidden-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/message-presence-send-null-root-forbidden-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "root-applicability"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-receive-object-absent-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/message-presence-receive-object-absent-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "ancestor-object"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-receive-object-null-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/message-presence-receive-object-null-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "ancestor-object"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-receive-object-missing-child-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/message-presence-receive-object-missing-child-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "ancestor-object"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-receive-array-null-item-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/message-presence-receive-array-null-item-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "ancestor-array"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-receive-array-missing-child-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/message-presence-receive-array-missing-child-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "ancestor-array"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-receive-map-null-value-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/message-presence-receive-map-null-value-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "ancestor-map"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-receive-map-missing-child-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/message-presence-receive-map-missing-child-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "ancestor-map"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-receive-null-root-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/message-presence-receive-null-root-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-001",
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "root-applicability"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-receive-null-root-forbidden-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/message-presence-receive-null-root-forbidden-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "root-applicability"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-receive-field-unknown-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/message-presence-receive-field-unknown-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "unknown-cell"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-receive-field-unknown-without-marker-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/message-presence-receive-field-unknown-without-marker-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "unknown-cell"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-receive-field-unknown-extension-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/message-presence-receive-field-unknown-extension-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "ignored-unknown-extension"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-receive-field-extension-does-not-satisfy-unknown-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/message-presence-receive-field-extension-does-not-satisfy-unknown-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "unknown-cell"
+        },
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "ignored-unknown-extension"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-send-header-unknown-extension-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/message-presence-send-header-unknown-extension-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "ignored-unknown-extension"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-send-field-inline-code-condition-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/message-presence-send-field-inline-code-condition-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "send-field-condition"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-reply-observed-headers-and-fields-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/message-presence-reply-observed-headers-and-fields-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "reply-direction"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-reply-header-bare-conditional-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/message-presence-reply-header-bare-conditional-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "reply-direction"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-reply-field-wrong-direction-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/message-presence-reply-field-wrong-direction-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "reply-direction"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-variant-null-ancestor-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/message-presence-variant-null-ancestor-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "variant-applicability"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-variant-present-ancestor-missing-child-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/message-presence-variant-present-ancestor-missing-child-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "variant-applicability"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-send-field-inline-code-comparison-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/message-presence-send-field-inline-code-comparison-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "send-field-condition"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-receive-field-unknown-meaning-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/message-presence-receive-field-unknown-meaning-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "unknown-cell"
+        }
+      ]
+    },
+    {
+      "id": "message-presence-receive-field-unknown-meaning-without-marker-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/message-presence-receive-field-unknown-meaning-without-marker-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-008",
+          "facet": "unknown-cell"
         }
       ]
     }

@@ -1,0 +1,20 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| message-id | string | always | no | `minLength=1`; Message identifier retained across redelivery. |",
+      "to": "| message-id | string | always | no | `minLength=1`; Message identifier retained across redelivery. |\n| audit-label | string | when payload.status equals created | yes | Audit label supplied for created events. |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| message-id | string | always | no | `minLength=1`; Message identifier retained across redelivery. |",
+      "to": "| message-id | string | always | no | `minLength=1`; Message identifier retained across redelivery. |\n| audit-label | string | optional | yes | Audit label supplied for created events. |"
+    }
+  ],
+  "assertions": []
+}

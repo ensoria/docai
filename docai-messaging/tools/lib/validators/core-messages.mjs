@@ -103,8 +103,7 @@ function validDirectionRows(table, direction, payloadNullable) {
     const directionValue = row[directionIndex];
     if (direction === "SEND") {
       if (!["yes", "no", "conditional", "unknown"].includes(directionValue)) return false;
-      if (directionValue === "conditional"
-        && ["", "none", "unknown"].includes(row[meaningIndex])) return false;
+      if (directionValue === "conditional" && !hasConditionalMeaning(row[meaningIndex])) return false;
     } else if (["conditional", "none", "yes", "no"].includes(directionValue)) {
       return false;
     }
@@ -116,6 +115,10 @@ function validDirectionRows(table, direction, payloadNullable) {
     }
   }
   return true;
+}
+
+function hasUnknownMessageCells(table) {
+  return table.rows.some((row) => row.slice(0, 5).includes("unknown"));
 }
 
 function validateDirectionTable(file, lines, startIndex, direction, firstColumn, payloadNullable) {
@@ -130,7 +133,7 @@ function validateDirectionTable(file, lines, startIndex, direction, firstColumn,
   }
   const expected = standardColumns(direction, firstColumn);
   const markers = postTableMarkers(lines, table);
-  const hasUnknown = table.rows.some((row) => row.includes("unknown"));
+  const hasUnknown = hasUnknownMessageCells(table);
   const standardUnknownMarkers = markers.filter((marker) => marker.kind.type === "unknown");
   const collectionMarkers = markers.filter((marker) => marker.kind.type === "collection-unknown");
   const unnamedKind = firstColumn === "Name" ? "header" : "field";
@@ -310,11 +313,13 @@ function parseConstraints(meaning) {
     const span = codeSpanAt(meaning, cursor);
     if (span === null) return { valid: false, fragments: [] };
     const equals = span.content.indexOf("=");
-    if (equals <= 0) return { valid: false, fragments: [] };
+    if (equals === -1) break;
+    if (equals === 0) return { valid: false, fragments: [] };
     const keyword = span.content.slice(0, equals);
+    if (!CONSTRAINT_KEYWORDS.includes(keyword)) break;
     const source = span.content.slice(equals + 1);
     const parsed = parseCompactJson(source);
-    if (!CONSTRAINT_KEYWORDS.includes(keyword) || parsed === null) {
+    if (parsed === null) {
       return { valid: false, fragments: [] };
     }
     fragments.push({ keyword, source, value: parsed.value });
@@ -349,8 +354,15 @@ function parseConstraints(meaning) {
     && !(names.has("format") && names.has("format_annotation"));
   return {
     valid: validOrder && unique.size === fragments.length && !laterFragment && validValues && exclusivePairs,
-    fragments
+    fragments,
+    prose: meaning.slice(cursor).replace(/^;\s*/u, "").trim()
   };
+}
+
+function hasConditionalMeaning(meaning) {
+  const firstKeyword = codeSpanAt(meaning, 0)?.content.split("=", 1)[0];
+  const condition = CONSTRAINT_KEYWORDS.includes(firstKeyword) ? parseConstraints(meaning).prose : meaning;
+  return condition !== undefined && !["", "none", "unknown"].includes(condition);
 }
 
 function fieldPathAncestors(path) {
@@ -1156,7 +1168,9 @@ function canonicalUnitState(lines, {
   const consumedLine = markers.at(-1)?.line ?? table.endLine;
   const standardUnknownMarkers = markers.filter((marker) => marker.kind.type === "unknown");
   const collectionMarkers = markers.filter((marker) => marker.kind.type === "collection-unknown");
-  const hasUnknownCell = table.rows.some((row) => row.includes("unknown"));
+  const hasUnknownCell = bindingTable
+    ? table.rows.some((row) => row.includes("unknown"))
+    : hasUnknownMessageCells(table);
   const validCollectionMarkers = collectionMarkers.every((marker) => (
     collectionUnknownPrefix !== null
       && marker.text.startsWith(collectionUnknownPrefix)

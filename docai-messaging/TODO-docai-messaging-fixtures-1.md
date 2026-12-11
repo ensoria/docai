@@ -48,7 +48,7 @@
 
 残り合計6–10のまとまったcheckpointを仮置きする（source / contract promotionを一成果物として進め、前回7–11から更新。全38 publication rowsはopenのまま、Headers新規範はTask 13 / 15のversion移行と統合）。1単位は関連する設計・実装・tests・review・証跡まで揃えた成果物で、返信回数や既存の細分化commit数ではない。実測生産性に基づく納期や上限ではなく、重要な新規gap / RCやり直し・利用制限・人手待ちで増える。現時点では経過日数 / 時間を確約しない。次はTask 13 coverage inventory確定時に再見積もり、各checkpoint終了時に成果物・残gap・見積変動を報告する。未検証を完了扱いせず、将来一般化だけの懸念を理由なく初版blockerへ追加しない。
 
-**次scope:** Full and Compact Profile Equivalenceのレビュー後、[Task 13のfacet closure設計](#facet-closure-design--2026-12-01)に従って残りのdocument / reader corpusと未充足の010 schema facetsを進める。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
+**次scope:** Message Presence and Nullabilityのレビュー後、[Task 13のfacet closure設計](#facet-closure-design--2026-12-01)に従って残りのdocument / reader corpusと未充足の010 schema facetsを進める。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
 
 ## 共通の実装・公開制約
 
@@ -525,11 +525,23 @@
 
 設計のレビュー単位は `release/docai-messaging/v1.0.0` / `148420a` から設計・証拠棚卸しを実施し、案Aの承認待ちで停止。独立レビューの指摘を反映し、38行の集計と新規anchor、focused 58/58、Core 264/264、Complete 17 paths、corpus 75/75、strictの期待exit 1、差分を検証した。文書のみの変更のため全suiteは今回の検証対象外。commit案 `docs(messaging): plan complete fixture facet closure`。
 
+#### Message Presence and Nullability — 2026-12-11
+
+008のcandidate coverageに48 recipesを追加した。SENDの条件付き必須とRECEIVEの条件付き存在、Replyの反対方向、nullの許容、unknownの明示、full/compact比較での条件消失を分離する。ネストしたobject・array・mapとタグ付きvariantでは、親が欠落・nullのときに子の必須性を評価せず、対象となる親が存在するときは必須の子の欠落を拒否する。
+
+条件付きSENDで制約fragmentしかないセルを拒否し、fragmentに続くinline code始まりの条件文を許容するようRED→GREENで修正した。拡張列の `unknown` は標準の不足状態に影響せず、標準のType・Required/Presence・Nullable・Meaningのunknownにはマーカーが必要になる。独立レビューを反映し、条件文中のインライン比較式と既知の制約fragmentを区別した。
+
+全suite 2369/2369（fail / skip 0）、対象テスト51/51、Core 264/264、既定Completeは17 paths、corpus 588/588。strictは適用要件11件が未充足で期待exit 1、条件付き3件。48件の診断は期待と一致し、負例23件は対象を修正すると通過した。39 pinsと既存540 case definitionsは一致した。
+
+コミット案 `fix(messaging): validate conditional presence and nullability`。
+
 #### Full and Compact Profile Equivalence — 2026-12-11
 
 030・031のcandidate coverageに27 recipesを追加し、展開形・制約・exact JSONで既存6件の証拠も再利用した。個別文書の妥当性、ペアのメタデータ一致、展開後の契約比較を分けて確認する。両profileで同じ不足状態を保持する場合、拡張の除外、CSVの等価な別表現を正例とし、識別子・メタデータ・正常な契約内容の差、およびJSON/CSVの不正なfenceとレンダリングを負例とした。
 
 投影digestの前半128bitを保つ差と、投影IDも変わる差を別々に検査した。task-scopedの異なる投影ペアでは公開スコープのdecoderを与えず、既定の候補検査で使うmanifest bindingを持ち越さない。fixtureは両profileのCSV例を直接対応するJSONに置換して比較を隔離する。公開スコープの媒体を残す場合、個別文書の検証が先に失敗することをテストした。
+
+全suite 2369/2369（fail / skip 0）、Core 264/264、既定Completeは17 paths、corpus 540/540。strictは適用要件12件が未充足で期待exit 1、条件付き3件。関連35件の独立レビューで指摘なし。
 
 コミット案 `test(messaging): cover full and compact profile equivalence`。
 

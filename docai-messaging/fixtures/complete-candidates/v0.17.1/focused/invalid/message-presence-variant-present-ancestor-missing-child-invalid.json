@@ -1,0 +1,20 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "{\"kind\":\"created\",\"id\":\"evt_01\"}",
+      "to": "{\"kind\":\"created\",\"id\":\"evt_01\",\"context\":{}}"
+    },
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "| id | string | yes | no | Synthetic event identifier |\n\n**variant**: kind = \"rejected\"",
+      "to": "| id | string | yes | no | Synthetic event identifier |\n| context | object | no | yes | Additional properties are forbidden. |\n| context.id | string | yes | no | Context identifier |\n\n**variant**: kind = \"rejected\""
+    }
+  ],
+  "assertions": []
+}

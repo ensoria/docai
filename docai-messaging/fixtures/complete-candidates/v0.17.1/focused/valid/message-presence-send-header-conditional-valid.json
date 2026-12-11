@@ -1,0 +1,25 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| reply-to | string | yes | no | `const=\"orders.replies\"`; Reply address. |",
+      "to": "| reply-to | string | yes | no | `const=\"orders.replies\"`; Reply address. |\n| audit-label | string | conditional | yes | `minLength=1`; Required if payload.tenantId equals tenant_audit. |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| reply-to | string | yes | no | `const=\"orders.replies\"`; Reply address. |",
+      "to": "| reply-to | string | yes | no | `const=\"orders.replies\"`; Reply address. |\n| audit-label | string | conditional | yes | `minLength=1`; Required if payload.tenantId equals tenant_audit. |"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/completeProfilePair/projection/docaiMessaging",
+      "equals": "0.17.1"
+    }
+  ]
+}

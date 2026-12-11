@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "#### Payload\n\n**payload_presence**: always\n\n**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\n  \"createdAt\": \"2026-01-02T03:05:00Z\",\n  \"orderId\": \"ord_01HXYZ\",\n  \"status\": \"created\"\n}\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | object | always | no | Additional properties are forbidden. |\n| createdAt | string | always | no | `format=\"date-time\"`; Order creation time. |\n| orderId | string | always | no | `pattern=\"^ord_[A-Za-z0-9]+$\"`; Order identifier. |\n| status | string | always | no | `const=\"created\"`; Created state. |",
+      "to": "#### Payload\n\n**payload_presence**: always\n\n**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\n  \"kind\": \"audit\",\n  \"auditLabel\": \"source_a\"\n}\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | object | always | no | Additional properties are forbidden. |\n| kind | string | always | no | Event selector |\n| auditLabel | string | when kind equals audit | yes | unknown |"
+    }
+  ],
+  "assertions": []
+}
