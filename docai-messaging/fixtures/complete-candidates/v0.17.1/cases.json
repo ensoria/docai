@@ -387,9 +387,14 @@
     },
     {
       "id": "R8-COMPLETE-033",
-      "facets_complete": false,
+      "facets_complete": true,
       "facets": [
-        "section-states"
+        "section-states",
+        "core-expanded",
+        "core-none",
+        "core-unknown",
+        "core-unsupported",
+        "state-metadata"
       ]
     },
     {
@@ -418,9 +423,16 @@
     },
     {
       "id": "R8-COMPLETE-036",
-      "facets_complete": false,
+      "facets_complete": true,
       "facets": [
-        "workflow-deviation"
+        "workflow-deviation",
+        "before-expanded",
+        "section-deviation-placement",
+        "whole-deviation-placement",
+        "deviation-order",
+        "before-none",
+        "before-unknown",
+        "before-unsupported"
       ]
     },
     {
@@ -9326,6 +9338,1069 @@
         {
           "requirement": "R8-COMPLETE-037",
           "facet": "workflow-list-embedded-blocks"
+        }
+      ]
+    },
+    {
+      "id": "workflow-leading-deviations-expanded-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/workflow-leading-deviations-expanded-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-005",
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-expanded"
+        },
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "before-expanded"
+        },
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "section-deviation-placement"
+        },
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "whole-deviation-placement"
+        },
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "deviation-order"
+        }
+      ]
+    },
+    {
+      "id": "workflow-leading-deviations-none-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/workflow-leading-deviations-none-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-none"
+        },
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "before-none"
+        },
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "section-deviation-placement"
+        }
+      ]
+    },
+    {
+      "id": "workflow-leading-deviations-unknown-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/workflow-leading-deviations-unknown-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-unknown"
+        },
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "before-unknown"
+        },
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "section-deviation-placement"
+        }
+      ]
+    },
+    {
+      "id": "workflow-leading-deviations-unsupported-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/workflow-leading-deviations-unsupported-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-unsupported"
+        },
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "before-unsupported"
+        },
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "section-deviation-placement"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-preconditions-none-plus-content-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-preconditions-none-plus-content-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-none"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-preconditions-unknown-gap-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-preconditions-unknown-gap-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-unknown"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-preconditions-wrong-replacement-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-preconditions-wrong-replacement-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-unsupported"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-preconditions-deviation-without-core-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-preconditions-deviation-without-core-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-expanded"
+        },
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "section-deviation-placement"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-steps-none-plus-content-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-steps-none-plus-content-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-none"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-steps-unknown-gap-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-steps-unknown-gap-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-unknown"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-steps-wrong-replacement-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-steps-wrong-replacement-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-unsupported"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-steps-deviation-without-core-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-steps-deviation-without-core-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-expanded"
+        },
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "section-deviation-placement"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-state-transitions-none-plus-content-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-state-transitions-none-plus-content-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-none"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-state-transitions-unknown-gap-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-state-transitions-unknown-gap-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-unknown"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-state-transitions-wrong-replacement-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-state-transitions-wrong-replacement-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-unsupported"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-state-transitions-deviation-without-core-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-state-transitions-deviation-without-core-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-expanded"
+        },
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "section-deviation-placement"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-failure-and-recovery-none-plus-content-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-failure-and-recovery-none-plus-content-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-none"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-failure-and-recovery-unknown-gap-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-failure-and-recovery-unknown-gap-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-unknown"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-failure-and-recovery-wrong-replacement-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-failure-and-recovery-wrong-replacement-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-unsupported"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-failure-and-recovery-deviation-without-core-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-failure-and-recovery-deviation-without-core-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-expanded"
+        },
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "section-deviation-placement"
+        }
+      ]
+    },
+    {
+      "id": "workflow-deviation-after-expanded-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-deviation-after-expanded-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "before-expanded"
+        },
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "section-deviation-placement"
+        }
+      ]
+    },
+    {
+      "id": "workflow-deviation-after-none-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-deviation-after-none-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "before-none"
+        },
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "section-deviation-placement"
+        }
+      ]
+    },
+    {
+      "id": "workflow-deviation-after-unknown-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-deviation-after-unknown-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "before-unknown"
+        },
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "section-deviation-placement"
+        }
+      ]
+    },
+    {
+      "id": "workflow-deviation-after-unsupported-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-deviation-after-unsupported-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "before-unsupported"
+        },
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "section-deviation-placement"
+        }
+      ]
+    },
+    {
+      "id": "workflow-deviation-duplicate-whole-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-deviation-duplicate-whole-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "whole-deviation-placement"
+        },
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "deviation-order"
+        }
+      ]
+    },
+    {
+      "id": "workflow-deviation-empty-whole-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-deviation-empty-whole-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "whole-deviation-placement"
+        },
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "deviation-order"
+        }
+      ]
+    },
+    {
+      "id": "workflow-deviation-before-intro-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-deviation-before-intro-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-004"
+      ],
+      "rule_ids": [
+        "DM-WF-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "whole-deviation-placement"
+        }
+      ]
+    },
+    {
+      "id": "workflow-deviation-unsorted-section-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-deviation-unsorted-section-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "deviation-order"
+        },
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "section-deviation-placement"
+        }
+      ]
+    },
+    {
+      "id": "workflow-deviation-duplicate-section-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-deviation-duplicate-section-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "deviation-order"
+        },
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "section-deviation-placement"
+        }
+      ]
+    },
+    {
+      "id": "workflow-deviation-empty-section-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-deviation-empty-section-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "deviation-order"
+        },
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "section-deviation-placement"
+        }
+      ]
+    },
+    {
+      "id": "workflow-deviation-sorted-section-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/workflow-deviation-sorted-section-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "deviation-order"
+        },
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "section-deviation-placement"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-unknown-whitespace-reason-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-unknown-whitespace-reason-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-unknown"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-unsupported-whitespace-reason-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-unsupported-whitespace-reason-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-unsupported"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-unknown-plus-expanded-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-unknown-plus-expanded-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-unknown"
+        },
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-expanded"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-unsupported-plus-expanded-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-unsupported-plus-expanded-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-unsupported"
+        },
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-expanded"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-step-bullet-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-step-bullet-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-expanded"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-step-nested-inline-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-step-nested-inline-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-expanded"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-step-missing-operation-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-step-missing-operation-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-expanded"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-transitions-wrong-columns-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-transitions-wrong-columns-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-expanded"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-transitions-empty-cell-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-transitions-empty-cell-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-expanded"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-transitions-missing-operation-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-transitions-missing-operation-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-expanded"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-transitions-no-rows-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-transitions-no-rows-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-expanded"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-transitions-header-gap-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-transitions-header-gap-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-expanded"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-transitions-body-gap-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-transitions-body-gap-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-expanded"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-unknown-knowledge-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-unknown-knowledge-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-INC-002"
+      ],
+      "rule_ids": [
+        "DM-INC-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-unknown"
+        },
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "state-metadata"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-unsupported-coverage-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-unsupported-coverage-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-INC-002"
+      ],
+      "rule_ids": [
+        "DM-INC-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-unsupported"
+        },
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "state-metadata"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-unknown-matching-profiles-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/workflow-state-unknown-matching-profiles-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-005",
+        "DM-INC-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-unknown"
+        },
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "state-metadata"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-unsupported-matching-profiles-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/workflow-state-unsupported-matching-profiles-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-005",
+        "DM-INC-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-unsupported"
+        },
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "state-metadata"
+        }
+      ]
+    },
+    {
+      "id": "workflow-deviation-unicode-scalar-order-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/workflow-deviation-unicode-scalar-order-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "deviation-order"
+        },
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "whole-deviation-placement"
+        }
+      ]
+    },
+    {
+      "id": "workflow-deviation-utf16-order-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-deviation-utf16-order-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-036",
+          "facet": "deviation-order"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-mixed-sections-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/workflow-state-mixed-sections-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-WF-005",
+        "DM-WF-006",
+        "DM-INC-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "state-metadata"
+        },
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-none"
+        },
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-unknown"
+        },
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-unsupported"
+        },
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-expanded"
+        }
+      ]
+    },
+    {
+      "id": "workflow-state-missing-unknown-marker-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/workflow-state-missing-unknown-marker-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-005"
+      ],
+      "rule_ids": [
+        "DM-WF-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-033",
+          "facet": "core-unknown"
         }
       ]
     }

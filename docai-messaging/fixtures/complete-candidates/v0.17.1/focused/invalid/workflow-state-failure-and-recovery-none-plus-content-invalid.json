@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/state-none.md",
+      "operation": "replace",
+      "from": "## Failure and Recovery\n\nnone",
+      "to": "## Failure and Recovery\n\nnone\n- On timeout, retry with the retained alpha event identifier"
+    }
+  ],
+  "assertions": []
+}

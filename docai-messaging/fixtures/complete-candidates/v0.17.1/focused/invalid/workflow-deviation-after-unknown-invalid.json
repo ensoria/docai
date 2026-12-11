@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/state-unknown.md",
+      "operation": "replace",
+      "from": "## Steps\n\nunknown\n**unknown**: workflow Steps require the authoritative coordination sequence",
+      "to": "## Steps\n\nunknown\n**unknown**: workflow Steps require the authoritative coordination sequence\n\n**deviation**: Ordering requires the correlated event to be recorded before the next alpha delivery"
+    }
+  ],
+  "assertions": []
+}

@@ -1,0 +1,79 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/state-none.md",
+      "operation": "replace",
+      "from": "## Preconditions\n\nnone",
+      "to": "## Preconditions\n\n**deviation**: Authentication requires no workflow-specific prerequisite beyond the caller's existing session\n\nnone"
+    },
+    {
+      "profile": "full",
+      "path": "workflows/state-none.md",
+      "operation": "replace",
+      "from": "## Steps\n\nnone",
+      "to": "## Steps\n\n**deviation**: Ordering adds no workflow-specific coordination for a single alpha event\n\nnone"
+    },
+    {
+      "profile": "full",
+      "path": "workflows/state-none.md",
+      "operation": "replace",
+      "from": "## State Transitions\n\nnone",
+      "to": "## State Transitions\n\n**deviation**: Delivery Semantics adds no workflow-specific acknowledgment transition\n\nnone"
+    },
+    {
+      "profile": "full",
+      "path": "workflows/state-none.md",
+      "operation": "replace",
+      "from": "## Failure and Recovery\n\nnone",
+      "to": "## Failure and Recovery\n\n**deviation**: Error Handling adds no workflow-specific recovery behavior\n\nnone"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/complete/workflowDefinitions/2/path",
+      "equals": "workflows/state-none.md"
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/2/sections/Preconditions/state",
+      "equals": "none"
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/2/sections/Preconditions/deviations",
+      "equals": [
+        "Authentication requires no workflow-specific prerequisite beyond the caller's existing session"
+      ]
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/2/sections/Steps/state",
+      "equals": "none"
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/2/sections/Steps/deviations",
+      "equals": [
+        "Ordering adds no workflow-specific coordination for a single alpha event"
+      ]
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/2/sections/State Transitions/state",
+      "equals": "none"
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/2/sections/State Transitions/deviations",
+      "equals": [
+        "Delivery Semantics adds no workflow-specific acknowledgment transition"
+      ]
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/2/sections/Failure and Recovery/state",
+      "equals": "none"
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/2/sections/Failure and Recovery/deviations",
+      "equals": [
+        "Error Handling adds no workflow-specific recovery behavior"
+      ]
+    }
+  ]
+}

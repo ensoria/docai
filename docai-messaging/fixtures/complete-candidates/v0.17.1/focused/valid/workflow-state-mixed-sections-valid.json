@@ -1,0 +1,58 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/alpha-delivery.md",
+      "operation": "replace",
+      "from": "| coverage: complete | knowledge: complete |",
+      "to": "| coverage: requires-source | knowledge: requires-input |"
+    },
+    {
+      "profile": "full",
+      "path": "workflows/alpha-delivery.md",
+      "operation": "replace",
+      "from": "## Preconditions\n\n- Caller-local alpha event data is validated",
+      "to": "## Preconditions\n\n**deviation**: Authentication requires no workflow-specific prerequisite beyond the caller's existing session\n\nnone"
+    },
+    {
+      "profile": "full",
+      "path": "workflows/alpha-delivery.md",
+      "operation": "replace",
+      "from": "## Steps\n\n1. SEND a.events (a-operation) -- retain the alpha event identifier\n2. SEND m.events (m-operation) -- record the correlated middle event",
+      "to": "## Steps\n\n**deviation**: Ordering requires the correlated event to be recorded before the next alpha delivery\n\nunknown\n**unknown**: workflow Steps require the authoritative coordination sequence"
+    },
+    {
+      "profile": "full",
+      "path": "workflows/alpha-delivery.md",
+      "operation": "replace",
+      "from": "## State Transitions\n\n| From | Trigger | To |\n|---|---|---|\n| alpha.ready | SEND a.events (a-operation) | alpha.sent |\n| alpha.sent | SEND m.events (m-operation) | middle.recorded |",
+      "to": "## State Transitions\n\n**deviation**: Delivery Semantics marks the event acknowledged only in the middle recorded state\n\n**unsupported**: replaces workflow State Transitions: conditional transition graph at complete-contexts.json#/workflows/state-unsupported/sections/State%20Transitions"
+    },
+    {
+      "profile": "full",
+      "path": "workflows/alpha-delivery.md",
+      "operation": "replace",
+      "from": "## Failure and Recovery\n\n- On timeout, retry with the retained alpha event identifier",
+      "to": "## Failure and Recovery\n\n**deviation**: Error Handling retries a timeout using the retained alpha event identifier\n\n- On timeout, retry with the retained alpha event identifier"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/complete/workflowDefinitions/0/sections/Preconditions/state",
+      "equals": "none"
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/0/sections/Steps/state",
+      "equals": "unknown"
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/0/sections/State Transitions/state",
+      "equals": "unsupported"
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/0/sections/Failure and Recovery/state",
+      "equals": "expanded"
+    }
+  ]
+}

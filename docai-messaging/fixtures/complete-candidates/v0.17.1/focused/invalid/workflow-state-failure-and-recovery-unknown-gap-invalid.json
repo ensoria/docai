@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/state-unknown.md",
+      "operation": "replace",
+      "from": "## Failure and Recovery\n\nunknown\n**unknown**: workflow Failure and Recovery require the authoritative recovery policy",
+      "to": "## Failure and Recovery\n\nunknown\n\n**unknown**: workflow Failure and Recovery require the authoritative recovery policy"
+    }
+  ],
+  "assertions": []
+}

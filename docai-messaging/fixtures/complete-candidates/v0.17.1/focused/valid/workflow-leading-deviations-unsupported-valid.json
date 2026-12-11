@@ -1,0 +1,79 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/state-unsupported.md",
+      "operation": "replace",
+      "from": "## Preconditions\n\n**unsupported**: replaces workflow Preconditions: conditional precondition graph at complete-contexts.json#/workflows/state-unsupported/sections/Preconditions",
+      "to": "## Preconditions\n\n**deviation**: Authentication requires an already issued service token for the prerequisite check\n\n**unsupported**: replaces workflow Preconditions: conditional precondition graph at complete-contexts.json#/workflows/state-unsupported/sections/Preconditions"
+    },
+    {
+      "profile": "full",
+      "path": "workflows/state-unsupported.md",
+      "operation": "replace",
+      "from": "## Steps\n\n**unsupported**: replaces workflow Steps: parallel coordination graph at complete-contexts.json#/workflows/state-unsupported/sections/Steps",
+      "to": "## Steps\n\n**deviation**: Ordering requires the correlated event to be recorded before the next alpha delivery\n\n**unsupported**: replaces workflow Steps: parallel coordination graph at complete-contexts.json#/workflows/state-unsupported/sections/Steps"
+    },
+    {
+      "profile": "full",
+      "path": "workflows/state-unsupported.md",
+      "operation": "replace",
+      "from": "## State Transitions\n\n**unsupported**: replaces workflow State Transitions: conditional transition graph at complete-contexts.json#/workflows/state-unsupported/sections/State%20Transitions",
+      "to": "## State Transitions\n\n**deviation**: Delivery Semantics marks the event acknowledged only in the middle recorded state\n\n**unsupported**: replaces workflow State Transitions: conditional transition graph at complete-contexts.json#/workflows/state-unsupported/sections/State%20Transitions"
+    },
+    {
+      "profile": "full",
+      "path": "workflows/state-unsupported.md",
+      "operation": "replace",
+      "from": "## Failure and Recovery\n\n**unsupported**: replaces workflow Failure and Recovery: nested recovery graph at complete-contexts.json#/workflows/state-unsupported/sections/Failure%20and%20Recovery",
+      "to": "## Failure and Recovery\n\n**deviation**: Error Handling retries a timeout using the retained alpha event identifier\n\n**unsupported**: replaces workflow Failure and Recovery: nested recovery graph at complete-contexts.json#/workflows/state-unsupported/sections/Failure%20and%20Recovery"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/complete/workflowDefinitions/4/path",
+      "equals": "workflows/state-unsupported.md"
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/4/sections/Preconditions/state",
+      "equals": "unsupported"
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/4/sections/Preconditions/deviations",
+      "equals": [
+        "Authentication requires an already issued service token for the prerequisite check"
+      ]
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/4/sections/Steps/state",
+      "equals": "unsupported"
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/4/sections/Steps/deviations",
+      "equals": [
+        "Ordering requires the correlated event to be recorded before the next alpha delivery"
+      ]
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/4/sections/State Transitions/state",
+      "equals": "unsupported"
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/4/sections/State Transitions/deviations",
+      "equals": [
+        "Delivery Semantics marks the event acknowledged only in the middle recorded state"
+      ]
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/4/sections/Failure and Recovery/state",
+      "equals": "unsupported"
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/4/sections/Failure and Recovery/deviations",
+      "equals": [
+        "Error Handling retries a timeout using the retained alpha event identifier"
+      ]
+    }
+  ]
+}

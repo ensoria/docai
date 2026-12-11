@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/state-unsupported.md",
+      "operation": "replace",
+      "from": "## Preconditions\n\n**unsupported**: replaces workflow Preconditions: conditional precondition graph at complete-contexts.json#/workflows/state-unsupported/sections/Preconditions",
+      "to": "## Preconditions\n\n**unsupported**: replaces workflow Steps: conditional precondition graph at complete-contexts.json#/workflows/state-unsupported/sections/Preconditions"
+    }
+  ],
+  "assertions": []
+}

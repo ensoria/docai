@@ -44,10 +44,13 @@ function splitDeviations(lines) {
 
 function validDeviations(lines) {
   return lines.every((line, index) => (
-    line.text.startsWith("**deviation**: ")
-      && line.text.length > "**deviation**: ".length
+    hasMarkerValue(line, "**deviation**: ")
       && (index === 0 || scalarCompare(lines[index - 1].text, line.text) < 0)
   ));
+}
+
+function hasMarkerValue(line, prefix) {
+  return line.text.startsWith(prefix) && line.text.slice(prefix.length).trim() !== "";
 }
 
 function operationReferences(text) {
@@ -79,11 +82,10 @@ function parseSection(file, heading, lines, operationHeadings) {
   const validNone = core.length === 1 && core[0].text === "none";
   const validUnknown = core.length === 2
     && core[0].text === "unknown"
-    && core[1].text.startsWith("**unknown**: ")
-    && core[1].text.length > "**unknown**: ".length;
+    && core[1].line === core[0].line + 1
+    && hasMarkerValue(core[1], "**unknown**: ");
   const validUnsupported = core.length === 1
-    && core[0].text.startsWith(replacementPrefix)
-    && core[0].text.length > replacementPrefix.length;
+    && hasMarkerValue(core[0], replacementPrefix);
   const incompleteToken = core.find((line) => (
     line.text === "none"
       || line.text === "unknown"
@@ -155,9 +157,10 @@ function parseSection(file, heading, lines, operationHeadings) {
     };
   }
   if (heading.text === "Steps") {
-    const invalid = core.find((line) => (
-      line.inFence || !/^[1-9][0-9]*\. \S/.test(line.text)
-    ));
+    const invalid = core.find((line) => {
+      const item = /^[1-9][0-9]*\. (\S.*)$/su.exec(line.text);
+      return line.inFence || item === null || !isWorkflowProseLine(item[1]);
+    });
     if (invalid !== undefined
       || !validOperationReferences(core.map((line) => line.text), operationHeadings)) {
       return {
@@ -185,6 +188,7 @@ function parseSection(file, heading, lines, operationHeadings) {
     line: line.line
   })));
   const validTable = table.value !== null
+    && core.at(-1).line - core[0].line + 1 === core.length
     && table.value.header.length === 3
     && ["From", "Trigger", "To"].every((column, index) => (
       table.value.header[index] === column
@@ -202,7 +206,7 @@ function parseSection(file, heading, lines, operationHeadings) {
         file,
         heading,
         core[0]?.line,
-        "must be one non-empty From | Trigger | To table with non-empty cells and exact defined operation references."
+        "must be one contiguous, non-empty From | Trigger | To table with non-empty cells and exact defined operation references."
       )],
       section: null
     };

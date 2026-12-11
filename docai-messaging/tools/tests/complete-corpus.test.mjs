@@ -425,13 +425,13 @@ test("versioned complete corpus exercises every complete rule with positive and 
     assert.ok(result.ruleCoverage[rule].valid.length > 0, `${rule}: missing positive evidence`);
     assert.ok(result.ruleCoverage[rule].invalid.length > 0, `${rule}: missing negative evidence`);
   }
-  assert.equal(result.coverage.open.length, 16);
+  assert.equal(result.coverage.open.length, 14);
   assert.deepEqual(result.coverage.rows.filter(row => row.covered).map(row => row.id),
     ["R8-COMPLETE-002", "R8-COMPLETE-003", "R8-COMPLETE-004", "R8-COMPLETE-005", "R8-COMPLETE-006",
       "R8-COMPLETE-009", "R8-COMPLETE-011", "R8-COMPLETE-012", "R8-COMPLETE-014", "R8-COMPLETE-015",
       "R8-COMPLETE-018", "R8-COMPLETE-020", "R8-COMPLETE-021", "R8-COMPLETE-022", "R8-COMPLETE-025",
-      "R8-COMPLETE-026", "R8-COMPLETE-027", "R8-COMPLETE-028", "R8-COMPLETE-032", "R8-COMPLETE-034",
-      "R8-COMPLETE-035", "R8-COMPLETE-037"]);
+      "R8-COMPLETE-026", "R8-COMPLETE-027", "R8-COMPLETE-028", "R8-COMPLETE-032", "R8-COMPLETE-033",
+      "R8-COMPLETE-034", "R8-COMPLETE-035", "R8-COMPLETE-036", "R8-COMPLETE-037"]);
   assert.equal(result.publicationReady, false);
   assert.deepEqual(snapshot(candidate), before);
 });
@@ -459,6 +459,10 @@ test("versioned source and document witnesses exercise promoted contract facets"
     "workflow-recovery-multiple-items-valid", "workflow-recovery-soft-wrapped-item-invalid",
     "workflow-intro-inline-autolink-valid", "workflow-intro-leading-inline-code-valid",
     "workflow-recovery-link-definition-invalid",
+    "workflow-state-mixed-sections-valid", "workflow-state-steps-unknown-gap-invalid",
+    "workflow-state-step-nested-inline-invalid", "workflow-deviation-after-unsupported-invalid",
+    "workflow-state-transitions-header-gap-invalid", "workflow-state-transitions-body-gap-invalid",
+    "workflow-deviation-unicode-scalar-order-valid", "workflow-deviation-utf16-order-invalid",
     "raw-xml-invalid", "raw-yaml-invalid", "raw-parameterized-json-invalid",
     "binding-server-valid", "binding-server-invalid"]) {
     assert.equal(result.cases.find(item => item.id === id)?.passed, true, `${id}\n${result.report}`);
@@ -475,5 +479,5 @@ test("versioned source and document witnesses exercise promoted contract facets"
   const reference = result.cases.find(item => item.id === "reference-malformed-utf8-invalid");
   assert.equal(reference?.rules, "DM-ID-004");
   assert.equal(reference.cascades, "DM-IDX-005");
-  assert.equal(result.coverage.open.length, 16);
+  assert.equal(result.coverage.open.length, 14);
 });
