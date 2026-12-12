@@ -1,0 +1,70 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "message-correlation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "escaped-key-split",
+        "source": {
+          "asyncapi": "3.1.0",
+          "correlationId": {
+            "location": "$message.payload#/trace~1id/a~0b/%E6%9D%B1%E4%BA%AC"
+          }
+        },
+        "role": "tracing",
+        "scope": "operation",
+        "representedRows": [
+          {
+            "part": "payload",
+            "path": [
+              "trace/id",
+              "a~b",
+              "東京"
+            ],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": null,
+        "projected": {
+          "target": {
+            "part": "payload",
+            "path": [
+              "trace",
+              "id",
+              "a~b",
+              "東京"
+            ],
+            "scope": "operation"
+          },
+          "role": "tracing",
+          "reply": null,
+          "coverage": "complete",
+          "marker": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/messageCorrelationExpectations/0",
+      "equals": {
+        "caseId": "escaped-key-split",
+        "target": {
+          "part": "payload",
+          "path": [
+            "trace/id",
+            "a~b",
+            "東京"
+          ],
+          "scope": "operation"
+        },
+        "role": "tracing",
+        "reply": null,
+        "coverage": "complete",
+        "marker": null
+      }
+    }
+  ]
+}

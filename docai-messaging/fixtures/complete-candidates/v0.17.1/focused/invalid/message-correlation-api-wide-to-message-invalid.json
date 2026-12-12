@@ -1,0 +1,70 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "message-correlation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "api-wide-to-message",
+        "source": {
+          "asyncapi": "3.1.0",
+          "correlationId": {
+            "location": "$message.header#/correlation-id"
+          }
+        },
+        "role": "tracing",
+        "scope": "api-wide",
+        "representedRows": [
+          {
+            "part": "header",
+            "path": [
+              "correlation-id"
+            ],
+            "scope": "api-wide"
+          },
+          {
+            "part": "header",
+            "path": [
+              "correlation-id"
+            ],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": null,
+        "projected": {
+          "target": {
+            "part": "header",
+            "path": [
+              "correlation-id"
+            ],
+            "scope": "operation"
+          },
+          "role": "tracing",
+          "reply": null,
+          "coverage": "complete",
+          "marker": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/messageCorrelationExpectations/0",
+      "equals": {
+        "caseId": "api-wide-to-message",
+        "target": {
+          "part": "header",
+          "path": [
+            "correlation-id"
+          ],
+          "scope": "api-wide"
+        },
+        "role": "tracing",
+        "reply": null,
+        "coverage": "complete",
+        "marker": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "message-correlation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "fabricated-reply",
+        "source": {
+          "asyncapi": "3.1.0",
+          "correlationId": {
+            "location": "$message.header#/message-id"
+          }
+        },
+        "role": "tracing",
+        "scope": "operation",
+        "representedRows": [
+          {
+            "part": "header",
+            "path": [
+              "message-id"
+            ],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": null,
+        "projected": {
+          "target": {
+            "part": "header",
+            "path": [
+              "message-id"
+            ],
+            "scope": "operation"
+          },
+          "role": "tracing",
+          "reply": {
+            "matchingRule": "The reply request-id equals the original request-id."
+          },
+          "coverage": "complete",
+          "marker": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/messageCorrelationExpectations/0",
+      "equals": {
+        "caseId": "fabricated-reply",
+        "target": {
+          "part": "header",
+          "path": [
+            "message-id"
+          ],
+          "scope": "operation"
+        },
+        "role": "tracing",
+        "reply": null,
+        "coverage": "complete",
+        "marker": null
+      }
+    }
+  ]
+}

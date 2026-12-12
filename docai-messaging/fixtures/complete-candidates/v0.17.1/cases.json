@@ -335,8 +335,15 @@
     },
     {
       "id": "R8-COMPLETE-024",
-      "facets_complete": false,
-      "facets": []
+      "facets_complete": true,
+      "facets": [
+        "header-location",
+        "payload-location",
+        "scope-and-role",
+        "independent-reply",
+        "unmapped-location",
+        "profile-parity"
+      ]
     },
     {
       "id": "R8-COMPLETE-025",
@@ -12603,6 +12610,256 @@
         {
           "requirement": "R8-COMPLETE-017",
           "facet": "localized-placement"
+        }
+      ]
+    },
+    {
+      "id": "message-correlation-exact-locations-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/message-correlation-exact-locations-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-024",
+          "facet": "header-location"
+        },
+        {
+          "requirement": "R8-COMPLETE-024",
+          "facet": "payload-location"
+        },
+        {
+          "requirement": "R8-COMPLETE-024",
+          "facet": "scope-and-role"
+        },
+        {
+          "requirement": "R8-COMPLETE-024",
+          "facet": "independent-reply"
+        },
+        {
+          "requirement": "R8-COMPLETE-024",
+          "facet": "unmapped-location"
+        }
+      ]
+    },
+    {
+      "id": "message-correlation-header-to-payload-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/message-correlation-header-to-payload-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-024",
+          "facet": "header-location"
+        },
+        {
+          "requirement": "R8-COMPLETE-024",
+          "facet": "payload-location"
+        }
+      ]
+    },
+    {
+      "id": "message-correlation-nested-target-flattened-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/message-correlation-nested-target-flattened-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-024",
+          "facet": "payload-location"
+        }
+      ]
+    },
+    {
+      "id": "message-correlation-escaped-key-split-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/message-correlation-escaped-key-split-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-024",
+          "facet": "payload-location"
+        }
+      ]
+    },
+    {
+      "id": "message-correlation-api-wide-to-message-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/message-correlation-api-wide-to-message-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-024",
+          "facet": "scope-and-role"
+        }
+      ]
+    },
+    {
+      "id": "message-correlation-role-changed-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/message-correlation-role-changed-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-024",
+          "facet": "scope-and-role"
+        }
+      ]
+    },
+    {
+      "id": "message-correlation-fabricated-reply-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/message-correlation-fabricated-reply-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-REPLY-002"
+      ],
+      "rule_ids": [
+        "DM-REPLY-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-024",
+          "facet": "independent-reply"
+        }
+      ]
+    },
+    {
+      "id": "message-correlation-inferred-reply-matching-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/message-correlation-inferred-reply-matching-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-REPLY-002"
+      ],
+      "rule_ids": [
+        "DM-REPLY-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-024",
+          "facet": "independent-reply"
+        }
+      ]
+    },
+    {
+      "id": "message-correlation-independent-reply-rewritten-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/message-correlation-independent-reply-rewritten-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-REPLY-002"
+      ],
+      "rule_ids": [
+        "DM-REPLY-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-024",
+          "facet": "independent-reply"
+        }
+      ]
+    },
+    {
+      "id": "message-correlation-unmapped-location-guessed-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/message-correlation-unmapped-location-guessed-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-024",
+          "facet": "unmapped-location"
+        }
+      ]
+    },
+    {
+      "id": "message-correlation-unmapped-location-omitted-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/message-correlation-unmapped-location-omitted-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ],
+      "rule_ids": [
+        "DM-MSG-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-024",
+          "facet": "unmapped-location"
+        }
+      ]
+    },
+    {
+      "id": "message-correlation-paired-meaning-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/message-correlation-paired-meaning-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-024",
+          "facet": "profile-parity"
+        }
+      ]
+    },
+    {
+      "id": "message-correlation-paired-meaning-drift-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/message-correlation-paired-meaning-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-024",
+          "facet": "profile-parity"
         }
       ]
     }

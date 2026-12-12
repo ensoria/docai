@@ -10,6 +10,7 @@ import { evaluateStableNameCase, validateStableNameProjection } from "./complete
 import { evaluateSchemaRepresentationCase, validateSchemaRepresentationProjection } from "./complete-schema-source.mjs";
 import { evaluatePublicationExampleCase } from "./complete-publication-examples.mjs";
 import { evaluatePublicationMetadataCase, validatePublicationMetadataProjection } from "./complete-publication-metadata.mjs";
+import { evaluateMessageCorrelationCase, validateMessageCorrelationProjection } from "./complete-message-correlation.mjs";
 import { evaluateInputPrecedenceCase, evaluatePolymorphicFallbackCase, evaluateWorkflowIntroductionCase,
   validateInputPrecedenceProjection, validatePolymorphicFallbackProjection,
   validateWorkflowIntroductionProjection } from "./complete-generation-source.mjs";
@@ -223,6 +224,8 @@ const sourceEvaluators = new Map([
     validateProjected: validateSchemaRepresentationProjection }],
   ["publication-metadata", { evaluate: evaluatePublicationMetadataCase, factKey: "publicationMetadataExpectations",
     rule: "DM-TRUST-003", validateProjected: validatePublicationMetadataProjection }],
+  ["message-correlation", { evaluate: evaluateMessageCorrelationCase, factKey: "messageCorrelationExpectations",
+    validateProjected: validateMessageCorrelationProjection }],
   ["parameter-defaults", { evaluate: evaluateParameterDefaultCase, factKey: "parameterDefaultExpectations", rule: "DM-DEFAULT-001",
     validateProjected: validateParameterDefaultProjection }],
   ["input-precedence", { evaluate: evaluateInputPrecedenceCase, factKey: "inputPrecedenceExpectations", rule: "DM-INC-001",
