@@ -1629,8 +1629,12 @@ function resolvePublicationMapping(entry, version, predicate = () => true) {
       && exactTarget(mapping.target, entry.target)
   ));
   if (matches.length > 1) return { status: "duplicate" };
-  if (matches.length !== 1 || !predicate(matches[0])) return { status: "missing" };
-  return { status: "unique", mapping: matches[0] };
+  const [mapping] = matches;
+  if (mapping === undefined
+    || ![mapping.sourceId, mapping.ruleId, mapping.ruleVersion].every(
+      (value) => typeof value === "string" && value.trim().length > 0
+    ) || !predicate(mapping)) return { status: "missing" };
+  return { status: "unique", mapping };
 }
 
 function duplicatePublicationMappingFailure(entry) {
@@ -1673,6 +1677,10 @@ const SCHEMA_MAPPING_DEFINES = [
   "runtime-schema-resolution"
 ];
 
+function definesAdapterFeatures(mapping, required) {
+  return Array.isArray(mapping.defines) && required.every((name) => mapping.defines.includes(name));
+}
+
 function canonicalMediaTypeSource(value) {
   if (typeof value !== "string") return false;
   try { return canonicalizeMediaType(value) === value; } catch { return false; }
@@ -1690,9 +1698,7 @@ function resolvePayloadWireMapping(entry, version) {
     { ...entry, target: entry.mediaType },
     version,
     (candidate) => {
-      const complete = PAYLOAD_WIRE_MAPPING_DEFINES.every((name) => (
-        candidate.defines?.includes(name)
-      ));
+      const complete = definesAdapterFeatures(candidate, PAYLOAD_WIRE_MAPPING_DEFINES);
       const emitted = candidate.emittedMediaType;
       const preserves = emitted === entry.mediaType && candidate.parameterHandling === "preserve";
       const normalizes = emitted !== entry.mediaType
@@ -1716,7 +1722,7 @@ function headerSchemaAdapter(entry, version) {
       publicationMappings: entry.publicationMappings
     },
     version,
-    (candidate) => SCHEMA_MAPPING_DEFINES.every((name) => candidate.defines?.includes(name))
+    (candidate) => definesAdapterFeatures(candidate, SCHEMA_MAPPING_DEFINES)
   );
   if (resolution.status === "duplicate") return { supported: false, duplicate: true };
   return resolution.status !== "unique"
@@ -1766,7 +1772,7 @@ export function evaluateAdapterSourceExpectations({ docaiMessagingVersion, cases
       const resolution = resolvePublicationMapping(
         { ...entry, target: effectiveTarget },
         docaiMessagingVersion,
-        (candidate) => SCHEMA_MAPPING_DEFINES.every((name) => candidate.defines?.includes(name))
+        (candidate) => definesAdapterFeatures(candidate, SCHEMA_MAPPING_DEFINES)
       );
       if (resolution.status === "duplicate") {
         return duplicatePublicationMappingFailure(entry);
@@ -1862,6 +1868,8 @@ export function evaluateAdapterSourceExpectations({ docaiMessagingVersion, cases
     }
 
     if (entry.adapterClass === "header-encoding") {
+      const schemaAdapter = headerSchemaAdapter(entry, docaiMessagingVersion);
+      if (schemaAdapter.duplicate) return duplicatePublicationMappingFailure(entry);
       if (entry.target === undefined || entry.target === null) {
         return {
           caseId: entry.caseId,
@@ -1872,16 +1880,13 @@ export function evaluateAdapterSourceExpectations({ docaiMessagingVersion, cases
         };
       }
       const resolution = resolvePublicationMapping(entry, docaiMessagingVersion, (candidate) => (
-        candidate.defines?.includes("encoding")
-          && candidate.defines?.includes("exposure")
+        definesAdapterFeatures(candidate, ["encoding", "exposure"])
           && (entry.schemaTarget === undefined
-            || candidate.compatibleSchemaTargets?.includes(entry.schemaTarget))
+            || (Array.isArray(candidate.compatibleSchemaTargets) && candidate.compatibleSchemaTargets.includes(entry.schemaTarget)))
       ));
       if (resolution.status === "duplicate") {
         return duplicatePublicationMappingFailure(entry);
       }
-      const schemaAdapter = headerSchemaAdapter(entry, docaiMessagingVersion);
-      if (schemaAdapter.duplicate) return duplicatePublicationMappingFailure(entry);
       if (!schemaAdapter.supported || resolution.status !== "unique") {
         return {
           caseId: entry.caseId,

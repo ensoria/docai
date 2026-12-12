@@ -1,0 +1,803 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "adapter-publication",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "selectionCases": [
+      {
+        "schemaFormat": "application/vnd.apache.avro+json;version=1.11.3",
+        "caseId": "schema-unique",
+        "adapterClass": "schema",
+        "publicationMappings": [
+          {
+            "sourceId": "adapter-scope-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "schema",
+            "target": "application/vnd.apache.avro+json;version=1.11.3",
+            "ruleId": "schema-mapping",
+            "ruleVersion": "1.0.0",
+            "defines": [
+              "constraint-mapping",
+              "example-value-projection",
+              "logical-types",
+              "runtime-schema-resolution"
+            ]
+          }
+        ],
+        "projectedSelection": {
+          "caseId": "schema-unique",
+          "ordinaryReaderRequirement": "normalized-contract-only",
+          "outcome": "supported",
+          "resolution": "publication-mapping",
+          "ruleId": "schema-mapping",
+          "ruleVersion": "1.0.0",
+          "mappingSourceIds": [
+            "adapter-scope-catalog"
+          ],
+          "projection": "emit-schema-projection",
+          "effectiveTarget": "application/vnd.apache.avro+json;version=1.11.3"
+        }
+      },
+      {
+        "mediaType": "application/json;charset=utf-8",
+        "schemaTarget": "application/schema+json;version=draft-07",
+        "caseId": "payload-wire-unique",
+        "adapterClass": "payload-wire",
+        "publicationMappings": [
+          {
+            "sourceId": "adapter-scope-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "payload-wire",
+            "target": "application/json;charset=utf-8",
+            "ruleId": "payload-wire-mapping",
+            "ruleVersion": "1.0.0",
+            "defines": [
+              "byte-encoding",
+              "character-encoding",
+              "parameter-semantics",
+              "decoded-value-model",
+              "full-example",
+              "compact-example",
+              "canonical-comparison",
+              "schema-composition"
+            ],
+            "compatibleSchemaTargets": [
+              "application/schema+json;version=draft-07"
+            ],
+            "emittedMediaType": "application/json;charset=utf-8",
+            "parameterHandling": "preserve"
+          }
+        ],
+        "projectedSelection": {
+          "caseId": "payload-wire-unique",
+          "ordinaryReaderRequirement": "normalized-contract-only",
+          "outcome": "supported",
+          "resolution": "publication-mapping",
+          "ruleId": "payload-wire-mapping",
+          "ruleVersion": "1.0.0",
+          "mappingSourceIds": [
+            "adapter-scope-catalog"
+          ],
+          "projection": "emit-payload-representation",
+          "effectiveTarget": "application/json;charset=utf-8",
+          "emittedMediaType": "application/json;charset=utf-8",
+          "mediaTypeResolution": "preserved"
+        }
+      },
+      {
+        "target": {
+          "protocol": "kafka",
+          "encoding": "record-headers",
+          "specificationVersion": "asyncapi-kafka-binding-0.5.0"
+        },
+        "schemaTarget": "application/schema+json;version=draft-07",
+        "caseId": "header-encoding-unique",
+        "adapterClass": "header-encoding",
+        "publicationMappings": [
+          {
+            "sourceId": "adapter-scope-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "header-encoding",
+            "target": {
+              "protocol": "kafka",
+              "encoding": "record-headers",
+              "specificationVersion": "asyncapi-kafka-binding-0.5.0"
+            },
+            "ruleId": "header-encoding-mapping",
+            "ruleVersion": "1.0.0",
+            "defines": [
+              "encoding",
+              "exposure"
+            ],
+            "compatibleSchemaTargets": [
+              "application/schema+json;version=draft-07"
+            ]
+          }
+        ],
+        "projectedSelection": {
+          "caseId": "header-encoding-unique",
+          "ordinaryReaderRequirement": "normalized-contract-only",
+          "outcome": "supported",
+          "resolution": "publication-mapping",
+          "ruleId": "header-encoding-mapping",
+          "ruleVersion": "1.0.0",
+          "mappingSourceIds": [
+            "adapter-scope-catalog"
+          ],
+          "projection": "emit-header-map"
+        }
+      },
+      {
+        "target": {
+          "protocol": "kafka",
+          "scope": "channel",
+          "bindingVersion": "0.5.0"
+        },
+        "caseId": "protocol-binding-unique",
+        "adapterClass": "protocol-binding",
+        "publicationMappings": [
+          {
+            "sourceId": "adapter-scope-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "channel",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "protocol-binding-mapping",
+            "ruleVersion": "1.0.0"
+          }
+        ],
+        "projectedSelection": {
+          "caseId": "protocol-binding-unique",
+          "ordinaryReaderRequirement": "normalized-contract-only",
+          "outcome": "supported",
+          "resolution": "publication-mapping",
+          "ruleId": "protocol-binding-mapping",
+          "ruleVersion": "1.0.0",
+          "mappingSourceIds": [
+            "adapter-scope-catalog"
+          ],
+          "projection": "emit-channel-binding"
+        }
+      },
+      {
+        "schemaFormat": "application/vnd.apache.avro+json;version=1.11.3",
+        "caseId": "schema-absent",
+        "adapterClass": "schema",
+        "publicationMappings": [],
+        "projectedSelection": {
+          "caseId": "schema-absent",
+          "ordinaryReaderRequirement": "normalized-contract-only",
+          "outcome": "emit-unsupported",
+          "resolution": "no-exact-mapping",
+          "projection": "smallest-applicable-unsupported",
+          "effectiveTarget": "application/vnd.apache.avro+json;version=1.11.3"
+        }
+      },
+      {
+        "mediaType": "application/json;charset=utf-8",
+        "schemaTarget": "application/schema+json;version=draft-07",
+        "caseId": "payload-wire-absent",
+        "adapterClass": "payload-wire",
+        "publicationMappings": [],
+        "projectedSelection": {
+          "caseId": "payload-wire-absent",
+          "ordinaryReaderRequirement": "normalized-contract-only",
+          "outcome": "emit-unsupported",
+          "resolution": "no-exact-mapping",
+          "projection": "replace-payload-representation",
+          "effectiveTarget": "application/json;charset=utf-8"
+        }
+      },
+      {
+        "target": {
+          "protocol": "kafka",
+          "encoding": "record-headers",
+          "specificationVersion": "asyncapi-kafka-binding-0.5.0"
+        },
+        "schemaTarget": "application/schema+json;version=draft-07",
+        "caseId": "header-encoding-absent",
+        "adapterClass": "header-encoding",
+        "publicationMappings": [],
+        "projectedSelection": {
+          "caseId": "header-encoding-absent",
+          "ordinaryReaderRequirement": "normalized-contract-only",
+          "outcome": "emit-unsupported",
+          "resolution": "no-exact-mapping",
+          "projection": "replace-header-representation"
+        }
+      },
+      {
+        "target": {
+          "protocol": "kafka",
+          "scope": "channel",
+          "bindingVersion": "0.5.0"
+        },
+        "caseId": "protocol-binding-absent",
+        "adapterClass": "protocol-binding",
+        "publicationMappings": [],
+        "projectedSelection": {
+          "caseId": "protocol-binding-absent",
+          "ordinaryReaderRequirement": "normalized-contract-only",
+          "outcome": "emit-unsupported",
+          "resolution": "no-exact-mapping",
+          "projection": "smallest-channel-binding-unsupported"
+        }
+      },
+      {
+        "schemaFormat": "application/vnd.apache.avro+json;version=1.11.3",
+        "caseId": "schema-duplicate",
+        "adapterClass": "schema",
+        "publicationMappings": [
+          {
+            "sourceId": "adapter-scope-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "schema",
+            "target": "application/vnd.apache.avro+json;version=1.11.3",
+            "ruleId": "schema-mapping",
+            "ruleVersion": "1.0.0",
+            "defines": [
+              "constraint-mapping",
+              "example-value-projection",
+              "logical-types",
+              "runtime-schema-resolution"
+            ]
+          },
+          {
+            "sourceId": "adapter-scope-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "schema",
+            "target": "application/vnd.apache.avro+json;version=1.11.3",
+            "ruleId": "other-rule",
+            "ruleVersion": "1.0.0",
+            "defines": [
+              "constraint-mapping",
+              "example-value-projection",
+              "logical-types",
+              "runtime-schema-resolution"
+            ]
+          }
+        ],
+        "projectedSelection": {
+          "caseId": "schema-duplicate",
+          "ordinaryReaderRequirement": "normalized-contract-only",
+          "outcome": "generation-failure",
+          "reason": "duplicate-publication-mapping"
+        }
+      },
+      {
+        "mediaType": "application/json;charset=utf-8",
+        "schemaTarget": "application/schema+json;version=draft-07",
+        "caseId": "payload-wire-duplicate",
+        "adapterClass": "payload-wire",
+        "publicationMappings": [
+          {
+            "sourceId": "adapter-scope-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "payload-wire",
+            "target": "application/json;charset=utf-8",
+            "ruleId": "payload-wire-mapping",
+            "ruleVersion": "1.0.0",
+            "defines": [
+              "byte-encoding",
+              "character-encoding",
+              "parameter-semantics",
+              "decoded-value-model",
+              "full-example",
+              "compact-example",
+              "canonical-comparison",
+              "schema-composition"
+            ],
+            "compatibleSchemaTargets": [
+              "application/schema+json;version=draft-07"
+            ],
+            "emittedMediaType": "application/json;charset=utf-8",
+            "parameterHandling": "preserve"
+          },
+          {
+            "sourceId": "adapter-scope-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "payload-wire",
+            "target": "application/json;charset=utf-8",
+            "ruleId": "other-rule",
+            "ruleVersion": "1.0.0",
+            "defines": [
+              "byte-encoding",
+              "character-encoding",
+              "parameter-semantics",
+              "decoded-value-model",
+              "full-example",
+              "compact-example",
+              "canonical-comparison",
+              "schema-composition"
+            ],
+            "compatibleSchemaTargets": [
+              "application/schema+json;version=draft-07"
+            ],
+            "emittedMediaType": "application/json;charset=utf-8",
+            "parameterHandling": "preserve"
+          }
+        ],
+        "projectedSelection": {
+          "caseId": "payload-wire-duplicate",
+          "ordinaryReaderRequirement": "normalized-contract-only",
+          "outcome": "generation-failure",
+          "reason": "duplicate-publication-mapping"
+        }
+      },
+      {
+        "target": {
+          "protocol": "kafka",
+          "encoding": "record-headers",
+          "specificationVersion": "asyncapi-kafka-binding-0.5.0"
+        },
+        "schemaTarget": "application/schema+json;version=draft-07",
+        "caseId": "header-encoding-duplicate",
+        "adapterClass": "header-encoding",
+        "publicationMappings": [
+          {
+            "sourceId": "adapter-scope-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "header-encoding",
+            "target": {
+              "protocol": "kafka",
+              "encoding": "record-headers",
+              "specificationVersion": "asyncapi-kafka-binding-0.5.0"
+            },
+            "ruleId": "header-encoding-mapping",
+            "ruleVersion": "1.0.0",
+            "defines": [
+              "encoding",
+              "exposure"
+            ],
+            "compatibleSchemaTargets": [
+              "application/schema+json;version=draft-07"
+            ]
+          },
+          {
+            "sourceId": "adapter-scope-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "header-encoding",
+            "target": {
+              "protocol": "kafka",
+              "encoding": "record-headers",
+              "specificationVersion": "asyncapi-kafka-binding-0.5.0"
+            },
+            "ruleId": "other-rule",
+            "ruleVersion": "1.0.0",
+            "defines": [
+              "encoding",
+              "exposure"
+            ],
+            "compatibleSchemaTargets": [
+              "application/schema+json;version=draft-07"
+            ]
+          }
+        ],
+        "projectedSelection": {
+          "caseId": "header-encoding-duplicate",
+          "ordinaryReaderRequirement": "normalized-contract-only",
+          "outcome": "generation-failure",
+          "reason": "duplicate-publication-mapping"
+        }
+      },
+      {
+        "target": {
+          "protocol": "kafka",
+          "scope": "channel",
+          "bindingVersion": "0.5.0"
+        },
+        "caseId": "protocol-binding-duplicate",
+        "adapterClass": "protocol-binding",
+        "publicationMappings": [
+          {
+            "sourceId": "adapter-scope-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "channel",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "protocol-binding-mapping",
+            "ruleVersion": "1.0.0"
+          },
+          {
+            "sourceId": "adapter-scope-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "channel",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "other-rule",
+            "ruleVersion": "1.0.0"
+          }
+        ],
+        "projectedSelection": {
+          "caseId": "protocol-binding-duplicate",
+          "ordinaryReaderRequirement": "normalized-contract-only",
+          "outcome": "generation-failure",
+          "reason": "duplicate-publication-mapping"
+        }
+      },
+      {
+        "schemaFormat": "application/schema+json;version=draft-07",
+        "caseId": "schema-exact-direct-alias",
+        "adapterClass": "schema",
+        "publicationMappings": [],
+        "projectedSelection": {
+          "caseId": "schema-exact-direct-alias",
+          "ordinaryReaderRequirement": "normalized-contract-only",
+          "outcome": "supported",
+          "resolution": "direct",
+          "effectiveTarget": "application/schema+json;version=draft-07",
+          "ruleId": "direct-json-schema-draft-07",
+          "ruleVersion": "0.17.1"
+        }
+      },
+      {
+        "schemaFormat": "APPLICATION/SCHEMA+JSON;VERSION=DRAFT-07",
+        "caseId": "schema-near-alias-unregistered",
+        "adapterClass": "schema",
+        "publicationMappings": [],
+        "projectedSelection": {
+          "caseId": "schema-near-alias-unregistered",
+          "ordinaryReaderRequirement": "normalized-contract-only",
+          "outcome": "emit-unsupported",
+          "resolution": "no-exact-mapping",
+          "projection": "smallest-applicable-unsupported",
+          "effectiveTarget": "APPLICATION/SCHEMA+JSON;VERSION=DRAFT-07"
+        }
+      },
+      {
+        "mediaType": "application/json",
+        "schemaTarget": "application/schema+json;version=draft-07",
+        "caseId": "wire-parameterless-direct",
+        "adapterClass": "payload-wire",
+        "publicationMappings": [],
+        "projectedSelection": {
+          "caseId": "wire-parameterless-direct",
+          "ordinaryReaderRequirement": "normalized-contract-only",
+          "outcome": "supported",
+          "resolution": "direct",
+          "effectiveTarget": "application/json",
+          "ruleId": "direct-json-wire",
+          "ruleVersion": "0.17.1"
+        }
+      },
+      {
+        "mediaType": "application/json;charset=utf-8",
+        "schemaTarget": "application/schema+json;version=draft-07",
+        "caseId": "wire-known-schema-incompatible",
+        "adapterClass": "payload-wire",
+        "publicationMappings": [
+          {
+            "sourceId": "adapter-scope-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "payload-wire",
+            "target": "application/json;charset=utf-8",
+            "ruleId": "payload-wire-mapping",
+            "ruleVersion": "1.0.0",
+            "defines": [
+              "byte-encoding",
+              "character-encoding",
+              "parameter-semantics",
+              "decoded-value-model",
+              "full-example",
+              "compact-example",
+              "canonical-comparison",
+              "schema-composition"
+            ],
+            "compatibleSchemaTargets": [
+              "application/vnd.apache.avro+json;version=1.11.3"
+            ],
+            "emittedMediaType": "application/json;charset=utf-8",
+            "parameterHandling": "preserve"
+          }
+        ],
+        "projectedSelection": {
+          "caseId": "wire-known-schema-incompatible",
+          "ordinaryReaderRequirement": "normalized-contract-only",
+          "outcome": "emit-unsupported",
+          "resolution": "no-exact-mapping",
+          "projection": "replace-payload-representation",
+          "effectiveTarget": "application/json;charset=utf-8"
+        }
+      },
+      {
+        "target": {
+          "protocol": "kafka",
+          "encoding": "record-headers",
+          "specificationVersion": "asyncapi-kafka-binding-0.5.0"
+        },
+        "schemaTarget": "application/schema+json;version=draft-07",
+        "caseId": "header-known-schema-incompatible",
+        "adapterClass": "header-encoding",
+        "publicationMappings": [
+          {
+            "sourceId": "adapter-scope-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "header-encoding",
+            "target": {
+              "protocol": "kafka",
+              "encoding": "record-headers",
+              "specificationVersion": "asyncapi-kafka-binding-0.5.0"
+            },
+            "ruleId": "header-encoding-mapping",
+            "ruleVersion": "1.0.0",
+            "defines": [
+              "encoding",
+              "exposure"
+            ],
+            "compatibleSchemaTargets": [
+              "application/vnd.apache.avro+json;version=1.11.3"
+            ]
+          }
+        ],
+        "projectedSelection": {
+          "caseId": "header-known-schema-incompatible",
+          "ordinaryReaderRequirement": "normalized-contract-only",
+          "outcome": "emit-unsupported",
+          "resolution": "no-exact-mapping",
+          "projection": "replace-header-representation"
+        }
+      },
+      {
+        "target": {
+          "protocol": "kafka",
+          "scope": "channel",
+          "bindingVersion": "0.5.0"
+        },
+        "caseId": "binding-target-ignores-object-key-order",
+        "adapterClass": "protocol-binding",
+        "publicationMappings": [
+          {
+            "sourceId": "adapter-scope-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "bindingVersion": "0.5.0",
+              "scope": "channel",
+              "protocol": "kafka"
+            },
+            "ruleId": "protocol-binding-mapping",
+            "ruleVersion": "1.0.0"
+          }
+        ],
+        "projectedSelection": {
+          "caseId": "binding-target-ignores-object-key-order",
+          "ordinaryReaderRequirement": "normalized-contract-only",
+          "outcome": "supported",
+          "resolution": "publication-mapping",
+          "ruleId": "protocol-binding-mapping",
+          "ruleVersion": "1.0.0",
+          "mappingSourceIds": [
+            "adapter-scope-catalog"
+          ],
+          "projection": "emit-channel-binding"
+        }
+      }
+    ],
+    "publicationCases": [],
+    "actorCases": []
+  },
+  "assertions": [
+    {
+      "pointer": "/adapterSelectionExpectations/0",
+      "equals": {
+        "caseId": "schema-unique",
+        "ordinaryReaderRequirement": "normalized-contract-only",
+        "outcome": "supported",
+        "resolution": "publication-mapping",
+        "ruleId": "schema-mapping",
+        "ruleVersion": "1.0.0",
+        "mappingSourceIds": [
+          "adapter-scope-catalog"
+        ],
+        "projection": "emit-schema-projection",
+        "effectiveTarget": "application/vnd.apache.avro+json;version=1.11.3"
+      }
+    },
+    {
+      "pointer": "/adapterSelectionExpectations/1",
+      "equals": {
+        "caseId": "payload-wire-unique",
+        "ordinaryReaderRequirement": "normalized-contract-only",
+        "outcome": "supported",
+        "resolution": "publication-mapping",
+        "ruleId": "payload-wire-mapping",
+        "ruleVersion": "1.0.0",
+        "mappingSourceIds": [
+          "adapter-scope-catalog"
+        ],
+        "projection": "emit-payload-representation",
+        "effectiveTarget": "application/json;charset=utf-8",
+        "emittedMediaType": "application/json;charset=utf-8",
+        "mediaTypeResolution": "preserved"
+      }
+    },
+    {
+      "pointer": "/adapterSelectionExpectations/2",
+      "equals": {
+        "caseId": "header-encoding-unique",
+        "ordinaryReaderRequirement": "normalized-contract-only",
+        "outcome": "supported",
+        "resolution": "publication-mapping",
+        "ruleId": "header-encoding-mapping",
+        "ruleVersion": "1.0.0",
+        "mappingSourceIds": [
+          "adapter-scope-catalog"
+        ],
+        "projection": "emit-header-map"
+      }
+    },
+    {
+      "pointer": "/adapterSelectionExpectations/3",
+      "equals": {
+        "caseId": "protocol-binding-unique",
+        "ordinaryReaderRequirement": "normalized-contract-only",
+        "outcome": "supported",
+        "resolution": "publication-mapping",
+        "ruleId": "protocol-binding-mapping",
+        "ruleVersion": "1.0.0",
+        "mappingSourceIds": [
+          "adapter-scope-catalog"
+        ],
+        "projection": "emit-channel-binding"
+      }
+    },
+    {
+      "pointer": "/adapterSelectionExpectations/4",
+      "equals": {
+        "caseId": "schema-absent",
+        "ordinaryReaderRequirement": "normalized-contract-only",
+        "outcome": "emit-unsupported",
+        "resolution": "no-exact-mapping",
+        "projection": "smallest-applicable-unsupported",
+        "effectiveTarget": "application/vnd.apache.avro+json;version=1.11.3"
+      }
+    },
+    {
+      "pointer": "/adapterSelectionExpectations/5",
+      "equals": {
+        "caseId": "payload-wire-absent",
+        "ordinaryReaderRequirement": "normalized-contract-only",
+        "outcome": "emit-unsupported",
+        "resolution": "no-exact-mapping",
+        "projection": "replace-payload-representation",
+        "effectiveTarget": "application/json;charset=utf-8"
+      }
+    },
+    {
+      "pointer": "/adapterSelectionExpectations/6",
+      "equals": {
+        "caseId": "header-encoding-absent",
+        "ordinaryReaderRequirement": "normalized-contract-only",
+        "outcome": "emit-unsupported",
+        "resolution": "no-exact-mapping",
+        "projection": "replace-header-representation"
+      }
+    },
+    {
+      "pointer": "/adapterSelectionExpectations/7",
+      "equals": {
+        "caseId": "protocol-binding-absent",
+        "ordinaryReaderRequirement": "normalized-contract-only",
+        "outcome": "emit-unsupported",
+        "resolution": "no-exact-mapping",
+        "projection": "smallest-channel-binding-unsupported"
+      }
+    },
+    {
+      "pointer": "/adapterSelectionExpectations/8",
+      "equals": {
+        "caseId": "schema-duplicate",
+        "ordinaryReaderRequirement": "normalized-contract-only",
+        "outcome": "generation-failure",
+        "reason": "duplicate-publication-mapping"
+      }
+    },
+    {
+      "pointer": "/adapterSelectionExpectations/9",
+      "equals": {
+        "caseId": "payload-wire-duplicate",
+        "ordinaryReaderRequirement": "normalized-contract-only",
+        "outcome": "generation-failure",
+        "reason": "duplicate-publication-mapping"
+      }
+    },
+    {
+      "pointer": "/adapterSelectionExpectations/10",
+      "equals": {
+        "caseId": "header-encoding-duplicate",
+        "ordinaryReaderRequirement": "normalized-contract-only",
+        "outcome": "generation-failure",
+        "reason": "duplicate-publication-mapping"
+      }
+    },
+    {
+      "pointer": "/adapterSelectionExpectations/11",
+      "equals": {
+        "caseId": "protocol-binding-duplicate",
+        "ordinaryReaderRequirement": "normalized-contract-only",
+        "outcome": "generation-failure",
+        "reason": "duplicate-publication-mapping"
+      }
+    },
+    {
+      "pointer": "/adapterSelectionExpectations/12",
+      "equals": {
+        "caseId": "schema-exact-direct-alias",
+        "ordinaryReaderRequirement": "normalized-contract-only",
+        "outcome": "supported",
+        "resolution": "direct",
+        "effectiveTarget": "application/schema+json;version=draft-07",
+        "ruleId": "direct-json-schema-draft-07",
+        "ruleVersion": "0.17.1"
+      }
+    },
+    {
+      "pointer": "/adapterSelectionExpectations/13",
+      "equals": {
+        "caseId": "schema-near-alias-unregistered",
+        "ordinaryReaderRequirement": "normalized-contract-only",
+        "outcome": "emit-unsupported",
+        "resolution": "no-exact-mapping",
+        "projection": "smallest-applicable-unsupported",
+        "effectiveTarget": "APPLICATION/SCHEMA+JSON;VERSION=DRAFT-07"
+      }
+    },
+    {
+      "pointer": "/adapterSelectionExpectations/14",
+      "equals": {
+        "caseId": "wire-parameterless-direct",
+        "ordinaryReaderRequirement": "normalized-contract-only",
+        "outcome": "supported",
+        "resolution": "direct",
+        "effectiveTarget": "application/json",
+        "ruleId": "direct-json-wire",
+        "ruleVersion": "0.17.1"
+      }
+    },
+    {
+      "pointer": "/adapterSelectionExpectations/15",
+      "equals": {
+        "caseId": "wire-known-schema-incompatible",
+        "ordinaryReaderRequirement": "normalized-contract-only",
+        "outcome": "emit-unsupported",
+        "resolution": "no-exact-mapping",
+        "projection": "replace-payload-representation",
+        "effectiveTarget": "application/json;charset=utf-8"
+      }
+    },
+    {
+      "pointer": "/adapterSelectionExpectations/16",
+      "equals": {
+        "caseId": "header-known-schema-incompatible",
+        "ordinaryReaderRequirement": "normalized-contract-only",
+        "outcome": "emit-unsupported",
+        "resolution": "no-exact-mapping",
+        "projection": "replace-header-representation"
+      }
+    },
+    {
+      "pointer": "/adapterSelectionExpectations/17",
+      "equals": {
+        "caseId": "binding-target-ignores-object-key-order",
+        "ordinaryReaderRequirement": "normalized-contract-only",
+        "outcome": "supported",
+        "resolution": "publication-mapping",
+        "ruleId": "protocol-binding-mapping",
+        "ruleVersion": "1.0.0",
+        "mappingSourceIds": [
+          "adapter-scope-catalog"
+        ],
+        "projection": "emit-channel-binding"
+      }
+    }
+  ]
+}

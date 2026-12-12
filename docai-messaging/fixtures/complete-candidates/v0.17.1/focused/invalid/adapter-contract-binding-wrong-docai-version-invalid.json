@@ -1,0 +1,58 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "adapter-publication",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "selectionCases": [
+      {
+        "target": {
+          "protocol": "kafka",
+          "scope": "channel",
+          "bindingVersion": "0.5.0"
+        },
+        "caseId": "binding-wrong-docai-version",
+        "adapterClass": "protocol-binding",
+        "publicationMappings": [
+          {
+            "sourceId": "adapter-scope-catalog",
+            "docaiMessagingVersion": "0.17.0",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "channel",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "protocol-binding-mapping",
+            "ruleVersion": "1.0.0"
+          }
+        ],
+        "projectedSelection": {
+          "caseId": "binding-wrong-docai-version",
+          "ordinaryReaderRequirement": "normalized-contract-only",
+          "outcome": "supported",
+          "resolution": "publication-mapping",
+          "ruleId": "protocol-binding-mapping",
+          "ruleVersion": "1.0.0",
+          "mappingSourceIds": [
+            "adapter-scope-catalog"
+          ],
+          "projection": "emit-channel-binding"
+        }
+      }
+    ],
+    "publicationCases": [],
+    "actorCases": []
+  },
+  "assertions": [
+    {
+      "pointer": "/adapterSelectionExpectations/0",
+      "equals": {
+        "caseId": "binding-wrong-docai-version",
+        "ordinaryReaderRequirement": "normalized-contract-only",
+        "outcome": "emit-unsupported",
+        "resolution": "no-exact-mapping",
+        "projection": "smallest-channel-binding-unsupported"
+      }
+    }
+  ]
+}

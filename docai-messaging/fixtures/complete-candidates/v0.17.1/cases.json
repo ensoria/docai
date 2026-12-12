@@ -220,10 +220,17 @@
     },
     {
       "id": "R8-COMPLETE-013",
-      "facets_complete": false,
+      "facets_complete": true,
       "facets": [
         "source-adapter",
-        "source-adapter-publication"
+        "source-adapter-publication",
+        "schema-registration",
+        "wire-registration",
+        "header-encoding-compatibility",
+        "binding-tuple",
+        "ambiguous-mapping",
+        "publication-version-and-digest",
+        "adapter-actor-boundary"
       ]
     },
     {
@@ -12860,6 +12867,564 @@
         {
           "requirement": "R8-COMPLETE-024",
           "facet": "profile-parity"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-selection-matrix-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/adapter-contract-selection-matrix-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-ADAPTER-001",
+        "DM-ADAPTER-002",
+        "DM-ADAPTER-003",
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "schema-registration"
+        },
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "wire-registration"
+        },
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "header-encoding-compatibility"
+        },
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "binding-tuple"
+        },
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "ambiguous-mapping"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-schema-unregistered-alias-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-schema-unregistered-alias-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-001"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "schema-registration"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-schema-mapping-capabilities-in-string-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-schema-mapping-capabilities-in-string-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-001"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "schema-registration"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-wire-mapping-capabilities-in-string-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-wire-mapping-capabilities-in-string-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-002"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "wire-registration"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-wire-incompatible-schema-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-wire-incompatible-schema-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-002"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "wire-registration"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-wire-duplicate-before-compatibility-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-wire-duplicate-before-compatibility-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-002"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "wire-registration"
+        },
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "ambiguous-mapping"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-header-mapping-capabilities-in-string-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-header-mapping-capabilities-in-string-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-003"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "header-encoding-compatibility"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-header-compatible-target-in-string-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-header-compatible-target-in-string-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-003"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "header-encoding-compatibility"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-header-no-exposure-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-header-no-exposure-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-003"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "header-encoding-compatibility"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-header-schema-capabilities-in-string-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-header-schema-capabilities-in-string-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-003"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "header-encoding-compatibility"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-header-encoding-duplicate-before-compatibility-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-header-encoding-duplicate-before-compatibility-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-003"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "header-encoding-compatibility"
+        },
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "ambiguous-mapping"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-binding-wrong-version-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-binding-wrong-version-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "binding-tuple"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-binding-wrong-scope-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-binding-wrong-scope-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "binding-tuple"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-binding-wrong-protocol-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-binding-wrong-protocol-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "binding-tuple"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-binding-wrong-docai-version-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-binding-wrong-docai-version-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "binding-tuple"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-binding-wrong-adapter-class-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-binding-wrong-adapter-class-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "binding-tuple"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-binding-duplicate-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-binding-duplicate-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "binding-tuple"
+        },
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "ambiguous-mapping"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-schema-unpublished-ruleid-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-schema-unpublished-ruleid-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-001"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "schema-registration"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-payload-wire-unpublished-ruleversion-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-payload-wire-unpublished-ruleversion-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-002"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "wire-registration"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-protocol-binding-unpublished-sourceid-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-protocol-binding-unpublished-sourceid-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "binding-tuple"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-header-missing-encoding-with-ambiguous-schema-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-header-missing-encoding-with-ambiguous-schema-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-003"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "header-encoding-compatibility"
+        },
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "ambiguous-mapping"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-version-and-actors-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/adapter-contract-version-and-actors-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-ADAPTER-003",
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "publication-version-and-digest"
+        },
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "adapter-actor-boundary"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-stale-publication-version-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-stale-publication-version-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-003"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "publication-version-and-digest"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-digest-adapter-identity-omitted-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-digest-adapter-identity-omitted-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-003"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "publication-version-and-digest"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-digest-rule-version-omitted-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-digest-rule-version-omitted-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-003"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "publication-version-and-digest"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-ordinary-reader-requires-source-rule-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-ordinary-reader-requires-source-rule-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-003"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "adapter-actor-boundary"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-binding-producer-assumed-from-reader-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-binding-producer-assumed-from-reader-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "adapter-actor-boundary"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-binding-runtime-capability-ignored-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-binding-runtime-capability-ignored-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "adapter-actor-boundary"
+        }
+      ]
+    },
+    {
+      "id": "adapter-contract-wire-normalization-digest-omitted-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/adapter-contract-wire-normalization-digest-omitted-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-002"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-002"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-013",
+          "facet": "publication-version-and-digest"
         }
       ]
     }
