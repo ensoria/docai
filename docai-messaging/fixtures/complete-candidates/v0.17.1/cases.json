@@ -115,7 +115,7 @@
     },
     {
       "id": "R8-COMPLETE-007",
-      "facets_complete": false,
+      "facets_complete": true,
       "facets": [
         "operation",
         "channel",
@@ -13425,6 +13425,654 @@
         {
           "requirement": "R8-COMPLETE-013",
           "facet": "publication-version-and-digest"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-server-convention-outcomes-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/binding-scope-server-convention-outcomes-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "server-convention"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-server-convention-missing-version-emitted-as-none-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-server-convention-missing-version-emitted-as-none-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "server-convention"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-server-convention-known-binding-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-server-convention-known-binding-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "server-convention"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-server-convention-binding-moved-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-server-convention-binding-moved-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "server-convention"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-operation-outcomes-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/binding-scope-operation-outcomes-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "operation"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-operation-missing-version-emitted-as-none-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-operation-missing-version-emitted-as-none-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "operation"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-operation-known-binding-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-operation-known-binding-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "operation"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-operation-binding-moved-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-operation-binding-moved-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "operation"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-channel-outcomes-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/binding-scope-channel-outcomes-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "channel"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-channel-missing-version-emitted-as-none-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-channel-missing-version-emitted-as-none-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "channel"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-channel-known-binding-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-channel-known-binding-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "channel"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-channel-binding-moved-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-channel-binding-moved-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "channel"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-message-outcomes-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/binding-scope-message-outcomes-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "message"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-message-missing-version-emitted-as-none-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-message-missing-version-emitted-as-none-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "message"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-message-known-binding-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-message-known-binding-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "message"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-message-binding-moved-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-message-binding-moved-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "message"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-reply-channel-outcomes-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/binding-scope-reply-channel-outcomes-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "reply-channel"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-reply-channel-missing-version-emitted-as-none-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-reply-channel-missing-version-emitted-as-none-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "reply-channel"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-reply-channel-known-binding-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-reply-channel-known-binding-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "reply-channel"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-reply-channel-binding-moved-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-reply-channel-binding-moved-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "reply-channel"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-reply-message-outcomes-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/binding-scope-reply-message-outcomes-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "reply-message"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-reply-message-missing-version-emitted-as-none-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-reply-message-missing-version-emitted-as-none-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "reply-message"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-reply-message-known-binding-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-reply-message-known-binding-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "reply-message"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-reply-message-binding-moved-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-reply-message-binding-moved-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "reply-message"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-common-failure-outcomes-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/binding-scope-common-failure-outcomes-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "common-failure"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-common-failure-missing-version-emitted-as-none-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-common-failure-missing-version-emitted-as-none-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "common-failure"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-common-failure-known-binding-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-common-failure-known-binding-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "common-failure"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-common-failure-binding-moved-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-common-failure-binding-moved-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "common-failure"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-inline-failure-outcomes-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/binding-scope-inline-failure-outcomes-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "inline-failure"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-inline-failure-missing-version-emitted-as-none-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-inline-failure-missing-version-emitted-as-none-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "inline-failure"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-inline-failure-known-binding-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-inline-failure-known-binding-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "inline-failure"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-inline-failure-binding-moved-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-inline-failure-binding-moved-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "inline-failure"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-reply-message-channel-mapping-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-reply-message-channel-mapping-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "reply-message"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-failure-shape-wrong-unit-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-failure-shape-wrong-unit-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "inline-failure"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-operation-duplicates-picked-first-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/binding-scope-operation-duplicates-picked-first-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "rule_ids": [
+        "DM-ADAPTER-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "operation"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-common-failure-replacement-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/binding-scope-common-failure-replacement-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-CONV-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "common-failure"
+        }
+      ]
+    },
+    {
+      "id": "binding-scope-common-failure-replacement-wrong-shape-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/binding-scope-common-failure-replacement-wrong-shape-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-CONV-004"
+      ],
+      "rule_ids": [
+        "DM-CONV-004"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-007",
+          "facet": "common-failure"
         }
       ]
     }

@@ -217,6 +217,15 @@ test("adapter contract witnesses distinguish exact selections and rejected claim
     assert.deepEqual(diagnostics.map(item => item.ruleId), entry.expected_rule_ids, entry.id);
   }
 });
+test("binding scope witnesses preserve local outcomes across all source placements", () => {
+  const manifest = readCorpusJson(path.join(candidate, "cases.json"));
+  const entries = manifest.cases.filter(item => item.kind === "complete-source-scenario" && item.id.startsWith("binding-scope-"));
+  assert.ok(entries.length > 0);
+  for (const entry of entries) {
+    const { diagnostics } = validateCompleteSourceFixture(candidate, entry);
+    assert.deepEqual(diagnostics.map(item => item.ruleId), entry.expected_rule_ids, entry.id);
+  }
+});
 test("projection-drift recipes cannot use publication-scoped example adapters", t => {
   const root = copyCandidate(t), manifest = readCorpusJson(path.join(root, "cases.json"));
   const entry = manifest.cases.find(item => item.id === "profile-equivalence-projection-digest-only-invalid");
@@ -512,10 +521,10 @@ test("versioned complete corpus exercises every complete rule with positive and 
     assert.ok(result.ruleCoverage[rule].valid.length > 0, `${rule}: missing positive evidence`);
     assert.ok(result.ruleCoverage[rule].invalid.length > 0, `${rule}: missing negative evidence`);
   }
-  assert.equal(result.coverage.open.length, 7);
+  assert.equal(result.coverage.open.length, 6);
   assert.deepEqual(result.coverage.rows.filter(row => row.covered).map(row => row.id),
     ["R8-COMPLETE-002", "R8-COMPLETE-003", "R8-COMPLETE-004", "R8-COMPLETE-005", "R8-COMPLETE-006",
-      "R8-COMPLETE-008", "R8-COMPLETE-009", "R8-COMPLETE-011", "R8-COMPLETE-012", "R8-COMPLETE-013",
+      "R8-COMPLETE-007", "R8-COMPLETE-008", "R8-COMPLETE-009", "R8-COMPLETE-011", "R8-COMPLETE-012", "R8-COMPLETE-013",
       "R8-COMPLETE-014", "R8-COMPLETE-015",
       "R8-COMPLETE-016", "R8-COMPLETE-017",
       "R8-COMPLETE-018", "R8-COMPLETE-020", "R8-COMPLETE-021", "R8-COMPLETE-022", "R8-COMPLETE-024", "R8-COMPLETE-025",
@@ -569,6 +578,8 @@ test("versioned source and document witnesses exercise promoted contract facets"
     "message-correlation-inferred-reply-matching-invalid", "message-correlation-paired-meaning-drift-invalid",
     "adapter-contract-selection-matrix-valid", "adapter-contract-header-compatible-target-in-string-invalid",
     "adapter-contract-wire-normalization-digest-omitted-invalid", "adapter-contract-ordinary-reader-requires-source-rule-invalid",
+    "binding-scope-reply-message-outcomes-valid", "binding-scope-inline-failure-binding-moved-invalid",
+    "binding-scope-common-failure-replacement-valid", "binding-scope-common-failure-replacement-wrong-shape-invalid",
     "raw-xml-invalid", "raw-yaml-invalid", "raw-parameterized-json-invalid",
     "binding-server-valid", "binding-server-invalid"]) {
     assert.equal(result.cases.find(item => item.id === id)?.passed, true, `${id}\n${result.report}`);
@@ -585,5 +596,5 @@ test("versioned source and document witnesses exercise promoted contract facets"
   const reference = result.cases.find(item => item.id === "reference-malformed-utf8-invalid");
   assert.equal(reference?.rules, "DM-ID-004");
   assert.equal(reference.cascades, "DM-IDX-005");
-  assert.equal(result.coverage.open.length, 7);
+  assert.equal(result.coverage.open.length, 6);
 });

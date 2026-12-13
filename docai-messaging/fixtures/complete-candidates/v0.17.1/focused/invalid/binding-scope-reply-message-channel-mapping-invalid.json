@@ -1,0 +1,67 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "binding-scope",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "reply-message-channel-mapping",
+        "slot": "reply-message",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the reply-message role."
+        },
+        "sourceLocation": "source.json#/bindings/reply-message",
+        "publicationMappings": [
+          {
+            "sourceId": "fixture-binding-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "channel",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "message-binding-rule",
+            "ruleVersion": "1.0.0"
+          }
+        ],
+        "owner": "order-accepted",
+        "projected": {
+          "slot": "reply-message",
+          "owner": "order-accepted",
+          "state": "expanded",
+          "coverage": "complete",
+          "knowledge": "complete",
+          "contract": {
+            "protocol": "kafka",
+            "property": "client-role",
+            "valueRule": "Use the reply-message role."
+          },
+          "marker": null,
+          "adapter": null,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/bindingScopeExpectations/0",
+      "equals": {
+        "caseId": "reply-message-channel-mapping",
+        "slot": "reply-message",
+        "owner": "order-accepted",
+        "state": "unsupported",
+        "coverage": "requires-source",
+        "knowledge": "complete",
+        "contract": null,
+        "marker": "**unsupported**: replaces reply message Bindings order-accepted: kafka binding v0.5.0 at source.json#/bindings/reply-message",
+        "adapter": null,
+        "reason": null
+      }
+    }
+  ]
+}

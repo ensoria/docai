@@ -1,0 +1,50 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "binding-scope",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "message-known-binding-lost",
+        "slot": "message",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the message role."
+        },
+        "sourceLocation": "source.json#/bindings/message",
+        "publicationMappings": [],
+        "owner": "order-created",
+        "projected": {
+          "slot": "message",
+          "owner": "order-created",
+          "state": "unknown",
+          "coverage": "complete",
+          "knowledge": "requires-input",
+          "contract": null,
+          "marker": "**unknown**: binding version requires input",
+          "adapter": null,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/bindingScopeExpectations/0",
+      "equals": {
+        "caseId": "message-known-binding-lost",
+        "slot": "message",
+        "owner": "order-created",
+        "state": "unsupported",
+        "coverage": "requires-source",
+        "knowledge": "complete",
+        "contract": null,
+        "marker": "**unsupported**: replaces message Bindings order-created: kafka binding v0.5.0 at source.json#/bindings/message",
+        "adapter": null,
+        "reason": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "binding-scope",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "operation-expanded",
+        "slot": "operation",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the operation role."
+        },
+        "sourceLocation": "source.json#/bindings/operation",
+        "publicationMappings": [
+          {
+            "sourceId": "fixture-binding-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "operation",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "operation-binding-rule",
+            "ruleVersion": "1.0.0"
+          }
+        ],
+        "projected": {
+          "slot": "operation",
+          "owner": null,
+          "state": "expanded",
+          "coverage": "complete",
+          "knowledge": "complete",
+          "contract": {
+            "protocol": "kafka",
+            "property": "client-role",
+            "valueRule": "Use the operation role."
+          },
+          "marker": null,
+          "adapter": {
+            "sourceId": "fixture-binding-catalog",
+            "ruleId": "operation-binding-rule",
+            "ruleVersion": "1.0.0"
+          },
+          "reason": null
+        }
+      },
+      {
+        "caseId": "operation-none",
+        "slot": "operation",
+        "binding": null,
+        "sourceLocation": "source.json#/bindings/operation",
+        "publicationMappings": [],
+        "projected": {
+          "slot": "operation",
+          "owner": null,
+          "state": "none",
+          "coverage": "complete",
+          "knowledge": "complete",
+          "contract": null,
+          "marker": null,
+          "adapter": null,
+          "reason": null
+        }
+      },
+      {
+        "caseId": "operation-unknown",
+        "slot": "operation",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": null,
+          "property": "client-role",
+          "valueRule": "Use the operation role."
+        },
+        "sourceLocation": "source.json#/bindings/operation",
+        "publicationMappings": [],
+        "projected": {
+          "slot": "operation",
+          "owner": null,
+          "state": "unknown",
+          "coverage": "complete",
+          "knowledge": "requires-input",
+          "contract": null,
+          "marker": "**unknown**: operation binding version requires source.json#/bindings/operation",
+          "adapter": null,
+          "reason": null
+        }
+      },
+      {
+        "caseId": "operation-unsupported",
+        "slot": "operation",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the operation role."
+        },
+        "sourceLocation": "source.json#/bindings/operation",
+        "publicationMappings": [],
+        "projected": {
+          "slot": "operation",
+          "owner": null,
+          "state": "unsupported",
+          "coverage": "requires-source",
+          "knowledge": "complete",
+          "contract": null,
+          "marker": "**unsupported**: replaces Operation Bindings: kafka binding v0.5.0 at source.json#/bindings/operation",
+          "adapter": null,
+          "reason": null
+        }
+      },
+      {
+        "caseId": "operation-generation-failure",
+        "slot": "operation",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the operation role."
+        },
+        "sourceLocation": "source.json#/bindings/operation",
+        "publicationMappings": [
+          {
+            "sourceId": "fixture-binding-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "operation",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "operation-binding-rule",
+            "ruleVersion": "1.0.0"
+          },
+          {
+            "sourceId": "fixture-binding-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "operation",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "duplicate-rule",
+            "ruleVersion": "1.0.0"
+          }
+        ],
+        "projected": {
+          "slot": "operation",
+          "owner": null,
+          "state": "generation-failure",
+          "coverage": null,
+          "knowledge": null,
+          "contract": null,
+          "marker": null,
+          "adapter": null,
+          "reason": "duplicate-publication-mapping"
+        }
+      },
+      {
+        "caseId": "operation-incompatible-version",
+        "slot": "operation",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the operation role."
+        },
+        "sourceLocation": "source.json#/bindings/operation",
+        "publicationMappings": [
+          {
+            "sourceId": "fixture-binding-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "operation",
+              "bindingVersion": "0.4.0"
+            },
+            "ruleId": "operation-binding-rule",
+            "ruleVersion": "1.0.0"
+          }
+        ],
+        "projected": {
+          "slot": "operation",
+          "owner": null,
+          "state": "unsupported",
+          "coverage": "requires-source",
+          "knowledge": "complete",
+          "contract": null,
+          "marker": "**unsupported**: replaces Operation Bindings: kafka binding v0.5.0 at source.json#/bindings/operation",
+          "adapter": null,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/bindingScopeExpectations/0",
+      "equals": {
+        "caseId": "operation-expanded",
+        "slot": "operation",
+        "owner": null,
+        "state": "expanded",
+        "coverage": "complete",
+        "knowledge": "complete",
+        "contract": {
+          "protocol": "kafka",
+          "property": "client-role",
+          "valueRule": "Use the operation role."
+        },
+        "marker": null,
+        "adapter": {
+          "sourceId": "fixture-binding-catalog",
+          "ruleId": "operation-binding-rule",
+          "ruleVersion": "1.0.0"
+        },
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/bindingScopeExpectations/1",
+      "equals": {
+        "caseId": "operation-none",
+        "slot": "operation",
+        "owner": null,
+        "state": "none",
+        "coverage": "complete",
+        "knowledge": "complete",
+        "contract": null,
+        "marker": null,
+        "adapter": null,
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/bindingScopeExpectations/2",
+      "equals": {
+        "caseId": "operation-unknown",
+        "slot": "operation",
+        "owner": null,
+        "state": "unknown",
+        "coverage": "complete",
+        "knowledge": "requires-input",
+        "contract": null,
+        "marker": "**unknown**: operation binding version requires source.json#/bindings/operation",
+        "adapter": null,
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/bindingScopeExpectations/3",
+      "equals": {
+        "caseId": "operation-unsupported",
+        "slot": "operation",
+        "owner": null,
+        "state": "unsupported",
+        "coverage": "requires-source",
+        "knowledge": "complete",
+        "contract": null,
+        "marker": "**unsupported**: replaces Operation Bindings: kafka binding v0.5.0 at source.json#/bindings/operation",
+        "adapter": null,
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/bindingScopeExpectations/4",
+      "equals": {
+        "caseId": "operation-generation-failure",
+        "slot": "operation",
+        "owner": null,
+        "state": "generation-failure",
+        "coverage": null,
+        "knowledge": null,
+        "contract": null,
+        "marker": null,
+        "adapter": null,
+        "reason": "duplicate-publication-mapping"
+      }
+    },
+    {
+      "pointer": "/bindingScopeExpectations/5",
+      "equals": {
+        "caseId": "operation-incompatible-version",
+        "slot": "operation",
+        "owner": null,
+        "state": "unsupported",
+        "coverage": "requires-source",
+        "knowledge": "complete",
+        "contract": null,
+        "marker": "**unsupported**: replaces Operation Bindings: kafka binding v0.5.0 at source.json#/bindings/operation",
+        "adapter": null,
+        "reason": null
+      }
+    }
+  ]
+}

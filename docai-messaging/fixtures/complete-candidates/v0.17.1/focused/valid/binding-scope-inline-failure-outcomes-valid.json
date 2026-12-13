@@ -1,0 +1,307 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "binding-scope",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "inline-failure-expanded",
+        "slot": "inline-failure",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the inline-failure role."
+        },
+        "sourceLocation": "source.json#/bindings/inline-failure",
+        "publicationMappings": [
+          {
+            "sourceId": "fixture-binding-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "message",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "message-binding-rule",
+            "ruleVersion": "1.0.0"
+          }
+        ],
+        "owner": "rejection",
+        "projected": {
+          "slot": "inline-failure",
+          "owner": "rejection",
+          "state": "expanded",
+          "coverage": "complete",
+          "knowledge": "complete",
+          "contract": {
+            "protocol": "kafka",
+            "property": "client-role",
+            "valueRule": "Use the inline-failure role."
+          },
+          "marker": null,
+          "adapter": {
+            "sourceId": "fixture-binding-catalog",
+            "ruleId": "message-binding-rule",
+            "ruleVersion": "1.0.0"
+          },
+          "reason": null
+        }
+      },
+      {
+        "caseId": "inline-failure-none",
+        "slot": "inline-failure",
+        "binding": null,
+        "sourceLocation": "source.json#/bindings/inline-failure",
+        "publicationMappings": [],
+        "owner": "rejection",
+        "projected": {
+          "slot": "inline-failure",
+          "owner": "rejection",
+          "state": "none",
+          "coverage": "complete",
+          "knowledge": "complete",
+          "contract": null,
+          "marker": null,
+          "adapter": null,
+          "reason": null
+        }
+      },
+      {
+        "caseId": "inline-failure-unknown",
+        "slot": "inline-failure",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": null,
+          "property": "client-role",
+          "valueRule": "Use the inline-failure role."
+        },
+        "sourceLocation": "source.json#/bindings/inline-failure",
+        "publicationMappings": [],
+        "owner": "rejection",
+        "projected": {
+          "slot": "inline-failure",
+          "owner": "rejection",
+          "state": "unknown",
+          "coverage": "complete",
+          "knowledge": "requires-input",
+          "contract": null,
+          "marker": "**unknown**: inline-failure binding version requires source.json#/bindings/inline-failure",
+          "adapter": null,
+          "reason": null
+        }
+      },
+      {
+        "caseId": "inline-failure-unsupported",
+        "slot": "inline-failure",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the inline-failure role."
+        },
+        "sourceLocation": "source.json#/bindings/inline-failure",
+        "publicationMappings": [],
+        "owner": "rejection",
+        "projected": {
+          "slot": "inline-failure",
+          "owner": "rejection",
+          "state": "unsupported",
+          "coverage": "requires-source",
+          "knowledge": "complete",
+          "contract": null,
+          "marker": "**unsupported**: replaces failure shape rejection: kafka binding v0.5.0 at source.json#/bindings/inline-failure",
+          "adapter": null,
+          "reason": null
+        }
+      },
+      {
+        "caseId": "inline-failure-generation-failure",
+        "slot": "inline-failure",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the inline-failure role."
+        },
+        "sourceLocation": "source.json#/bindings/inline-failure",
+        "publicationMappings": [
+          {
+            "sourceId": "fixture-binding-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "message",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "message-binding-rule",
+            "ruleVersion": "1.0.0"
+          },
+          {
+            "sourceId": "fixture-binding-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "message",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "duplicate-rule",
+            "ruleVersion": "1.0.0"
+          }
+        ],
+        "owner": "rejection",
+        "projected": {
+          "slot": "inline-failure",
+          "owner": "rejection",
+          "state": "generation-failure",
+          "coverage": null,
+          "knowledge": null,
+          "contract": null,
+          "marker": null,
+          "adapter": null,
+          "reason": "duplicate-publication-mapping"
+        }
+      },
+      {
+        "caseId": "inline-failure-incompatible-version",
+        "slot": "inline-failure",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the inline-failure role."
+        },
+        "sourceLocation": "source.json#/bindings/inline-failure",
+        "publicationMappings": [
+          {
+            "sourceId": "fixture-binding-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "message",
+              "bindingVersion": "0.4.0"
+            },
+            "ruleId": "message-binding-rule",
+            "ruleVersion": "1.0.0"
+          }
+        ],
+        "owner": "rejection",
+        "projected": {
+          "slot": "inline-failure",
+          "owner": "rejection",
+          "state": "unsupported",
+          "coverage": "requires-source",
+          "knowledge": "complete",
+          "contract": null,
+          "marker": "**unsupported**: replaces failure shape rejection: kafka binding v0.5.0 at source.json#/bindings/inline-failure",
+          "adapter": null,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/bindingScopeExpectations/0",
+      "equals": {
+        "caseId": "inline-failure-expanded",
+        "slot": "inline-failure",
+        "owner": "rejection",
+        "state": "expanded",
+        "coverage": "complete",
+        "knowledge": "complete",
+        "contract": {
+          "protocol": "kafka",
+          "property": "client-role",
+          "valueRule": "Use the inline-failure role."
+        },
+        "marker": null,
+        "adapter": {
+          "sourceId": "fixture-binding-catalog",
+          "ruleId": "message-binding-rule",
+          "ruleVersion": "1.0.0"
+        },
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/bindingScopeExpectations/1",
+      "equals": {
+        "caseId": "inline-failure-none",
+        "slot": "inline-failure",
+        "owner": "rejection",
+        "state": "none",
+        "coverage": "complete",
+        "knowledge": "complete",
+        "contract": null,
+        "marker": null,
+        "adapter": null,
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/bindingScopeExpectations/2",
+      "equals": {
+        "caseId": "inline-failure-unknown",
+        "slot": "inline-failure",
+        "owner": "rejection",
+        "state": "unknown",
+        "coverage": "complete",
+        "knowledge": "requires-input",
+        "contract": null,
+        "marker": "**unknown**: inline-failure binding version requires source.json#/bindings/inline-failure",
+        "adapter": null,
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/bindingScopeExpectations/3",
+      "equals": {
+        "caseId": "inline-failure-unsupported",
+        "slot": "inline-failure",
+        "owner": "rejection",
+        "state": "unsupported",
+        "coverage": "requires-source",
+        "knowledge": "complete",
+        "contract": null,
+        "marker": "**unsupported**: replaces failure shape rejection: kafka binding v0.5.0 at source.json#/bindings/inline-failure",
+        "adapter": null,
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/bindingScopeExpectations/4",
+      "equals": {
+        "caseId": "inline-failure-generation-failure",
+        "slot": "inline-failure",
+        "owner": "rejection",
+        "state": "generation-failure",
+        "coverage": null,
+        "knowledge": null,
+        "contract": null,
+        "marker": null,
+        "adapter": null,
+        "reason": "duplicate-publication-mapping"
+      }
+    },
+    {
+      "pointer": "/bindingScopeExpectations/5",
+      "equals": {
+        "caseId": "inline-failure-incompatible-version",
+        "slot": "inline-failure",
+        "owner": "rejection",
+        "state": "unsupported",
+        "coverage": "requires-source",
+        "knowledge": "complete",
+        "contract": null,
+        "marker": "**unsupported**: replaces failure shape rejection: kafka binding v0.5.0 at source.json#/bindings/inline-failure",
+        "adapter": null,
+        "reason": null
+      }
+    }
+  ]
+}
