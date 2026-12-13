@@ -10,6 +10,7 @@ import { runCompleteFixtureCorpus } from "../lib/complete-corpus.mjs";
 import { readCorpusJson } from "../lib/complete-corpus-contract.mjs";
 import { validateCompleteFixtureRecipe } from "../lib/complete-fixture-validator.mjs";
 import { validateCompleteSourceFixture } from "../lib/complete-source-fixture-validator.mjs";
+import { parseOpeningMetadata } from "../lib/metadata.mjs";
 
 const checker = fileURLToPath(new URL("../check-complete-fixtures.mjs", import.meta.url));
 function sourceFixture(t) {
@@ -225,6 +226,16 @@ test("binding scope witnesses preserve local outcomes across all source placemen
     const { diagnostics } = validateCompleteSourceFixture(candidate, entry);
     assert.deepEqual(diagnostics.map(item => item.ruleId), entry.expected_rule_ids, entry.id);
   }
+});
+test("profile fallback reads an unknown profile without admitting it to ordinary validation", () => {
+  const manifest = readCorpusJson(path.join(candidate, "cases.json"));
+  const entry = manifest.cases.find(item => item.id === "profile-fallback-reader-decisions-valid");
+  const recipe = readCorpusJson(path.join(candidate, entry.path));
+  const opening = recipe.scenario.cases[0].indexes[0].index.split("\n")[0];
+  assert.equal(parseOpeningMetadata(opening).value, null);
+  const { diagnostics, facts } = validateCompleteSourceFixture(candidate, entry);
+  assert.deepEqual(diagnostics, []);
+  assert.equal(facts.profileFallbackExpectations[0].selectedRoot, "full");
 });
 test("projection-drift recipes cannot use publication-scoped example adapters", t => {
   const root = copyCandidate(t), manifest = readCorpusJson(path.join(root, "cases.json"));
@@ -521,9 +532,9 @@ test("versioned complete corpus exercises every complete rule with positive and 
     assert.ok(result.ruleCoverage[rule].valid.length > 0, `${rule}: missing positive evidence`);
     assert.ok(result.ruleCoverage[rule].invalid.length > 0, `${rule}: missing negative evidence`);
   }
-  assert.equal(result.coverage.open.length, 6);
+  assert.equal(result.coverage.open.length, 5);
   assert.deepEqual(result.coverage.rows.filter(row => row.covered).map(row => row.id),
-    ["R8-COMPLETE-002", "R8-COMPLETE-003", "R8-COMPLETE-004", "R8-COMPLETE-005", "R8-COMPLETE-006",
+    ["R8-COMPLETE-001", "R8-COMPLETE-002", "R8-COMPLETE-003", "R8-COMPLETE-004", "R8-COMPLETE-005", "R8-COMPLETE-006",
       "R8-COMPLETE-007", "R8-COMPLETE-008", "R8-COMPLETE-009", "R8-COMPLETE-011", "R8-COMPLETE-012", "R8-COMPLETE-013",
       "R8-COMPLETE-014", "R8-COMPLETE-015",
       "R8-COMPLETE-016", "R8-COMPLETE-017",
@@ -580,6 +591,8 @@ test("versioned source and document witnesses exercise promoted contract facets"
     "adapter-contract-wire-normalization-digest-omitted-invalid", "adapter-contract-ordinary-reader-requires-source-rule-invalid",
     "binding-scope-reply-message-outcomes-valid", "binding-scope-inline-failure-binding-moved-invalid",
     "binding-scope-common-failure-replacement-valid", "binding-scope-common-failure-replacement-wrong-shape-invalid",
+    "profile-fallback-reader-decisions-valid", "profile-fallback-compact-only-invalid",
+    "profile-fallback-full-digest-ignored-invalid", "profile-fallback-full-only-valid",
     "raw-xml-invalid", "raw-yaml-invalid", "raw-parameterized-json-invalid",
     "binding-server-valid", "binding-server-invalid"]) {
     assert.equal(result.cases.find(item => item.id === id)?.passed, true, `${id}\n${result.report}`);
@@ -596,5 +609,5 @@ test("versioned source and document witnesses exercise promoted contract facets"
   const reference = result.cases.find(item => item.id === "reference-malformed-utf8-invalid");
   assert.equal(reference?.rules, "DM-ID-004");
   assert.equal(reference.cascades, "DM-IDX-005");
-  assert.equal(result.coverage.open.length, 6);
+  assert.equal(result.coverage.open.length, 5);
 });

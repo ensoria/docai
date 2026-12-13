@@ -14,7 +14,7 @@ function indexDiagnostic(ruleId, root, line, message) {
   return diagnostic(ruleId, root.path, line, message);
 }
 
-function validateProfileLink(root, markdown) {
+export function validateProfileLink(root, markdown) {
   if (root.metadata === null) return { diagnostics: [], profileLink: null };
 
   const firstHeadingLine = markdown.headings[0]?.line ?? root.identityLine ?? Number.MAX_SAFE_INTEGER;

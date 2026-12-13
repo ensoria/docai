@@ -33,7 +33,7 @@ function isDocumentPath(relativePath) {
     && segments.at(-1).endsWith(".md");
 }
 
-function parseDocument(relativePath, absolutePath, bytes) {
+export function parseDocument(relativePath, absolutePath, bytes, metadataOptions) {
   const diagnostics = [];
   const lines = scanUtf8Lines(bytes).lines;
   const content = decodeUtf8Bytes(bytes);
@@ -47,7 +47,7 @@ function parseDocument(relativePath, absolutePath, bytes) {
     text: lines[0]?.text ?? "",
     file: relativePath,
     line: 1
-  });
+  }, metadataOptions);
   diagnostics.push(...metadataResult.diagnostics);
 
   const identityIndexes = [];

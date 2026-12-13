@@ -65,12 +65,13 @@ function decodeValue(value) {
   return { value: decoded };
 }
 
-function validateStandardValues(source, entries) {
+function validateStandardValues(source, entries, allowUnknownProfile) {
   const values = Object.fromEntries(entries);
   if (!FORMAT_VERSION.test(values["docai-messaging"])) {
     return failure(source, "Metadata docai-messaging must use major.minor.patch numeric form.");
   }
-  if (!PROFILES.has(values.profile)) {
+  if (!PROFILES.has(values.profile) && !(allowUnknownProfile
+    && values.profile.length > 0 && values.profile.trim() === values.profile && !/\p{Cc}/u.test(values.profile))) {
     return failure(source, "Metadata profile must be 'full' or 'compact'.");
   }
   if (values.perspective === ""
@@ -87,7 +88,7 @@ function validateStandardValues(source, entries) {
   return null;
 }
 
-export function parseOpeningMetadata(input) {
+export function parseOpeningMetadata(input, { allowUnknownProfile = false } = {}) {
   const source = sourceLine(input);
   if (typeof source.text !== "string" || /[\r\n]/.test(source.text)) {
     return failure(source, "Opening metadata must occupy exactly one source line.");
@@ -125,7 +126,7 @@ export function parseOpeningMetadata(input) {
       return failure(source, "Opening metadata standard keys are missing or out of canonical order.");
     }
   }
-  const invalidStandardValue = validateStandardValues(source, entries);
+  const invalidStandardValue = validateStandardValues(source, entries, allowUnknownProfile);
   if (invalidStandardValue !== null) return invalidStandardValue;
   for (const [key] of entries.slice(STANDARD_KEYS.length)) {
     if (!EXTENSION_KEY.test(key)) {

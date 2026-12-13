@@ -12,6 +12,7 @@ import { evaluatePublicationExampleCase } from "./complete-publication-examples.
 import { evaluatePublicationMetadataCase, validatePublicationMetadataProjection } from "./complete-publication-metadata.mjs";
 import { evaluateMessageCorrelationCase, validateMessageCorrelationProjection } from "./complete-message-correlation.mjs";
 import { evaluateBindingScopeCase, validateBindingScopeProjection } from "./complete-binding-scope.mjs";
+import { evaluateProfileFallbackCase, validateProfileFallbackProjection } from "./complete-profile-fallback.mjs";
 import { evaluateInputPrecedenceCase, evaluatePolymorphicFallbackCase, evaluateWorkflowIntroductionCase,
   validateInputPrecedenceProjection, validatePolymorphicFallbackProjection,
   validateWorkflowIntroductionProjection } from "./complete-generation-source.mjs";
@@ -229,6 +230,8 @@ const sourceEvaluators = new Map([
     validateProjected: validateMessageCorrelationProjection }],
   ["binding-scope", { evaluate: evaluateBindingScopeCase, factKey: "bindingScopeExpectations",
     rule: "DM-ADAPTER-004", validateProjected: validateBindingScopeProjection }],
+  ["profile-fallback", { evaluate: evaluateProfileFallbackCase, factKey: "profileFallbackExpectations",
+    rule: "DM-PROFILE-001", validateProjected: validateProfileFallbackProjection }],
   ["parameter-defaults", { evaluate: evaluateParameterDefaultCase, factKey: "parameterDefaultExpectations", rule: "DM-DEFAULT-001",
     validateProjected: validateParameterDefaultProjection }],
   ["input-precedence", { evaluate: evaluateInputPrecedenceCase, factKey: "inputPrecedenceExpectations", rule: "DM-INC-001",
