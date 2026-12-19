@@ -237,6 +237,22 @@ test("profile fallback reads an unknown profile without admitting it to ordinary
   assert.deepEqual(diagnostics, []);
   assert.equal(facts.profileFallbackExpectations[0].selectedRoot, "full");
 });
+test("context placement rejects forbidden source context targets", t => {
+  const root = copyCandidate(t);
+  const manifest = readCorpusJson(path.join(root, "cases.json"));
+  const entry = manifest.cases.find(item => item.id === "context-placement-workflow-and-inline-valid");
+  const recipe = readCorpusJson(path.join(root, entry.path));
+  assert.deepEqual(validateCompleteSourceFixture(root, entry).diagnostics, []);
+  const original = recipe.scenario.cases[0].contexts[0].path;
+  for (const forbidden of ["INDEX.md", "CONVENTIONS.md", "channels/alpha.md", "indexes/operations-broad.md"]) {
+    const item = recipe.scenario.cases[0];
+    item.contexts[0].path = forbidden;
+    item.trustedTask.authorizedPaths = item.trustedTask.authorizedPaths.map(path => path === original ? forbidden : path);
+    write(root, entry.path, recipe);
+    assert.throws(() => validateCompleteSourceFixture(root, entry), /invalid context source/);
+    item.trustedTask.authorizedPaths = item.trustedTask.authorizedPaths.map(path => path === forbidden ? original : path);
+  }
+});
 test("projection-drift recipes cannot use publication-scoped example adapters", t => {
   const root = copyCandidate(t), manifest = readCorpusJson(path.join(root, "cases.json"));
   const entry = manifest.cases.find(item => item.id === "profile-equivalence-projection-digest-only-invalid");
@@ -532,13 +548,13 @@ test("versioned complete corpus exercises every complete rule with positive and 
     assert.ok(result.ruleCoverage[rule].valid.length > 0, `${rule}: missing positive evidence`);
     assert.ok(result.ruleCoverage[rule].invalid.length > 0, `${rule}: missing negative evidence`);
   }
-  assert.equal(result.coverage.open.length, 5);
+  assert.equal(result.coverage.open.length, 4);
   assert.deepEqual(result.coverage.rows.filter(row => row.covered).map(row => row.id),
     ["R8-COMPLETE-001", "R8-COMPLETE-002", "R8-COMPLETE-003", "R8-COMPLETE-004", "R8-COMPLETE-005", "R8-COMPLETE-006",
       "R8-COMPLETE-007", "R8-COMPLETE-008", "R8-COMPLETE-009", "R8-COMPLETE-011", "R8-COMPLETE-012", "R8-COMPLETE-013",
       "R8-COMPLETE-014", "R8-COMPLETE-015",
       "R8-COMPLETE-016", "R8-COMPLETE-017",
-      "R8-COMPLETE-018", "R8-COMPLETE-020", "R8-COMPLETE-021", "R8-COMPLETE-022", "R8-COMPLETE-024", "R8-COMPLETE-025",
+      "R8-COMPLETE-018", "R8-COMPLETE-020", "R8-COMPLETE-021", "R8-COMPLETE-022", "R8-COMPLETE-023", "R8-COMPLETE-024", "R8-COMPLETE-025",
       "R8-COMPLETE-026", "R8-COMPLETE-027", "R8-COMPLETE-028", "R8-COMPLETE-030", "R8-COMPLETE-031",
       "R8-COMPLETE-032", "R8-COMPLETE-033", "R8-COMPLETE-034", "R8-COMPLETE-035", "R8-COMPLETE-036",
       "R8-COMPLETE-037"]);
@@ -593,6 +609,8 @@ test("versioned source and document witnesses exercise promoted contract facets"
     "binding-scope-common-failure-replacement-valid", "binding-scope-common-failure-replacement-wrong-shape-invalid",
     "profile-fallback-reader-decisions-valid", "profile-fallback-compact-only-invalid",
     "profile-fallback-full-digest-ignored-invalid", "profile-fallback-full-only-valid",
+    "context-placement-workflow-and-inline-valid", "context-placement-required-demoted-invalid",
+    "context-placement-reference-denied-but-loaded-invalid", "context-placement-workflow-timeout-drift-invalid",
     "raw-xml-invalid", "raw-yaml-invalid", "raw-parameterized-json-invalid",
     "binding-server-valid", "binding-server-invalid"]) {
     assert.equal(result.cases.find(item => item.id === id)?.passed, true, `${id}\n${result.report}`);
@@ -609,5 +627,5 @@ test("versioned source and document witnesses exercise promoted contract facets"
   const reference = result.cases.find(item => item.id === "reference-malformed-utf8-invalid");
   assert.equal(reference?.rules, "DM-ID-004");
   assert.equal(reference.cascades, "DM-IDX-005");
-  assert.equal(result.coverage.open.length, 5);
+  assert.equal(result.coverage.open.length, 4);
 });

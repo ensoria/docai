@@ -342,8 +342,14 @@
     },
     {
       "id": "R8-COMPLETE-023",
-      "facets_complete": false,
-      "facets": []
+      "facets_complete": true,
+      "facets": [
+        "required-workflow",
+        "supplemental-context",
+        "navigation-authority",
+        "cross-operation-facts",
+        "inline-reusable-facts"
+      ]
     },
     {
       "id": "R8-COMPLETE-024",
@@ -14332,6 +14338,382 @@
         {
           "requirement": "R8-COMPLETE-001",
           "facet": "explicit-full-link"
+        }
+      ]
+    },
+    {
+      "id": "context-placement-workflow-and-inline-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/context-placement-workflow-and-inline-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-IDX-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-023",
+          "facet": "required-workflow"
+        },
+        {
+          "requirement": "R8-COMPLETE-023",
+          "facet": "supplemental-context"
+        },
+        {
+          "requirement": "R8-COMPLETE-023",
+          "facet": "navigation-authority"
+        },
+        {
+          "requirement": "R8-COMPLETE-023",
+          "facet": "cross-operation-facts"
+        },
+        {
+          "requirement": "R8-COMPLETE-023",
+          "facet": "inline-reusable-facts"
+        }
+      ]
+    },
+    {
+      "id": "context-placement-required-demoted-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/context-placement-required-demoted-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-IDX-005"
+      ],
+      "rule_ids": [
+        "DM-IDX-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-023",
+          "facet": "required-workflow"
+        }
+      ]
+    },
+    {
+      "id": "context-placement-required-related-only-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/context-placement-required-related-only-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-IDX-005"
+      ],
+      "rule_ids": [
+        "DM-IDX-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-023",
+          "facet": "required-workflow"
+        },
+        {
+          "requirement": "R8-COMPLETE-023",
+          "facet": "navigation-authority"
+        }
+      ]
+    },
+    {
+      "id": "context-placement-required-not-loaded-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/context-placement-required-not-loaded-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-IDX-005"
+      ],
+      "rule_ids": [
+        "DM-IDX-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-023",
+          "facet": "required-workflow"
+        }
+      ]
+    },
+    {
+      "id": "context-placement-required-denied-but-loaded-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/context-placement-required-denied-but-loaded-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TRUST-001"
+      ],
+      "rule_ids": [
+        "DM-TRUST-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-023",
+          "facet": "navigation-authority"
+        }
+      ]
+    },
+    {
+      "id": "context-placement-reference-required-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/context-placement-reference-required-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-IDX-005"
+      ],
+      "rule_ids": [
+        "DM-IDX-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-023",
+          "facet": "supplemental-context"
+        }
+      ]
+    },
+    {
+      "id": "context-placement-supplemental-forced-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/context-placement-supplemental-forced-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-IDX-005"
+      ],
+      "rule_ids": [
+        "DM-IDX-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-023",
+          "facet": "supplemental-context"
+        }
+      ]
+    },
+    {
+      "id": "context-placement-reference-denied-but-loaded-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/context-placement-reference-denied-but-loaded-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TRUST-001"
+      ],
+      "rule_ids": [
+        "DM-TRUST-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-023",
+          "facet": "navigation-authority"
+        }
+      ]
+    },
+    {
+      "id": "context-placement-reference-authorizes-action-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/context-placement-reference-authorizes-action-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TRUST-001"
+      ],
+      "rule_ids": [
+        "DM-TRUST-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-023",
+          "facet": "navigation-authority"
+        }
+      ]
+    },
+    {
+      "id": "context-placement-workflow-sequence-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/context-placement-workflow-sequence-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-023",
+          "facet": "cross-operation-facts"
+        }
+      ]
+    },
+    {
+      "id": "context-placement-workflow-timeout-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/context-placement-workflow-timeout-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-023",
+          "facet": "cross-operation-facts"
+        }
+      ]
+    },
+    {
+      "id": "context-placement-workflow-transition-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/context-placement-workflow-transition-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-023",
+          "facet": "cross-operation-facts"
+        }
+      ]
+    },
+    {
+      "id": "context-placement-workflow-recovery-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/context-placement-workflow-recovery-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-WF-006"
+      ],
+      "rule_ids": [
+        "DM-WF-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-023",
+          "facet": "cross-operation-facts"
+        }
+      ]
+    },
+    {
+      "id": "context-placement-inline-schema-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/context-placement-inline-schema-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-INC-001"
+      ],
+      "rule_ids": [
+        "DM-INC-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-023",
+          "facet": "inline-reusable-facts"
+        }
+      ]
+    },
+    {
+      "id": "context-placement-inline-domain-object-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/context-placement-inline-domain-object-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-INC-001"
+      ],
+      "rule_ids": [
+        "DM-INC-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-023",
+          "facet": "inline-reusable-facts"
+        }
+      ]
+    },
+    {
+      "id": "context-placement-inline-behavior-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/context-placement-inline-behavior-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-INC-001"
+      ],
+      "rule_ids": [
+        "DM-INC-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-023",
+          "facet": "inline-reusable-facts"
+        }
+      ]
+    },
+    {
+      "id": "context-placement-inline-schema-moved-to-workflow-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/context-placement-inline-schema-moved-to-workflow-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-INC-001"
+      ],
+      "rule_ids": [
+        "DM-INC-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-023",
+          "facet": "inline-reusable-facts"
+        }
+      ]
+    },
+    {
+      "id": "context-placement-inline-schema-moved-to-reference-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/context-placement-inline-schema-moved-to-reference-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-INC-001"
+      ],
+      "rule_ids": [
+        "DM-INC-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-023",
+          "facet": "inline-reusable-facts"
+        }
+      ]
+    },
+    {
+      "id": "context-placement-workflow-timeout-retained-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/context-placement-workflow-timeout-retained-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-023",
+          "facet": "cross-operation-facts"
+        }
+      ]
+    },
+    {
+      "id": "context-placement-workflow-timeout-drift-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/context-placement-workflow-timeout-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-023",
+          "facet": "cross-operation-facts"
         }
       ]
     }
