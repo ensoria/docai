@@ -1,0 +1,3688 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "convention-dependency",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "all-required-and-transitive",
+        "model": {
+          "operations": {
+            "submit": {
+              "dependencies": [
+                "Authentication"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md",
+                "workflows/recovery.md"
+              ],
+              "supplementalWorkflows": [
+                "workflows/observability.md",
+                "workflows/extra.md",
+                "workflows/ambiguous.md"
+              ]
+            },
+            "confirm": {
+              "dependencies": [
+                "Message Envelope"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md"
+              ],
+              "supplementalWorkflows": []
+            }
+          },
+          "workflows": {
+            "workflows/sequence.md": {
+              "dependencies": [
+                "Ordering"
+              ],
+              "steps": [
+                "confirm"
+              ]
+            },
+            "workflows/recovery.md": {
+              "dependencies": [
+                "Error Handling"
+              ],
+              "steps": []
+            },
+            "workflows/observability.md": {
+              "dependencies": [
+                "Delivery Semantics"
+              ],
+              "steps": []
+            },
+            "workflows/extra.md": {
+              "dependencies": [
+                "Data Representation"
+              ],
+              "steps": []
+            },
+            "workflows/ambiguous.md": {
+              "dependencies": null,
+              "steps": []
+            }
+          },
+          "sections": {
+            "Environments": [],
+            "Protocols and Bindings": [],
+            "Authentication": [],
+            "Connection and Session": [],
+            "Serialization": [],
+            "Message Envelope": [],
+            "Delivery Semantics": [
+              "Ordering"
+            ],
+            "Idempotency and Deduplication": [],
+            "Ordering": [
+              "Delivery Semantics"
+            ],
+            "Error Handling": [],
+            "Request-Reply": [],
+            "Schema Evolution": [],
+            "Data Representation": [],
+            "Empty and Omitted Values": [],
+            "Rate Limits and Quotas": []
+          }
+        },
+        "task": {
+          "kind": "operation",
+          "name": "submit",
+          "selector": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectedSupplemental": [],
+          "independentWorkflowProofs": [],
+          "trustedSelector": true,
+          "publicationScopeVerified": true,
+          "measuredSavings": true,
+          "reader": "complete"
+        },
+        "projected": {
+          "closureKnown": true,
+          "neededSections": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectorClosed": true,
+          "initial": {
+            "wholeFile": false,
+            "sections": [
+              "Authentication",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Ordering",
+              "Error Handling"
+            ]
+          },
+          "final": {
+            "wholeFile": false,
+            "sections": [
+              "Authentication",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Ordering",
+              "Error Handling"
+            ]
+          },
+          "supplementalFallbacks": []
+        }
+      },
+      {
+        "caseId": "required-recovery-missing-from-selector",
+        "model": {
+          "operations": {
+            "submit": {
+              "dependencies": [
+                "Authentication"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md",
+                "workflows/recovery.md"
+              ],
+              "supplementalWorkflows": [
+                "workflows/observability.md",
+                "workflows/extra.md",
+                "workflows/ambiguous.md"
+              ]
+            },
+            "confirm": {
+              "dependencies": [
+                "Message Envelope"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md"
+              ],
+              "supplementalWorkflows": []
+            }
+          },
+          "workflows": {
+            "workflows/sequence.md": {
+              "dependencies": [
+                "Ordering"
+              ],
+              "steps": [
+                "confirm"
+              ]
+            },
+            "workflows/recovery.md": {
+              "dependencies": [
+                "Error Handling"
+              ],
+              "steps": []
+            },
+            "workflows/observability.md": {
+              "dependencies": [
+                "Delivery Semantics"
+              ],
+              "steps": []
+            },
+            "workflows/extra.md": {
+              "dependencies": [
+                "Data Representation"
+              ],
+              "steps": []
+            },
+            "workflows/ambiguous.md": {
+              "dependencies": null,
+              "steps": []
+            }
+          },
+          "sections": {
+            "Environments": [],
+            "Protocols and Bindings": [],
+            "Authentication": [],
+            "Connection and Session": [],
+            "Serialization": [],
+            "Message Envelope": [],
+            "Delivery Semantics": [
+              "Ordering"
+            ],
+            "Idempotency and Deduplication": [],
+            "Ordering": [
+              "Delivery Semantics"
+            ],
+            "Error Handling": [],
+            "Request-Reply": [],
+            "Schema Evolution": [],
+            "Data Representation": [],
+            "Empty and Omitted Values": [],
+            "Rate Limits and Quotas": []
+          }
+        },
+        "task": {
+          "kind": "operation",
+          "name": "submit",
+          "selector": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering"
+          ],
+          "selectedSupplemental": [],
+          "independentWorkflowProofs": [],
+          "trustedSelector": true,
+          "publicationScopeVerified": true,
+          "measuredSavings": true,
+          "reader": "complete"
+        },
+        "projected": {
+          "closureKnown": true,
+          "neededSections": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectorClosed": false,
+          "initial": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "final": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "supplementalFallbacks": []
+        }
+      },
+      {
+        "caseId": "transitive-definition-missing-from-selector",
+        "model": {
+          "operations": {
+            "submit": {
+              "dependencies": [
+                "Authentication"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md",
+                "workflows/recovery.md"
+              ],
+              "supplementalWorkflows": [
+                "workflows/observability.md",
+                "workflows/extra.md",
+                "workflows/ambiguous.md"
+              ]
+            },
+            "confirm": {
+              "dependencies": [
+                "Message Envelope"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md"
+              ],
+              "supplementalWorkflows": []
+            }
+          },
+          "workflows": {
+            "workflows/sequence.md": {
+              "dependencies": [
+                "Ordering"
+              ],
+              "steps": [
+                "confirm"
+              ]
+            },
+            "workflows/recovery.md": {
+              "dependencies": [
+                "Error Handling"
+              ],
+              "steps": []
+            },
+            "workflows/observability.md": {
+              "dependencies": [
+                "Delivery Semantics"
+              ],
+              "steps": []
+            },
+            "workflows/extra.md": {
+              "dependencies": [
+                "Data Representation"
+              ],
+              "steps": []
+            },
+            "workflows/ambiguous.md": {
+              "dependencies": null,
+              "steps": []
+            }
+          },
+          "sections": {
+            "Environments": [],
+            "Protocols and Bindings": [],
+            "Authentication": [],
+            "Connection and Session": [],
+            "Serialization": [],
+            "Message Envelope": [],
+            "Delivery Semantics": [
+              "Ordering"
+            ],
+            "Idempotency and Deduplication": [],
+            "Ordering": [
+              "Delivery Semantics"
+            ],
+            "Error Handling": [],
+            "Request-Reply": [],
+            "Schema Evolution": [],
+            "Data Representation": [],
+            "Empty and Omitted Values": [],
+            "Rate Limits and Quotas": []
+          }
+        },
+        "task": {
+          "kind": "operation",
+          "name": "submit",
+          "selector": [
+            "Authentication",
+            "Message Envelope",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectedSupplemental": [],
+          "independentWorkflowProofs": [],
+          "trustedSelector": true,
+          "publicationScopeVerified": true,
+          "measuredSavings": true,
+          "reader": "complete"
+        },
+        "projected": {
+          "closureKnown": true,
+          "neededSections": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectorClosed": false,
+          "initial": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "final": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "supplementalFallbacks": []
+        }
+      },
+      {
+        "caseId": "unknown-required-closure",
+        "model": {
+          "operations": {
+            "submit": {
+              "dependencies": [
+                "Authentication"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md",
+                "workflows/recovery.md"
+              ],
+              "supplementalWorkflows": [
+                "workflows/observability.md",
+                "workflows/extra.md",
+                "workflows/ambiguous.md"
+              ]
+            },
+            "confirm": {
+              "dependencies": [
+                "Message Envelope"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md"
+              ],
+              "supplementalWorkflows": []
+            }
+          },
+          "workflows": {
+            "workflows/sequence.md": {
+              "dependencies": [
+                "Ordering"
+              ],
+              "steps": [
+                "confirm"
+              ]
+            },
+            "workflows/recovery.md": {
+              "dependencies": null,
+              "steps": []
+            },
+            "workflows/observability.md": {
+              "dependencies": [
+                "Delivery Semantics"
+              ],
+              "steps": []
+            },
+            "workflows/extra.md": {
+              "dependencies": [
+                "Data Representation"
+              ],
+              "steps": []
+            },
+            "workflows/ambiguous.md": {
+              "dependencies": null,
+              "steps": []
+            }
+          },
+          "sections": {
+            "Environments": [],
+            "Protocols and Bindings": [],
+            "Authentication": [],
+            "Connection and Session": [],
+            "Serialization": [],
+            "Message Envelope": [],
+            "Delivery Semantics": [
+              "Ordering"
+            ],
+            "Idempotency and Deduplication": [],
+            "Ordering": [
+              "Delivery Semantics"
+            ],
+            "Error Handling": [],
+            "Request-Reply": [],
+            "Schema Evolution": [],
+            "Data Representation": [],
+            "Empty and Omitted Values": [],
+            "Rate Limits and Quotas": []
+          }
+        },
+        "task": {
+          "kind": "operation",
+          "name": "submit",
+          "selector": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectedSupplemental": [],
+          "independentWorkflowProofs": [],
+          "trustedSelector": true,
+          "publicationScopeVerified": true,
+          "measuredSavings": true,
+          "reader": "complete"
+        },
+        "projected": {
+          "closureKnown": false,
+          "neededSections": null,
+          "selectorClosed": false,
+          "initial": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "final": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "supplementalFallbacks": []
+        }
+      },
+      {
+        "caseId": "unknown-steps",
+        "model": {
+          "operations": {
+            "submit": {
+              "dependencies": [
+                "Authentication"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md",
+                "workflows/recovery.md"
+              ],
+              "supplementalWorkflows": [
+                "workflows/observability.md",
+                "workflows/extra.md",
+                "workflows/ambiguous.md"
+              ]
+            },
+            "confirm": {
+              "dependencies": [
+                "Message Envelope"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md"
+              ],
+              "supplementalWorkflows": []
+            }
+          },
+          "workflows": {
+            "workflows/sequence.md": {
+              "dependencies": [
+                "Ordering"
+              ],
+              "steps": null
+            },
+            "workflows/recovery.md": {
+              "dependencies": [
+                "Error Handling"
+              ],
+              "steps": []
+            },
+            "workflows/observability.md": {
+              "dependencies": [
+                "Delivery Semantics"
+              ],
+              "steps": []
+            },
+            "workflows/extra.md": {
+              "dependencies": [
+                "Data Representation"
+              ],
+              "steps": []
+            },
+            "workflows/ambiguous.md": {
+              "dependencies": null,
+              "steps": []
+            }
+          },
+          "sections": {
+            "Environments": [],
+            "Protocols and Bindings": [],
+            "Authentication": [],
+            "Connection and Session": [],
+            "Serialization": [],
+            "Message Envelope": [],
+            "Delivery Semantics": [
+              "Ordering"
+            ],
+            "Idempotency and Deduplication": [],
+            "Ordering": [
+              "Delivery Semantics"
+            ],
+            "Error Handling": [],
+            "Request-Reply": [],
+            "Schema Evolution": [],
+            "Data Representation": [],
+            "Empty and Omitted Values": [],
+            "Rate Limits and Quotas": []
+          }
+        },
+        "task": {
+          "kind": "operation",
+          "name": "submit",
+          "selector": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectedSupplemental": [],
+          "independentWorkflowProofs": [],
+          "trustedSelector": true,
+          "publicationScopeVerified": true,
+          "measuredSavings": true,
+          "reader": "complete"
+        },
+        "projected": {
+          "closureKnown": false,
+          "neededSections": null,
+          "selectorClosed": false,
+          "initial": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "final": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "supplementalFallbacks": []
+        }
+      },
+      {
+        "caseId": "core-loads-whole",
+        "model": {
+          "operations": {
+            "submit": {
+              "dependencies": [
+                "Authentication"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md",
+                "workflows/recovery.md"
+              ],
+              "supplementalWorkflows": [
+                "workflows/observability.md",
+                "workflows/extra.md",
+                "workflows/ambiguous.md"
+              ]
+            },
+            "confirm": {
+              "dependencies": [
+                "Message Envelope"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md"
+              ],
+              "supplementalWorkflows": []
+            }
+          },
+          "workflows": {
+            "workflows/sequence.md": {
+              "dependencies": [
+                "Ordering"
+              ],
+              "steps": [
+                "confirm"
+              ]
+            },
+            "workflows/recovery.md": {
+              "dependencies": [
+                "Error Handling"
+              ],
+              "steps": []
+            },
+            "workflows/observability.md": {
+              "dependencies": [
+                "Delivery Semantics"
+              ],
+              "steps": []
+            },
+            "workflows/extra.md": {
+              "dependencies": [
+                "Data Representation"
+              ],
+              "steps": []
+            },
+            "workflows/ambiguous.md": {
+              "dependencies": null,
+              "steps": []
+            }
+          },
+          "sections": {
+            "Environments": [],
+            "Protocols and Bindings": [],
+            "Authentication": [],
+            "Connection and Session": [],
+            "Serialization": [],
+            "Message Envelope": [],
+            "Delivery Semantics": [
+              "Ordering"
+            ],
+            "Idempotency and Deduplication": [],
+            "Ordering": [
+              "Delivery Semantics"
+            ],
+            "Error Handling": [],
+            "Request-Reply": [],
+            "Schema Evolution": [],
+            "Data Representation": [],
+            "Empty and Omitted Values": [],
+            "Rate Limits and Quotas": []
+          }
+        },
+        "task": {
+          "kind": "operation",
+          "name": "submit",
+          "selector": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectedSupplemental": [],
+          "independentWorkflowProofs": [],
+          "trustedSelector": true,
+          "publicationScopeVerified": true,
+          "measuredSavings": true,
+          "reader": "core"
+        },
+        "projected": {
+          "closureKnown": true,
+          "neededSections": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectorClosed": true,
+          "initial": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "final": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "supplementalFallbacks": []
+        }
+      },
+      {
+        "caseId": "untrusted-loads-whole",
+        "model": {
+          "operations": {
+            "submit": {
+              "dependencies": [
+                "Authentication"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md",
+                "workflows/recovery.md"
+              ],
+              "supplementalWorkflows": [
+                "workflows/observability.md",
+                "workflows/extra.md",
+                "workflows/ambiguous.md"
+              ]
+            },
+            "confirm": {
+              "dependencies": [
+                "Message Envelope"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md"
+              ],
+              "supplementalWorkflows": []
+            }
+          },
+          "workflows": {
+            "workflows/sequence.md": {
+              "dependencies": [
+                "Ordering"
+              ],
+              "steps": [
+                "confirm"
+              ]
+            },
+            "workflows/recovery.md": {
+              "dependencies": [
+                "Error Handling"
+              ],
+              "steps": []
+            },
+            "workflows/observability.md": {
+              "dependencies": [
+                "Delivery Semantics"
+              ],
+              "steps": []
+            },
+            "workflows/extra.md": {
+              "dependencies": [
+                "Data Representation"
+              ],
+              "steps": []
+            },
+            "workflows/ambiguous.md": {
+              "dependencies": null,
+              "steps": []
+            }
+          },
+          "sections": {
+            "Environments": [],
+            "Protocols and Bindings": [],
+            "Authentication": [],
+            "Connection and Session": [],
+            "Serialization": [],
+            "Message Envelope": [],
+            "Delivery Semantics": [
+              "Ordering"
+            ],
+            "Idempotency and Deduplication": [],
+            "Ordering": [
+              "Delivery Semantics"
+            ],
+            "Error Handling": [],
+            "Request-Reply": [],
+            "Schema Evolution": [],
+            "Data Representation": [],
+            "Empty and Omitted Values": [],
+            "Rate Limits and Quotas": []
+          }
+        },
+        "task": {
+          "kind": "operation",
+          "name": "submit",
+          "selector": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectedSupplemental": [],
+          "independentWorkflowProofs": [],
+          "trustedSelector": false,
+          "publicationScopeVerified": true,
+          "measuredSavings": true,
+          "reader": "complete"
+        },
+        "projected": {
+          "closureKnown": true,
+          "neededSections": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectorClosed": true,
+          "initial": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "final": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "supplementalFallbacks": []
+        }
+      },
+      {
+        "caseId": "missing-scope-proof",
+        "model": {
+          "operations": {
+            "submit": {
+              "dependencies": [
+                "Authentication"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md",
+                "workflows/recovery.md"
+              ],
+              "supplementalWorkflows": [
+                "workflows/observability.md",
+                "workflows/extra.md",
+                "workflows/ambiguous.md"
+              ]
+            },
+            "confirm": {
+              "dependencies": [
+                "Message Envelope"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md"
+              ],
+              "supplementalWorkflows": []
+            }
+          },
+          "workflows": {
+            "workflows/sequence.md": {
+              "dependencies": [
+                "Ordering"
+              ],
+              "steps": [
+                "confirm"
+              ]
+            },
+            "workflows/recovery.md": {
+              "dependencies": [
+                "Error Handling"
+              ],
+              "steps": []
+            },
+            "workflows/observability.md": {
+              "dependencies": [
+                "Delivery Semantics"
+              ],
+              "steps": []
+            },
+            "workflows/extra.md": {
+              "dependencies": [
+                "Data Representation"
+              ],
+              "steps": []
+            },
+            "workflows/ambiguous.md": {
+              "dependencies": null,
+              "steps": []
+            }
+          },
+          "sections": {
+            "Environments": [],
+            "Protocols and Bindings": [],
+            "Authentication": [],
+            "Connection and Session": [],
+            "Serialization": [],
+            "Message Envelope": [],
+            "Delivery Semantics": [
+              "Ordering"
+            ],
+            "Idempotency and Deduplication": [],
+            "Ordering": [
+              "Delivery Semantics"
+            ],
+            "Error Handling": [],
+            "Request-Reply": [],
+            "Schema Evolution": [],
+            "Data Representation": [],
+            "Empty and Omitted Values": [],
+            "Rate Limits and Quotas": []
+          }
+        },
+        "task": {
+          "kind": "operation",
+          "name": "submit",
+          "selector": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectedSupplemental": [],
+          "independentWorkflowProofs": [],
+          "trustedSelector": true,
+          "publicationScopeVerified": false,
+          "measuredSavings": true,
+          "reader": "complete"
+        },
+        "projected": {
+          "closureKnown": true,
+          "neededSections": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectorClosed": true,
+          "initial": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "final": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "supplementalFallbacks": []
+        }
+      },
+      {
+        "caseId": "missing-measurement",
+        "model": {
+          "operations": {
+            "submit": {
+              "dependencies": [
+                "Authentication"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md",
+                "workflows/recovery.md"
+              ],
+              "supplementalWorkflows": [
+                "workflows/observability.md",
+                "workflows/extra.md",
+                "workflows/ambiguous.md"
+              ]
+            },
+            "confirm": {
+              "dependencies": [
+                "Message Envelope"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md"
+              ],
+              "supplementalWorkflows": []
+            }
+          },
+          "workflows": {
+            "workflows/sequence.md": {
+              "dependencies": [
+                "Ordering"
+              ],
+              "steps": [
+                "confirm"
+              ]
+            },
+            "workflows/recovery.md": {
+              "dependencies": [
+                "Error Handling"
+              ],
+              "steps": []
+            },
+            "workflows/observability.md": {
+              "dependencies": [
+                "Delivery Semantics"
+              ],
+              "steps": []
+            },
+            "workflows/extra.md": {
+              "dependencies": [
+                "Data Representation"
+              ],
+              "steps": []
+            },
+            "workflows/ambiguous.md": {
+              "dependencies": null,
+              "steps": []
+            }
+          },
+          "sections": {
+            "Environments": [],
+            "Protocols and Bindings": [],
+            "Authentication": [],
+            "Connection and Session": [],
+            "Serialization": [],
+            "Message Envelope": [],
+            "Delivery Semantics": [
+              "Ordering"
+            ],
+            "Idempotency and Deduplication": [],
+            "Ordering": [
+              "Delivery Semantics"
+            ],
+            "Error Handling": [],
+            "Request-Reply": [],
+            "Schema Evolution": [],
+            "Data Representation": [],
+            "Empty and Omitted Values": [],
+            "Rate Limits and Quotas": []
+          }
+        },
+        "task": {
+          "kind": "operation",
+          "name": "submit",
+          "selector": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectedSupplemental": [],
+          "independentWorkflowProofs": [],
+          "trustedSelector": true,
+          "publicationScopeVerified": true,
+          "measuredSavings": false,
+          "reader": "complete"
+        },
+        "projected": {
+          "closureKnown": true,
+          "neededSections": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectorClosed": true,
+          "initial": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "final": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "supplementalFallbacks": []
+        }
+      },
+      {
+        "caseId": "explicit-all",
+        "model": {
+          "operations": {
+            "submit": {
+              "dependencies": [
+                "Authentication"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md",
+                "workflows/recovery.md"
+              ],
+              "supplementalWorkflows": [
+                "workflows/observability.md",
+                "workflows/extra.md",
+                "workflows/ambiguous.md"
+              ]
+            },
+            "confirm": {
+              "dependencies": [
+                "Message Envelope"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md"
+              ],
+              "supplementalWorkflows": []
+            }
+          },
+          "workflows": {
+            "workflows/sequence.md": {
+              "dependencies": [
+                "Ordering"
+              ],
+              "steps": [
+                "confirm"
+              ]
+            },
+            "workflows/recovery.md": {
+              "dependencies": [
+                "Error Handling"
+              ],
+              "steps": []
+            },
+            "workflows/observability.md": {
+              "dependencies": [
+                "Delivery Semantics"
+              ],
+              "steps": []
+            },
+            "workflows/extra.md": {
+              "dependencies": [
+                "Data Representation"
+              ],
+              "steps": []
+            },
+            "workflows/ambiguous.md": {
+              "dependencies": null,
+              "steps": []
+            }
+          },
+          "sections": {
+            "Environments": [],
+            "Protocols and Bindings": [],
+            "Authentication": [],
+            "Connection and Session": [],
+            "Serialization": [],
+            "Message Envelope": [],
+            "Delivery Semantics": [
+              "Ordering"
+            ],
+            "Idempotency and Deduplication": [],
+            "Ordering": [
+              "Delivery Semantics"
+            ],
+            "Error Handling": [],
+            "Request-Reply": [],
+            "Schema Evolution": [],
+            "Data Representation": [],
+            "Empty and Omitted Values": [],
+            "Rate Limits and Quotas": []
+          }
+        },
+        "task": {
+          "kind": "operation",
+          "name": "submit",
+          "selector": "all",
+          "selectedSupplemental": [],
+          "independentWorkflowProofs": [],
+          "trustedSelector": true,
+          "publicationScopeVerified": true,
+          "measuredSavings": true,
+          "reader": "complete"
+        },
+        "projected": {
+          "closureKnown": true,
+          "neededSections": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectorClosed": true,
+          "initial": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "final": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "supplementalFallbacks": []
+        }
+      },
+      {
+        "caseId": "column-absent",
+        "model": {
+          "operations": {
+            "submit": {
+              "dependencies": [
+                "Authentication"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md",
+                "workflows/recovery.md"
+              ],
+              "supplementalWorkflows": [
+                "workflows/observability.md",
+                "workflows/extra.md",
+                "workflows/ambiguous.md"
+              ]
+            },
+            "confirm": {
+              "dependencies": [
+                "Message Envelope"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md"
+              ],
+              "supplementalWorkflows": []
+            }
+          },
+          "workflows": {
+            "workflows/sequence.md": {
+              "dependencies": [
+                "Ordering"
+              ],
+              "steps": [
+                "confirm"
+              ]
+            },
+            "workflows/recovery.md": {
+              "dependencies": [
+                "Error Handling"
+              ],
+              "steps": []
+            },
+            "workflows/observability.md": {
+              "dependencies": [
+                "Delivery Semantics"
+              ],
+              "steps": []
+            },
+            "workflows/extra.md": {
+              "dependencies": [
+                "Data Representation"
+              ],
+              "steps": []
+            },
+            "workflows/ambiguous.md": {
+              "dependencies": null,
+              "steps": []
+            }
+          },
+          "sections": {
+            "Environments": [],
+            "Protocols and Bindings": [],
+            "Authentication": [],
+            "Connection and Session": [],
+            "Serialization": [],
+            "Message Envelope": [],
+            "Delivery Semantics": [
+              "Ordering"
+            ],
+            "Idempotency and Deduplication": [],
+            "Ordering": [
+              "Delivery Semantics"
+            ],
+            "Error Handling": [],
+            "Request-Reply": [],
+            "Schema Evolution": [],
+            "Data Representation": [],
+            "Empty and Omitted Values": [],
+            "Rate Limits and Quotas": []
+          }
+        },
+        "task": {
+          "kind": "operation",
+          "name": "submit",
+          "selector": null,
+          "selectedSupplemental": [],
+          "independentWorkflowProofs": [],
+          "trustedSelector": true,
+          "publicationScopeVerified": true,
+          "measuredSavings": true,
+          "reader": "complete"
+        },
+        "projected": {
+          "closureKnown": true,
+          "neededSections": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectorClosed": true,
+          "initial": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "final": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "supplementalFallbacks": []
+        }
+      },
+      {
+        "caseId": "none-with-empty-closure",
+        "model": {
+          "operations": {
+            "submit": {
+              "dependencies": [],
+              "requiredWorkflows": [],
+              "supplementalWorkflows": []
+            },
+            "confirm": {
+              "dependencies": [
+                "Message Envelope"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md"
+              ],
+              "supplementalWorkflows": []
+            }
+          },
+          "workflows": {
+            "workflows/sequence.md": {
+              "dependencies": [
+                "Ordering"
+              ],
+              "steps": [
+                "confirm"
+              ]
+            },
+            "workflows/recovery.md": {
+              "dependencies": [
+                "Error Handling"
+              ],
+              "steps": []
+            },
+            "workflows/observability.md": {
+              "dependencies": [
+                "Delivery Semantics"
+              ],
+              "steps": []
+            },
+            "workflows/extra.md": {
+              "dependencies": [
+                "Data Representation"
+              ],
+              "steps": []
+            },
+            "workflows/ambiguous.md": {
+              "dependencies": null,
+              "steps": []
+            }
+          },
+          "sections": {
+            "Environments": [],
+            "Protocols and Bindings": [],
+            "Authentication": [],
+            "Connection and Session": [],
+            "Serialization": [],
+            "Message Envelope": [],
+            "Delivery Semantics": [
+              "Ordering"
+            ],
+            "Idempotency and Deduplication": [],
+            "Ordering": [
+              "Delivery Semantics"
+            ],
+            "Error Handling": [],
+            "Request-Reply": [],
+            "Schema Evolution": [],
+            "Data Representation": [],
+            "Empty and Omitted Values": [],
+            "Rate Limits and Quotas": []
+          }
+        },
+        "task": {
+          "kind": "operation",
+          "name": "submit",
+          "selector": "none",
+          "selectedSupplemental": [],
+          "independentWorkflowProofs": [],
+          "trustedSelector": true,
+          "publicationScopeVerified": true,
+          "measuredSavings": true,
+          "reader": "complete"
+        },
+        "projected": {
+          "closureKnown": true,
+          "neededSections": [],
+          "selectorClosed": true,
+          "initial": {
+            "wholeFile": false,
+            "sections": []
+          },
+          "final": {
+            "wholeFile": false,
+            "sections": []
+          },
+          "supplementalFallbacks": []
+        }
+      },
+      {
+        "caseId": "none-with-required-deps",
+        "model": {
+          "operations": {
+            "submit": {
+              "dependencies": [
+                "Authentication"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md",
+                "workflows/recovery.md"
+              ],
+              "supplementalWorkflows": [
+                "workflows/observability.md",
+                "workflows/extra.md",
+                "workflows/ambiguous.md"
+              ]
+            },
+            "confirm": {
+              "dependencies": [
+                "Message Envelope"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md"
+              ],
+              "supplementalWorkflows": []
+            }
+          },
+          "workflows": {
+            "workflows/sequence.md": {
+              "dependencies": [
+                "Ordering"
+              ],
+              "steps": [
+                "confirm"
+              ]
+            },
+            "workflows/recovery.md": {
+              "dependencies": [
+                "Error Handling"
+              ],
+              "steps": []
+            },
+            "workflows/observability.md": {
+              "dependencies": [
+                "Delivery Semantics"
+              ],
+              "steps": []
+            },
+            "workflows/extra.md": {
+              "dependencies": [
+                "Data Representation"
+              ],
+              "steps": []
+            },
+            "workflows/ambiguous.md": {
+              "dependencies": null,
+              "steps": []
+            }
+          },
+          "sections": {
+            "Environments": [],
+            "Protocols and Bindings": [],
+            "Authentication": [],
+            "Connection and Session": [],
+            "Serialization": [],
+            "Message Envelope": [],
+            "Delivery Semantics": [
+              "Ordering"
+            ],
+            "Idempotency and Deduplication": [],
+            "Ordering": [
+              "Delivery Semantics"
+            ],
+            "Error Handling": [],
+            "Request-Reply": [],
+            "Schema Evolution": [],
+            "Data Representation": [],
+            "Empty and Omitted Values": [],
+            "Rate Limits and Quotas": []
+          }
+        },
+        "task": {
+          "kind": "operation",
+          "name": "submit",
+          "selector": "none",
+          "selectedSupplemental": [],
+          "independentWorkflowProofs": [],
+          "trustedSelector": true,
+          "publicationScopeVerified": true,
+          "measuredSavings": true,
+          "reader": "complete"
+        },
+        "projected": {
+          "closureKnown": true,
+          "neededSections": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectorClosed": false,
+          "initial": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "final": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "supplementalFallbacks": []
+        }
+      },
+      {
+        "caseId": "supplemental-no-independent-proof",
+        "model": {
+          "operations": {
+            "submit": {
+              "dependencies": [
+                "Authentication"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md",
+                "workflows/recovery.md"
+              ],
+              "supplementalWorkflows": [
+                "workflows/observability.md",
+                "workflows/extra.md",
+                "workflows/ambiguous.md"
+              ]
+            },
+            "confirm": {
+              "dependencies": [
+                "Message Envelope"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md"
+              ],
+              "supplementalWorkflows": []
+            }
+          },
+          "workflows": {
+            "workflows/sequence.md": {
+              "dependencies": [
+                "Ordering"
+              ],
+              "steps": [
+                "confirm"
+              ]
+            },
+            "workflows/recovery.md": {
+              "dependencies": [
+                "Error Handling"
+              ],
+              "steps": []
+            },
+            "workflows/observability.md": {
+              "dependencies": [
+                "Delivery Semantics"
+              ],
+              "steps": []
+            },
+            "workflows/extra.md": {
+              "dependencies": [
+                "Data Representation"
+              ],
+              "steps": []
+            },
+            "workflows/ambiguous.md": {
+              "dependencies": null,
+              "steps": []
+            }
+          },
+          "sections": {
+            "Environments": [],
+            "Protocols and Bindings": [],
+            "Authentication": [],
+            "Connection and Session": [],
+            "Serialization": [],
+            "Message Envelope": [],
+            "Delivery Semantics": [
+              "Ordering"
+            ],
+            "Idempotency and Deduplication": [],
+            "Ordering": [
+              "Delivery Semantics"
+            ],
+            "Error Handling": [],
+            "Request-Reply": [],
+            "Schema Evolution": [],
+            "Data Representation": [],
+            "Empty and Omitted Values": [],
+            "Rate Limits and Quotas": []
+          }
+        },
+        "task": {
+          "kind": "operation",
+          "name": "submit",
+          "selector": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectedSupplemental": [
+            "workflows/observability.md"
+          ],
+          "independentWorkflowProofs": [],
+          "trustedSelector": true,
+          "publicationScopeVerified": true,
+          "measuredSavings": true,
+          "reader": "complete"
+        },
+        "projected": {
+          "closureKnown": true,
+          "neededSections": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectorClosed": true,
+          "initial": {
+            "wholeFile": false,
+            "sections": [
+              "Authentication",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Ordering",
+              "Error Handling"
+            ]
+          },
+          "final": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "supplementalFallbacks": [
+            "workflows/observability.md"
+          ]
+        }
+      },
+      {
+        "caseId": "supplemental-independent-closure-contained",
+        "model": {
+          "operations": {
+            "submit": {
+              "dependencies": [
+                "Authentication"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md",
+                "workflows/recovery.md"
+              ],
+              "supplementalWorkflows": [
+                "workflows/observability.md",
+                "workflows/extra.md",
+                "workflows/ambiguous.md"
+              ]
+            },
+            "confirm": {
+              "dependencies": [
+                "Message Envelope"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md"
+              ],
+              "supplementalWorkflows": []
+            }
+          },
+          "workflows": {
+            "workflows/sequence.md": {
+              "dependencies": [
+                "Ordering"
+              ],
+              "steps": [
+                "confirm"
+              ]
+            },
+            "workflows/recovery.md": {
+              "dependencies": [
+                "Error Handling"
+              ],
+              "steps": []
+            },
+            "workflows/observability.md": {
+              "dependencies": [
+                "Delivery Semantics"
+              ],
+              "steps": []
+            },
+            "workflows/extra.md": {
+              "dependencies": [
+                "Data Representation"
+              ],
+              "steps": []
+            },
+            "workflows/ambiguous.md": {
+              "dependencies": null,
+              "steps": []
+            }
+          },
+          "sections": {
+            "Environments": [],
+            "Protocols and Bindings": [],
+            "Authentication": [],
+            "Connection and Session": [],
+            "Serialization": [],
+            "Message Envelope": [],
+            "Delivery Semantics": [
+              "Ordering"
+            ],
+            "Idempotency and Deduplication": [],
+            "Ordering": [
+              "Delivery Semantics"
+            ],
+            "Error Handling": [],
+            "Request-Reply": [],
+            "Schema Evolution": [],
+            "Data Representation": [],
+            "Empty and Omitted Values": [],
+            "Rate Limits and Quotas": []
+          }
+        },
+        "task": {
+          "kind": "operation",
+          "name": "submit",
+          "selector": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectedSupplemental": [
+            "workflows/observability.md"
+          ],
+          "independentWorkflowProofs": [
+            "workflows/observability.md"
+          ],
+          "trustedSelector": true,
+          "publicationScopeVerified": true,
+          "measuredSavings": true,
+          "reader": "complete"
+        },
+        "projected": {
+          "closureKnown": true,
+          "neededSections": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectorClosed": true,
+          "initial": {
+            "wholeFile": false,
+            "sections": [
+              "Authentication",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Ordering",
+              "Error Handling"
+            ]
+          },
+          "final": {
+            "wholeFile": false,
+            "sections": [
+              "Authentication",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Ordering",
+              "Error Handling"
+            ]
+          },
+          "supplementalFallbacks": []
+        }
+      },
+      {
+        "caseId": "supplemental-independent-closure-outside-subset",
+        "model": {
+          "operations": {
+            "submit": {
+              "dependencies": [
+                "Authentication"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md",
+                "workflows/recovery.md"
+              ],
+              "supplementalWorkflows": [
+                "workflows/observability.md",
+                "workflows/extra.md",
+                "workflows/ambiguous.md"
+              ]
+            },
+            "confirm": {
+              "dependencies": [
+                "Message Envelope"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md"
+              ],
+              "supplementalWorkflows": []
+            }
+          },
+          "workflows": {
+            "workflows/sequence.md": {
+              "dependencies": [
+                "Ordering"
+              ],
+              "steps": [
+                "confirm"
+              ]
+            },
+            "workflows/recovery.md": {
+              "dependencies": [
+                "Error Handling"
+              ],
+              "steps": []
+            },
+            "workflows/observability.md": {
+              "dependencies": [
+                "Delivery Semantics"
+              ],
+              "steps": []
+            },
+            "workflows/extra.md": {
+              "dependencies": [
+                "Data Representation"
+              ],
+              "steps": []
+            },
+            "workflows/ambiguous.md": {
+              "dependencies": null,
+              "steps": []
+            }
+          },
+          "sections": {
+            "Environments": [],
+            "Protocols and Bindings": [],
+            "Authentication": [],
+            "Connection and Session": [],
+            "Serialization": [],
+            "Message Envelope": [],
+            "Delivery Semantics": [
+              "Ordering"
+            ],
+            "Idempotency and Deduplication": [],
+            "Ordering": [
+              "Delivery Semantics"
+            ],
+            "Error Handling": [],
+            "Request-Reply": [],
+            "Schema Evolution": [],
+            "Data Representation": [],
+            "Empty and Omitted Values": [],
+            "Rate Limits and Quotas": []
+          }
+        },
+        "task": {
+          "kind": "operation",
+          "name": "submit",
+          "selector": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectedSupplemental": [
+            "workflows/extra.md"
+          ],
+          "independentWorkflowProofs": [
+            "workflows/extra.md"
+          ],
+          "trustedSelector": true,
+          "publicationScopeVerified": true,
+          "measuredSavings": true,
+          "reader": "complete"
+        },
+        "projected": {
+          "closureKnown": true,
+          "neededSections": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectorClosed": true,
+          "initial": {
+            "wholeFile": false,
+            "sections": [
+              "Authentication",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Ordering",
+              "Error Handling"
+            ]
+          },
+          "final": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "supplementalFallbacks": [
+            "workflows/extra.md"
+          ]
+        }
+      },
+      {
+        "caseId": "supplemental-proof-incomplete",
+        "model": {
+          "operations": {
+            "submit": {
+              "dependencies": [
+                "Authentication"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md",
+                "workflows/recovery.md"
+              ],
+              "supplementalWorkflows": [
+                "workflows/observability.md",
+                "workflows/extra.md",
+                "workflows/ambiguous.md"
+              ]
+            },
+            "confirm": {
+              "dependencies": [
+                "Message Envelope"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md"
+              ],
+              "supplementalWorkflows": []
+            }
+          },
+          "workflows": {
+            "workflows/sequence.md": {
+              "dependencies": [
+                "Ordering"
+              ],
+              "steps": [
+                "confirm"
+              ]
+            },
+            "workflows/recovery.md": {
+              "dependencies": [
+                "Error Handling"
+              ],
+              "steps": []
+            },
+            "workflows/observability.md": {
+              "dependencies": [
+                "Delivery Semantics"
+              ],
+              "steps": []
+            },
+            "workflows/extra.md": {
+              "dependencies": [
+                "Data Representation"
+              ],
+              "steps": []
+            },
+            "workflows/ambiguous.md": {
+              "dependencies": null,
+              "steps": []
+            }
+          },
+          "sections": {
+            "Environments": [],
+            "Protocols and Bindings": [],
+            "Authentication": [],
+            "Connection and Session": [],
+            "Serialization": [],
+            "Message Envelope": [],
+            "Delivery Semantics": [
+              "Ordering"
+            ],
+            "Idempotency and Deduplication": [],
+            "Ordering": [
+              "Delivery Semantics"
+            ],
+            "Error Handling": [],
+            "Request-Reply": [],
+            "Schema Evolution": [],
+            "Data Representation": [],
+            "Empty and Omitted Values": [],
+            "Rate Limits and Quotas": []
+          }
+        },
+        "task": {
+          "kind": "operation",
+          "name": "submit",
+          "selector": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectedSupplemental": [
+            "workflows/ambiguous.md"
+          ],
+          "independentWorkflowProofs": [
+            "workflows/ambiguous.md"
+          ],
+          "trustedSelector": true,
+          "publicationScopeVerified": true,
+          "measuredSavings": true,
+          "reader": "complete"
+        },
+        "projected": {
+          "closureKnown": true,
+          "neededSections": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectorClosed": true,
+          "initial": {
+            "wholeFile": false,
+            "sections": [
+              "Authentication",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Ordering",
+              "Error Handling"
+            ]
+          },
+          "final": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "supplementalFallbacks": [
+            "workflows/ambiguous.md"
+          ]
+        }
+      },
+      {
+        "caseId": "already-whole-supplemental",
+        "model": {
+          "operations": {
+            "submit": {
+              "dependencies": [
+                "Authentication"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md",
+                "workflows/recovery.md"
+              ],
+              "supplementalWorkflows": [
+                "workflows/observability.md",
+                "workflows/extra.md",
+                "workflows/ambiguous.md"
+              ]
+            },
+            "confirm": {
+              "dependencies": [
+                "Message Envelope"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md"
+              ],
+              "supplementalWorkflows": []
+            }
+          },
+          "workflows": {
+            "workflows/sequence.md": {
+              "dependencies": [
+                "Ordering"
+              ],
+              "steps": [
+                "confirm"
+              ]
+            },
+            "workflows/recovery.md": {
+              "dependencies": [
+                "Error Handling"
+              ],
+              "steps": []
+            },
+            "workflows/observability.md": {
+              "dependencies": [
+                "Delivery Semantics"
+              ],
+              "steps": []
+            },
+            "workflows/extra.md": {
+              "dependencies": [
+                "Data Representation"
+              ],
+              "steps": []
+            },
+            "workflows/ambiguous.md": {
+              "dependencies": null,
+              "steps": []
+            }
+          },
+          "sections": {
+            "Environments": [],
+            "Protocols and Bindings": [],
+            "Authentication": [],
+            "Connection and Session": [],
+            "Serialization": [],
+            "Message Envelope": [],
+            "Delivery Semantics": [
+              "Ordering"
+            ],
+            "Idempotency and Deduplication": [],
+            "Ordering": [
+              "Delivery Semantics"
+            ],
+            "Error Handling": [],
+            "Request-Reply": [],
+            "Schema Evolution": [],
+            "Data Representation": [],
+            "Empty and Omitted Values": [],
+            "Rate Limits and Quotas": []
+          }
+        },
+        "task": {
+          "kind": "operation",
+          "name": "submit",
+          "selector": "all",
+          "selectedSupplemental": [
+            "workflows/observability.md"
+          ],
+          "independentWorkflowProofs": [],
+          "trustedSelector": true,
+          "publicationScopeVerified": true,
+          "measuredSavings": true,
+          "reader": "complete"
+        },
+        "projected": {
+          "closureKnown": true,
+          "neededSections": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ],
+          "selectorClosed": true,
+          "initial": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "final": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "supplementalFallbacks": []
+        }
+      },
+      {
+        "caseId": "direct-workflow",
+        "model": {
+          "operations": {
+            "submit": {
+              "dependencies": [
+                "Authentication"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md",
+                "workflows/recovery.md"
+              ],
+              "supplementalWorkflows": [
+                "workflows/observability.md",
+                "workflows/extra.md",
+                "workflows/ambiguous.md"
+              ]
+            },
+            "confirm": {
+              "dependencies": [
+                "Message Envelope"
+              ],
+              "requiredWorkflows": [
+                "workflows/sequence.md"
+              ],
+              "supplementalWorkflows": []
+            }
+          },
+          "workflows": {
+            "workflows/sequence.md": {
+              "dependencies": [
+                "Ordering"
+              ],
+              "steps": [
+                "confirm"
+              ]
+            },
+            "workflows/recovery.md": {
+              "dependencies": [
+                "Error Handling"
+              ],
+              "steps": []
+            },
+            "workflows/observability.md": {
+              "dependencies": [
+                "Delivery Semantics"
+              ],
+              "steps": []
+            },
+            "workflows/extra.md": {
+              "dependencies": [
+                "Data Representation"
+              ],
+              "steps": []
+            },
+            "workflows/ambiguous.md": {
+              "dependencies": null,
+              "steps": []
+            }
+          },
+          "sections": {
+            "Environments": [],
+            "Protocols and Bindings": [],
+            "Authentication": [],
+            "Connection and Session": [],
+            "Serialization": [],
+            "Message Envelope": [],
+            "Delivery Semantics": [
+              "Ordering"
+            ],
+            "Idempotency and Deduplication": [],
+            "Ordering": [
+              "Delivery Semantics"
+            ],
+            "Error Handling": [],
+            "Request-Reply": [],
+            "Schema Evolution": [],
+            "Data Representation": [],
+            "Empty and Omitted Values": [],
+            "Rate Limits and Quotas": []
+          }
+        },
+        "task": {
+          "kind": "workflow",
+          "name": "workflows/observability.md",
+          "selector": null,
+          "selectedSupplemental": [],
+          "independentWorkflowProofs": [],
+          "trustedSelector": true,
+          "publicationScopeVerified": true,
+          "measuredSavings": true,
+          "reader": "complete"
+        },
+        "projected": {
+          "closureKnown": null,
+          "neededSections": null,
+          "selectorClosed": null,
+          "initial": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "final": {
+            "wholeFile": true,
+            "sections": [
+              "Environments",
+              "Protocols and Bindings",
+              "Authentication",
+              "Connection and Session",
+              "Serialization",
+              "Message Envelope",
+              "Delivery Semantics",
+              "Idempotency and Deduplication",
+              "Ordering",
+              "Error Handling",
+              "Request-Reply",
+              "Schema Evolution",
+              "Data Representation",
+              "Empty and Omitted Values",
+              "Rate Limits and Quotas"
+            ]
+          },
+          "supplementalFallbacks": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/conventionDependencyExpectations/0",
+      "equals": {
+        "caseId": "all-required-and-transitive",
+        "closureKnown": true,
+        "neededSections": [
+          "Authentication",
+          "Message Envelope",
+          "Delivery Semantics",
+          "Ordering",
+          "Error Handling"
+        ],
+        "selectorClosed": true,
+        "initial": {
+          "wholeFile": false,
+          "sections": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ]
+        },
+        "final": {
+          "wholeFile": false,
+          "sections": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ]
+        },
+        "supplementalFallbacks": []
+      }
+    },
+    {
+      "pointer": "/conventionDependencyExpectations/1",
+      "equals": {
+        "caseId": "required-recovery-missing-from-selector",
+        "closureKnown": true,
+        "neededSections": [
+          "Authentication",
+          "Message Envelope",
+          "Delivery Semantics",
+          "Ordering",
+          "Error Handling"
+        ],
+        "selectorClosed": false,
+        "initial": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "final": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "supplementalFallbacks": []
+      }
+    },
+    {
+      "pointer": "/conventionDependencyExpectations/2",
+      "equals": {
+        "caseId": "transitive-definition-missing-from-selector",
+        "closureKnown": true,
+        "neededSections": [
+          "Authentication",
+          "Message Envelope",
+          "Delivery Semantics",
+          "Ordering",
+          "Error Handling"
+        ],
+        "selectorClosed": false,
+        "initial": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "final": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "supplementalFallbacks": []
+      }
+    },
+    {
+      "pointer": "/conventionDependencyExpectations/3",
+      "equals": {
+        "caseId": "unknown-required-closure",
+        "closureKnown": false,
+        "neededSections": null,
+        "selectorClosed": false,
+        "initial": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "final": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "supplementalFallbacks": []
+      }
+    },
+    {
+      "pointer": "/conventionDependencyExpectations/4",
+      "equals": {
+        "caseId": "unknown-steps",
+        "closureKnown": false,
+        "neededSections": null,
+        "selectorClosed": false,
+        "initial": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "final": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "supplementalFallbacks": []
+      }
+    },
+    {
+      "pointer": "/conventionDependencyExpectations/5",
+      "equals": {
+        "caseId": "core-loads-whole",
+        "closureKnown": true,
+        "neededSections": [
+          "Authentication",
+          "Message Envelope",
+          "Delivery Semantics",
+          "Ordering",
+          "Error Handling"
+        ],
+        "selectorClosed": true,
+        "initial": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "final": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "supplementalFallbacks": []
+      }
+    },
+    {
+      "pointer": "/conventionDependencyExpectations/6",
+      "equals": {
+        "caseId": "untrusted-loads-whole",
+        "closureKnown": true,
+        "neededSections": [
+          "Authentication",
+          "Message Envelope",
+          "Delivery Semantics",
+          "Ordering",
+          "Error Handling"
+        ],
+        "selectorClosed": true,
+        "initial": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "final": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "supplementalFallbacks": []
+      }
+    },
+    {
+      "pointer": "/conventionDependencyExpectations/7",
+      "equals": {
+        "caseId": "missing-scope-proof",
+        "closureKnown": true,
+        "neededSections": [
+          "Authentication",
+          "Message Envelope",
+          "Delivery Semantics",
+          "Ordering",
+          "Error Handling"
+        ],
+        "selectorClosed": true,
+        "initial": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "final": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "supplementalFallbacks": []
+      }
+    },
+    {
+      "pointer": "/conventionDependencyExpectations/8",
+      "equals": {
+        "caseId": "missing-measurement",
+        "closureKnown": true,
+        "neededSections": [
+          "Authentication",
+          "Message Envelope",
+          "Delivery Semantics",
+          "Ordering",
+          "Error Handling"
+        ],
+        "selectorClosed": true,
+        "initial": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "final": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "supplementalFallbacks": []
+      }
+    },
+    {
+      "pointer": "/conventionDependencyExpectations/9",
+      "equals": {
+        "caseId": "explicit-all",
+        "closureKnown": true,
+        "neededSections": [
+          "Authentication",
+          "Message Envelope",
+          "Delivery Semantics",
+          "Ordering",
+          "Error Handling"
+        ],
+        "selectorClosed": true,
+        "initial": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "final": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "supplementalFallbacks": []
+      }
+    },
+    {
+      "pointer": "/conventionDependencyExpectations/10",
+      "equals": {
+        "caseId": "column-absent",
+        "closureKnown": true,
+        "neededSections": [
+          "Authentication",
+          "Message Envelope",
+          "Delivery Semantics",
+          "Ordering",
+          "Error Handling"
+        ],
+        "selectorClosed": true,
+        "initial": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "final": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "supplementalFallbacks": []
+      }
+    },
+    {
+      "pointer": "/conventionDependencyExpectations/11",
+      "equals": {
+        "caseId": "none-with-empty-closure",
+        "closureKnown": true,
+        "neededSections": [],
+        "selectorClosed": true,
+        "initial": {
+          "wholeFile": false,
+          "sections": []
+        },
+        "final": {
+          "wholeFile": false,
+          "sections": []
+        },
+        "supplementalFallbacks": []
+      }
+    },
+    {
+      "pointer": "/conventionDependencyExpectations/12",
+      "equals": {
+        "caseId": "none-with-required-deps",
+        "closureKnown": true,
+        "neededSections": [
+          "Authentication",
+          "Message Envelope",
+          "Delivery Semantics",
+          "Ordering",
+          "Error Handling"
+        ],
+        "selectorClosed": false,
+        "initial": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "final": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "supplementalFallbacks": []
+      }
+    },
+    {
+      "pointer": "/conventionDependencyExpectations/13",
+      "equals": {
+        "caseId": "supplemental-no-independent-proof",
+        "closureKnown": true,
+        "neededSections": [
+          "Authentication",
+          "Message Envelope",
+          "Delivery Semantics",
+          "Ordering",
+          "Error Handling"
+        ],
+        "selectorClosed": true,
+        "initial": {
+          "wholeFile": false,
+          "sections": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ]
+        },
+        "final": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "supplementalFallbacks": [
+          "workflows/observability.md"
+        ]
+      }
+    },
+    {
+      "pointer": "/conventionDependencyExpectations/14",
+      "equals": {
+        "caseId": "supplemental-independent-closure-contained",
+        "closureKnown": true,
+        "neededSections": [
+          "Authentication",
+          "Message Envelope",
+          "Delivery Semantics",
+          "Ordering",
+          "Error Handling"
+        ],
+        "selectorClosed": true,
+        "initial": {
+          "wholeFile": false,
+          "sections": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ]
+        },
+        "final": {
+          "wholeFile": false,
+          "sections": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ]
+        },
+        "supplementalFallbacks": []
+      }
+    },
+    {
+      "pointer": "/conventionDependencyExpectations/15",
+      "equals": {
+        "caseId": "supplemental-independent-closure-outside-subset",
+        "closureKnown": true,
+        "neededSections": [
+          "Authentication",
+          "Message Envelope",
+          "Delivery Semantics",
+          "Ordering",
+          "Error Handling"
+        ],
+        "selectorClosed": true,
+        "initial": {
+          "wholeFile": false,
+          "sections": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ]
+        },
+        "final": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "supplementalFallbacks": [
+          "workflows/extra.md"
+        ]
+      }
+    },
+    {
+      "pointer": "/conventionDependencyExpectations/16",
+      "equals": {
+        "caseId": "supplemental-proof-incomplete",
+        "closureKnown": true,
+        "neededSections": [
+          "Authentication",
+          "Message Envelope",
+          "Delivery Semantics",
+          "Ordering",
+          "Error Handling"
+        ],
+        "selectorClosed": true,
+        "initial": {
+          "wholeFile": false,
+          "sections": [
+            "Authentication",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Ordering",
+            "Error Handling"
+          ]
+        },
+        "final": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "supplementalFallbacks": [
+          "workflows/ambiguous.md"
+        ]
+      }
+    },
+    {
+      "pointer": "/conventionDependencyExpectations/17",
+      "equals": {
+        "caseId": "already-whole-supplemental",
+        "closureKnown": true,
+        "neededSections": [
+          "Authentication",
+          "Message Envelope",
+          "Delivery Semantics",
+          "Ordering",
+          "Error Handling"
+        ],
+        "selectorClosed": true,
+        "initial": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "final": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "supplementalFallbacks": []
+      }
+    },
+    {
+      "pointer": "/conventionDependencyExpectations/18",
+      "equals": {
+        "caseId": "direct-workflow",
+        "closureKnown": null,
+        "neededSections": null,
+        "selectorClosed": null,
+        "initial": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "final": {
+          "wholeFile": true,
+          "sections": [
+            "Environments",
+            "Protocols and Bindings",
+            "Authentication",
+            "Connection and Session",
+            "Serialization",
+            "Message Envelope",
+            "Delivery Semantics",
+            "Idempotency and Deduplication",
+            "Ordering",
+            "Error Handling",
+            "Request-Reply",
+            "Schema Evolution",
+            "Data Representation",
+            "Empty and Omitted Values",
+            "Rate Limits and Quotas"
+          ]
+        },
+        "supplementalFallbacks": []
+      }
+    }
+  ]
+}

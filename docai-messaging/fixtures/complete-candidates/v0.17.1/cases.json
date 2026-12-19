@@ -296,7 +296,12 @@
       "id": "R8-COMPLETE-019",
       "facets_complete": false,
       "facets": [
-        "convention-closure"
+        "convention-closure",
+        "required-workflow-closure",
+        "transitive-conventions",
+        "selector-trust",
+        "supplemental-workflow-fallback",
+        "direct-workflow-fallback"
       ]
     },
     {
@@ -14714,6 +14719,254 @@
         {
           "requirement": "R8-COMPLETE-023",
           "facet": "cross-operation-facts"
+        }
+      ]
+    },
+    {
+      "id": "convention-dependency-reader-decisions-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/convention-dependency-reader-decisions-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-CONV-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-019",
+          "facet": "required-workflow-closure"
+        },
+        {
+          "requirement": "R8-COMPLETE-019",
+          "facet": "transitive-conventions"
+        },
+        {
+          "requirement": "R8-COMPLETE-019",
+          "facet": "selector-trust"
+        },
+        {
+          "requirement": "R8-COMPLETE-019",
+          "facet": "supplemental-workflow-fallback"
+        },
+        {
+          "requirement": "R8-COMPLETE-019",
+          "facet": "direct-workflow-fallback"
+        }
+      ]
+    },
+    {
+      "id": "convention-dependency-required-recovery-omitted-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/convention-dependency-required-recovery-omitted-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-CONV-005"
+      ],
+      "rule_ids": [
+        "DM-CONV-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-019",
+          "facet": "required-workflow-closure"
+        }
+      ]
+    },
+    {
+      "id": "convention-dependency-workflow-step-operation-omitted-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/convention-dependency-workflow-step-operation-omitted-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-CONV-005"
+      ],
+      "rule_ids": [
+        "DM-CONV-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-019",
+          "facet": "required-workflow-closure"
+        }
+      ]
+    },
+    {
+      "id": "convention-dependency-unknown-required-closure-trusted-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/convention-dependency-unknown-required-closure-trusted-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-CONV-005"
+      ],
+      "rule_ids": [
+        "DM-CONV-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-019",
+          "facet": "required-workflow-closure"
+        }
+      ]
+    },
+    {
+      "id": "convention-dependency-transitive-dependency-omitted-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/convention-dependency-transitive-dependency-omitted-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-CONV-005"
+      ],
+      "rule_ids": [
+        "DM-CONV-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-019",
+          "facet": "transitive-conventions"
+        }
+      ]
+    },
+    {
+      "id": "convention-dependency-untrusted-selector-used-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/convention-dependency-untrusted-selector-used-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-CONV-005"
+      ],
+      "rule_ids": [
+        "DM-CONV-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-019",
+          "facet": "selector-trust"
+        }
+      ]
+    },
+    {
+      "id": "convention-dependency-scope-proof-missing-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/convention-dependency-scope-proof-missing-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-CONV-005"
+      ],
+      "rule_ids": [
+        "DM-CONV-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-019",
+          "facet": "selector-trust"
+        }
+      ]
+    },
+    {
+      "id": "convention-dependency-measurement-proof-missing-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/convention-dependency-measurement-proof-missing-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-CONV-005"
+      ],
+      "rule_ids": [
+        "DM-CONV-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-019",
+          "facet": "selector-trust"
+        }
+      ]
+    },
+    {
+      "id": "convention-dependency-core-selector-used-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/convention-dependency-core-selector-used-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-CONV-005"
+      ],
+      "rule_ids": [
+        "DM-CONV-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-019",
+          "facet": "selector-trust"
+        }
+      ]
+    },
+    {
+      "id": "convention-dependency-none-ignored-dependencies-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/convention-dependency-none-ignored-dependencies-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-CONV-005"
+      ],
+      "rule_ids": [
+        "DM-CONV-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-019",
+          "facet": "selector-trust"
+        }
+      ]
+    },
+    {
+      "id": "convention-dependency-supplemental-closure-assumed-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/convention-dependency-supplemental-closure-assumed-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-CONV-005"
+      ],
+      "rule_ids": [
+        "DM-CONV-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-019",
+          "facet": "supplemental-workflow-fallback"
+        }
+      ]
+    },
+    {
+      "id": "convention-dependency-supplemental-known-outside-subset-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/convention-dependency-supplemental-known-outside-subset-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-CONV-005"
+      ],
+      "rule_ids": [
+        "DM-CONV-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-019",
+          "facet": "supplemental-workflow-fallback"
+        }
+      ]
+    },
+    {
+      "id": "convention-dependency-direct-workflow-selective-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/convention-dependency-direct-workflow-selective-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-CONV-005"
+      ],
+      "rule_ids": [
+        "DM-CONV-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-019",
+          "facet": "direct-workflow-fallback"
         }
       ]
     }

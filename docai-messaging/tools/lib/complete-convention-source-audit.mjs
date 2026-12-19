@@ -11,6 +11,24 @@ const dependencyList = (value) => value === null || (Array.isArray(value)
 const wholeFile = (selection) => selection?.wholeFile === true
   && sameSet(selection.sections ?? [], CONVENTION_HEADINGS);
 
+export function resolveConventionDependencyClosure(initial, resolveDependencies) {
+  const pending = [...initial];
+  const visited = new Set();
+  const needed = new Set();
+  let known = true;
+  while (pending.length > 0) {
+    const [kind, name] = pending.pop();
+    const key = `${kind}:${name}`;
+    if (visited.has(key)) continue;
+    visited.add(key);
+    if (kind === "section") needed.add(name);
+    const dependencies = resolveDependencies(kind, name);
+    if (dependencies === null) known = false;
+    else pending.push(...dependencies);
+  }
+  return { known, needed };
+}
+
 // Finite source-aware proof for this candidate, not a general prose dependency analyzer.
 export function auditConventionDependencies(contexts, representations, asyncapi, result, check, contextPaths) {
   const operations = new Map();
@@ -63,44 +81,31 @@ export function auditConventionDependencies(contexts, representations, asyncapi,
     const channel = asyncapi.channels[entry.channel?.$ref?.split("/").at(-1)];
     operationHeadings.set(`${entry.action.toUpperCase()} ${channel?.address} (${name})`, name);
   }
-  const closure = (operation, selected) => {
-    const pending = [["operation", operation], ...selected.map((name) => ["section", name])];
-    const visited = new Set();
-    const needed = new Set();
-    let known = true;
-    while (pending.length > 0) {
-      const [kind, name] = pending.pop();
-      const key = `${kind}:${name}`;
-      if (visited.has(key)) continue;
-      visited.add(key);
-      const entry = kind === "operation" ? operations.get(name) : workflows.get(name);
-      const dependencies = kind === "section" ? sections.get(name) : entry?.dependencies;
-      if (kind === "section") needed.add(name);
-      if (!Array.isArray(dependencies)) { known = false; continue; }
-      pending.push(...dependencies.map((dependency) => ["section", dependency]));
-      if (kind === "operation") {
-        const required = Object.hasOwn(contexts.operations, name)
-          ? entry.requiredContexts : entry.requiredContexts ?? [];
-        if (!Array.isArray(required)) { known = false; continue; }
-        pending.push(...required.map((id) => ["workflow", id]));
-      } else if (kind === "workflow") {
-        if (Object.hasOwn(entry, "sections")) {
-          // Section-state sources prove no steps only through explicit none;
-          // an extra steps member cannot shadow an incomplete/ambiguous source.
-          if (entry.sections?.Steps !== "none" || Object.hasOwn(entry, "steps")) known = false;
-          continue;
-        }
-        if (!Array.isArray(entry.steps)) { known = false; continue; }
-        // Source Steps in this finite scenario are exact operation headings.
-        for (const step of entry.steps) {
-          const target = operationHeadings.get(step);
-          if (target === undefined) known = false;
-          else pending.push(["operation", target]);
-        }
+  const resolveDependencies = (kind, name) => {
+    const entry = kind === "operation" ? operations.get(name) : workflows.get(name);
+    const dependencies = kind === "section" ? sections.get(name) : entry?.dependencies;
+    if (!Array.isArray(dependencies)) return null;
+    const edges = dependencies.map(dependency => ["section", dependency]);
+    if (kind === "operation") {
+      const required = Object.hasOwn(contexts.operations, name)
+        ? entry.requiredContexts : entry.requiredContexts ?? [];
+      if (!Array.isArray(required)) return null;
+      edges.push(...required.map(id => ["workflow", id]));
+    } else if (kind === "workflow") {
+      if (Object.hasOwn(entry, "sections")) {
+        // Explicit none proves that there are no steps only when no competing steps member exists.
+        return entry.sections?.Steps === "none" && !Object.hasOwn(entry, "steps") ? edges : null;
       }
+      if (!Array.isArray(entry.steps)) return null;
+      const targets = entry.steps.map(step => operationHeadings.get(step));
+      if (targets.includes(undefined)) return null;
+      edges.push(...targets.map(target => ["operation", target]));
     }
-    return { known, needed };
+    return edges;
   };
+  const closure = (operation, selected) => resolveConventionDependencyClosure(
+    [["operation", operation], ...selected.map(name => ["section", name])], resolveDependencies
+  );
 
   const rows = result.facts.core.operations.rows;
   const retrieval = result.facts.complete.conventionRetrieval;

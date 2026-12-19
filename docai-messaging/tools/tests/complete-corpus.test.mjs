@@ -253,6 +253,17 @@ test("context placement rejects forbidden source context targets", t => {
     item.trustedTask.authorizedPaths = item.trustedTask.authorizedPaths.map(path => path === forbidden ? original : path);
   }
 });
+test("convention dependency proof cannot select a workflow outside the supplemental list", t => {
+  const root = copyCandidate(t);
+  const manifest = readCorpusJson(path.join(root, "cases.json"));
+  const entry = manifest.cases.find(item => item.id === "convention-dependency-reader-decisions-valid");
+  assert.deepEqual(validateCompleteSourceFixture(root, entry).diagnostics, []);
+  const recipe = readCorpusJson(path.join(root, entry.path));
+  const item = recipe.scenario.cases[0];
+  item.task.selectedSupplemental = ["workflows/sequence.md"];
+  write(root, entry.path, recipe);
+  assert.throws(() => validateCompleteSourceFixture(root, entry), /invalid supplemental workflow selection/);
+});
 test("projection-drift recipes cannot use publication-scoped example adapters", t => {
   const root = copyCandidate(t), manifest = readCorpusJson(path.join(root, "cases.json"));
   const entry = manifest.cases.find(item => item.id === "profile-equivalence-projection-digest-only-invalid");
@@ -611,6 +622,8 @@ test("versioned source and document witnesses exercise promoted contract facets"
     "profile-fallback-full-digest-ignored-invalid", "profile-fallback-full-only-valid",
     "context-placement-workflow-and-inline-valid", "context-placement-required-demoted-invalid",
     "context-placement-reference-denied-but-loaded-invalid", "context-placement-workflow-timeout-drift-invalid",
+    "convention-dependency-reader-decisions-valid", "convention-dependency-required-recovery-omitted-invalid",
+    "convention-dependency-supplemental-closure-assumed-invalid", "convention-dependency-direct-workflow-selective-invalid",
     "raw-xml-invalid", "raw-yaml-invalid", "raw-parameterized-json-invalid",
     "binding-server-valid", "binding-server-invalid"]) {
     assert.equal(result.cases.find(item => item.id === id)?.passed, true, `${id}\n${result.report}`);
