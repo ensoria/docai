@@ -14,7 +14,7 @@ import { findExampleAdapter } from "./example-adapters.mjs";
 
 const MESSAGE_NAME = /^[A-Za-z0-9._-]+$/;
 const FAILURE_SHAPE_LABEL = /^[a-z][a-z0-9_-]*$/;
-const CONSTRAINT_KEYWORDS = [
+export const CONSTRAINT_KEYWORDS = [
   "const", "enum", "default", "default_annotation", "format", "format_annotation",
   "minimum", "exclusiveMinimum", "maximum", "exclusiveMaximum", "multipleOf",
   "minLength", "maxLength", "pattern", "minItems", "maxItems", "uniqueItems",
@@ -236,7 +236,7 @@ export function parseCompactJson(source) {
   }
 }
 
-function validFieldPath(path) {
+export function validFieldPath(path) {
   if (path === "$") return true;
   let cursor = 0;
   if (path[cursor] === "$") {
@@ -283,7 +283,7 @@ function validFieldPath(path) {
   return !needSegment;
 }
 
-function validType(type) {
+export function validType(type) {
   let source = type;
   while (source.endsWith("[]")) source = source.slice(0, -2);
   while (source.startsWith("map<string, ") && source.endsWith(">")) {
@@ -399,7 +399,7 @@ function fieldPathAncestors(path) {
   return [...ancestors];
 }
 
-function escapePathSegment(value) {
+export function escapePathSegment(value) {
   return value.replace(/[\\.\[\]{}$]/g, "\\$&");
 }
 
@@ -638,7 +638,7 @@ export function satisfiesConstraints(value, fragments) {
   return true;
 }
 
-function constraintsCompatibleWithType(type, nullable, fragments) {
+export function constraintsCompatibleWithType(type, nullable, fragments) {
   const keywords = new Set(fragments.map((fragment) => fragment.keyword));
   const numeric = ["minimum", "exclusiveMinimum", "maximum", "exclusiveMaximum", "multipleOf"];
   if (numeric.some((keyword) => keywords.has(keyword)) && !["int", "number", "any"].includes(type)) return false;
@@ -649,7 +649,7 @@ function constraintsCompatibleWithType(type, nullable, fragments) {
   if (["minProperties", "maxProperties"].some((keyword) => keywords.has(keyword))
     && type !== "any" && type !== "object" && !type.startsWith("map<string, ")) return false;
   for (const fragment of fragments) {
-    if (["const", "default", "default_annotation"].includes(fragment.keyword)
+    if (["const", "default"].includes(fragment.keyword)
       && !valueMatchesType(fragment.value, type, nullable)) return false;
     if (fragment.keyword === "enum"
       && !fragment.value.every((value) => valueMatchesType(value, type, nullable))) return false;

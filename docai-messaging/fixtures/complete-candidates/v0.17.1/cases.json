@@ -197,7 +197,12 @@
         "native-discriminator-inheritance",
         "native-discriminator-override",
         "native-discriminator-completeness",
-        "native-discriminator-branch-validation"
+        "native-discriminator-branch-validation",
+        "source-field-type-and-nullability",
+        "source-field-container-paths",
+        "source-field-requiredness",
+        "source-field-open-object",
+        "source-field-constraint-fragments"
       ]
     },
     {
@@ -15440,6 +15445,468 @@
         {
           "requirement": "R8-COMPLETE-010",
           "facet": "native-discriminator-branch-validation"
+        }
+      ]
+    },
+    {
+      "id": "schema-field-mapping-direct-shapes-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/schema-field-mapping-direct-shapes-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-type-and-nullability"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-container-paths"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-requiredness"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-open-object"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-constraint-fragments"
+        }
+      ]
+    },
+    {
+      "id": "schema-field-mapping-exact-int-narrowed-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-field-mapping-exact-int-narrowed-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-type-and-nullability"
+        }
+      ]
+    },
+    {
+      "id": "schema-field-mapping-nullable-property-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-field-mapping-nullable-property-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-type-and-nullability"
+        }
+      ]
+    },
+    {
+      "id": "schema-field-mapping-send-optionality-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-field-mapping-send-optionality-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-requiredness"
+        }
+      ]
+    },
+    {
+      "id": "schema-field-mapping-receive-optionality-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-field-mapping-receive-optionality-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-requiredness"
+        }
+      ]
+    },
+    {
+      "id": "schema-field-mapping-escaped-property-flattened-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-field-mapping-escaped-property-flattened-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-container-paths"
+        }
+      ]
+    },
+    {
+      "id": "schema-field-mapping-array-element-dropped-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-field-mapping-array-element-dropped-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-container-paths"
+        }
+      ]
+    },
+    {
+      "id": "schema-field-mapping-root-map-value-path-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-field-mapping-root-map-value-path-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-container-paths"
+        }
+      ]
+    },
+    {
+      "id": "schema-field-mapping-mixed-map-erases-named-fields-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-field-mapping-mixed-map-erases-named-fields-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-open-object"
+        }
+      ]
+    },
+    {
+      "id": "schema-field-mapping-root-openness-omitted-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-field-mapping-root-openness-omitted-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-open-object"
+        }
+      ]
+    },
+    {
+      "id": "schema-field-mapping-object-default-overrides-source-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-field-mapping-object-default-overrides-source-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-open-object"
+        }
+      ]
+    },
+    {
+      "id": "schema-field-mapping-exact-value-narrowed-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-field-mapping-exact-value-narrowed-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-constraint-fragments"
+        }
+      ]
+    },
+    {
+      "id": "schema-field-mapping-format-annotation-promoted-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-field-mapping-format-annotation-promoted-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-constraint-fragments"
+        }
+      ]
+    },
+    {
+      "id": "schema-field-mapping-source-default-behavior-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-field-mapping-source-default-behavior-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-constraint-fragments"
+        }
+      ]
+    },
+    {
+      "id": "schema-field-mapping-constraint-order-changed-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-field-mapping-constraint-order-changed-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-constraint-fragments"
+        }
+      ]
+    },
+    {
+      "id": "schema-field-mapping-open-any-dynamic-row-omitted-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-field-mapping-open-any-dynamic-row-omitted-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-open-object"
+        }
+      ]
+    },
+    {
+      "id": "schema-field-mapping-draft-annotation-invented-effective-default-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-field-mapping-draft-annotation-invented-effective-default-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-constraint-fragments"
+        }
+      ]
+    },
+    {
+      "id": "schema-field-mapping-false-schema-any-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-field-mapping-false-schema-any-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-type-and-nullability"
+        }
+      ]
+    },
+    {
+      "id": "schema-field-mapping-unrepresentable-key-invented-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-field-mapping-unrepresentable-key-invented-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-container-paths"
+        }
+      ]
+    },
+    {
+      "id": "schema-field-mapping-root-map-document-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/schema-field-mapping-root-map-document-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-container-paths"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-open-object"
+        }
+      ]
+    },
+    {
+      "id": "schema-field-mapping-root-map-constraint-drift-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/schema-field-mapping-root-map-constraint-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-constraint-fragments"
+        }
+      ]
+    },
+    {
+      "id": "schema-field-mapping-root-open-any-document-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/schema-field-mapping-root-open-any-document-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-open-object"
+        }
+      ]
+    },
+    {
+      "id": "schema-field-mapping-root-open-any-missing-row-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/schema-field-mapping-root-open-any-missing-row-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-open-object"
+        }
+      ]
+    },
+    {
+      "id": "schema-field-mapping-draft-annotation-document-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/schema-field-mapping-draft-annotation-document-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-constraint-fragments"
+        }
+      ]
+    },
+    {
+      "id": "schema-field-mapping-draft-annotation-promoted-document-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/schema-field-mapping-draft-annotation-promoted-document-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "source-field-constraint-fragments"
         }
       ]
     }

@@ -16,6 +16,7 @@ import { evaluateProfileFallbackCase, validateProfileFallbackProjection } from "
 import { evaluateContextPlacementCase, validateContextPlacementProjection } from "./complete-context-placement-source.mjs";
 import { evaluateConventionDependencyCase, validateConventionDependencyProjection } from "./complete-convention-dependencies.mjs";
 import { evaluateNativeDiscriminatorCase } from "./complete-native-discriminator.mjs";
+import { evaluateSchemaFieldMappingCase, validateSchemaFieldMappingProjection } from "./complete-schema-fields.mjs";
 import { evaluateInputPrecedenceCase, evaluatePolymorphicFallbackCase, evaluateWorkflowIntroductionCase,
   validateInputPrecedenceProjection, validatePolymorphicFallbackProjection,
   validateWorkflowIntroductionProjection } from "./complete-generation-source.mjs";
@@ -241,6 +242,8 @@ const sourceEvaluators = new Map([
     rule: "DM-CONV-005", validateProjected: validateConventionDependencyProjection }],
   ["native-discriminator", { evaluate: evaluateNativeDiscriminatorCase, factKey: "nativeDiscriminatorExpectations",
     rule: "DM-MSG-005", validateProjected: validateSchemaRepresentationProjection }],
+  ["schema-field-mapping", { evaluate: evaluateSchemaFieldMappingCase, factKey: "schemaFieldMappingExpectations",
+    rule: "DM-MSG-005", validateProjected: validateSchemaFieldMappingProjection }],
   ["parameter-defaults", { evaluate: evaluateParameterDefaultCase, factKey: "parameterDefaultExpectations", rule: "DM-DEFAULT-001",
     validateProjected: validateParameterDefaultProjection }],
   ["input-precedence", { evaluate: evaluateInputPrecedenceCase, factKey: "inputPrecedenceExpectations", rule: "DM-INC-001",

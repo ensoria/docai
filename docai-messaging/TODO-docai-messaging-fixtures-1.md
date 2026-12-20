@@ -48,7 +48,7 @@
 
 残り合計6–10のまとまったcheckpointを仮置きする（source / contract promotionを一成果物として進め、前回7–11から更新。全38 publication rowsはopenのまま、Headers新規範はTask 13 / 15のversion移行と統合）。1単位は関連する設計・実装・tests・review・証跡まで揃えた成果物で、返信回数や既存の細分化commit数ではない。実測生産性に基づく納期や上限ではなく、重要な新規gap / RCやり直し・利用制限・人手待ちで増える。現時点では経過日数 / 時間を確約しない。次はTask 13 coverage inventory確定時に再見積もり、各checkpoint終了時に成果物・残gap・見積変動を報告する。未検証を完了扱いせず、将来一般化だけの懸念を理由なく初版blockerへ追加しない。
 
-**次scope:** AsyncAPI Named Discriminator Inheritanceのレビュー後、[Task 13のfacet closure設計](#facet-closure-design--2026-12-01)に従って未充足の010 schema facets（残るvariant overlap / field mappingなど）を進める。019・029・038の計測facetはTask 14で検証する。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
+**次scope:** Direct Schema Field Mappingのレビュー後、[Task 13のfacet closure設計](#facet-closure-design--2026-12-01)に従って未充足の010 schema facets（残るvariant overlap / 合成schemaのfield mappingなど）を進める。019・029・038の計測facetはTask 14で検証する。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
 
 ## 共通の実装・公開制約
 
@@ -524,6 +524,16 @@
 各実装単位でfocused RED→GREEN、Core・既定Complete・corpus mode、一次診断、対象の全suiteと入力不変を確認する。strictは適用行に不足があれば失敗することを確かめる。Task 13/14の全適用facetの正負証拠が揃ってからstrict成功を求め、RC/stableの公開判定はTask 15/16に委ねる。全体の残りは実装単位を暫定6–10とした見積もりを維持し、Names / Defaultsの実装結果から再見積もりする。
 
 設計のレビュー単位は `release/docai-messaging/v1.0.0` / `148420a` から設計・証拠棚卸しを実施し、案Aの承認待ちで停止。独立レビューの指摘を反映し、38行の集計と新規anchor、focused 58/58、Core 264/264、Complete 17 paths、corpus 75/75、strictの期待exit 1、差分を検証した。文書のみの変更のため全suiteは今回の検証対象外。commit案 `docs(messaging): plan complete fixture facet closure`。
+
+#### Direct Schema Field Mapping — 2026-12-20
+
+010の直接的なschema field mappingに正例4件・負例21件を追加した。有限source evaluatorは既存schema inspectorとexact JSON値を使い、型・null許容・SEND / RECEIVE別の必須性、path escape、homogeneous array、pure mapおよびnamed / dynamic混在objectの論理行を算出する。ルートobjectのopennessと規約既定値、constraintの順序とexact decimal、format / defaultのannotationと有効値の区別を検証する。
+
+独立レビューを反映し、open-any objectの動的キー行の保持とDraft 07 default annotationの型制約からの分離を修正した。paired Markdownの正負例でも、このannotationと実際の有効値の違い、非空open-any object、nested mapを検証する。未解決構造や損失なしの対応を証明できない構造は行を返さない。一般的なallOfのfield mappingと残るvariant overlap proofを010の残件として追跡する。
+
+追加25件の診断は期待と一致し、負例21件は個別修復で通過した。39 pinsと既存777 case definitionsは一致し、独立レビューの再確認で阻害事項はなかった。対象schema tests 68/68、対象テスト2/2、Core 264/264、既定Completeは17 paths、両profileの再スタンプは不要。corpus 802/802、strictは適用要件4件が未充足で期待exit 1、条件付き3件。全suite 2382/2382（fail / skip 0）。
+
+コミット案 `fix(messaging): validate direct schema field mappings`。
 
 #### AsyncAPI Named Discriminator Inheritance — 2026-12-20
 

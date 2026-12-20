@@ -1,21 +1,9 @@
 import { objectKeys, requireValue } from "./complete-corpus-contract.mjs";
-import { parseExactJson } from "./json-value.mjs";
+import { parseExactJson, stringifyExactJson } from "./json-value.mjs";
 import { evaluateSchemaRepresentationCase } from "./complete-schema-source.mjs";
 
 const componentName = /^[A-Za-z0-9._-]+$/u;
 const nativeVersions = ["AsyncAPI 3.0.0", "AsyncAPI 3.1.0"];
-
-function exactSource(value) {
-  if (value instanceof Map) {
-    return `{${[...value].map(([name, child]) => `${JSON.stringify(name)}:${exactSource(child)}`).join(",")}}`;
-  }
-  if (Array.isArray(value)) return `[${value.map(exactSource).join(",")}]`;
-  if (value?.kind === "number") {
-    const sign = value.sign < 0 ? "-" : "";
-    return `${sign}${value.coefficient}e${value.exponent}`;
-  }
-  return JSON.stringify(value);
-}
 
 function inheritedName(reference) {
   if (typeof reference !== "string" || !reference.startsWith("#")) return null;
@@ -136,7 +124,7 @@ export function evaluateNativeDiscriminatorCase(entry, context) {
   })) };
   const { projected } = evaluateSchemaRepresentationCase({
     caseId, sourceSpecification, capabilities, variantRule,
-    schemaSource: exactSource(new Map([["oneOf", branches]])), projected: entry.projected
+    schemaSource: stringifyExactJson(new Map([["oneOf", branches]])), projected: entry.projected
   }, context);
   if (projected.variantMapping !== undefined) {
     projected.variantMapping.branches.forEach((branch, index) => { branch.path = `#/components/schemas/${members[index]}`; });

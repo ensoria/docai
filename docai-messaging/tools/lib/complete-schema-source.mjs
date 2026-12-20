@@ -279,12 +279,14 @@ function inspectSchema(root, sourceSpecification, variantRule, selectors, annota
         fragments.push({ keyword, value });
       }
       let format = null;
+      let formatAnnotation = null;
       if (schema.has("format")) {
         const value = schema.get("format");
         requireValue(typeof value === "string", `invalid format at ${path}`);
         const role = recognizedFormat(value, sourceSpecification);
         if (role === "localized-unsupported") reportIssue("format", "unrecognized-format", "localized");
         if (role === "constraint-catalog") format = value;
+        if (role === "annotation-catalog") formatAnnotation = value;
       }
       const properties = new Map();
       if (schema.has("properties")) {
@@ -329,7 +331,8 @@ function inspectSchema(root, sourceSpecification, variantRule, selectors, annota
         if (mapping === null) reportIssue(keyword, "exact-variant-mapping-unavailable", "unresolved");
         else union = { keyword, branches, mapping };
       }
-      return { types, fragments, format, properties, required, items, additional, allOf, union };
+      return { types, fragments, format, formatAnnotation, defaultValue: schema.get("default"),
+        properties, required, items, additional, allOf, union };
     } finally {
       active.delete(schema);
     }
@@ -368,7 +371,7 @@ function propertySchema(schema, name) {
   return schema.properties.get(name) ?? schema.additional;
 }
 
-function matchSchema(value, schema) {
+export function matchSchema(value, schema) {
   if (typeof schema.boolean === "boolean") return schema.boolean;
   const domain = dataDomain(value);
   if (!typeAllows(schema.types, domain)
@@ -509,7 +512,7 @@ function hasEmptyArrayDomain(clauses, fragments) {
   return true;
 }
 
-function proveEmpty(schemas) {
+export function proveEmpty(schemas) {
   const clauses = schemas.flatMap(intersectionClauses).filter(clause => clause.boolean !== true);
   if (clauses.length === 0) return false;
   if (clauses.some(clause => clause.boolean === false)) return true;
@@ -529,6 +532,12 @@ function proveEmpty(schemas) {
     if (domain === "object") return hasEmptyObjectDomain(clauses, applicable);
     return domain === "array" && hasEmptyArrayDomain(clauses, applicable);
   });
+}
+
+export function inspectSchemaFieldMappingSource(schemaSource, sourceSpecification) {
+  const input = sourceJson(schemaSource);
+  requireValue(input.valid && schemaObject(input.value), "schema source must be an exact JSON schema object or boolean");
+  return inspectSchema(input.value, sourceSpecification);
 }
 
 function readExample(text, schema) {

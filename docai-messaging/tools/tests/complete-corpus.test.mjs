@@ -282,6 +282,17 @@ test("native discriminator witnesses derive named inheritance and exact tag over
     assert.deepEqual(diagnostics.map(item => item.ruleId), entry.expected_rule_ids, entry.id);
   }
 });
+test("direct schema field mapping witnesses preserve source and paired document contracts", () => {
+  const manifest = readCorpusJson(path.join(candidate, "cases.json"));
+  const entries = manifest.cases.filter(item => item.id.startsWith("schema-field-mapping-"));
+  assert.equal(entries.length, 25);
+  for (const entry of entries) {
+    const validate = entry.kind === "complete-source-scenario"
+      ? validateCompleteSourceFixture : validateCompleteFixtureRecipe;
+    const { diagnostics } = validate(candidate, entry);
+    assert.deepEqual(diagnostics.map(item => item.ruleId), entry.expected_rule_ids, entry.id);
+  }
+});
 test("projection-drift recipes cannot use publication-scoped example adapters", t => {
   const root = copyCandidate(t), manifest = readCorpusJson(path.join(root, "cases.json"));
   const entry = manifest.cases.find(item => item.id === "profile-equivalence-projection-digest-only-invalid");
@@ -646,6 +657,9 @@ test("versioned source and document witnesses exercise promoted contract facets"
     "schema-composed-variant-effective-domain-overlap-invalid", "schema-composed-variant-branch-required-field-omitted-invalid",
     "schema-native-discriminator-named-hierarchy-valid", "schema-native-discriminator-duplicate-tag-invalid",
     "schema-native-discriminator-transitive-descendant-omitted-invalid", "schema-native-discriminator-reference-object-is-not-inheritance-invalid",
+    "schema-field-mapping-direct-shapes-valid", "schema-field-mapping-exact-value-narrowed-invalid",
+    "schema-field-mapping-root-map-document-valid", "schema-field-mapping-root-map-constraint-drift-invalid",
+    "schema-field-mapping-draft-annotation-document-valid", "schema-field-mapping-draft-annotation-promoted-document-invalid",
     "raw-xml-invalid", "raw-yaml-invalid", "raw-parameterized-json-invalid",
     "binding-server-valid", "binding-server-invalid"]) {
     assert.equal(result.cases.find(item => item.id === id)?.passed, true, `${id}\n${result.report}`);

@@ -1,0 +1,122 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "source-default-behavior-lost",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"count\":{\"type\":\"integer\",\"format\":\"int32\",\"default\":2},\"label\":{\"type\":\"string\",\"default\":\"ok\"}},\"required\":[\"label\"]}",
+        "direction": "RECEIVE",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "object",
+              "requiredness": "always",
+              "nullable": "no",
+              "openness": {
+                "allowed": false,
+                "valueType": null
+              },
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "count",
+              "type": "int",
+              "requiredness": "optional",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "default",
+                  "valueSource": "2"
+                },
+                {
+                  "keyword": "format",
+                  "valueSource": "\"int32\""
+                }
+              ],
+              "defaultBehavior": "annotation-only"
+            },
+            {
+              "path": "label",
+              "type": "string",
+              "requiredness": "always",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "default",
+                  "valueSource": "\"ok\""
+                }
+              ],
+              "defaultBehavior": "requiredness-unchanged"
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "source-default-behavior-lost",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "object",
+            "requiredness": "always",
+            "nullable": "no",
+            "openness": {
+              "allowed": false,
+              "valueType": null
+            },
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "count",
+            "type": "int",
+            "requiredness": "optional",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "default",
+                "valueSource": "2"
+              },
+              {
+                "keyword": "format",
+                "valueSource": "\"int32\""
+              }
+            ],
+            "defaultBehavior": "receive-effective-value-when-absent"
+          },
+          {
+            "path": "label",
+            "type": "string",
+            "requiredness": "always",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "default",
+                "valueSource": "\"ok\""
+              }
+            ],
+            "defaultBehavior": "requiredness-unchanged"
+          }
+        ],
+        "reason": null
+      }
+    }
+  ]
+}

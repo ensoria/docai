@@ -202,6 +202,19 @@ export function parseExactJson(source) {
   return new ExactJsonParser(source).parse();
 }
 
+export function stringifyExactJson(value) {
+  if (value instanceof Map) {
+    return `{${[...value].map(([name, child]) => `${JSON.stringify(name)}:${stringifyExactJson(child)}`).join(",")}}`;
+  }
+  if (Array.isArray(value)) return `[${value.map(stringifyExactJson).join(",")}]`;
+  if (isNumberTuple(value)) {
+    const sign = value.sign < 0 ? "-" : "";
+    const exponent = value.exponent === 0n ? "" : `e${value.exponent}`;
+    return `${sign}${value.coefficient}${exponent}`;
+  }
+  return JSON.stringify(value);
+}
+
 export function compareExactJsonNumbers(left, right) {
   if (!isNumberTuple(left) || !isNumberTuple(right)) return null;
   if (left.sign !== right.sign) return left.sign < right.sign ? -1 : 1;
