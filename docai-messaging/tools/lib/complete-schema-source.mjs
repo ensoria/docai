@@ -2,7 +2,7 @@ import { compareExactJsonNumbers, equalExactJson, parseExactJson, proveNoExactMu
 import { evaluateSchemaFieldSourceExpectations } from "./validators/core.mjs";
 import { constraintsSatisfiable, satisfiesConstraints } from "./validators/core-messages.mjs";
 import { objectKeys, requireValue } from "./complete-corpus-contract.mjs";
-import { proveVariantMapping, schemaValueDomains, validateVariantMapping, validateVariantRule } from "./complete-schema-variants.mjs";
+import { intersectionClauses, proveVariantMapping, schemaValueDomains, validateVariantMapping, validateVariantRule } from "./complete-schema-variants.mjs";
 import { resolveSchemaAnnotationRule } from "./complete-schema-annotation.mjs";
 import { canonicalizeMediaType, formatPayloadRepresentationReplacement } from "./media-type.mjs";
 import { validateDateTime, validateFullDate } from "./rfc3339-source-format.mjs";
@@ -324,7 +324,8 @@ function inspectSchema(root, sourceSpecification, variantRule, selectors, annota
         const [keyword] = unionKeywords;
         const branches = schema.get(keyword).map((branch, index) => readChild(branch, keyword, index));
         const mapping = proveVariantMapping(keyword, branches, variantRule, selectors,
-          branchTypes => schemaValueDomains.filter(domain => typeAllows(branchTypes, domain)));
+          branchTypes => schemaValueDomains.filter(domain => typeAllows(branchTypes, domain)),
+          { types, fragments, properties, required, allOf });
         if (mapping === null) reportIssue(keyword, "exact-variant-mapping-unavailable", "unresolved");
         else union = { keyword, branches, mapping };
       }
@@ -398,10 +399,6 @@ function matchSchema(value, schema) {
     if (schema.union.keyword === "oneOf" && matches.includes(null)) return null;
   }
   return result;
-}
-
-function intersectionClauses(schema) {
-  return [schema, ...(schema.allOf ?? []).flatMap(intersectionClauses)];
 }
 
 function integerEndpoint(bound, direction) {

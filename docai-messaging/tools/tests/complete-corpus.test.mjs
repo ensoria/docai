@@ -264,6 +264,15 @@ test("convention dependency proof cannot select a workflow outside the supplemen
   write(root, entry.path, recipe);
   assert.throws(() => validateCompleteSourceFixture(root, entry), /invalid supplemental workflow selection/);
 });
+test("composed variant witnesses prove effective discriminators and branch domains", () => {
+  const manifest = readCorpusJson(path.join(candidate, "cases.json"));
+  const entries = manifest.cases.filter(item => item.id.startsWith("schema-composed-variant-"));
+  assert.ok(entries.length > 0);
+  for (const entry of entries) {
+    const { diagnostics } = validateCompleteSourceFixture(candidate, entry);
+    assert.deepEqual(diagnostics.map(item => item.ruleId), entry.expected_rule_ids, entry.id);
+  }
+});
 test("projection-drift recipes cannot use publication-scoped example adapters", t => {
   const root = copyCandidate(t), manifest = readCorpusJson(path.join(root, "cases.json"));
   const entry = manifest.cases.find(item => item.id === "profile-equivalence-projection-digest-only-invalid");
@@ -624,6 +633,8 @@ test("versioned source and document witnesses exercise promoted contract facets"
     "context-placement-reference-denied-but-loaded-invalid", "context-placement-workflow-timeout-drift-invalid",
     "convention-dependency-reader-decisions-valid", "convention-dependency-required-recovery-omitted-invalid",
     "convention-dependency-supplemental-closure-assumed-invalid", "convention-dependency-direct-workflow-selective-invalid",
+    "schema-composed-variant-proofs-valid", "schema-composed-variant-required-tag-lost-invalid",
+    "schema-composed-variant-effective-domain-overlap-invalid", "schema-composed-variant-branch-required-field-omitted-invalid",
     "raw-xml-invalid", "raw-yaml-invalid", "raw-parameterized-json-invalid",
     "binding-server-valid", "binding-server-invalid"]) {
     assert.equal(result.cases.find(item => item.id === id)?.passed, true, `${id}\n${result.report}`);

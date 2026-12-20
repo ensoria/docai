@@ -190,7 +190,10 @@
         "numeric-format-dialect-and-role",
         "exact-integer-interval",
         "exact-multipleof-intersection",
-        "exact-container-emptiness"
+        "exact-container-emptiness",
+        "composed-tagged-discriminator",
+        "composed-untagged-domains",
+        "composed-branch-example"
       ]
     },
     {
@@ -14967,6 +14970,192 @@
         {
           "requirement": "R8-COMPLETE-019",
           "facet": "direct-workflow-fallback"
+        }
+      ]
+    },
+    {
+      "id": "schema-composed-variant-proofs-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/schema-composed-variant-proofs-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "composed-tagged-discriminator"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "composed-untagged-domains"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "composed-branch-example"
+        }
+      ]
+    },
+    {
+      "id": "schema-composed-variant-required-tag-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-composed-variant-required-tag-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "composed-tagged-discriminator"
+        }
+      ]
+    },
+    {
+      "id": "schema-composed-variant-multiple-possible-tags-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-composed-variant-multiple-possible-tags-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "composed-tagged-discriminator"
+        }
+      ]
+    },
+    {
+      "id": "schema-composed-variant-conflicting-discriminator-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-composed-variant-conflicting-discriminator-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "composed-tagged-discriminator"
+        }
+      ]
+    },
+    {
+      "id": "schema-composed-variant-nullable-non-object-branch-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-composed-variant-nullable-non-object-branch-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "composed-tagged-discriminator"
+        }
+      ]
+    },
+    {
+      "id": "schema-composed-variant-wrong-effective-tag-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-composed-variant-wrong-effective-tag-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "composed-tagged-discriminator"
+        }
+      ]
+    },
+    {
+      "id": "schema-composed-variant-branch-required-field-omitted-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-composed-variant-branch-required-field-omitted-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "composed-branch-example"
+        }
+      ]
+    },
+    {
+      "id": "schema-composed-variant-shared-constraint-excludes-tag-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-composed-variant-shared-constraint-excludes-tag-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "composed-tagged-discriminator"
+        }
+      ]
+    },
+    {
+      "id": "schema-composed-variant-effective-domain-overlap-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-composed-variant-effective-domain-overlap-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "composed-untagged-domains"
+        }
+      ]
+    },
+    {
+      "id": "schema-composed-variant-effective-domain-misreported-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-composed-variant-effective-domain-misreported-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "composed-untagged-domains"
         }
       ]
     }

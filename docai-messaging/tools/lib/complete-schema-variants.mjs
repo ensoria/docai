@@ -60,22 +60,45 @@ export function validateVariantMapping(mapping, parseExample) {
   }
 }
 
-function discriminatorMatches(branch, field, selector) {
-  if (branch.types?.length !== 1 || branch.types[0] !== "object" || !branch.required.includes(field)) return false;
-  const definition = branch.properties.get(field);
-  const exact = definition?.fragments?.find(fragment => fragment.keyword === "const");
-  return exact !== undefined && equalExactJson(exact.value, selector);
+export function intersectionClauses(schema) {
+  return [schema, ...(schema.allOf ?? []).flatMap(intersectionClauses)];
 }
 
-export function proveVariantMapping(keyword, branches, rule, selectors, domainsForTypes) {
+function effectiveDomains(clauses, domainsForTypes) {
+  if (clauses.some(clause => clause.boolean === false)) return [];
+  return schemaValueDomains.filter(domain => clauses.every(clause =>
+    clause.boolean === true || ((clause.types === null || Array.isArray(clause.types))
+      && domainsForTypes(clause.types).includes(domain))));
+}
+
+function discriminatorMatches(clauses, domains, field, selector) {
+  if (domains.length !== 1 || domains[0] !== "object"
+    || !clauses.some(clause => clause.required?.includes(field))) return false;
+  const definitions = clauses.flatMap(clause => clause.properties?.has(field)
+    ? intersectionClauses(clause.properties.get(field)) : []);
+  const valueSets = definitions.flatMap(definition => (definition.fragments ?? []).flatMap(fragment => {
+    if (fragment.keyword === "const") return [[fragment.value]];
+    if (fragment.keyword === "enum") return [fragment.value];
+    return [];
+  }));
+  if (valueSets.length === 0) return false;
+  // Every allowed tag must lie in the exact intersection of the finite value sets.
+  const [firstSet, ...otherSets] = valueSets;
+  const common = firstSet.filter(value => otherSets.every(set => set.some(candidate => equalExactJson(value, candidate))));
+  return common.length > 0 && common.every(value => equalExactJson(value, selector));
+}
+
+export function proveVariantMapping(keyword, branches, rule, selectors, domainsForTypes, sharedSchema) {
   if (branches.length !== rule.branches.length) return null;
   if (selectors.some((selector, index) => selectors.slice(0, index).some(other => equalExactJson(selector, other)))) return null;
   const mapped = rule.branches.map((branch, index) => ({ path: `#/${keyword}/${index}`, ...branch }));
+  const sharedClauses = intersectionClauses(sharedSchema);
+  const clauses = branches.map(branch => [...sharedClauses, ...intersectionClauses(branch)]);
+  const domains = clauses.map(branch => effectiveDomains(branch, domainsForTypes));
   if (rule.kind === "tagged") {
-    if (!branches.every((branch, index) => discriminatorMatches(branch, rule.field, selectors[index]))) return null;
+    if (!clauses.every((branch, index) => discriminatorMatches(branch, domains[index], rule.field, selectors[index]))) return null;
     return { keyword, kind: rule.kind, field: rule.field, branches: mapped };
   }
-  const domains = branches.map(branch => Array.isArray(branch.types) ? domainsForTypes(branch.types) : []);
   if (domains.some((domain, index) => domain.length === 0
     || domains.slice(0, index).some(other => domain.some(type => other.includes(type))))) return null;
   return { keyword, kind: rule.kind, branches: mapped.map((branch, index) => ({ ...branch, domains: domains[index] })) };

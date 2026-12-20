@@ -1,0 +1,74 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "required-tag-lost",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"oneOf\":[{\"allOf\":[{\"type\":\"object\"},{},{\"properties\":{\"kind\":{\"allOf\":[{\"enum\":[\"created\",\"other\"]},{\"enum\":[\"created\",\"spare\"]}]}}},{\"required\":[\"id\"],\"properties\":{\"id\":{\"type\":\"string\"}}}]},{\"allOf\":[{\"type\":\"object\"},{\"required\":[\"kind\"]},{\"properties\":{\"kind\":{\"enum\":[\"rejected\"]}}},{\"required\":[\"reason\"],\"properties\":{\"reason\":{\"type\":\"string\"}}}]}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "tagged",
+          "field": "kind",
+          "branches": [
+            {
+              "selector": "\"created\"",
+              "exampleSource": "{\"kind\":\"created\",\"id\":\"evt_1\"}"
+            },
+            {
+              "selector": "\"rejected\"",
+              "exampleSource": "{\"kind\":\"rejected\",\"reason\":\"no\"}"
+            }
+          ]
+        },
+        "projected": {
+          "outcome": "validated-variants",
+          "reason": null,
+          "example": null,
+          "issues": [],
+          "variantMapping": {
+            "keyword": "oneOf",
+            "kind": "tagged",
+            "branches": [
+              {
+                "path": "#/oneOf/0",
+                "selector": "\"created\"",
+                "exampleSource": "{\"kind\":\"created\",\"id\":\"evt_1\"}"
+              },
+              {
+                "path": "#/oneOf/1",
+                "selector": "\"rejected\"",
+                "exampleSource": "{\"kind\":\"rejected\",\"reason\":\"no\"}"
+              }
+            ],
+            "field": "kind"
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "required-tag-lost",
+        "outcome": "generation-failure",
+        "reason": "exact-variant-mapping-unavailable",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "oneOf",
+            "reason": "exact-variant-mapping-unavailable",
+            "placement": "unresolved"
+          }
+        ]
+      }
+    }
+  ]
+}
