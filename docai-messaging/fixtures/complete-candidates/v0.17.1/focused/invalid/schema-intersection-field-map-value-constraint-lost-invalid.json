@@ -1,0 +1,75 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "map-value-constraint-lost",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"allOf\":[{\"additionalProperties\":{\"type\":\"number\"}},{\"additionalProperties\":{\"type\":\"integer\",\"minimum\":2}}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "map<string, int>",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "$.{key}",
+              "type": "int",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "map-value-constraint-lost",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "map<string, int>",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "$.{key}",
+            "type": "int",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minimum",
+                "valueSource": "2"
+              }
+            ],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    }
+  ]
+}

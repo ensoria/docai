@@ -248,6 +248,23 @@ export function greatestCommonDivisor(left, right) {
 
 const maximumScaledDigits = 4096n;
 
+export function commonExactMultiple(left, right) {
+  const [lower, upper] = left.exponent <= right.exponent ? [left, right] : [right, left];
+  const lowerCoefficient = BigInt(lower.coefficient);
+  const upperCoefficient = BigInt(upper.coefficient);
+  let residual = lowerCoefficient / greatestCommonDivisor(lowerCoefficient, upperCoefficient);
+  // The higher exponent supplies powers of both 2 and 5. Cancel only
+  // factors present in the lower coefficient, without expanding 10^delta.
+  for (const factor of [2n, 5n]) {
+    let remaining = upper.exponent - lower.exponent;
+    while (remaining > 0n && residual % factor === 0n) {
+      residual /= factor;
+      remaining -= 1n;
+    }
+  }
+  return numberTuple(`${residual * upperCoefficient}e${upper.exponent}`);
+}
+
 export function proveNoExactMultipleInInterval(minimum, maximum, divisors) {
   // Scale all decimals by a common power of ten. Their common multiples then
   // lie on the integer grid given by the least common multiple of the divisors.

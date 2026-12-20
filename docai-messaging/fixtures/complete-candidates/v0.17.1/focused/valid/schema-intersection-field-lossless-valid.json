@@ -1,0 +1,1048 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "numeric",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"allOf\":[{\"type\":[\"number\",\"null\"],\"minimum\":9007199254740992},{\"type\":\"integer\",\"minimum\":9007199254740993,\"exclusiveMaximum\":9007199254740995}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "int",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minimum",
+                  "valueSource": "9007199254740993"
+                },
+                {
+                  "keyword": "exclusiveMaximum",
+                  "valueSource": "9007199254740995"
+                }
+              ],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      },
+      {
+        "caseId": "object",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"integer\"},\"label\":{\"type\":\"string\"}},\"additionalProperties\":false,\"allOf\":[{\"required\":[\"id\"]},{\"properties\":{\"id\":{\"minimum\":2},\"label\":{\"minLength\":1}}}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "object",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": {
+                "allowed": false,
+                "valueType": null
+              },
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "id",
+              "type": "int",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minimum",
+                  "valueSource": "2"
+                }
+              ],
+              "defaultBehavior": null
+            },
+            {
+              "path": "label",
+              "type": "string",
+              "requiredness": "no",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minLength",
+                  "valueSource": "1"
+                }
+              ],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      },
+      {
+        "caseId": "mixed",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"}},\"additionalProperties\":{\"type\":\"integer\"},\"allOf\":[{\"properties\":{\"count\":{\"type\":\"number\"}},\"required\":[\"count\"],\"additionalProperties\":{\"type\":\"number\",\"minimum\":1}}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "object",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": {
+                "allowed": true,
+                "valueType": "int"
+              },
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "id",
+              "type": "number",
+              "requiredness": "no",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minimum",
+                  "valueSource": "1"
+                }
+              ],
+              "defaultBehavior": null
+            },
+            {
+              "path": "count",
+              "type": "int",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "{key}",
+              "type": "int",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minimum",
+                  "valueSource": "1"
+                }
+              ],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      },
+      {
+        "caseId": "array",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"allOf\":[{\"type\":\"array\",\"items\":{\"type\":[\"number\",\"null\"]},\"minItems\":1},{\"type\":[\"array\",\"null\"],\"items\":{\"type\":\"integer\",\"minimum\":3},\"maxItems\":5}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "int[]",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minItems",
+                  "valueSource": "1"
+                },
+                {
+                  "keyword": "maxItems",
+                  "valueSource": "5"
+                }
+              ],
+              "defaultBehavior": null
+            },
+            {
+              "path": "$[]",
+              "type": "int",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minimum",
+                  "valueSource": "3"
+                }
+              ],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      },
+      {
+        "caseId": "enum",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"integer\",\"allOf\":[{\"enum\":[9007199254740992,9007199254740993]},{\"enum\":[9007199254740993,9007199254740994]}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "int",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "enum",
+                  "valueSource": "[9007199254740993]"
+                }
+              ],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      },
+      {
+        "caseId": "local-reference",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"definitions\":{\"base\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"integer\"},\"label\":{\"type\":\"string\"}},\"additionalProperties\":false,\"allOf\":[{\"required\":[\"id\"]},{\"properties\":{\"id\":{\"minimum\":2},\"label\":{\"minLength\":1}}}]}},\"allOf\":[{\"$ref\":\"#/definitions/base\"},true]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "object",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": {
+                "allowed": false,
+                "valueType": null
+              },
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "id",
+              "type": "int",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minimum",
+                  "valueSource": "2"
+                }
+              ],
+              "defaultBehavior": null
+            },
+            {
+              "path": "label",
+              "type": "string",
+              "requiredness": "no",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minLength",
+                  "valueSource": "1"
+                }
+              ],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      },
+      {
+        "caseId": "nested-composition",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"value\":{\"allOf\":[{\"type\":[\"number\",\"null\"],\"minimum\":9007199254740992},{\"type\":\"integer\",\"minimum\":9007199254740993,\"exclusiveMaximum\":9007199254740995}]}}}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "object",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": {
+                "allowed": false,
+                "valueType": null
+              },
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "value",
+              "type": "int",
+              "requiredness": "no",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minimum",
+                  "valueSource": "9007199254740993"
+                },
+                {
+                  "keyword": "exclusiveMaximum",
+                  "valueSource": "9007199254740995"
+                }
+              ],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      },
+      {
+        "caseId": "multiple-of",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"number\",\"allOf\":[{\"multipleOf\":0.15},{\"multipleOf\":0.2}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "number",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "multipleOf",
+                  "valueSource": "6e-1"
+                }
+              ],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      },
+      {
+        "caseId": "large-negative-exponent",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"number\",\"allOf\":[{\"multipleOf\":2},{\"multipleOf\":3e-5000}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "number",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "multipleOf",
+                  "valueSource": "6"
+                }
+              ],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      },
+      {
+        "caseId": "large-positive-exponent",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"number\",\"allOf\":[{\"multipleOf\":7e5000},{\"multipleOf\":6}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "number",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "multipleOf",
+                  "valueSource": "21e5000"
+                }
+              ],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      },
+      {
+        "caseId": "typed-enum",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"allOf\":[{\"type\":\"number\",\"enum\":[1,1.5,2]},{\"type\":\"integer\",\"minimum\":2}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "int",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "enum",
+                  "valueSource": "[2]"
+                },
+                {
+                  "keyword": "minimum",
+                  "valueSource": "2"
+                }
+              ],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      },
+      {
+        "caseId": "map",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"allOf\":[{\"additionalProperties\":{\"type\":\"number\"}},{\"additionalProperties\":{\"type\":\"integer\",\"minimum\":2}}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "map<string, int>",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "$.{key}",
+              "type": "int",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minimum",
+                  "valueSource": "2"
+                }
+              ],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      },
+      {
+        "caseId": "annotations",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"allOf\":[{\"default\":\"ok\",\"format\":\"email\",\"minLength\":1},{\"default\":\"ok\",\"format\":\"email\",\"minLength\":2}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "string",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "default_annotation",
+                  "valueSource": "\"ok\""
+                },
+                {
+                  "keyword": "format_annotation",
+                  "valueSource": "\"email\""
+                },
+                {
+                  "keyword": "minLength",
+                  "valueSource": "2"
+                }
+              ],
+              "defaultBehavior": "annotation-only"
+            }
+          ],
+          "reason": null
+        }
+      },
+      {
+        "caseId": "nullable",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"allOf\":[{\"type\":[\"integer\",\"null\"]},{\"type\":[\"number\",\"null\"]}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "yes",
+          "rows": [
+            {
+              "path": "$",
+              "type": "int",
+              "requiredness": "yes",
+              "nullable": "yes",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      },
+      {
+        "caseId": "true-neutral",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"allOf\":[true,true]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "yes",
+          "rows": [
+            {
+              "path": "$",
+              "type": "any",
+              "requiredness": "yes",
+              "nullable": "yes",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "numeric",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "int",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minimum",
+                "valueSource": "9007199254740993"
+              },
+              {
+                "keyword": "exclusiveMaximum",
+                "valueSource": "9007199254740995"
+              }
+            ],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/1",
+      "equals": {
+        "caseId": "object",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "object",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": {
+              "allowed": false,
+              "valueType": null
+            },
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "id",
+            "type": "int",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minimum",
+                "valueSource": "2"
+              }
+            ],
+            "defaultBehavior": null
+          },
+          {
+            "path": "label",
+            "type": "string",
+            "requiredness": "no",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minLength",
+                "valueSource": "1"
+              }
+            ],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/2",
+      "equals": {
+        "caseId": "mixed",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "object",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": {
+              "allowed": true,
+              "valueType": "int"
+            },
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "id",
+            "type": "number",
+            "requiredness": "no",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minimum",
+                "valueSource": "1"
+              }
+            ],
+            "defaultBehavior": null
+          },
+          {
+            "path": "count",
+            "type": "int",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "{key}",
+            "type": "int",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minimum",
+                "valueSource": "1"
+              }
+            ],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/3",
+      "equals": {
+        "caseId": "array",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "int[]",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minItems",
+                "valueSource": "1"
+              },
+              {
+                "keyword": "maxItems",
+                "valueSource": "5"
+              }
+            ],
+            "defaultBehavior": null
+          },
+          {
+            "path": "$[]",
+            "type": "int",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minimum",
+                "valueSource": "3"
+              }
+            ],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/4",
+      "equals": {
+        "caseId": "enum",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "int",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "enum",
+                "valueSource": "[9007199254740993]"
+              }
+            ],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/5",
+      "equals": {
+        "caseId": "local-reference",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "object",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": {
+              "allowed": false,
+              "valueType": null
+            },
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "id",
+            "type": "int",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minimum",
+                "valueSource": "2"
+              }
+            ],
+            "defaultBehavior": null
+          },
+          {
+            "path": "label",
+            "type": "string",
+            "requiredness": "no",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minLength",
+                "valueSource": "1"
+              }
+            ],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/6",
+      "equals": {
+        "caseId": "nested-composition",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "object",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": {
+              "allowed": false,
+              "valueType": null
+            },
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "value",
+            "type": "int",
+            "requiredness": "no",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minimum",
+                "valueSource": "9007199254740993"
+              },
+              {
+                "keyword": "exclusiveMaximum",
+                "valueSource": "9007199254740995"
+              }
+            ],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/7",
+      "equals": {
+        "caseId": "multiple-of",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "number",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "multipleOf",
+                "valueSource": "6e-1"
+              }
+            ],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/8",
+      "equals": {
+        "caseId": "large-negative-exponent",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "number",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "multipleOf",
+                "valueSource": "6"
+              }
+            ],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/9",
+      "equals": {
+        "caseId": "large-positive-exponent",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "number",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "multipleOf",
+                "valueSource": "21e5000"
+              }
+            ],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/10",
+      "equals": {
+        "caseId": "typed-enum",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "int",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "enum",
+                "valueSource": "[2]"
+              },
+              {
+                "keyword": "minimum",
+                "valueSource": "2"
+              }
+            ],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/11",
+      "equals": {
+        "caseId": "map",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "map<string, int>",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "$.{key}",
+            "type": "int",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minimum",
+                "valueSource": "2"
+              }
+            ],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/12",
+      "equals": {
+        "caseId": "annotations",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "string",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "default_annotation",
+                "valueSource": "\"ok\""
+              },
+              {
+                "keyword": "format_annotation",
+                "valueSource": "\"email\""
+              },
+              {
+                "keyword": "minLength",
+                "valueSource": "2"
+              }
+            ],
+            "defaultBehavior": "annotation-only"
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/13",
+      "equals": {
+        "caseId": "nullable",
+        "payloadNullable": "yes",
+        "rows": [
+          {
+            "path": "$",
+            "type": "int",
+            "requiredness": "yes",
+            "nullable": "yes",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/14",
+      "equals": {
+        "caseId": "true-neutral",
+        "payloadNullable": "yes",
+        "rows": [
+          {
+            "path": "$",
+            "type": "any",
+            "requiredness": "yes",
+            "nullable": "yes",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    }
+  ]
+}

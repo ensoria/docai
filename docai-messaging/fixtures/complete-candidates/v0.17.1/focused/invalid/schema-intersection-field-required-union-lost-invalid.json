@@ -1,0 +1,114 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "required-union-lost",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"integer\"},\"label\":{\"type\":\"string\"}},\"additionalProperties\":false,\"allOf\":[{\"required\":[\"id\"]},{\"properties\":{\"id\":{\"minimum\":2},\"label\":{\"minLength\":1}}}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "object",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": {
+                "allowed": false,
+                "valueType": null
+              },
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "id",
+              "type": "int",
+              "requiredness": "no",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minimum",
+                  "valueSource": "2"
+                }
+              ],
+              "defaultBehavior": null
+            },
+            {
+              "path": "label",
+              "type": "string",
+              "requiredness": "no",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minLength",
+                  "valueSource": "1"
+                }
+              ],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "required-union-lost",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "object",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": {
+              "allowed": false,
+              "valueType": null
+            },
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "id",
+            "type": "int",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minimum",
+                "valueSource": "2"
+              }
+            ],
+            "defaultBehavior": null
+          },
+          {
+            "path": "label",
+            "type": "string",
+            "requiredness": "no",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minLength",
+                "valueSource": "1"
+              }
+            ],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    }
+  ]
+}

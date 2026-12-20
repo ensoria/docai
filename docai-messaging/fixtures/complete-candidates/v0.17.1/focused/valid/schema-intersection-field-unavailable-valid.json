@@ -1,0 +1,179 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "closed-clause-forbids-required",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"allOf\":[{\"properties\":{\"a\":{\"type\":\"string\"}},\"additionalProperties\":false},{\"required\":[\"b\"],\"properties\":{\"b\":{\"type\":\"string\"}}}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": null,
+          "rows": [],
+          "reason": "provably-empty-supported-schema"
+        }
+      },
+      {
+        "caseId": "closed-clause-forbids-optional",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"allOf\":[{\"properties\":{\"a\":{\"type\":\"string\"}},\"additionalProperties\":false},{\"properties\":{\"b\":{\"type\":\"string\"}}}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": null,
+          "rows": [],
+          "reason": "exact-field-mapping-unavailable"
+        }
+      },
+      {
+        "caseId": "distinct-patterns",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"allOf\":[{\"pattern\":\"a\"},{\"pattern\":\"b\"}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": null,
+          "rows": [],
+          "reason": "exact-field-mapping-unavailable"
+        }
+      },
+      {
+        "caseId": "conflicting-defaults",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"allOf\":[{\"default\":\"a\"},{\"default\":\"b\"}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": null,
+          "rows": [],
+          "reason": "exact-field-mapping-unavailable"
+        }
+      },
+      {
+        "caseId": "conflicting-formats",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"allOf\":[{\"format\":\"email\"},{\"format\":\"uri\"}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": null,
+          "rows": [],
+          "reason": "exact-field-mapping-unavailable"
+        }
+      },
+      {
+        "caseId": "empty-scalar",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"allOf\":[{\"type\":\"string\"},{\"type\":\"integer\"}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": null,
+          "rows": [],
+          "reason": "provably-empty-supported-schema"
+        }
+      },
+      {
+        "caseId": "recursive-reference",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"allOf\":[{\"$ref\":\"#\"}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": null,
+          "rows": [],
+          "reason": "unsupported-schema-feature"
+        }
+      },
+      {
+        "caseId": "mixed-format-roles",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"allOf\":[{\"format\":\"date\"},{\"format\":\"email\"}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": null,
+          "rows": [],
+          "reason": "exact-field-mapping-unavailable"
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "closed-clause-forbids-required",
+        "payloadNullable": null,
+        "rows": [],
+        "reason": "provably-empty-supported-schema"
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/1",
+      "equals": {
+        "caseId": "closed-clause-forbids-optional",
+        "payloadNullable": null,
+        "rows": [],
+        "reason": "exact-field-mapping-unavailable"
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/2",
+      "equals": {
+        "caseId": "distinct-patterns",
+        "payloadNullable": null,
+        "rows": [],
+        "reason": "exact-field-mapping-unavailable"
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/3",
+      "equals": {
+        "caseId": "conflicting-defaults",
+        "payloadNullable": null,
+        "rows": [],
+        "reason": "exact-field-mapping-unavailable"
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/4",
+      "equals": {
+        "caseId": "conflicting-formats",
+        "payloadNullable": null,
+        "rows": [],
+        "reason": "exact-field-mapping-unavailable"
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/5",
+      "equals": {
+        "caseId": "empty-scalar",
+        "payloadNullable": null,
+        "rows": [],
+        "reason": "provably-empty-supported-schema"
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/6",
+      "equals": {
+        "caseId": "recursive-reference",
+        "payloadNullable": null,
+        "rows": [],
+        "reason": "unsupported-schema-feature"
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/7",
+      "equals": {
+        "caseId": "mixed-format-roles",
+        "payloadNullable": null,
+        "rows": [],
+        "reason": "exact-field-mapping-unavailable"
+      }
+    }
+  ]
+}

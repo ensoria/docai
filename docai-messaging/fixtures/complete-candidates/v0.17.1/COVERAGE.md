@@ -6,7 +6,7 @@ Inventory audit: 2026-10-31, baseline `c0faa61`. Initial recipe corpus: 2026-11-
 
 The authority is [README §8](../../../README.md#8-compliance-checklist), including the three complete-surface corpus paragraphs, the first-1.x reader-compatibility paragraph, and the existing Core requirements. The [Core inventory](../../core/v0.17.1/COVERAGE.md) remains closed for its own published scope: 264 cases, 193 invalid, 71 valid. Its `R8-CORE-001`–`049` evidence is reusable only for the named Core facet; it does not establish advanced-surface compatibility.
 
-The complete candidate has paired 17-path roots and finite source/manifest evidence in [SOURCE-TRACEABILITY](SOURCE-TRACEABILITY.md). [cases.json](cases.json) pins those 39 base files and declares 802 recipes (187 valid and 615 invalid) with both positive and negative witnesses for all 17 complete diagnostic rules. Three recipes validate unchanged whole sets or pairs, 423 use task-scoped mutations, and 376 evaluate source scenarios. The requirement gate closes 001, 002, 003, 004, 005, 006, 007, 008, 009, 011, 012, 013, 014, 015, 016, 017, 018, 020, 021, 022, 023, 024, 025, 026, 027, 028, 030, 031, 032, 033, 034, 035, 036 and 037 and reports 4 open rows.
+The complete candidate has paired 17-path roots and finite source/manifest evidence in [SOURCE-TRACEABILITY](SOURCE-TRACEABILITY.md). [cases.json](cases.json) pins those 39 base files and declares 825 recipes (189 valid and 636 invalid) with both positive and negative witnesses for all 17 complete diagnostic rules. Three recipes validate unchanged whole sets or pairs, 423 use task-scoped mutations, and 399 evaluate source scenarios. The requirement gate closes 001, 002, 003, 004, 005, 006, 007, 008, 009, 011, 012, 013, 014, 015, 016, 017, 018, 020, 021, 022, 023, 024, 025, 026, 027, 028, 030, 031, 032, 033, 034, 035, 036 and 037 and reports 4 open rows.
 
 Evidence below includes existing implementations and regression tests. The facet closure table marks the requirements with complete valid and invalid candidate witnesses. Partial Core reuse and unconfirmed implementation gaps are stated explicitly.
 
@@ -79,7 +79,7 @@ The counts below are distinct valid and invalid recipe IDs linked to each requir
 | R8-COMPLETE-007 | 17 / 36 | Corpus (covered) | [Binding scope witnesses](#binding-scope-and-projection) bind selected rules, scope isolation, proven empty, missing source facts, unsupported outcomes, and failure-shape replacement to the existing document grammar. |
 | R8-COMPLETE-008 | 25 / 23 | Corpus (covered) | [Presence and nullability witnesses](#message-presence-and-nullability) exercise primary and Reply semantics, conditional and nullable cells, nested scopes and preservation across profiles. |
 | R8-COMPLETE-009 | 1 / 6 | Schemas (covered) | Resolve facts by configured domain precedence, including absence that permits fallback, equal-priority agreement/conflict, lower-priority disagreement and an unresolvable authority ordering. |
-| R8-COMPLETE-010 | 19 / 114 | Schemas | Exercise the complete §3.6 mapping table, exact constraint composition, empty-set replacement, constraint-valid illustrative unknown and distinct production/validation failure. |
+| R8-COMPLETE-010 | 21 / 135 | Schemas | Exercise the complete §3.6 mapping table, exact constraint composition, empty-set replacement, constraint-valid illustrative unknown and distinct production/validation failure. |
 | R8-COMPLETE-011 | 7 / 32 | Schemas (covered) | Supply actual recursive, unsupported-keyword, unknown-format/dialect and extension inputs. Assert the smallest replacement, preserve siblings, and exercise annotation-only handling only with a trusted exact-version rule. |
 | R8-COMPLETE-012 | 6 / 15 | Corpus (covered) | [Wire and schema adapter selection](#wire-and-schema-adapter-selection) binds source precedence, independent schema selection, compatible publication mappings, media identity and replacement boundaries to executable facets. |
 | R8-COMPLETE-013 | 6 / 32 | Corpus (covered) | [Adapter contract witnesses](#exact-adapter-selection-and-publication) bind exact registration and selection for all four adapter classes, publication changes, digest inputs and actor capabilities. |
@@ -150,7 +150,7 @@ node docai-messaging/tools/check-complete-fixtures.mjs --corpus docai-messaging/
 node docai-messaging/tools/check-complete-fixtures.mjs --corpus docai-messaging/fixtures/complete-candidates/v0.17.1 --require-complete
 ```
 
-The first command remains the finite candidate source/policy check. The second currently reports 802 passed, 0 failed, 4 open complete requirements and three conditional release obligations. The third **must exit nonzero** while applicable rows are open. Successful declared facet witnesses alone never certify publication readiness: Task 14/15/16, human review and first-1.x requirements remain separate. Reader-compatibility kinds still need an explicit design; recipe code never executes arbitrary imports.
+The first command remains the finite candidate source/policy check. The second currently reports 825 passed, 0 failed, 4 open complete requirements and three conditional release obligations. The third **must exit nonzero** while applicable rows are open. Successful declared facet witnesses alone never certify publication readiness: Task 14/15/16, human review and first-1.x requirements remain separate. Reader-compatibility kinds still need an explicit design; recipe code never executes arbitrary imports.
 
 [pair]: ../../../tools/tests/complete-profile-pair.test.mjs
 [workflow-routing]: ../../../tools/tests/complete-validator.test.mjs
@@ -233,7 +233,13 @@ The finite field mapping cases use exact source schema text, a direction, and a 
 
 The source cases preserve the declared exact constraint values in the canonical keyword order, using the exact decimal model during intermediate serialization. They distinguish the Draft 07 default annotation from the AsyncAPI effective default and preserve the latter's direction-specific omission behavior. An annotation can contain a value outside the declared example domain because Draft 07 places no constraint on annotation values. Paired Markdown cases validate dynamic root maps, nonempty open-any objects, and the annotation boundary, with isolated failures for their corresponding drifts. [JSON Schema Draft 07 default annotation](https://json-schema.org/draft-07/draft-handrews-json-schema-validation-01#rfc.section.10.2).
 
-The finite mapping reports an unavailable result for unsupported or unresolved source constructs, and for forms whose lossless field mapping is unproved. General intersection-to-field normalization and remaining overlapping variants remain open under 010.
+The finite mapping reports an unavailable result for unsupported or unresolved source constructs, and for forms whose lossless field mapping is unproved. Composed schema field mappings are evaluated under the finite rules below. Remaining overlapping variants remain open under 010.
+
+### Composed schema field mapping
+
+Finite intersections are flattened after reference resolution. Each conjunct contributes its effective type domain, required names, named and additional-property schemas, item schema and constraint fragments. A key declared in one conjunct is still additional in another conjunct that does not declare it. Typed dynamic values and array items are recursively intersected. Exact numbers retain their decimal values, repeated bounds select the tighter value, finite enumerations are intersected and restricted to values still admitted by the effective schema, and repeated divisors become their exact least common multiple, including large exponent differences without decimal expansion.
+
+Equal format or default annotations are preserved; conflicting values, mixed format roles, and distinct patterns with no proved canonical equivalent reject the flattening. A closed conjunct that forbids a property required elsewhere makes the object domain empty. Optional forbidden fields and other shapes that the logical table cannot express losslessly also report unavailable. The source checker compares the claimed result against the computed rows or failure reason; existing direct and composed variant witnesses remain independently applicable.
 
 ### Reference source and use-site evidence
 

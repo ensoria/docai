@@ -1,6 +1,7 @@
 import { objectKeys, requireValue } from "./complete-corpus-contract.mjs";
 import { parseExactJson, stringifyExactJson } from "./json-value.mjs";
 import { inspectSchemaFieldMappingSource, matchSchema, proveEmpty } from "./complete-schema-source.mjs";
+import { normalizeSchemaFieldIntersection } from "./complete-schema-field-intersection.mjs";
 import { evaluateSchemaFieldSourceExpectations } from "./validators/core.mjs";
 import { CONSTRAINT_KEYWORDS, constraintsCompatibleWithType, constraintsSatisfiable, escapePathSegment,
   validFieldPath, validType } from "./validators/core-messages.mjs";
@@ -140,6 +141,7 @@ export function evaluateSchemaFieldMappingCase(entry) {
     }
     return true;
   }
-  if (!append(schema, "$", requiredValue)) return unavailable("exact-field-mapping-unavailable");
+  const normalized = normalizeSchemaFieldIntersection(schema);
+  if (normalized === null || !append(normalized, "$", requiredValue)) return unavailable("exact-field-mapping-unavailable");
   return { projected: { payloadNullable: rootNullable, rows, reason: null } };
 }

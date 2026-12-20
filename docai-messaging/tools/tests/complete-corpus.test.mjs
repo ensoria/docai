@@ -293,6 +293,15 @@ test("direct schema field mapping witnesses preserve source and paired document 
     assert.deepEqual(diagnostics.map(item => item.ruleId), entry.expected_rule_ids, entry.id);
   }
 });
+test("composed schema field mapping witnesses retain each conjunct's effective contract", () => {
+  const manifest = readCorpusJson(path.join(candidate, "cases.json"));
+  const entries = manifest.cases.filter(item => item.id.startsWith("schema-intersection-field-"));
+  assert.equal(entries.length, 23);
+  for (const entry of entries) {
+    const { diagnostics } = validateCompleteSourceFixture(candidate, entry);
+    assert.deepEqual(diagnostics.map(item => item.ruleId), entry.expected_rule_ids, entry.id);
+  }
+});
 test("projection-drift recipes cannot use publication-scoped example adapters", t => {
   const root = copyCandidate(t), manifest = readCorpusJson(path.join(root, "cases.json"));
   const entry = manifest.cases.find(item => item.id === "profile-equivalence-projection-digest-only-invalid");
@@ -660,6 +669,9 @@ test("versioned source and document witnesses exercise promoted contract facets"
     "schema-field-mapping-direct-shapes-valid", "schema-field-mapping-exact-value-narrowed-invalid",
     "schema-field-mapping-root-map-document-valid", "schema-field-mapping-root-map-constraint-drift-invalid",
     "schema-field-mapping-draft-annotation-document-valid", "schema-field-mapping-draft-annotation-promoted-document-invalid",
+    "schema-intersection-field-lossless-valid", "schema-intersection-field-unavailable-valid",
+    "schema-intersection-field-cross-clause-additional-ignored-invalid", "schema-intersection-field-exact-bound-weakened-invalid",
+    "schema-intersection-field-large-exponent-divisibility-lost-invalid", "schema-intersection-field-mixed-format-roles-invalid",
     "raw-xml-invalid", "raw-yaml-invalid", "raw-parameterized-json-invalid",
     "binding-server-valid", "binding-server-invalid"]) {
     assert.equal(result.cases.find(item => item.id === id)?.passed, true, `${id}\n${result.report}`);

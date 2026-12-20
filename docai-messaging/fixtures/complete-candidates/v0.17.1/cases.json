@@ -202,7 +202,11 @@
         "source-field-container-paths",
         "source-field-requiredness",
         "source-field-open-object",
-        "source-field-constraint-fragments"
+        "source-field-constraint-fragments",
+        "intersection-field-domains",
+        "intersection-field-object-scope",
+        "intersection-field-constraints",
+        "intersection-field-fallback"
       ]
     },
     {
@@ -15907,6 +15911,424 @@
         {
           "requirement": "R8-COMPLETE-010",
           "facet": "source-field-constraint-fragments"
+        }
+      ]
+    },
+    {
+      "id": "schema-intersection-field-lossless-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/schema-intersection-field-lossless-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "intersection-field-domains"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "intersection-field-object-scope"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "intersection-field-constraints"
+        }
+      ]
+    },
+    {
+      "id": "schema-intersection-field-numeric-domain-widened-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-intersection-field-numeric-domain-widened-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "intersection-field-domains"
+        }
+      ]
+    },
+    {
+      "id": "schema-intersection-field-exact-bound-weakened-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-intersection-field-exact-bound-weakened-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "intersection-field-constraints"
+        }
+      ]
+    },
+    {
+      "id": "schema-intersection-field-required-union-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-intersection-field-required-union-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "intersection-field-object-scope"
+        }
+      ]
+    },
+    {
+      "id": "schema-intersection-field-cross-clause-additional-ignored-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-intersection-field-cross-clause-additional-ignored-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "intersection-field-object-scope"
+        }
+      ]
+    },
+    {
+      "id": "schema-intersection-field-named-field-additional-type-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-intersection-field-named-field-additional-type-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "intersection-field-object-scope"
+        }
+      ]
+    },
+    {
+      "id": "schema-intersection-field-array-item-widened-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-intersection-field-array-item-widened-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "intersection-field-domains"
+        }
+      ]
+    },
+    {
+      "id": "schema-intersection-field-enum-intersection-widened-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-intersection-field-enum-intersection-widened-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "intersection-field-constraints"
+        }
+      ]
+    },
+    {
+      "id": "schema-intersection-field-map-value-constraint-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-intersection-field-map-value-constraint-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "intersection-field-object-scope"
+        }
+      ]
+    },
+    {
+      "id": "schema-intersection-field-annotation-dropped-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-intersection-field-annotation-dropped-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "intersection-field-constraints"
+        }
+      ]
+    },
+    {
+      "id": "schema-intersection-field-multiple-of-weakened-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-intersection-field-multiple-of-weakened-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "intersection-field-constraints"
+        }
+      ]
+    },
+    {
+      "id": "schema-intersection-field-large-exponent-divisibility-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-intersection-field-large-exponent-divisibility-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "intersection-field-constraints"
+        }
+      ]
+    },
+    {
+      "id": "schema-intersection-field-typed-enum-unfiltered-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-intersection-field-typed-enum-unfiltered-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "intersection-field-constraints"
+        }
+      ]
+    },
+    {
+      "id": "schema-intersection-field-nullable-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-intersection-field-nullable-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "intersection-field-domains"
+        }
+      ]
+    },
+    {
+      "id": "schema-intersection-field-unavailable-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/schema-intersection-field-unavailable-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "intersection-field-fallback"
+        }
+      ]
+    },
+    {
+      "id": "schema-intersection-field-closed-clause-forbids-required-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-intersection-field-closed-clause-forbids-required-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "intersection-field-fallback"
+        }
+      ]
+    },
+    {
+      "id": "schema-intersection-field-closed-clause-forbids-optional-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-intersection-field-closed-clause-forbids-optional-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "intersection-field-fallback"
+        }
+      ]
+    },
+    {
+      "id": "schema-intersection-field-distinct-patterns-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-intersection-field-distinct-patterns-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "intersection-field-fallback"
+        }
+      ]
+    },
+    {
+      "id": "schema-intersection-field-conflicting-defaults-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-intersection-field-conflicting-defaults-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "intersection-field-fallback"
+        }
+      ]
+    },
+    {
+      "id": "schema-intersection-field-conflicting-formats-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-intersection-field-conflicting-formats-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "intersection-field-fallback"
+        }
+      ]
+    },
+    {
+      "id": "schema-intersection-field-empty-scalar-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-intersection-field-empty-scalar-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "intersection-field-fallback"
+        }
+      ]
+    },
+    {
+      "id": "schema-intersection-field-recursive-reference-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-intersection-field-recursive-reference-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "intersection-field-fallback"
+        }
+      ]
+    },
+    {
+      "id": "schema-intersection-field-mixed-format-roles-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-intersection-field-mixed-format-roles-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "intersection-field-fallback"
         }
       ]
     }
