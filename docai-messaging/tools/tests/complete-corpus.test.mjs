@@ -273,6 +273,15 @@ test("composed variant witnesses prove effective discriminators and branch domai
     assert.deepEqual(diagnostics.map(item => item.ruleId), entry.expected_rule_ids, entry.id);
   }
 });
+test("native discriminator witnesses derive named inheritance and exact tag overrides", () => {
+  const manifest = readCorpusJson(path.join(candidate, "cases.json"));
+  const entries = manifest.cases.filter(item => item.id.startsWith("schema-native-discriminator-"));
+  assert.ok(entries.length > 0);
+  for (const entry of entries) {
+    const { diagnostics } = validateCompleteSourceFixture(candidate, entry);
+    assert.deepEqual(diagnostics.map(item => item.ruleId), entry.expected_rule_ids, entry.id);
+  }
+});
 test("projection-drift recipes cannot use publication-scoped example adapters", t => {
   const root = copyCandidate(t), manifest = readCorpusJson(path.join(root, "cases.json"));
   const entry = manifest.cases.find(item => item.id === "profile-equivalence-projection-digest-only-invalid");
@@ -635,6 +644,8 @@ test("versioned source and document witnesses exercise promoted contract facets"
     "convention-dependency-supplemental-closure-assumed-invalid", "convention-dependency-direct-workflow-selective-invalid",
     "schema-composed-variant-proofs-valid", "schema-composed-variant-required-tag-lost-invalid",
     "schema-composed-variant-effective-domain-overlap-invalid", "schema-composed-variant-branch-required-field-omitted-invalid",
+    "schema-native-discriminator-named-hierarchy-valid", "schema-native-discriminator-duplicate-tag-invalid",
+    "schema-native-discriminator-transitive-descendant-omitted-invalid", "schema-native-discriminator-reference-object-is-not-inheritance-invalid",
     "raw-xml-invalid", "raw-yaml-invalid", "raw-parameterized-json-invalid",
     "binding-server-valid", "binding-server-invalid"]) {
     assert.equal(result.cases.find(item => item.id === id)?.passed, true, `${id}\n${result.report}`);

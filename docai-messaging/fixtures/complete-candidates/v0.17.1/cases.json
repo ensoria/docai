@@ -193,7 +193,11 @@
         "exact-container-emptiness",
         "composed-tagged-discriminator",
         "composed-untagged-domains",
-        "composed-branch-example"
+        "composed-branch-example",
+        "native-discriminator-inheritance",
+        "native-discriminator-override",
+        "native-discriminator-completeness",
+        "native-discriminator-branch-validation"
       ]
     },
     {
@@ -15156,6 +15160,286 @@
         {
           "requirement": "R8-COMPLETE-010",
           "facet": "composed-untagged-domains"
+        }
+      ]
+    },
+    {
+      "id": "schema-native-discriminator-named-hierarchy-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/schema-native-discriminator-named-hierarchy-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "native-discriminator-inheritance"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "native-discriminator-override"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "native-discriminator-completeness"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "native-discriminator-branch-validation"
+        }
+      ]
+    },
+    {
+      "id": "schema-native-discriminator-optional-base-discriminator-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-native-discriminator-optional-base-discriminator-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "native-discriminator-completeness"
+        }
+      ]
+    },
+    {
+      "id": "schema-native-discriminator-undefined-discriminator-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-native-discriminator-undefined-discriminator-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "native-discriminator-completeness"
+        }
+      ]
+    },
+    {
+      "id": "schema-native-discriminator-duplicate-tag-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-native-discriminator-duplicate-tag-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "native-discriminator-override"
+        }
+      ]
+    },
+    {
+      "id": "schema-native-discriminator-ambiguous-overridden-tag-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-native-discriminator-ambiguous-overridden-tag-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "native-discriminator-override"
+        }
+      ]
+    },
+    {
+      "id": "schema-native-discriminator-missing-base-example-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-native-discriminator-missing-base-example-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "native-discriminator-completeness"
+        }
+      ]
+    },
+    {
+      "id": "schema-native-discriminator-missing-descendant-example-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-native-discriminator-missing-descendant-example-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "native-discriminator-completeness"
+        }
+      ]
+    },
+    {
+      "id": "schema-native-discriminator-inherited-required-field-omitted-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-native-discriminator-inherited-required-field-omitted-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "native-discriminator-branch-validation"
+        }
+      ]
+    },
+    {
+      "id": "schema-native-discriminator-exact-inherited-constraint-violated-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-native-discriminator-exact-inherited-constraint-violated-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "native-discriminator-branch-validation"
+        }
+      ]
+    },
+    {
+      "id": "schema-native-discriminator-source-name-override-ignored-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-native-discriminator-source-name-override-ignored-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "native-discriminator-override"
+        }
+      ]
+    },
+    {
+      "id": "schema-native-discriminator-transitive-descendant-omitted-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-native-discriminator-transitive-descendant-omitted-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "native-discriminator-inheritance"
+        }
+      ]
+    },
+    {
+      "id": "schema-native-discriminator-unresolved-inheritance-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-native-discriminator-unresolved-inheritance-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "native-discriminator-completeness"
+        }
+      ]
+    },
+    {
+      "id": "schema-native-discriminator-recursive-inheritance-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-native-discriminator-recursive-inheritance-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "native-discriminator-inheritance"
+        }
+      ]
+    },
+    {
+      "id": "schema-native-discriminator-reference-object-is-not-inheritance-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-native-discriminator-reference-object-is-not-inheritance-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "native-discriminator-inheritance"
+        }
+      ]
+    },
+    {
+      "id": "schema-native-discriminator-example-validation-unavailable-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-native-discriminator-example-validation-unavailable-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "native-discriminator-branch-validation"
         }
       ]
     }
