@@ -1,0 +1,111 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "nonmatching-branch-added",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"anyOf\":[{\"type\":\"integer\",\"maximum\":5},{\"type\":\"integer\",\"minimum\":3}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "low",
+              "exampleSource": "4"
+            },
+            {
+              "selector": "high",
+              "exampleSource": "7"
+            }
+          ],
+          "overlapRule": "all-matching"
+        },
+        "projected": {
+          "outcome": "validated-variants",
+          "reason": null,
+          "example": null,
+          "issues": [],
+          "variantMapping": {
+            "kind": "untagged",
+            "keyword": "anyOf",
+            "branches": [
+              {
+                "path": "#/anyOf/0",
+                "selector": "low",
+                "exampleSource": "4",
+                "domains": [
+                  "integer"
+                ],
+                "matchingSelectors": [
+                  "low",
+                  "high"
+                ]
+              },
+              {
+                "path": "#/anyOf/1",
+                "selector": "high",
+                "exampleSource": "7",
+                "domains": [
+                  "integer"
+                ],
+                "matchingSelectors": [
+                  "low",
+                  "high"
+                ]
+              }
+            ],
+            "overlapRule": "all-matching"
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "nonmatching-branch-added",
+        "outcome": "validated-variants",
+        "reason": null,
+        "example": null,
+        "issues": [],
+        "variantMapping": {
+          "kind": "untagged",
+          "keyword": "anyOf",
+          "branches": [
+            {
+              "path": "#/anyOf/0",
+              "selector": "low",
+              "exampleSource": "4",
+              "domains": [
+                "integer"
+              ],
+              "matchingSelectors": [
+                "low",
+                "high"
+              ]
+            },
+            {
+              "path": "#/anyOf/1",
+              "selector": "high",
+              "exampleSource": "7",
+              "domains": [
+                "integer"
+              ],
+              "matchingSelectors": [
+                "high"
+              ]
+            }
+          ],
+          "overlapRule": "all-matching"
+        }
+      }
+    }
+  ]
+}

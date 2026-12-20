@@ -1,6 +1,6 @@
 import { objectKeys, requireValue } from "./complete-corpus-contract.mjs";
 import { parseExactJson, stringifyExactJson } from "./json-value.mjs";
-import { inspectSchemaFieldMappingSource, matchSchema, proveEmpty } from "./complete-schema-source.mjs";
+import { dataDomain, inspectSchemaFieldMappingSource, matchSchema, proveEmpty } from "./complete-schema-source.mjs";
 import { normalizeSchemaFieldIntersection } from "./complete-schema-field-intersection.mjs";
 import { evaluateSchemaFieldSourceExpectations } from "./validators/core.mjs";
 import { CONSTRAINT_KEYWORDS, constraintsCompatibleWithType, constraintsSatisfiable, escapePathSegment,
@@ -18,11 +18,21 @@ function unrepresentableName(name) {
 function fieldLayout(schema) {
   if (schema.boolean === true) return { type: "any" };
   if (schema.boolean === false || schema.allOf.length > 0 || schema.union !== null) return null;
-  const nonNull = schema.types?.filter(type => type !== "null") ?? [];
   const finiteFragments = schema.fragments.filter(fragment => ["const", "enum"].includes(fragment.keyword));
+  let types = schema.types;
+  if (types === null && finiteFragments.length > 0) {
+    const finite = finiteFragments[0];
+    const candidates = finite.keyword === "const" ? [finite.value] : finite.value;
+    const inferred = new Set(candidates.filter(value => matchSchema(value, schema) !== false).map(dataDomain));
+    if (inferred.has("number")) inferred.delete("integer");
+    if (inferred.size === 0 || [...inferred].some(type => !scalarTypes.has(type))) return null;
+    types = [...inferred];
+  }
+  const nonNull = types?.filter(type => type !== "null") ?? [];
+  if (nonNull.length > 1) return null;
   const nullOnly = finiteFragments.some(fragment => fragment.keyword === "const"
     ? fragment.value === null : fragment.value.every(value => value === null));
-  if ((schema.types !== null && nonNull.length === 0) || nullOnly) {
+  if ((types !== null && nonNull.length === 0) || nullOnly) {
     return matchSchema(null, schema) === true ? { type: "null" } : null;
   }
   const type = nonNull[0];
@@ -108,9 +118,16 @@ export function evaluateSchemaFieldMappingCase(entry) {
   requireValue(sources.includes(sourceSpecification) && typeof schemaSource === "string" && ["SEND", "RECEIVE"].includes(direction)
     && [null, "closed", "open-any"].includes(objectOpennessDefault), "invalid schema field mapping source");
   const { schema, issues } = inspectSchemaFieldMappingSource(schemaSource, sourceSpecification);
-  const unavailable = reason => ({ projected: { payloadNullable: null, rows: [], reason } });
-  if (issues.length > 0) return unavailable("unsupported-schema-feature");
-  if (proveEmpty([schema])) return unavailable("provably-empty-supported-schema");
+  if (issues.length > 0) return { projected: unavailableFieldMapping("unsupported-schema-feature") };
+  return { projected: deriveSchemaFieldMapping(schema, sourceSpecification, direction, objectOpennessDefault) };
+}
+
+function unavailableFieldMapping(reason) {
+  return { payloadNullable: null, rows: [], reason };
+}
+
+export function deriveSchemaFieldMapping(schema, sourceSpecification, direction, objectOpennessDefault) {
+  if (proveEmpty([schema])) return unavailableFieldMapping("provably-empty-supported-schema");
   const rows = [];
   const requiredValue = direction === "SEND" ? "yes" : "always";
   const optionalValue = direction === "SEND" ? "no" : "optional";
@@ -142,6 +159,6 @@ export function evaluateSchemaFieldMappingCase(entry) {
     return true;
   }
   const normalized = normalizeSchemaFieldIntersection(schema);
-  if (normalized === null || !append(normalized, "$", requiredValue)) return unavailable("exact-field-mapping-unavailable");
-  return { projected: { payloadNullable: rootNullable, rows, reason: null } };
+  if (normalized === null || !append(normalized, "$", requiredValue)) return unavailableFieldMapping("exact-field-mapping-unavailable");
+  return { payloadNullable: rootNullable, rows, reason: null };
 }

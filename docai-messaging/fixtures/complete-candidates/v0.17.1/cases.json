@@ -206,7 +206,11 @@
         "intersection-field-domains",
         "intersection-field-object-scope",
         "intersection-field-constraints",
-        "intersection-field-fallback"
+        "intersection-field-fallback",
+        "constraint-disjoint-variant-mapping",
+        "explicit-overlap-rule",
+        "overlap-branch-selection",
+        "overlap-capability-boundary"
       ]
     },
     {
@@ -16329,6 +16333,680 @@
         {
           "requirement": "R8-COMPLETE-010",
           "facet": "intersection-field-fallback"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-constraint-disjoint-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/schema-variant-overlap-constraint-disjoint-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "constraint-disjoint-variant-mapping"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-bound-disjointness-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-variant-overlap-bound-disjointness-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "constraint-disjoint-variant-mapping"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-enum-disjointness-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-variant-overlap-enum-disjointness-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "constraint-disjoint-variant-mapping"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-shared-disjointness-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-variant-overlap-shared-disjointness-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "constraint-disjoint-variant-mapping"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-closed-object-disjointness-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-variant-overlap-closed-object-disjointness-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "constraint-disjoint-variant-mapping"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-array-disjointness-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-variant-overlap-array-disjointness-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "constraint-disjoint-variant-mapping"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-integer-gap-disjointness-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-variant-overlap-integer-gap-disjointness-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "constraint-disjoint-variant-mapping"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-explicit-rules-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/schema-variant-overlap-explicit-rules-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "explicit-overlap-rule"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "overlap-branch-selection"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-all-matching-rule-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-variant-overlap-all-matching-rule-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "explicit-overlap-rule"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-exactly-one-rule-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-variant-overlap-exactly-one-rule-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "explicit-overlap-rule"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-second-match-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-variant-overlap-second-match-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "overlap-branch-selection"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-nonmatching-branch-added-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-variant-overlap-nonmatching-branch-added-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "overlap-branch-selection"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-exclusive-match-widened-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-variant-overlap-exclusive-match-widened-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "overlap-branch-selection"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-repetition-matches-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-variant-overlap-repetition-matches-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "overlap-branch-selection"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-unavailable-rules-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/schema-variant-overlap-unavailable-rules-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "overlap-capability-boundary"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-no-rule-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-variant-overlap-no-rule-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "overlap-capability-boundary"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-one-wrong-rule-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-variant-overlap-one-wrong-rule-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "overlap-capability-boundary"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-any-wrong-rule-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-variant-overlap-any-wrong-rule-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "overlap-capability-boundary"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-exactly-one-rejects-overlap-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-variant-overlap-exactly-one-rejects-overlap-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "overlap-capability-boundary"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-repeat-overlap-without-rule-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-variant-overlap-repeat-overlap-without-rule-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "overlap-capability-boundary"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-nullable-overlap-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-variant-overlap-nullable-overlap-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "overlap-capability-boundary"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-unrepresentable-branch-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-variant-overlap-unrepresentable-branch-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "overlap-capability-boundary"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-unknown-match-membership-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-variant-overlap-unknown-match-membership-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "overlap-capability-boundary"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-exclusive-branch-has-no-example-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-variant-overlap-exclusive-branch-has-no-example-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "overlap-capability-boundary"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-disjoint-unrepresentable-branch-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-variant-overlap-disjoint-unrepresentable-branch-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "overlap-capability-boundary"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-tagged-unrepresentable-branch-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-variant-overlap-tagged-unrepresentable-branch-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "overlap-capability-boundary"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-nullable-root-layout-conflict-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-variant-overlap-nullable-root-layout-conflict-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "overlap-capability-boundary"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-all-matching-document-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/schema-variant-overlap-all-matching-document-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "explicit-overlap-rule"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-all-matching-document-drift-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/schema-variant-overlap-all-matching-document-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "explicit-overlap-rule"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-exactly-one-document-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/schema-variant-overlap-exactly-one-document-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "explicit-overlap-rule"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-exactly-one-document-drift-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/schema-variant-overlap-exactly-one-document-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "explicit-overlap-rule"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-null-domain-document-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/schema-variant-overlap-null-domain-document-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "explicit-overlap-rule"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-null-domain-document-drift-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/schema-variant-overlap-null-domain-document-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "explicit-overlap-rule"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-null-domain-malformed-example-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/schema-variant-overlap-null-domain-malformed-example-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-006"
+      ],
+      "rule_ids": [
+        "DM-MSG-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "explicit-overlap-rule"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-null-const-document-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/schema-variant-overlap-null-const-document-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "explicit-overlap-rule"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-null-const-violation-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/schema-variant-overlap-null-const-violation-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "explicit-overlap-rule"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-null-enum-violation-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/schema-variant-overlap-null-enum-violation-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "explicit-overlap-rule"
+        }
+      ]
+    },
+    {
+      "id": "schema-variant-overlap-null-missing-tag-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/schema-variant-overlap-null-missing-tag-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-006"
+      ],
+      "rule_ids": [
+        "DM-MSG-006"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "explicit-overlap-rule"
         }
       ]
     }

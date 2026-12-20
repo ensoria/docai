@@ -1,0 +1,87 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "unrepresentable-branch",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"anyOf\":[{\"type\":\"string\",\"allOf\":[{\"pattern\":\"a\"},{\"pattern\":\"b\"}]},{\"type\":\"string\"}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "first",
+              "exampleSource": "\"ab\""
+            },
+            {
+              "selector": "second",
+              "exampleSource": "\"c\""
+            }
+          ],
+          "overlapRule": "all-matching"
+        },
+        "projected": {
+          "outcome": "validated-variants",
+          "reason": null,
+          "example": null,
+          "issues": [],
+          "variantMapping": {
+            "kind": "untagged",
+            "keyword": "anyOf",
+            "branches": [
+              {
+                "path": "#/anyOf/0",
+                "selector": "first",
+                "exampleSource": "\"ab\"",
+                "domains": [
+                  "string"
+                ],
+                "matchingSelectors": [
+                  "first",
+                  "second"
+                ]
+              },
+              {
+                "path": "#/anyOf/1",
+                "selector": "second",
+                "exampleSource": "\"c\"",
+                "domains": [
+                  "string"
+                ],
+                "matchingSelectors": [
+                  "second"
+                ]
+              }
+            ],
+            "overlapRule": "all-matching"
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "unrepresentable-branch",
+        "outcome": "generation-failure",
+        "reason": "exact-variant-mapping-unavailable",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "anyOf",
+            "reason": "exact-variant-mapping-unavailable",
+            "placement": "unresolved"
+          }
+        ]
+      }
+    }
+  ]
+}

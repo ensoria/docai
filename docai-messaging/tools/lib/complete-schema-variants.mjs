@@ -4,6 +4,7 @@ import { parseCompactJson } from "./validators/core-messages.mjs";
 
 const nonemptyLine = value => typeof value === "string" && value.length > 0
   && !/[\r\n]/u.test(value) && Buffer.from(value, "utf8").toString("utf8") === value;
+const overlapRules = new Map([["oneOf", "exactly-one"], ["anyOf", "all-matching"]]);
 export const schemaValueDomains = ["null", "boolean", "string", "object", "array", "integer", "number"];
 
 function validateSelector(value, kind) {
@@ -29,7 +30,10 @@ function validateField(rule) {
 
 export function validateVariantRule(rule) {
   requireValue(rule?.kind === "tagged" || rule?.kind === "untagged", "invalid variant rule kind");
-  objectKeys(rule, rule.kind === "tagged" ? ["kind", "field", "branches"] : ["kind", "branches"], [], "variant rule");
+  objectKeys(rule, rule.kind === "tagged" ? ["kind", "field", "branches"] : ["kind", "branches"],
+    rule.kind === "untagged" ? ["overlapRule"] : [], "variant rule");
+  requireValue(rule.overlapRule === undefined || [...overlapRules.values()].includes(rule.overlapRule),
+    "invalid variant overlap rule");
   validateField(rule);
   requireValue(Array.isArray(rule.branches) && rule.branches.length >= 2, "variant rule requires two or more branches");
   return rule.branches.map(branch => {
@@ -42,12 +46,14 @@ export function validateVariantRule(rule) {
 export function validateVariantMapping(mapping, parseExample) {
   requireValue(mapping?.kind === "tagged" || mapping?.kind === "untagged", "invalid projected variant kind");
   objectKeys(mapping, mapping.kind === "tagged" ? ["keyword", "kind", "field", "branches"]
-    : ["keyword", "kind", "branches"], [], "projected variant mapping");
+    : ["keyword", "kind", "branches"], mapping.kind === "untagged" ? ["overlapRule"] : [], "projected variant mapping");
+  requireValue(mapping.overlapRule === undefined || [...overlapRules.values()].includes(mapping.overlapRule),
+    "invalid projected variant overlap rule");
   validateField(mapping);
   requireValue(["oneOf", "anyOf"].includes(mapping.keyword) && Array.isArray(mapping.branches)
     && mapping.branches.length >= 2, "invalid projected variant branches");
   for (const branch of mapping.branches) {
-    objectKeys(branch, mapping.kind === "untagged" ? ["path", "selector", "exampleSource", "domains"]
+    objectKeys(branch, mapping.kind === "untagged" ? ["path", "selector", "exampleSource", "domains", ...(mapping.overlapRule === undefined ? [] : ["matchingSelectors"])]
       : ["path", "selector", "exampleSource"], [], "projected variant branch");
     requireValue(nonemptyLine(branch.path), "invalid projected variant branch path");
     requireValue(typeof branch.exampleSource === "string" && parseExample(branch.exampleSource).valid,
@@ -56,6 +62,7 @@ export function validateVariantMapping(mapping, parseExample) {
     if (mapping.kind === "untagged") {
       uniqueStrings(branch.domains, "projected variant domains", { nonempty: true });
       requireValue(branch.domains.every(domain => schemaValueDomains.includes(domain)), "invalid projected variant domain");
+      if (mapping.overlapRule !== undefined) uniqueStrings(branch.matchingSelectors, "projected matching variant selectors", { nonempty: true });
     }
   }
 }
@@ -88,7 +95,7 @@ function discriminatorMatches(clauses, domains, field, selector) {
   return common.length > 0 && common.every(value => equalExactJson(value, selector));
 }
 
-export function proveVariantMapping(keyword, branches, rule, selectors, domainsForTypes, sharedSchema) {
+export function proveVariantMapping(keyword, branches, rule, selectors, domainsForTypes, sharedSchema, proof) {
   if (branches.length !== rule.branches.length) return null;
   if (selectors.some((selector, index) => selectors.slice(0, index).some(other => equalExactJson(selector, other)))) return null;
   const mapped = rule.branches.map((branch, index) => ({ path: `#/${keyword}/${index}`, ...branch }));
@@ -96,10 +103,24 @@ export function proveVariantMapping(keyword, branches, rule, selectors, domainsF
   const clauses = branches.map(branch => [...sharedClauses, ...intersectionClauses(branch)]);
   const domains = clauses.map(branch => effectiveDomains(branch, domainsForTypes));
   if (rule.kind === "tagged") {
+    if (proof !== null && !branches.every(branch => proof.canMapBranch(branch, true))) return null;
     if (!clauses.every((branch, index) => discriminatorMatches(branch, domains[index], rule.field, selectors[index]))) return null;
     return { keyword, kind: rule.kind, field: rule.field, branches: mapped };
   }
-  if (domains.some((domain, index) => domain.length === 0
-    || domains.slice(0, index).some(other => domain.some(type => other.includes(type))))) return null;
-  return { keyword, kind: rule.kind, branches: mapped.map((branch, index) => ({ ...branch, domains: domains[index] })) };
+  if (domains.some(domain => domain.length === 0)) return null;
+  const domainsOverlap = domains.some((domain, index) =>
+    domains.slice(0, index).some(other => domain.some(type => other.includes(type))));
+  if (rule.overlapRule !== undefined && rule.overlapRule !== overlapRules.get(keyword)) return null;
+  const needsConstraintProof = domainsOverlap || rule.overlapRule !== undefined;
+  if (proof !== null && !branches.every(branch => proof.canMapBranch(branch, needsConstraintProof))) return null;
+  if (needsConstraintProof) {
+    if (proof === null) return null;
+    if (rule.overlapRule === undefined && branches.some((branch, index) =>
+      branches.slice(0, index).some((other, otherIndex) =>
+        domains[index].some(domain => domains[otherIndex].includes(domain))
+        && !proof.intersectionEmpty(branch, other)))) return null;
+  }
+  return { keyword, kind: rule.kind,
+    ...(rule.overlapRule === undefined ? {} : { overlapRule: rule.overlapRule }),
+    branches: mapped.map((branch, index) => ({ ...branch, domains: domains[index] })) };
 }

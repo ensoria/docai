@@ -1,0 +1,74 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "tagged-unrepresentable-branch",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"oneOf\":[{\"type\":\"object\",\"required\":[\"tag\",\"value\"],\"properties\":{\"tag\":{\"const\":\"a\"},\"value\":{\"type\":\"string\",\"allOf\":[{\"pattern\":\"a\"},{\"pattern\":\"b\"}]}}},{\"type\":\"object\",\"required\":[\"tag\"],\"properties\":{\"tag\":{\"const\":\"b\"}}}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "tagged",
+          "field": "tag",
+          "branches": [
+            {
+              "selector": "\"a\"",
+              "exampleSource": "{\"tag\":\"a\",\"value\":\"ab\"}"
+            },
+            {
+              "selector": "\"b\"",
+              "exampleSource": "{\"tag\":\"b\"}"
+            }
+          ]
+        },
+        "projected": {
+          "outcome": "validated-variants",
+          "reason": null,
+          "example": null,
+          "issues": [],
+          "variantMapping": {
+            "kind": "tagged",
+            "keyword": "oneOf",
+            "field": "tag",
+            "branches": [
+              {
+                "path": "#/oneOf/0",
+                "selector": "\"a\"",
+                "exampleSource": "{\"tag\":\"a\",\"value\":\"ab\"}"
+              },
+              {
+                "path": "#/oneOf/1",
+                "selector": "\"b\"",
+                "exampleSource": "{\"tag\":\"b\"}"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "tagged-unrepresentable-branch",
+        "outcome": "generation-failure",
+        "reason": "exact-variant-mapping-unavailable",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "oneOf",
+            "reason": "exact-variant-mapping-unavailable",
+            "placement": "unresolved"
+          }
+        ]
+      }
+    }
+  ]
+}

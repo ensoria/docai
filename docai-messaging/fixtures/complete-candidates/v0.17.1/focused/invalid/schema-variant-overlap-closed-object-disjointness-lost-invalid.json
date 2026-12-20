@@ -1,0 +1,78 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "closed-object-disjointness-lost",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"anyOf\":[{\"type\":\"object\",\"required\":[\"a\"],\"properties\":{\"a\":{\"type\":\"integer\"}},\"additionalProperties\":false},{\"type\":\"object\",\"required\":[\"b\"],\"properties\":{\"b\":{\"type\":\"integer\"}},\"additionalProperties\":false}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "first",
+              "exampleSource": "{\"a\":1}"
+            },
+            {
+              "selector": "second",
+              "exampleSource": "{\"b\":2}"
+            }
+          ]
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "exact-variant-mapping-unavailable",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "anyOf",
+              "reason": "exact-variant-mapping-unavailable",
+              "placement": "unresolved"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "closed-object-disjointness-lost",
+        "outcome": "validated-variants",
+        "reason": null,
+        "example": null,
+        "issues": [],
+        "variantMapping": {
+          "kind": "untagged",
+          "keyword": "anyOf",
+          "branches": [
+            {
+              "path": "#/anyOf/0",
+              "selector": "first",
+              "exampleSource": "{\"a\":1}",
+              "domains": [
+                "object"
+              ]
+            },
+            {
+              "path": "#/anyOf/1",
+              "selector": "second",
+              "exampleSource": "{\"b\":2}",
+              "domains": [
+                "object"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

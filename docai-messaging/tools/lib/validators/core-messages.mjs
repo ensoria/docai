@@ -790,7 +790,10 @@ function validateFields(table, example, operation, message, formatUses, objectOp
     if (mandatory && observed.present !== observed.applicable) return false;
     for (const value of observed.values) {
       if (!valueMatchesType(value, entry.row[1], entry.row[3])) return false;
-      if (value !== null && !satisfiesConstraints(value, entry.constraints.fragments)) return false;
+      const applicable = value === null
+        ? entry.constraints.fragments.filter(fragment => fragment.keyword === "const" || fragment.keyword === "enum")
+        : entry.constraints.fragments;
+      if (!satisfiesConstraints(value, applicable)) return false;
     }
   }
   return true;
@@ -892,12 +895,12 @@ function validateVariantBlocks(file, markdown, region, mediaType, direction, ope
     const blockEnd = markers[index + 1]?.line ?? region.at(-1).line + 1;
     const fence = exampleFence(markdown, marker.line, blockEnd);
     const table = fence === null ? null : tableFollowingFence(markdown, fence, blockEnd);
-    let example = null;
+    let example;
     const parseExample = fence === null ? null : exampleParser(mediaType, fence, exampleAdapters);
     if (parseExample !== null) {
-      try { example = parseExample(); } catch { example = null; }
+      try { example = parseExample(); } catch { example = undefined; }
     }
-    if (fence === null || example === null || table === null) {
+    if (fence === null || example === undefined || table === null) {
       diagnostics.push(...payloadDiagnostic("DM-MSG-006", file, marker.line, "Every variant requires one complete adapter-correct example and field table."));
       continue;
     }
@@ -912,9 +915,12 @@ function validateVariantBlocks(file, markdown, region, mediaType, direction, ope
       const constFragment = row === undefined
         ? null
         : parseConstraints(row[4]).fragments.find((fragment) => fragment.keyword === "const");
+      const observed = observeFieldPath(example, discriminator, new Map(table.rows.map(row => [row[0], { row }])));
       if (constFragment === undefined || constFragment === null
-        || !equalExactJson(constFragment.value, discriminatorValue)) {
-        diagnostics.push(...payloadDiagnostic("DM-MSG-006", file, marker.line, "A tagged variant discriminator row requires an exactly equal const fragment."));
+        || !equalExactJson(constFragment.value, discriminatorValue)
+        || observed.values.length === 0
+        || !observed.values.every(value => equalExactJson(value, discriminatorValue))) {
+        diagnostics.push(...payloadDiagnostic("DM-MSG-006", file, marker.line, "A tagged variant requires an exactly equal discriminator const and observed example value."));
       }
     }
   }

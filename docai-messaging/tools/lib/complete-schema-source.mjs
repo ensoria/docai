@@ -3,6 +3,7 @@ import { evaluateSchemaFieldSourceExpectations } from "./validators/core.mjs";
 import { constraintsSatisfiable, satisfiesConstraints } from "./validators/core-messages.mjs";
 import { objectKeys, requireValue } from "./complete-corpus-contract.mjs";
 import { intersectionClauses, proveVariantMapping, schemaValueDomains, validateVariantMapping, validateVariantRule } from "./complete-schema-variants.mjs";
+import { deriveSchemaFieldMapping } from "./complete-schema-fields.mjs";
 import { resolveSchemaAnnotationRule } from "./complete-schema-annotation.mjs";
 import { canonicalizeMediaType, formatPayloadRepresentationReplacement } from "./media-type.mjs";
 import { validateDateTime, validateFullDate } from "./rfc3339-source-format.mjs";
@@ -115,7 +116,7 @@ function validateFeatureShape(keyword, value, path) {
   requireValue(valid, `invalid schema feature ${keyword} at ${path}`);
 }
 
-function dataDomain(value) {
+export function dataDomain(value) {
   if (value === null) return "null";
   if (value instanceof Map) return "object";
   if (Array.isArray(value)) return "array";
@@ -325,9 +326,29 @@ function inspectSchema(root, sourceSpecification, variantRule, selectors, annota
       if (canProveUnion) {
         const [keyword] = unionKeywords;
         const branches = schema.get(keyword).map((branch, index) => readChild(branch, keyword, index));
+        const shared = { types, fragments, format, formatAnnotation, defaultValue: schema.get("default"),
+          properties, required, items, additional, allOf, union: null };
+        let proof = null;
+        if (issues.size === 0) {
+          const nullMatches = matchSchema(null, shared) === true
+            ? branches.filter(branch => matchSchema(null, branch) === true).length : 0;
+          const nullable = (keyword === "oneOf" ? nullMatches === 1 : nullMatches > 0) ? "yes" : "no";
+          proof = {
+            intersectionEmpty: (left, right) => proveEmpty([shared, left, right]),
+            canMapBranch: (branch, uniformRootNullability) => {
+              const mapped = deriveSchemaFieldMapping({ ...shared, allOf: [...allOf, branch] },
+                sourceSpecification, "SEND", null);
+              // Keep the existing example-failure classification for an
+              // impossible branch. Type-disjoint selection can distinguish null
+              // by domain. The other proofs require uniform root nullability.
+              return mapped.reason === "provably-empty-supported-schema"
+                || (mapped.reason === null && (!uniformRootNullability
+                  || mapped.rows.every(row => row.path !== "$" || row.nullable === nullable)));
+            }
+          };
+        }
         const mapping = proveVariantMapping(keyword, branches, variantRule, selectors,
-          branchTypes => schemaValueDomains.filter(domain => typeAllows(branchTypes, domain)),
-          { types, fragments, properties, required, allOf });
+          branchTypes => schemaValueDomains.filter(domain => typeAllows(branchTypes, domain)), shared, proof);
         if (mapping === null) reportIssue(keyword, "exact-variant-mapping-unavailable", "unresolved");
         else union = { keyword, branches, mapping };
       }
@@ -399,7 +420,8 @@ export function matchSchema(value, schema) {
     const matched = matches.filter(match => match === true).length;
     if (schema.union.keyword === "oneOf" && matched > 1) return false;
     if (matched === 0) return matches.includes(null) ? null : false;
-    if (schema.union.keyword === "oneOf" && matches.includes(null)) return null;
+    if ((schema.union.keyword === "oneOf" || schema.union.mapping.overlapRule === "all-matching")
+      && matches.includes(null)) return null;
   }
   return result;
 }
@@ -620,15 +642,21 @@ export function evaluateSchemaRepresentationCase(entry, { docaiMessagingVersion 
   }
   if (!capabilities.validateExample) return result("generation-failure", "example-validation-unavailable");
   if (schema.union != null) {
-    const matches = schema.union.mapping.branches.map(({ exampleSource }, index) => {
+    const mapping = schema.union.mapping;
+    const matches = mapping.branches.map(({ exampleSource }, index) => {
       const decoded = sourceJson(exampleSource);
-      if (!decoded.valid) return false;
+      if (!decoded.valid) return { valid: false };
       const branchMatch = matchSchema(decoded.value, schema.union.branches[index]);
-      return branchMatch === true ? matchSchema(decoded.value, schema) : branchMatch;
+      const valid = branchMatch === true ? matchSchema(decoded.value, schema) : branchMatch;
+      if (valid !== true || mapping.overlapRule === undefined) return { valid };
+      const matchingSelectors = mapping.branches.filter((_, branchIndex) =>
+        matchSchema(decoded.value, schema.union.branches[branchIndex]) === true).map(branch => branch.selector);
+      return { valid, matchingSelectors };
     });
-    if (matches.includes(false)) return result("generation-failure", "no-constraint-valid-variant-example");
-    if (matches.includes(null)) return result("generation-failure", "example-validation-unavailable");
-    variantMapping = schema.union.mapping;
+    if (matches.some(match => match.valid === false)) return result("generation-failure", "no-constraint-valid-variant-example");
+    if (matches.some(match => match.valid === null)) return result("generation-failure", "example-validation-unavailable");
+    variantMapping = mapping.overlapRule === undefined ? mapping : { ...mapping,
+      branches: mapping.branches.map((branch, index) => ({ ...branch, matchingSelectors: matches[index].matchingSelectors })) };
     if (sourceExample === undefined && syntheticExample === undefined && missingBusinessInput === undefined) {
       return result("validated-variants", null);
     }

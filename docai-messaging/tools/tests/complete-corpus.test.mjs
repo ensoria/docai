@@ -302,6 +302,17 @@ test("composed schema field mapping witnesses retain each conjunct's effective c
     assert.deepEqual(diagnostics.map(item => item.ruleId), entry.expected_rule_ids, entry.id);
   }
 });
+test("variant overlap witnesses prove constraint disjointness and explicit branch selection", () => {
+  const manifest = readCorpusJson(path.join(candidate, "cases.json"));
+  const entries = manifest.cases.filter(item => item.id.startsWith("schema-variant-overlap-"));
+  assert.equal(entries.length, 38);
+  for (const entry of entries) {
+    const validate = entry.kind === "complete-source-scenario"
+      ? validateCompleteSourceFixture : validateCompleteFixtureRecipe;
+    const { diagnostics } = validate(candidate, entry);
+    assert.deepEqual(diagnostics.map(item => item.ruleId), entry.expected_rule_ids, entry.id);
+  }
+});
 test("projection-drift recipes cannot use publication-scoped example adapters", t => {
   const root = copyCandidate(t), manifest = readCorpusJson(path.join(root, "cases.json"));
   const entry = manifest.cases.find(item => item.id === "profile-equivalence-projection-digest-only-invalid");
@@ -672,6 +683,12 @@ test("versioned source and document witnesses exercise promoted contract facets"
     "schema-intersection-field-lossless-valid", "schema-intersection-field-unavailable-valid",
     "schema-intersection-field-cross-clause-additional-ignored-invalid", "schema-intersection-field-exact-bound-weakened-invalid",
     "schema-intersection-field-large-exponent-divisibility-lost-invalid", "schema-intersection-field-mixed-format-roles-invalid",
+    "schema-variant-overlap-constraint-disjoint-valid", "schema-variant-overlap-explicit-rules-valid",
+    "schema-variant-overlap-unavailable-rules-valid", "schema-variant-overlap-second-match-lost-invalid",
+    "schema-variant-overlap-disjoint-unrepresentable-branch-invalid", "schema-variant-overlap-tagged-unrepresentable-branch-invalid",
+    "schema-variant-overlap-all-matching-document-valid", "schema-variant-overlap-exactly-one-document-drift-invalid",
+    "schema-variant-overlap-null-domain-document-valid", "schema-variant-overlap-null-const-violation-invalid",
+    "schema-variant-overlap-null-missing-tag-invalid",
     "raw-xml-invalid", "raw-yaml-invalid", "raw-parameterized-json-invalid",
     "binding-server-valid", "binding-server-invalid"]) {
     assert.equal(result.cases.find(item => item.id === id)?.passed, true, `${id}\n${result.report}`);
