@@ -1,6 +1,6 @@
 # Candidate Model And Cost Preflight
 
-Status: preparation candidate, checked 2026-11-13. Not freeze, account
+Status: preparation candidate, refreshed 2026-12-22 UTC. Not freeze, account
 availability, execution readiness or spending authorization. Plan remains draft
 with null target model IDs and a disabled trust anchor.
 
@@ -19,7 +19,7 @@ request; exceeding the selected tier is rejected, not repriced by inference.
 
 ## Official Evidence
 
-Research checked 2026-11-13 using actual official pages, including OpenAI Docs:
+Initial research checked 2026-11-13 using actual official pages, including OpenAI Docs:
 
 - [OpenAI model](https://developers.openai.com/api/docs/models/gpt-5.6-sol),
   [explicit input limit](https://developers.openai.com/api/docs/models/gpt-5.6-sol.md),
@@ -38,6 +38,11 @@ Research checked 2026-11-13 using actual official pages, including OpenAI Docs:
   ai.google.dev model/pricing URLs redirect to these official documentation
   pages; this is not a model substitution or inference redirect check.
 
+The 2026-12-22 UTC [preflight follow-up](../../../../../OPENAPI-COMPARISON-V3-CALIBRATION4-PREFLIGHT-FOLLOWUP.md)
+rechecked exact model IDs, documented limits, settings and current standard
+pricing, including OpenAI's ended promotion. The regenerated December packet
+supersedes the expired November draft candidate; neither is spending approval.
+
 ## Accounting And Projection
 
 USAGE-ACCOUNTING.md and Task4's final Option A disposition are authority.
@@ -45,7 +50,7 @@ Disjoint USD per million token rates:
 
 | Provider | Ordinary input | Cache read | Short write | Long write | Generated output |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| OpenAI | 4 | 0.4 | 5 (1800s) | 10 (43200s) | 20 |
+| OpenAI | 5 | 0.5 | 6.25 (1800s) | 12.5 (43200s) | 30 |
 | Anthropic | 2 | 0.2 | 2.5 (300s) | 4 (3600s) | 10 |
 | Google | 0.75 | 0.075 | not applicable | not applicable | 3.75 |
 
@@ -63,8 +68,8 @@ independent billing formula is used and no cache-hit saving is assumed.
 
 24 requests, eight/provider: 230544 approximate input, 253611 contingent input,
 393216 requested generated allocation, **646827 projected token stop** and
-**USD 5.67060075 projected cost stop**. Per provider: 84537 contingent input +
-131072 generated = 215609 tokens; USD maxima OpenAI 3.46681, Anthropic 1.648868,
+**USD 7.19266325 projected cost stop**. Per provider: 84537 contingent input +
+131072 generated = 215609 tokens; USD maxima OpenAI 4.98887250, Anthropic 1.648868,
 Google 0.55492275. Machine artifacts retain unrounded sums. Display decimals
 are not budget accumulators. These are planning thresholds, not guaranteed
 invoice caps: tokenization, request overhead and provider behavior may differ.
@@ -75,7 +80,8 @@ charge-bearing attempt, enforce no further sends and handle resume/re-entry.
 Regional/FedRAMP/priority/Batch/Flex tiers, tools and explicit Google cache
 storage are outside this standard/global fixed-request policy, not free.
 
-The entire packet expires at 2026-11-30, OpenAI's earliest promotion end.
+The November candidate expired at 2026-11-30, OpenAI's promotion end.
+The refreshed candidate expires at 2026-12-31, Google's promotion end.
 Google's promotion ends 2026-12-31; announced later input/read/output are
 1.50/0.15/7.50, not an automatic fallback. Anthropic is active legacy and is not
 retired before 2027-06-30. Recheck catalog/settings/prices before actual freeze.
@@ -92,14 +98,14 @@ UTC date is used for validator expiry by default; explicit checkedOn is for
 offline dated checks, not a fresh-research assertion.
 
 For deterministic historical integrity checks, Task5/6B must pass an explicit
-`{checkedOn: "2026-11-13"}` to both model and cost validators. The optional fifth
+`{checkedOn: "2026-12-22"}` to both model and cost validators. The optional fifth
 cost argument follows the model validator's closed date-options contract; it
 does not change the candidate's validity window or rebuild timestamp. Dated
 checks still reject tampered inputs and out-of-window dates, regardless of the
 wall clock. Successful validation returns no execution capability.
 
 For send eligibility, retain the original four-argument cost call and default
-model call: both use current UTC and reject after 2026-11-30. Live preflight
+model call: both use current UTC and reject after 2026-12-31. Live preflight
 already uses those defaults and accepts no checkedOn override. Never reuse a
 historical verification date as a send clock; freeze and separate approval are
 additional requirements, not substitutes for current-time expiry checks.

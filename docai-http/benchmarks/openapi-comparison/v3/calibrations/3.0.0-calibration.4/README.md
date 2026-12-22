@@ -40,7 +40,7 @@ manifest absent. No production run/checkpoint/adjudication stores are created.
 Synthetic fixture timestamps and identities are test data, not freeze evidence.
 Actual7B must use reviewed current identity, runtime and real UTC publication time
 after6B and a fresh official catalog/rate/settings check. The existing candidate
-packet was checked2026-11-13; its earliest rate window ends2026-11-30.
+packet was refreshed2026-12-22 UTC; its earliest rate window ends2026-12-31.
 Outer readiness registration is actual7B-only. Separate Live approval is required.
 
 ### Publication Outcomes

@@ -1,8 +1,9 @@
 # Calibration 4 Preflight Follow-up
 
-Checked on 2026-12-22 UTC. This is research and a decision record, not a new
-candidate packet, freeze, independent review approval or permission to send
-requests. The 2026-11-13 candidate has expired.
+Checked on 2026-12-22 UTC. This is research and a decision record, not a freeze,
+independent review approval or permission to send requests. The 2026-11-13
+candidate has expired. A refreshed December draft candidate is recorded separately
+in `calibrations/3.0.0-calibration.4` under the benchmark tree.
 
 ## Model And Pricing Recheck
 
@@ -30,11 +31,16 @@ Official sources reviewed:
 - [OpenAI model including limits and rates](https://developers.openai.com/api/docs/models/gpt-5.6-sol.md)
 - [OpenAI pricing](https://developers.openai.com/api/docs/pricing)
 - [OpenAI cache behavior](https://developers.openai.com/api/docs/guides/prompt-caching)
+- [OpenAI Responses API reference (Markdown)](https://developers.openai.com/api/reference/resources/responses/methods/create.md)
 - [Anthropic model, lifecycle and prices](https://platform.claude.com/docs/en/models/sonnet-5/overview)
 - [Anthropic thinking](https://platform.claude.com/docs/en/build-with-claude/thinking)
+- [Anthropic caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
+- [Anthropic adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive)
+- [Anthropic version-selected Messages reference](https://platform.claude.com/docs/en/api/messages/create?version=2023-06-01)
 - [Google model](https://aistudio.google.com/docs/models/gemini-3.8-flash)
 - [Google dated Standard pricing](https://aistudio.google.com/docs/pricing#gemini-3.8-flash)
 - [Google combined thinking/output cap](https://aistudio.google.com/docs/thinking#token-limits)
+- [Google Interactions reference](https://aistudio.google.com/api-reference/interactions-api)
 
 ## Prospective Cost Scenarios
 
@@ -52,12 +58,21 @@ request generation cap remains 16384. These are planning scenarios, not
 provider invoices or approved execution limits. Do not select January prices
 automatically or claim the forecast rates were observed on January 1.
 
-Recommendation: complete the outstanding review and historical verification
-decision first, then recheck official documentation and regenerate the actual
-candidate packet close to publication. The remaining December price window is
-short. If execution must span a pricing transition, explicitly review the
-pricing-period and stop-policy design before freezing. Do not extend the
-validity of the expired packet or change the actual send clock.
+The December scenario is now the regenerated draft candidate, valid through
+2026-12-31 UTC. The January scenario remains forecast-only. Still recheck all
+official documentation immediately before publication, after the outstanding
+review. If the candidate has expired, regenerate and review it again before
+publication. Do not extend an expired packet's validity or select January
+prices automatically. If execution must span a pricing transition, explicitly
+review the pricing-period and stop-policy design before freezing.
+
+Verification: candidate estimator reported `candidate-valid-not-authorized`.
+The independent pricing reviewer approved the updated model/rate packet with
+a minor stale-date documentation finding (corrected). The first full suite
+found one old exact-cost boundary fixture; updating it to the December rates
+restored its original exact-threshold assertion. Final full665/665 tests and
+general release readiness passed. No prompts, production freeze or Live records
+were changed.
 
 ## Historical Environment Decision
 
@@ -126,5 +141,32 @@ the calibration.4 authority implementation and the current complete package
 against the approved design and plan, including its source-ledger and prompt
 parity, grading and accounting contracts, and offline regression evidence.
 The previously interrupted authority review has no verdict. The current
-passing readiness status does not resolve that review or the expired candidate
-pricing packet. Do not publish or send Live requests yet.
+passing readiness status and refreshed draft pricing do not resolve that review
+or authorize publication. Do not publish or send Live requests yet.
+
+### Independent Reviewer Handoff
+
+Review the current `3.0.0-calibration.4` draft in the benchmark directory against
+the [approved design](OPENAPI-COMPARISON-V3-CALIBRATION4-DESIGN.md) and
+[implementation plan](OPENAPI-COMPARISON-V3-CALIBRATION4-PLAN.md), including all
+successor tests in `docai-http/tools/tests`. Start with the following questions:
+
+- Does frozen-package acceptance and publication implement the separately
+  approved exact-manifest authority and documented trust boundary? Are the
+  retained plan/manifest transaction outcomes consistent with the design?
+- Are the six canonical task contracts, source evidence and per-condition
+  context availability faithful to the Stable source, without private expected
+  answer leakage or an unfair advantage for any representation?
+- Do semantic grading, usage accounting, provider completion checks and
+  retained-evidence/stop behavior support the specified reliability gate, using
+  the existing offline regressions as evidence?
+- Do the actual candidate rates, model settings and preflight constraints
+  match the reviewed packet and keep execution separately authorized?
+- Does the historical verification policy preserve earlier results and report
+  the runtime reproduction limitation accurately?
+
+Report blocking findings, their file/line references, and remaining caveats,
+or an explicit no-blocker verdict for the reviewed draft. No live inference,
+production pin/publication, historical modification or disclosure of API keys
+is needed for this review. The pricing packet is date-sensitive and must be
+rechecked immediately before any later publication.

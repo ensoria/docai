@@ -3,7 +3,7 @@
   "benchmark_id": "docai-http-openapi-comparison-v3",
   "plan_version": "3.0.0-calibration.4",
   "status": "candidate",
-  "catalog_checked_on": "2026-11-13",
+  "catalog_checked_on": "2026-12-22",
   "recheck_before_freeze": true,
   "targets": [
     {
@@ -36,44 +36,44 @@
         "geography": "global",
         "currency": "USD",
         "unit": "per-1000000-tokens",
-        "effective_on": "2026-11-13",
-        "valid_through": "2026-11-30",
+        "effective_on": "2026-12-22",
+        "valid_through": "2026-12-31",
         "maximum_input_tokens_at_selected_rates": 272000,
         "regional_or_fedramp": false
       },
       "official_sources": [
         {
           "url": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
-          "checked_on": "2026-11-13"
+          "checked_on": "2026-12-22"
         },
         {
           "url": "https://developers.openai.com/api/docs/models/gpt-5.6-sol.md",
-          "checked_on": "2026-11-13"
+          "checked_on": "2026-12-22"
         },
         {
           "url": "https://developers.openai.com/api/docs/pricing",
-          "checked_on": "2026-11-13"
+          "checked_on": "2026-12-22"
         },
         {
           "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
-          "checked_on": "2026-11-13"
+          "checked_on": "2026-12-22"
         },
         {
           "url": "https://developers.openai.com/api/reference/resources/responses/methods/create",
-          "checked_on": "2026-11-13"
+          "checked_on": "2026-12-22"
         }
       ],
-      "model_resolution_id": "calibration4-openai-2229e0b05af68d9dfeb27e97616d3b2d9a09b3dae145442f9ae2a4539dddb546",
+      "model_resolution_id": "calibration4-openai-7963d047f7715d014c314a89362cf46cfab662bfb84240830fdf96ddd58459df",
       "pricing": {
         "provider": "openai",
         "policy_id": "calibration4-openai-responses-default30m-v2",
-        "model_resolution_id": "calibration4-openai-2229e0b05af68d9dfeb27e97616d3b2d9a09b3dae145442f9ae2a4539dddb546",
+        "model_resolution_id": "calibration4-openai-7963d047f7715d014c314a89362cf46cfab662bfb84240830fdf96ddd58459df",
         "usd_per_million_tokens": {
-          "input_uncached": 4,
-          "input_cache_read": 0.4,
-          "input_cache_write_1800s": 5,
-          "input_cache_write_43200s": 10,
-          "output": 20
+          "input_uncached": 5,
+          "input_cache_read": 0.5,
+          "input_cache_write_1800s": 6.25,
+          "input_cache_write_43200s": 12.5,
+          "output": 30
         }
       }
     },
@@ -113,8 +113,8 @@
         "geography": "global",
         "currency": "USD",
         "unit": "per-1000000-tokens",
-        "effective_on": "2026-11-13",
-        "valid_through": "2026-11-30",
+        "effective_on": "2026-12-22",
+        "valid_through": "2026-12-31",
         "lifecycle": "active-legacy",
         "retirement_not_before": "2027-06-30",
         "unexpected_iterations": "unknown-unpriced-stop-required"
@@ -122,30 +122,30 @@
       "official_sources": [
         {
           "url": "https://platform.claude.com/docs/en/models/sonnet-5/overview",
-          "checked_on": "2026-11-13"
+          "checked_on": "2026-12-22"
         },
         {
           "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
-          "checked_on": "2026-11-13"
+          "checked_on": "2026-12-22"
         },
         {
           "url": "https://platform.claude.com/docs/en/build-with-claude/thinking",
-          "checked_on": "2026-11-13"
+          "checked_on": "2026-12-22"
         },
         {
           "url": "https://platform.claude.com/docs/en/api/messages/create?version=2023-06-01",
-          "checked_on": "2026-11-13"
+          "checked_on": "2026-12-22"
         },
         {
           "url": "https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost",
-          "checked_on": "2026-11-13"
+          "checked_on": "2026-12-22"
         }
       ],
-      "model_resolution_id": "calibration4-anthropic-f23a612096560583f1f7103910edb2d0f881e38ea02cef1d44b71d5fb1c665e9",
+      "model_resolution_id": "calibration4-anthropic-ecbd47e020db76e7eca08b47b18d08a737ecfa50c0eaa88acc4b11ce2f7239ff",
       "pricing": {
         "provider": "anthropic",
         "policy_id": "calibration4-anthropic-messages-2023-06-01-default5m-v2",
-        "model_resolution_id": "calibration4-anthropic-f23a612096560583f1f7103910edb2d0f881e38ea02cef1d44b71d5fb1c665e9",
+        "model_resolution_id": "calibration4-anthropic-ecbd47e020db76e7eca08b47b18d08a737ecfa50c0eaa88acc4b11ce2f7239ff",
         "usd_per_million_tokens": {
           "input_uncached": 2,
           "input_cache_read": 0.2,
@@ -185,34 +185,34 @@
         "geography": "global",
         "currency": "USD",
         "unit": "per-1000000-tokens",
-        "effective_on": "2026-11-13",
-        "valid_through": "2026-11-30",
+        "effective_on": "2026-12-22",
+        "valid_through": "2026-12-31",
         "promotion_through": "2026-12-31",
         "explicit_cache_storage": "outside-policy"
       },
       "official_sources": [
         {
           "url": "https://aistudio.google.com/docs/models/gemini-3.8-flash",
-          "checked_on": "2026-11-13"
+          "checked_on": "2026-12-22"
         },
         {
           "url": "https://aistudio.google.com/docs/pricing",
-          "checked_on": "2026-11-13"
+          "checked_on": "2026-12-22"
         },
         {
           "url": "https://aistudio.google.com/docs/thinking",
-          "checked_on": "2026-11-13"
+          "checked_on": "2026-12-22"
         },
         {
           "url": "https://aistudio.google.com/api-reference/interactions-api",
-          "checked_on": "2026-11-13"
+          "checked_on": "2026-12-22"
         }
       ],
-      "model_resolution_id": "calibration4-google-857d916394783bf29cda69b0d2a8c3d6c5c20fab28b4705b09db7e99305be685",
+      "model_resolution_id": "calibration4-google-b89174d3ead91d013e992d4b93069a285db9e3067fe3e68cdc912a588f67cfaf",
       "pricing": {
         "provider": "google",
         "policy_id": "calibration4-google-text-no-tools-v2",
-        "model_resolution_id": "calibration4-google-857d916394783bf29cda69b0d2a8c3d6c5c20fab28b4705b09db7e99305be685",
+        "model_resolution_id": "calibration4-google-b89174d3ead91d013e992d4b93069a285db9e3067fe3e68cdc912a588f67cfaf",
         "usd_per_million_tokens": {
           "input_uncached": 0.75,
           "input_cache_read": 0.075,

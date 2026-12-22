@@ -9,7 +9,7 @@ export let revision;
 
 export async function fixture() {
   const HostDate = globalThis.Date;
-  let now = HostDate.parse("2026-11-13T12:00:00.000Z");
+  let now = HostDate.parse("2026-12-22T12:00:00.000Z");
   // Test-local eligibility clock; production exposes no dated execution option.
   globalThis.Date = class extends HostDate {
     constructor(...args) { super(...(args.length ? args : [now])); }

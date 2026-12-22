@@ -11,8 +11,8 @@ import { assertPlainJson } from "./strict-json.mjs";
 import { USAGE_POLICY_IDS } from "./provider-usage.mjs";
 import { priceUsage } from "./billing.mjs";
 
-const CHECKED_ON = "2026-11-13";
-const VALID_THROUGH = "2026-11-30";
+const CHECKED_ON = "2026-12-22";
+const VALID_THROUGH = "2026-12-31";
 const OUTPUT_CAP = 16384;
 const CONTINGENCY = 10;
 const oa = "https://developers.openai.com/api/docs/";
@@ -48,7 +48,7 @@ export function buildModelResolutions(plan = readPlan()) {
     targets: [
       target("openai-frontier", "openai", "gpt-5.6-sol",
         { context_tokens: 1050000, input_tokens: 922000, max_output_tokens: 128000 },
-        { input_uncached: 4, input_cache_read: 0.4, input_cache_write_1800s: 5, input_cache_write_43200s: 10, output: 20 },
+        { input_uncached: 5, input_cache_read: 0.5, input_cache_write_1800s: 6.25, input_cache_write_43200s: 12.5, output: 30 },
         { output_token_parameter: "max_output_tokens", reasoning_parameter: "reasoning.effort", reasoning_effort: "medium", default_cache_ttl_seconds: 1800 },
         [`${oa}models/gpt-5.6-sol`, `${oa}models/gpt-5.6-sol.md`, `${oa}pricing`, `${oa}guides/prompt-caching`, "https://developers.openai.com/api/reference/resources/responses/methods/create"],
         { maximum_input_tokens_at_selected_rates: 272000, regional_or_fedramp: false }),

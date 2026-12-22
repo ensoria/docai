@@ -201,7 +201,9 @@ test("Task5 exact USD budget includes cache lifetimes and every HTTP charge", as
   let calls = 0;
   const options = f.execution(async ({ prompt }) => {
     calls++;
-    const n = calls <= 2 ? 250000 : calls === 3 ? 67060 : calls === 9 ? 1 : 0;
+    // 12-hour OpenAI writes reach USD 7.19266250; one Google input token
+    // adds USD 0.00000075 to reach the December candidate's exact ceiling.
+    const n = calls <= 2 ? 250000 : calls === 3 ? 75413 : calls === 9 ? 1 : 0;
     const response = f.response(prompt, { input_tokens: n, output_tokens: 0, total_tokens: n,
       ...(prompt.target.provider === "openai" ? { input_tokens_details: { cached_tokens: 0, cache_write_tokens: n, cache_write_tokens_details: { ttl_30m_tokens: 0, ttl_12h_tokens: n } } } : {}) });
     if (calls === 2) throw new f.errors.ProviderResponseError("charged nonfatal HTTP error", { category: "rate_limit", responseBody: response.raw_response });
@@ -302,13 +304,13 @@ test("Task5 dated offline evidence remains valid while future frozen preflight a
   try {
     f.setNow("2027-01-10T00:00:00Z");
     const estimate = await f.load("estimate-cost");
-    estimate.validateCostEstimate(f.plan, f.cost, f.models, f.metrics, { checkedOn: "2026-11-13" });
+    estimate.validateCostEstimate(f.plan, f.cost, f.models, f.metrics, { checkedOn: "2026-12-22" });
     assert.deepEqual(f.verifier.verifyCalibrationEvidence(ledger).evidence, before.evidence);
     assert.throws(() => f.execution(async () => { calls++; }, undefined, () => { callbacks++; return true; }), /expired|valid|date|window|through/i);
     assert.equal(callbacks, 0); assert.equal(calls, 0);
     const writes = watchWrites(stale.store);
     await assert.rejects(f.runner.runApprovedCalibration(stale), /expired|valid|date|window|through/i);
     assert.equal(writes(), 0); assert.equal(calls, 0);
-    await assert.rejects(f.runner.runApprovedCalibration({ ...stale, checkedOn: "2026-11-13" }), /unknown option/);
-  } finally { f.setNow("2026-11-13T12:00:00.000Z"); }
+    await assert.rejects(f.runner.runApprovedCalibration({ ...stale, checkedOn: "2026-12-22" }), /unknown option/);
+  } finally { f.setNow("2026-12-22T12:00:00.000Z"); }
 });

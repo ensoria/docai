@@ -49,7 +49,7 @@ export async function cliFixture() {
     const preload = path.join(f.root, "mock-fetch.mjs");
     fs.writeFileSync(preload, `import fs from "node:fs";
 const HostDate = globalThis.Date;
-const now = HostDate.parse(process.env.TASK5_TEST_NOW ?? "2026-11-13T12:00:00.000Z");
+const now = HostDate.parse(process.env.TASK5_TEST_NOW ?? "2026-12-22T12:00:00.000Z");
 globalThis.Date = class extends HostDate { constructor(...args) { super(...(args.length ? args : [now])); } static now() { return now; } };
 const mappings = JSON.parse(fs.readFileSync(${JSON.stringify(mappingsFile)}, "utf8"));
 globalThis.fetch = async (url, options) => {
@@ -75,7 +75,7 @@ globalThis.fetch = async (url, options) => {
   return new Response(JSON.stringify(payload), { status: 200, headers: { "content-type": "application/json" } });
 };
 `);
-    const env = { ...process.env, NODE_OPTIONS: "", TASK5_TEST_NOW: "2026-11-13T12:00:00.000Z", OPENAI_API_KEY: "fake-openai", ANTHROPIC_API_KEY: "fake-claude", GOOGLE_API_KEY: "fake-google", GEMINI_API_KEY: "fake-google", DOCAI_LIVE_LLM_APPROVED_CALIBRATION: f.plan.plan_version };
+    const env = { ...process.env, NODE_OPTIONS: "", TASK5_TEST_NOW: "2026-12-22T12:00:00.000Z", OPENAI_API_KEY: "fake-openai", ANTHROPIC_API_KEY: "fake-claude", GOOGLE_API_KEY: "fake-google", GEMINI_API_KEY: "fake-google", DOCAI_LIVE_LLM_APPROVED_CALIBRATION: f.plan.plan_version };
     function spawn(name = "run-calibration", args = ["--execute"], overrides = {}) {
       // realpath prevents /var versus /private/var from skipping guarded entrypoints.
       const file = fs.realpathSync(path.join(f.packageDir, "runtime", `${name}.mjs`));

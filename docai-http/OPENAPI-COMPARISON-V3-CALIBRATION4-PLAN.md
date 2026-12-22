@@ -245,9 +245,10 @@ parity, ledger and zero-call dry-run passed. Overall readiness did not pass:
 historical calibration.2/.3 freeze checks require the recorded darwin25 runtime,
 whereas the current Ruby description reports darwin26. Public raw file hashes
 match (66/66 and 74/74); do not mistake this for full historical verification.
-The previous model/pricing packet expired on2026-11-30. Resolve historical
-environment verification and refresh official model/cost evidence before
-acceptance and publication. The independent review remains outstanding.
+The previous model/pricing packet expired on2026-11-30. Historical policy B
+and the December pricing refresh are separate follow-ups; the candidate must
+still be current and all reviews complete at acceptance and publication.
+The independent freeze-authority and whole-package reviews remain outstanding.
 
 The maintainer approved historical policy B on2026-12-22 UTC. Current readiness
 now separately requires full historical manifest/file/inventory agreement for

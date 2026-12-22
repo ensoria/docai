@@ -216,6 +216,14 @@ and 77/77); both historical runtime reproduction results are explicitly
 The historical policy implementation received independent review approval;
 that approval does not close the outstanding calibration.4 freeze-authority
 or whole-package review gates.
+
+2026-12-22 UTC pricing follow-up: the December candidate was regenerated,
+preserving the approved model panel,24 requests and646827 projected token stop.
+Its projected cost stop is USD7.19266325, valid through2026-12-31 UTC.
+The scoped pricing review passed; full665/665 and release readiness passed
+after updating the exact-cost boundary fixture. Recheck the candidate again
+before publication. The authority and whole-package review remain outstanding;
+see the independent reviewer handoff in the preflight follow-up.
 Historical preparation:
 [`calibration.3 checklist`](OPENAPI-COMPARISON-V3-CALIBRATION3-PREPARATION.md).
 Historical calibration.2 Live/gate/adjudication items below remain unexecuted
@@ -347,8 +355,10 @@ Implementation plan:
   file hashes (69/69 and 77/77), and document the historical verification
   policy decision and December/January cost scenarios in the
   [preflight follow-up](OPENAPI-COMPARISON-V3-CALIBRATION4-PREFLIGHT-FOLLOWUP.md).
-- [ ] Refresh expired candidate model/pricing evidence and recompute the cost
+- [x] Refresh expired candidate model/pricing evidence and recompute the cost
   envelope using current official sources; independently review affected bytes.
+  December candidate reviewed; full665/665. Recheck before publication as
+  validity ends2026-12-31 UTC.
 - [ ] Independently review and freeze a successor calibration; obtain new
   explicit approval for its exact Live request/token/cost envelope. Keep .3
   unchanged and primary work blocked until a verified calibration gate passes.

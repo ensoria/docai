@@ -8,8 +8,8 @@ import { validatePlan, FROZEN_ARTIFACT_CLASSES } from "../../benchmarks/openapi-
 import { validateLivePreflight } from "../../benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.4/runtime/runner.mjs";
 
 const plan = readPlan();
-const estimatedAt = "2026-11-13T00:00:00Z";
-const offline = { checkedOn: "2026-11-13" };
+const estimatedAt = "2026-12-22T00:00:00Z";
+const offline = { checkedOn: "2026-12-22" };
 const models = () => buildModelResolutions(plan);
 function metrics() {
   return {
@@ -26,7 +26,7 @@ test("candidate validation accepts null draft targets without granting freeze au
   const packet = models();
   assert.doesNotThrow(() => validateModelResolutions(plan, packet, offline));
   assert.equal(packet.status, "candidate");
-  assert.equal(packet.catalog_checked_on, "2026-11-13");
+  assert.equal(packet.catalog_checked_on, "2026-12-22");
   assert.deepEqual(packet.targets.map(t => [t.requested_model, t.resolved_model, t.request_settings.max_output_tokens]), [
     ["gpt-5.6-sol", "gpt-5.6-sol", 16384], ["claude-sonnet-5", "claude-sonnet-5", 16384], ["gemini-3.8-flash", "gemini-3.8-flash", 16384],
   ]);
@@ -59,13 +59,13 @@ test("rejects stale identity, prices, settings, evidence and accounting policies
     const packet = models(); mutate(packet);
     assert.throws(() => validateModelResolutions(plan, packet, offline), /model resolution/);
   }
-  assert.throws(() => validateModelResolutions(plan, models(), { checkedOn: "2026-12-01" }), /expired|recheck/);
+  assert.throws(() => validateModelResolutions(plan, models(), { checkedOn: "2027-01-01" }), /expired|recheck/);
 });
 
 test("includes disjoint cache rates and exact version-bound Anthropic policy", () => {
   const packet = models();
   assert.deepEqual(packet.targets.map(t => t.pricing.usd_per_million_tokens), [
-    { input_uncached: 4, input_cache_read: 0.4, input_cache_write_1800s: 5, input_cache_write_43200s: 10, output: 20 },
+    { input_uncached: 5, input_cache_read: 0.5, input_cache_write_1800s: 6.25, input_cache_write_43200s: 12.5, output: 30 },
     { input_uncached: 2, input_cache_read: 0.2, input_cache_write_300s: 2.5, input_cache_write_3600s: 4, output: 10 },
     { input_uncached: 0.75, input_cache_read: 0.075, output: 3.75 },
   ]);
@@ -81,10 +81,10 @@ test("prices 393216 generated tokens once and bounds all supported input categor
   assert.equal(estimate.calibration.output_tokens_ceiling, 393216);
   assert.equal(estimate.calibration.total_tokens_ceiling, 393264);
   // Eight calls/provider, two input tokens/call after ceil(1 * 1.1).
-  // Max supported input rates: 10, 4, .75; output: 20, 10, 3.75.
-  assert.equal(estimate.calibration.cost_ceiling_usd, 4.423916);
+  // Max supported input rates: 12.5, 4, .75; output: 30, 10, 3.75.
+  assert.ok(Math.abs(estimate.calibration.cost_ceiling_usd - 5.734676) < 1e-14);
   estimate.calibration.targets.forEach((t, i) => {
-    assert.ok(Math.abs(t.cost_ceiling_usd - [2.6216, 1.310784, 0.491532][i]) < 1e-14);
+    assert.ok(Math.abs(t.cost_ceiling_usd - [3.93236, 1.310784, 0.491532][i]) < 1e-14);
   });
   assert.doesNotThrow(() => validateCostEstimate(plan, estimate, models(), metrics(), offline));
 });
@@ -107,7 +107,7 @@ test("validates complete canonical schedule and per-prompt approximate counts", 
 test("rejects cap, contingency, price-tier and effective-date drift", () => {
   assert.throws(() => buildCostEstimate({ ...inputs(), outputTokensPerRequestCeiling: 8192 }), /output-token/);
   assert.throws(() => buildCostEstimate({ ...inputs(), inputContingencyPercent: 0 }), /contingency/);
-  assert.throws(() => buildCostEstimate({ ...inputs(), estimatedAt: "2026-12-01T00:00:00Z" }), /expired|recheck/);
+  assert.throws(() => buildCostEstimate({ ...inputs(), estimatedAt: "2027-01-01T00:00:00Z" }), /expired|recheck/);
   const input = inputs();
   input.metricsPacket.rows[0].prompt_characters = 1_100_000;
   input.metricsPacket.rows[0].prompt_utf8_bytes = 1_100_000;
@@ -147,16 +147,21 @@ test("checked-in candidate data reproduce against generated full-payload metrics
   const read = relative => JSON.parse(fs.readFileSync(path.join(PACKAGE_DIR, relative), "utf8"));
   const packet = read("model-resolutions.json");
   assert.deepEqual(packet, models());
-  assert.doesNotThrow(() => validateCostEstimate(plan, read("cost-estimate.json"), packet, read("private/contexts/calibration-metrics.json"), offline));
+  const estimate = read("cost-estimate.json");
+  assert.doesNotThrow(() => validateCostEstimate(plan, estimate, packet, read("private/contexts/calibration-metrics.json"), offline));
+  assert.equal(estimate.valid_through, "2026-12-31");
+  assert.equal(estimate.calibration.total_tokens_ceiling, 646827);
+  assert.ok(Math.abs(estimate.calibration.cost_ceiling_usd - 7.19266325) < 1e-12);
 });
 
 test("dated integrity remains reproducible while default UTC eligibility expires", () => {
   const input = inputs();
   const estimate = buildCostEstimate(input);
   for (const [clock, eligible] of [
-    ["2026-11-13T12:00:00Z", true],
-    ["2026-11-30T23:59:59Z", true],
-    ["2026-12-01T00:00:00Z", false],
+    ["2026-12-21T23:59:59Z", false],
+    ["2026-12-22T00:00:00Z", true],
+    ["2026-12-31T23:59:59Z", true],
+    ["2027-01-01T00:00:00Z", false],
     ["2027-01-01T12:00:00Z", false],
   ]) withClock(clock, () => {
     assert.doesNotThrow(() => validateModelResolutions(plan, input.modelResolutions, offline));
@@ -173,7 +178,7 @@ test("dated integrity remains reproducible while default UTC eligibility expires
 });
 
 test("dated future-clock checks still diagnose model, envelope and metric tampering", () => {
-  for (const clock of ["2026-12-01T12:00:00Z", "2027-01-01T12:00:00Z"]) withClock(clock, () => {
+  for (const clock of ["2027-01-01T12:00:00Z", "2027-02-01T12:00:00Z"]) withClock(clock, () => {
     const input = inputs();
     const estimate = buildCostEstimate(input);
     const badModel = structuredClone(input.modelResolutions);
@@ -184,12 +189,12 @@ test("dated future-clock checks still diagnose model, envelope and metric tamper
     assert.throws(() => validateCostEstimate(plan, badEstimate, input.modelResolutions, input.metricsPacket, offline), /cost estimate differs/);
     input.metricsPacket.rows[0].prompt_sha256 = "b".repeat(64);
     assert.throws(() => validateCostEstimate(plan, estimate, input.modelResolutions, input.metricsPacket, offline), /cost estimate differs/);
-    assert.throws(() => validateCostEstimate(plan, estimate, input.modelResolutions, input.metricsPacket, { checkedOn: "2026-12-01" }), /expired|recheck/);
+    assert.throws(() => validateCostEstimate(plan, estimate, input.modelResolutions, input.metricsPacket, { checkedOn: "2027-01-01" }), /expired|recheck/);
   });
 });
 
 test("successful dated checks cannot authorize future draft preflight callbacks or transport", () => {
-  withClock("2026-12-01T12:00:00Z", () => {
+  withClock("2027-01-01T12:00:00Z", () => {
     const input = inputs();
     const estimate = buildCostEstimate(input);
     assert.equal(validateModelResolutions(plan, input.modelResolutions, offline), undefined);
