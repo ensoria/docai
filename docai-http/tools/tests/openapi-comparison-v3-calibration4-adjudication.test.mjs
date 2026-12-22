@@ -228,10 +228,24 @@ function fileMode(file) { return fs.statSync(file).mode & 0o777; }
 
 async function isolatedAmbiguityPackage() {
   const root = fs.mkdtempSync(path.join(path.resolve("docai-http"), ".calibration4-adjudication-fixture-"));
+  try {
+    return await prepareAmbiguityPackage(root);
+  } catch (error) {
+    fs.rmSync(root, { recursive: true, force: true });
+    throw error;
+  }
+}
+
+async function prepareAmbiguityPackage(root) {
   const packageDir = path.join(root, "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.4");
   fs.mkdirSync(path.dirname(packageDir), { recursive: true });
   fs.cpSync(PACKAGE_DIR, packageDir, { recursive: true });
   fs.cpSync("docai-http/fixtures", path.join(root, "docai-http/fixtures"), { recursive: true });
+  const testsDir = path.join(root, "docai-http/tools/tests");
+  fs.mkdirSync(testsDir, { recursive: true });
+  for (const name of fs.readdirSync(import.meta.dirname).filter(name => /^openapi-comparison-v3-calibration4-.*\.test\.mjs$/.test(name) || /^calibration4-.*-helpers\.mjs$/.test(name))) {
+    fs.copyFileSync(path.join(import.meta.dirname, name), path.join(testsDir, name));
+  }
   const tasksFile = path.join(packageDir, "continuity/tasks.json");
   const packet = JSON.parse(fs.readFileSync(tasksFile, "utf8"));
   const task = packet.tasks.find((candidate) => candidate.id === "upload-document-request");

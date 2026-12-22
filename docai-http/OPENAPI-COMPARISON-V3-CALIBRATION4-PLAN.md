@@ -238,6 +238,17 @@ the review tool's automated restriction before a verdict; it remains pending.
 Full7A is not accepted and actual7B is blocked until phase7A acceptance and
 phase6B review. This is not a newly established code finding or a waived gate.
 
+Integrated offline verification on2026-12-21 UTC: initial657/665, followed by
+three successor test-file corrections and full665/665 (focused21/21). Neither
+the authority implementation nor the execution runtime changed. Draft plan,
+parity, ledger and zero-call dry-run passed. Overall readiness did not pass:
+historical calibration.2/.3 freeze checks require the recorded darwin25 runtime,
+whereas the current Ruby description reports darwin26. Public raw file hashes
+match (66/66 and 74/74); do not mistake this for full historical verification.
+The previous model/pricing packet expired on2026-11-30. Resolve historical
+environment verification and refresh official model/cost evidence before
+acceptance and publication. The independent review remains outstanding.
+
 **Execution order:** After Task5, implement and independently review phase7A's
 offline freeze construction/closure/transaction tests in disposable fixtures,
 while the production plan stays draft with no published manifest. Include

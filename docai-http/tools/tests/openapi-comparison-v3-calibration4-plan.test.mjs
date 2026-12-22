@@ -34,12 +34,13 @@ test("prepared model and cost interfaces reject inherited authorization packets"
   const { readPlan } = await load("paths");
   const plan = readPlan();
   const models = JSON.parse(fs.readFileSync(path.join(packageDir, "model-resolutions.json"), "utf8"));
-  assert.doesNotThrow(() => policy.validateModelResolutions(plan, models));
+  const options = { checkedOn: models.catalog_checked_on };
+  assert.doesNotThrow(() => policy.validateModelResolutions(plan, models, options));
   models.plan_version = "3.0.0-calibration.3";
-  assert.throws(() => policy.validateModelResolutions(plan, models));
+  assert.throws(() => policy.validateModelResolutions(plan, models, options), /identity/);
   const cost = JSON.parse(fs.readFileSync(path.join(packageDir, "cost-estimate.json"), "utf8"));
   cost.plan_version = "3.0.0-calibration.3";
-  assert.throws(() => policy.validateCostEstimate(plan, cost, models, {}));
+  assert.throws(() => policy.validateCostEstimate(plan, cost, models, {}, options));
 });
 
 test("actual execute CLI with fake credentials and .4 approval fails before injected fetch", () => {

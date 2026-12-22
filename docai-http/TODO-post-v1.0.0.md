@@ -197,6 +197,17 @@ on2026-11-19. The independent fix2 review was interrupted by an automated tool
 restriction before a verdict and is still required, not waived. Phase7A scoped review,
 phase6B whole-package review and actual7B freeze/readiness registration remain.
 No additional Live call is approved.
+
+2026-12-21 UTC follow-up: the complete calibration.4 suite initially reported
+657/665. Three successor-only test files were corrected (isolated adjudication
+test inputs and dated offline model/cost validation); focused21/21 and full
+665/665 passed afterward. Draft plan, parity, ledger and zero-call dry-run
+checks passed. General release readiness still fails because the historical
+calibration.2/.3 Ruby identity records bind darwin25, while this host reports
+darwin26. All 66 and 74 public artifact hashes respectively match; this is
+only a partial historical integrity check, not a successful freeze check.
+The candidate catalog/pricing validity ended on 2026-11-30; refresh it before
+freezing. No historical manifest or production runtime was changed.
 Historical preparation:
 [`calibration.3 checklist`](OPENAPI-COMPARISON-V3-CALIBRATION3-PREPARATION.md).
 Historical calibration.2 Live/gate/adjudication items below remain unexecuted
@@ -317,6 +328,14 @@ Implementation plan:
   production root stays null. Verification: affected285/285 and fresh10/10.
   Independent acceptance remains part of the next unchecked gate, not implied
   by this implementation checkbox.
+- [x] Run the complete calibration.4 test inventory and correct successor-only
+  fixture setup and offline validity-date assumptions. Full665/665 and
+  draft plan/parity/ledger/zero-call checks passed on2026-12-21 UTC.
+- [ ] Resolve historical verification on the changed Ruby/OS environment
+  without changing historical manifests or claiming a partial hash check is
+  equivalent to full freeze verification.
+- [ ] Refresh expired candidate model/pricing evidence and recompute the cost
+  envelope using current official sources; independently review affected bytes.
 - [ ] Independently review and freeze a successor calibration; obtain new
   explicit approval for its exact Live request/token/cost envelope. Keep .3
   unchanged and primary work blocked until a verified calibration gate passes.

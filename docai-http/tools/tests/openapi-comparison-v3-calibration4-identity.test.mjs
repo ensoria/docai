@@ -39,8 +39,9 @@ test("isolated .4 phase identity separates prepared inputs from freeze authoriza
     const { validateModelResolutions, validateCostEstimate } = await load("estimate-cost");
     const packet = name => JSON.parse(fs.readFileSync(path.join(packageDir, name), "utf8"));
     const models = packet("model-resolutions.json");
-    assert.doesNotThrow(() => validateModelResolutions(plan, models));
-    assert.doesNotThrow(() => validateCostEstimate(plan, packet("cost-estimate.json"), models, packet("private/contexts/calibration-metrics.json")));
+    const options = { checkedOn: models.catalog_checked_on };
+    assert.doesNotThrow(() => validateModelResolutions(plan, models, options));
+    assert.doesNotThrow(() => validateCostEstimate(plan, packet("cost-estimate.json"), models, packet("private/contexts/calibration-metrics.json"), options));
   }
 });
 
