@@ -25,10 +25,10 @@ export const CHECKS = [
   ["freeze-openapi-comparison-v3", "docai-http/tools/freeze-openapi-comparison-v3.mjs", ["--check"]],
   ["check-openapi-comparison-v3-parity", "docai-http/tools/check-openapi-comparison-v3-parity.mjs"],
   ["check-openapi-comparison-v3-calibration2-plan", "docai-http/tools/check-openapi-comparison-v3-calibration2-plan.mjs", ["--frozen"]],
-  ["freeze-openapi-comparison-v3-calibration2", "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.2/runtime/freeze.mjs", ["--check"]],
+  ["check-openapi-comparison-v3-calibration2-historical-integrity", "docai-http/tools/check-openapi-comparison-v3-historical-integrity.mjs", ["3.0.0-calibration.2"]],
   ["check-openapi-comparison-v3-calibration2-parity", "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.2/runtime/check-parity.mjs"],
-  ["check-openapi-comparison-v3-calibration3-plan", "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.3/runtime/check-plan.mjs", ["--frozen"]],
-  ["freeze-openapi-comparison-v3-calibration3", "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.3/runtime/freeze.mjs", ["--check"]],
+  ["check-openapi-comparison-v3-calibration3-plan", "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.3/runtime/check-plan.mjs"],
+  ["check-openapi-comparison-v3-calibration3-historical-integrity", "docai-http/tools/check-openapi-comparison-v3-historical-integrity.mjs", ["3.0.0-calibration.3"]],
   ["check-openapi-comparison-v3-calibration3-parity", "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.3/runtime/check-parity.mjs"],
 ];
 
@@ -54,6 +54,7 @@ function main() {
     "\nOpenAPI comparison v3 3.0.0-calibration.1 remains blocked from Live execution. "
       + "3.0.0-calibration.2 remains blocked from Live execution. "
       + "3.0.0-calibration.3 is frozen but requires separate, explicit Live approval after final review. "
+      + "Historical artifact integrity does not establish reproduction of a different recorded runtime. "
       + "A passing general readiness check is not authorization for Live execution; "
       + "see docai-http/OPENAPI-COMPARISON-V3-CALIBRATION-RUNBOOK.md.",
   );

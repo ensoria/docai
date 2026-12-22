@@ -18,7 +18,7 @@ const CALIBRATION_2_PLAN_CHECK = "docai-http/tools/check-openapi-comparison-v3-c
 const CALIBRATION_3_ROOT = "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.3";
 const CALIBRATION_4_ROOT = "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.4";
 
-test("release readiness runs frozen v3 checks without requiring private responses", () => {
+test("release readiness separates historical artifact integrity from runtime reproduction", () => {
   assert.deepEqual(
     CHECKS.filter(([name]) => name.includes("openapi-comparison-v3")),
     [
@@ -26,10 +26,10 @@ test("release readiness runs frozen v3 checks without requiring private response
       ["freeze-openapi-comparison-v3", "docai-http/tools/freeze-openapi-comparison-v3.mjs", ["--check"]],
       ["check-openapi-comparison-v3-parity", "docai-http/tools/check-openapi-comparison-v3-parity.mjs"],
       ["check-openapi-comparison-v3-calibration2-plan", CALIBRATION_2_PLAN_CHECK, ["--frozen"]],
-      ["freeze-openapi-comparison-v3-calibration2", `${CALIBRATION_2_ROOT}/runtime/freeze.mjs`, ["--check"]],
+      ["check-openapi-comparison-v3-calibration2-historical-integrity", "docai-http/tools/check-openapi-comparison-v3-historical-integrity.mjs", ["3.0.0-calibration.2"]],
       ["check-openapi-comparison-v3-calibration2-parity", `${CALIBRATION_2_ROOT}/runtime/check-parity.mjs`],
-      ["check-openapi-comparison-v3-calibration3-plan", `${CALIBRATION_3_ROOT}/runtime/check-plan.mjs`, ["--frozen"]],
-      ["freeze-openapi-comparison-v3-calibration3", `${CALIBRATION_3_ROOT}/runtime/freeze.mjs`, ["--check"]],
+      ["check-openapi-comparison-v3-calibration3-plan", `${CALIBRATION_3_ROOT}/runtime/check-plan.mjs`],
+      ["check-openapi-comparison-v3-calibration3-historical-integrity", "docai-http/tools/check-openapi-comparison-v3-historical-integrity.mjs", ["3.0.0-calibration.3"]],
       ["check-openapi-comparison-v3-calibration3-parity", `${CALIBRATION_3_ROOT}/runtime/check-parity.mjs`],
     ],
   );
@@ -44,7 +44,11 @@ test("release readiness runs frozen v3 checks without requiring private response
   assert.match(result.stdout, /== freeze-openapi-comparison-v3 ==/);
   assert.match(result.stdout, /== check-openapi-comparison-v3-parity ==/);
   assert.match(result.stdout, /== check-openapi-comparison-v3-calibration2-plan ==/);
-  assert.match(result.stdout, /== freeze-openapi-comparison-v3-calibration2 ==/);
+  assert.match(result.stdout, /== check-openapi-comparison-v3-calibration2-historical-integrity ==/);
+  assert.match(result.stdout, /== check-openapi-comparison-v3-calibration3-historical-integrity ==/);
+  assert.match(result.stdout, /"verified_artifacts": 69/);
+  assert.match(result.stdout, /"verified_artifacts": 77/);
+  assert.match(result.stdout, /"runtime_reproduction": "(?:pass|not-reproduced)"/);
   assert.match(result.stdout, /== check-openapi-comparison-v3-calibration2-parity ==/);
   assert.doesNotMatch(result.stdout, /private-required/);
   assert.match(

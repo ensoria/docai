@@ -203,3 +203,26 @@ Historical v2/.1/.2 artifacts stay intact. Ordinary readiness retains their
 integrity checks. Calibration.2's 578-test historical v3 checkpoint and
 USD 2.4957045 estimate did not establish executable or approved Live status.
 Do not reuse an old approval variable or historical Live command.
+
+### Historical Integrity And Runtime Reproduction
+
+The maintainer approved separate historical integrity and runtime reproduction
+statuses on 2026-12-22 UTC. Current release readiness requires complete frozen
+file/inventory agreement for calibration.2 and calibration.3, including static
+private prompt and metrics inputs, not retained private responses. Missing
+inputs or changed files fail the integrity check. The original manifests and
+strict versioned validators are unchanged.
+
+```sh
+node docai-http/tools/check-openapi-comparison-v3-historical-integrity.mjs 3.0.0-calibration.2
+node docai-http/tools/check-openapi-comparison-v3-historical-integrity.mjs 3.0.0-calibration.3
+```
+
+`artifact_integrity: pass` means the checked-in historical manifest and all
+declared files/inventory match. `runtime_reproduction: not-reproduced` means
+the current Ruby identity differs from the recorded one: no successful strict
+historical freeze check is claimed. On a matching host the checker also runs
+the original strict private-required freeze check and fails if it fails.
+Public-only historical commands remain available with their original limitations.
+Current calibration publication and Live validation retain their strict runtime
+and separate approval requirements.

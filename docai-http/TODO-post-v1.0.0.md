@@ -208,6 +208,14 @@ darwin26. All 66 and 74 public artifact hashes respectively match; this is
 only a partial historical integrity check, not a successful freeze check.
 The candidate catalog/pricing validity ended on 2026-11-30; refresh it before
 freezing. No historical manifest or production runtime was changed.
+
+2026-12-22 UTC follow-up: policy B is approved and implemented. General
+readiness passes with complete historical artifact/inventory checks (69/69
+and 77/77); both historical runtime reproduction results are explicitly
+`not-reproduced` on darwin26. The new integration/negative tests passed18/18.
+The historical policy implementation received independent review approval;
+that approval does not close the outstanding calibration.4 freeze-authority
+or whole-package review gates.
 Historical preparation:
 [`calibration.3 checklist`](OPENAPI-COMPARISON-V3-CALIBRATION3-PREPARATION.md).
 Historical calibration.2 Live/gate/adjudication items below remain unexecuted
@@ -331,9 +339,14 @@ Implementation plan:
 - [x] Run the complete calibration.4 test inventory and correct successor-only
   fixture setup and offline validity-date assumptions. Full665/665 and
   draft plan/parity/ledger/zero-call checks passed on2026-12-21 UTC.
-- [ ] Resolve historical verification on the changed Ruby/OS environment
+- [x] Resolve historical verification on the changed Ruby/OS environment
   without changing historical manifests or claiming a partial hash check is
-  equivalent to full freeze verification.
+  equivalent to full freeze verification. Approved separate readiness status,
+  full artifact and inventory checks,18/18 focused tests, scoped review passed.
+- [x] Recheck current published model/rate evidence and historical declared
+  file hashes (69/69 and 77/77), and document the historical verification
+  policy decision and December/January cost scenarios in the
+  [preflight follow-up](OPENAPI-COMPARISON-V3-CALIBRATION4-PREFLIGHT-FOLLOWUP.md).
 - [ ] Refresh expired candidate model/pricing evidence and recompute the cost
   envelope using current official sources; independently review affected bytes.
 - [ ] Independently review and freeze a successor calibration; obtain new

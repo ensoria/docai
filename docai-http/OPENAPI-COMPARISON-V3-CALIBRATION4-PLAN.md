@@ -249,6 +249,14 @@ The previous model/pricing packet expired on2026-11-30. Resolve historical
 environment verification and refresh official model/cost evidence before
 acceptance and publication. The independent review remains outstanding.
 
+The maintainer approved historical policy B on2026-12-22 UTC. Current readiness
+now separately requires full historical manifest/file/inventory agreement for
+.2/.3, including static private inputs, while reporting historical runtime
+reproduction as pass or not-reproduced. Strict historical validators remain
+unchanged; they are invoked on matching runtime identity. This explicitly
+revises only the historical portion of the readiness gate, not .4 strict
+publication/execution validation. See the preflight follow-up for details.
+
 **Execution order:** After Task5, implement and independently review phase7A's
 offline freeze construction/closure/transaction tests in disposable fixtures,
 while the production plan stays draft with no published manifest. Include
