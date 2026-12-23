@@ -619,16 +619,16 @@ test("versioned complete corpus exercises every complete rule with positive and 
     assert.ok(result.ruleCoverage[rule].valid.length > 0, `${rule}: missing positive evidence`);
     assert.ok(result.ruleCoverage[rule].invalid.length > 0, `${rule}: missing negative evidence`);
   }
-  assert.deepEqual(result.coverage.open.map(row => row.id), ["R8-COMPLETE-019", "R8-COMPLETE-029", "R8-COMPLETE-038"]);
+  assert.deepEqual(result.coverage.open.map(row => row.id), []);
   assert.deepEqual(result.coverage.rows.filter(row => row.covered).map(row => row.id),
     ["R8-COMPLETE-001", "R8-COMPLETE-002", "R8-COMPLETE-003", "R8-COMPLETE-004", "R8-COMPLETE-005", "R8-COMPLETE-006",
       "R8-COMPLETE-007", "R8-COMPLETE-008", "R8-COMPLETE-009", "R8-COMPLETE-010", "R8-COMPLETE-011", "R8-COMPLETE-012", "R8-COMPLETE-013",
       "R8-COMPLETE-014", "R8-COMPLETE-015",
       "R8-COMPLETE-016", "R8-COMPLETE-017",
-      "R8-COMPLETE-018", "R8-COMPLETE-020", "R8-COMPLETE-021", "R8-COMPLETE-022", "R8-COMPLETE-023", "R8-COMPLETE-024", "R8-COMPLETE-025",
-      "R8-COMPLETE-026", "R8-COMPLETE-027", "R8-COMPLETE-028", "R8-COMPLETE-030", "R8-COMPLETE-031",
+      "R8-COMPLETE-018", "R8-COMPLETE-019", "R8-COMPLETE-020", "R8-COMPLETE-021", "R8-COMPLETE-022", "R8-COMPLETE-023", "R8-COMPLETE-024", "R8-COMPLETE-025",
+      "R8-COMPLETE-026", "R8-COMPLETE-027", "R8-COMPLETE-028", "R8-COMPLETE-029", "R8-COMPLETE-030", "R8-COMPLETE-031",
       "R8-COMPLETE-032", "R8-COMPLETE-033", "R8-COMPLETE-034", "R8-COMPLETE-035", "R8-COMPLETE-036",
-      "R8-COMPLETE-037"]);
+      "R8-COMPLETE-037", "R8-COMPLETE-038"]);
   assert.equal(result.publicationReady, false);
   assert.deepEqual(snapshot(candidate), before);
 });
@@ -719,5 +719,5 @@ test("versioned source and document witnesses exercise promoted contract facets"
   const reference = result.cases.find(item => item.id === "reference-malformed-utf8-invalid");
   assert.equal(reference?.rules, "DM-ID-004");
   assert.equal(reference.cascades, "DM-IDX-005");
-  assert.deepEqual(result.coverage.open.map(row => row.id), ["R8-COMPLETE-019", "R8-COMPLETE-029", "R8-COMPLETE-038"]);
+  assert.deepEqual(result.coverage.open.map(row => row.id), []);
 });

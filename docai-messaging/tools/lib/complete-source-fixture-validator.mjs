@@ -20,6 +20,7 @@ import { evaluateSchemaFieldMappingCase, validateSchemaFieldMappingProjection } 
 import { evaluateInputPrecedenceCase, evaluatePolymorphicFallbackCase, evaluateWorkflowIntroductionCase,
   validateInputPrecedenceProjection, validatePolymorphicFallbackProjection,
   validateWorkflowIntroductionProjection } from "./complete-generation-source.mjs";
+import { evaluateTokenEvidenceCase, validateTokenEvidenceProjection } from "./complete-token-evidence-source.mjs";
 import { assertCorpusFacts, containedPath, objectKeys, readCorpusJson, requireValue,
   uniqueStrings } from "./complete-corpus-contract.mjs";
 
@@ -212,6 +213,8 @@ function validatePayloadAdapterProjection(projected) {
 }
 
 const sourceEvaluators = new Map([
+  ["token-evidence", { evaluate: evaluateTokenEvidenceCase, factKey: "tokenEvidenceExpectations",
+    rule: "DM-TOKEN-001", validateProjected: validateTokenEvidenceProjection }],
   ["asyncapi-payload-adapters", { evaluate: evaluatePayloadAdapterCase, factKey: "payloadAdapterExpectations",
     validateProjected: validatePayloadAdapterProjection }],
   ["opaque-wire-contract", { evaluate: evaluateOpaqueWireCase, factKey: "opaqueWireExpectations",
@@ -266,11 +269,11 @@ function validateAdapterScenario(scenario, evaluator, file) {
   return evaluator.evaluate(scenario, { file });
 }
 
-function validateSourceScenario(cases, evaluator, file, docaiMessagingVersion) {
+function validateSourceScenario(cases, evaluator, file, context) {
   const diagnostics = [];
   const results = cases.map(item => {
     evaluator.validateProjected(item.projected);
-    const { projected, facts, mismatchRule = evaluator.rule } = evaluator.evaluate(item, { docaiMessagingVersion });
+    const { projected, facts, mismatchRule = evaluator.rule } = evaluator.evaluate(item, context);
     if (!isDeepStrictEqual(projected, item.projected)) {
       diagnostics.push(diagnostic(mismatchRule, file, 1, `Source projection disagrees with the computed result for ${item.caseId}.`));
     }
@@ -279,7 +282,7 @@ function validateSourceScenario(cases, evaluator, file, docaiMessagingVersion) {
   return { diagnostics, facts: { [evaluator.factKey]: results } };
 }
 
-export function validateCompleteSourceFixture(root, entry) {
+export function validateCompleteSourceFixture(root, entry, { tokenEvidenceCache = new Map() } = {}) {
   const recipe = readCorpusJson(containedPath(root, entry.path));
   objectKeys(recipe, ["mode", "evaluator", "scenario", "assertions"], [], "source recipe");
   requireValue(recipe.mode === "source-scenario", "invalid source mode");
@@ -296,7 +299,7 @@ export function validateCompleteSourceFixture(root, entry) {
   uniqueStrings(cases.map(item => item?.caseId), "source case IDs", { nonempty: true });
   requireValue(Array.isArray(recipe.assertions) && recipe.assertions.length > 0, "source recipe needs literal assertions");
   const result = adapterEvaluator ? validateAdapterScenario(scenario, adapterEvaluator, entry.path)
-    : validateSourceScenario(cases, sourceEvaluator, entry.path, scenario.docaiMessagingVersion);
+    : validateSourceScenario(cases, sourceEvaluator, entry.path, { docaiMessagingVersion: scenario.docaiMessagingVersion, root, tokenEvidenceCache });
   assertCorpusFacts(result.facts, recipe.assertions);
   return { ...result, mode: "source-scenario" };
 }

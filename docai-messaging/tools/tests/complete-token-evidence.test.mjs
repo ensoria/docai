@@ -310,3 +310,32 @@ test("routing controls reject different task contracts and stale fallback contex
   assert.equal(result.status, 1);
   assert.match(result.stderr, /recorded documents are stale/);
 });
+
+test("integrated evidence verifies constituent records and rejects stale evidence", t => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "docai-integrated-evidence-"));
+  t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+  for (const entry of ["full", "compact", "source", "focused", "evaluations", "cases.json", "TOKEN-EVIDENCE.md"]) {
+    fs.cpSync(path.join(candidate, entry), path.join(directory, entry), { recursive: true });
+  }
+  const input = path.join(directory, "evaluations", "tasks.json");
+  const summaryPath = path.join(directory, "evaluations", "evidence-summary.json");
+  const run = () => spawnSync("python3", [builder, "--integrate", "--validate", input], { encoding: "utf8" });
+  let result = run();
+  assert.equal(result.status, 0, result.stderr);
+  const summary = read(summaryPath);
+  assert.equal(summary.tasks.length, 25);
+  assert.equal(summary.sourceShardTasks.length, 2);
+  summary.facts.cacheOrBilledTokenSavings = true;
+  fs.writeFileSync(summaryPath, JSON.stringify(summary));
+  result = run();
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /recorded evidence is stale: evidence-summary.json/);
+  fs.copyFileSync(path.join(candidate, "evaluations", "evidence-summary.json"), summaryPath);
+  const routingPath = path.join(directory, "evaluations", "routing-retrieval-runs.json");
+  const routing = read(routingPath);
+  routing.tasks[0].runs.full.measurement.toolResultContextTokens = 0;
+  fs.writeFileSync(routingPath, JSON.stringify(routing));
+  result = run();
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /token evidence:/);
+});

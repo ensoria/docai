@@ -1,0 +1,723 @@
+{
+  "schemaVersion": "1.0.0",
+  "docaiMessaging": "0.17.1",
+  "tokenizer": {
+    "library": "tiktoken",
+    "version": "0.13.0",
+    "encoding": "o200k_base"
+  },
+  "targetModel": null,
+  "artifactBindings": {
+    "storefront": {
+      "tasks.json": "sha256:92e4a2b500ed3a4771c696b4c89105be153694f103862496eac685d223cbb2bb",
+      "retrieval-runs.json": "sha256:4d9f51901a13545ce4f91b3ef66400c0a63303ef8eedc490fd3f6e79844f5b9c",
+      "RESULTS.md": "sha256:d992ff5a300de3900915ca757a7016300f74fa6aaa466456a1bd4c67f15507cc"
+    },
+    "workflow": {
+      "workflow-tasks.json": "sha256:afcf9f5dd0bfe018efcda2328df344d1a6203c012f50d4fd517a883d82725bc0",
+      "workflow-retrieval-runs.json": "sha256:903ecefa116e63d77250ea17b9d2c2e9cec82bf5613ab675a5a41066f492043e",
+      "WORKFLOW-RESULTS.md": "sha256:e2e14c73d1a9184262ebb7d6d368d7bfd08b049a279ccde41963bbc1aa2b615d"
+    },
+    "routing": {
+      "routing-tasks.json": "sha256:5be60cec2632311884a7a80913433dd0ecc8963e7dbe4c9015adbe27ccd7f0c2",
+      "routing-retrieval-runs.json": "sha256:6d8661d80ff6bfc2296e2ca715dd1b7659c8803ec101c17f40e8ba17c52fc04d",
+      "ROUTING-RESULTS.md": "sha256:c9097cff8817c11678479a98c6dd76abf6a4537806c4effc1176ae477732092d"
+    },
+    "sourceShards": {
+      "measurement-input.json": "sha256:65c912a6cdfbcb0d5d0a3f7cfd105d89f3576127dc5aebdc7692f4346fe0899f",
+      "retrieval-runs.json": "sha256:d79070c4a51792b49a3c215e8bfd3d4800a63b2828b511809dd73ee2a15ee06d",
+      "RESULTS.md": "sha256:893c5d2c7e275d6e75a63fb0423b52d6599c1267244ddf2dc8870eed52cf1401"
+    }
+  },
+  "scope": "complete-candidate measured scenario corpus; source-shard controls are separate",
+  "facts": {
+    "conventionCosts": {
+      "required-workflow": {
+        "full": -582,
+        "compact": -580,
+        "baseline": 0
+      },
+      "supplemental-workflow": {
+        "full": 162,
+        "compact": 160,
+        "baseline": 0
+      }
+    },
+    "workflowFallbacks": {
+      "requiredOperations": [
+        "a-operation",
+        "m-operation"
+      ],
+      "requiredPaths": [
+        "workflows/alpha-delivery.md"
+      ],
+      "supplementalPaths": [
+        "workflows/alpha-observability.md"
+      ],
+      "supplementalUnits": [
+        "selected-sections",
+        "whole-fallback"
+      ],
+      "directWholeFile": true,
+      "referenceWholeFile": false
+    },
+    "catalogForms": {
+      "Sources": [
+        "direct",
+        "sharded"
+      ],
+      "Operations": [
+        "direct",
+        "sharded"
+      ],
+      "Workflows": [
+        "direct",
+        "sharded"
+      ],
+      "Unprojected Operations": [
+        "direct",
+        "none",
+        "sharded"
+      ]
+    },
+    "falsePositiveShards": {
+      "Operations": {
+        "task": "workflow/middle-reference",
+        "profile": "full",
+        "paths": [
+          "indexes/operations-broad.md"
+        ]
+      },
+      "Sources": {
+        "task": "routing/unprojected-direct",
+        "profile": "full",
+        "paths": [
+          "indexes/sources-contexts-behavior.md"
+        ]
+      },
+      "Workflows": {
+        "task": "routing/workflow-false-positive",
+        "profile": "full",
+        "paths": [
+          "indexes/workflows-outer.md"
+        ]
+      },
+      "Unprojected Operations": {
+        "task": "routing/unprojected-false-positive",
+        "profile": "full",
+        "paths": [
+          "indexes/unprojected-context.md"
+        ]
+      }
+    },
+    "loadAllShards": {
+      "Operations": {
+        "task": "routing/operation-load-all",
+        "profile": "full",
+        "paths": [
+          "indexes/operations-broad.md",
+          "indexes/operations-middle.md"
+        ]
+      },
+      "Workflows": {
+        "task": "routing/workflow-overlap-load-all",
+        "profile": "full",
+        "paths": [
+          "indexes/workflows-inner.md",
+          "indexes/workflows-outer.md"
+        ]
+      },
+      "Unprojected Operations": {
+        "task": "routing/unprojected-overlap-load-all",
+        "profile": "full",
+        "paths": [
+          "indexes/unprojected-context.md",
+          "indexes/unprojected-legacy.md",
+          "indexes/unprojected-representation.md"
+        ]
+      },
+      "Sources": {
+        "task": "sourceShards/resolve-all-source-provenance",
+        "profile": "full",
+        "paths": [
+          "indexes/sources-a-c.md",
+          "indexes/sources-b.md",
+          "indexes/sources-d-y.md",
+          "indexes/sources-z.md"
+        ]
+      }
+    },
+    "sourceTransitiveClosure": {
+      "paths": [
+        "indexes/sources-z.md"
+      ],
+      "fixedPoint": {
+        "requestedIds": [
+          "b"
+        ],
+        "resolvedIds": [
+          "a",
+          "b",
+          "c",
+          "z"
+        ],
+        "loadedPaths": [
+          "indexes/sources-a-c.md",
+          "indexes/sources-b.md",
+          "indexes/sources-z.md"
+        ]
+      }
+    },
+    "profileFallback": {
+      "entryPath": "compact/INDEX.md",
+      "selectedRoot": "full",
+      "targetPaths": [
+        "full/INDEX.md",
+        "full/indexes/operations-broad.md",
+        "full/CONVENTIONS.md",
+        "full/channels/orders.md",
+        "full/indexes/sources-asyncapi.md",
+        "full/indexes/sources-contexts-behavior.md"
+      ],
+      "fullTokens": 4817,
+      "fallbackTokens": 5584,
+      "delta": 767
+    },
+    "taskTotals": {
+      "taskClasses": [
+        "RECEIVE handling",
+        "SEND construction",
+        "failure recovery",
+        "operation routing",
+        "reply handling",
+        "supplemental reference",
+        "supplemental workflow",
+        "unprojected routing",
+        "workflow completion",
+        "workflow operation",
+        "workflow routing"
+      ],
+      "taskCount": 25,
+      "runCount": 75,
+      "aggregates": {
+        "full": {
+          "p50": 4790,
+          "p95": 5252,
+          "maximum": 5270
+        },
+        "compact": {
+          "p50": 4780,
+          "p95": 5276,
+          "maximum": 5584
+        },
+        "baseline": {
+          "p50": 875,
+          "p95": 2148,
+          "maximum": 2154
+        }
+      },
+      "sourceShardAggregates": {
+        "sharded": {
+          "p50": 1674,
+          "p95": 2608,
+          "maximum": 2608
+        },
+        "direct": {
+          "p50": 1643,
+          "p95": 1797,
+          "maximum": 1797
+        }
+      }
+    },
+    "regressions": {
+      "fullVsBaseline": {
+        "tasks": [
+          "storefront/construct-create-order",
+          "storefront/handle-order-created",
+          "storefront/handle-order-accepted-reply",
+          "storefront/recover-order-created",
+          "workflow/alpha-required-selective",
+          "workflow/alpha-required-whole",
+          "workflow/alpha-supplemental-selective",
+          "workflow/alpha-supplemental-whole",
+          "workflow/alpha-direct-workflow",
+          "workflow/middle-reference",
+          "routing/operation-direct",
+          "routing/operation-sharded",
+          "routing/workflow-direct",
+          "routing/workflow-sharded",
+          "routing/unprojected-direct",
+          "routing/unprojected-sharded",
+          "routing/operation-load-all",
+          "routing/workflow-load-all",
+          "routing/unprojected-load-all",
+          "routing/full-profile-fallback",
+          "routing/workflow-false-positive",
+          "routing/unprojected-false-positive",
+          "routing/workflow-overlap-load-all",
+          "routing/unprojected-overlap-load-all",
+          "routing/workflow-existing-false-positive-load-all"
+        ],
+        "aggregates": [
+          "p50",
+          "p95",
+          "maximum"
+        ],
+        "allMeasuredTotalsLower": false
+      },
+      "compactVsBaseline": {
+        "tasks": [
+          "storefront/construct-create-order",
+          "storefront/handle-order-created",
+          "storefront/handle-order-accepted-reply",
+          "storefront/recover-order-created",
+          "workflow/alpha-required-selective",
+          "workflow/alpha-required-whole",
+          "workflow/alpha-supplemental-selective",
+          "workflow/alpha-supplemental-whole",
+          "workflow/alpha-direct-workflow",
+          "workflow/middle-reference",
+          "routing/operation-direct",
+          "routing/operation-sharded",
+          "routing/workflow-direct",
+          "routing/workflow-sharded",
+          "routing/unprojected-direct",
+          "routing/unprojected-sharded",
+          "routing/operation-load-all",
+          "routing/workflow-load-all",
+          "routing/unprojected-load-all",
+          "routing/full-profile-fallback",
+          "routing/workflow-false-positive",
+          "routing/unprojected-false-positive",
+          "routing/workflow-overlap-load-all",
+          "routing/unprojected-overlap-load-all",
+          "routing/workflow-existing-false-positive-load-all"
+        ],
+        "aggregates": [
+          "p50",
+          "p95",
+          "maximum"
+        ],
+        "allMeasuredTotalsLower": false
+      },
+      "compactVsFull": {
+        "tasks": [
+          "workflow/alpha-required-selective",
+          "workflow/alpha-required-whole",
+          "workflow/alpha-supplemental-selective",
+          "workflow/alpha-supplemental-whole",
+          "workflow/alpha-direct-workflow",
+          "workflow/middle-reference",
+          "routing/workflow-direct",
+          "routing/unprojected-direct",
+          "routing/unprojected-sharded",
+          "routing/unprojected-load-all",
+          "routing/full-profile-fallback",
+          "routing/workflow-false-positive",
+          "routing/unprojected-false-positive",
+          "routing/workflow-overlap-load-all",
+          "routing/unprojected-overlap-load-all",
+          "routing/workflow-existing-false-positive-load-all"
+        ],
+        "aggregates": [
+          "p95",
+          "maximum"
+        ],
+        "allMeasuredTotalsLower": false
+      }
+    },
+    "routingControls": {
+      "operation-layout": {
+        "firstLayout": "direct",
+        "secondLayout": "sharded",
+        "secondMinusFirst": {
+          "full": 731,
+          "compact": 710,
+          "baseline": 0
+        }
+      },
+      "unprojected-layout": {
+        "firstLayout": "unprojected-direct",
+        "secondLayout": "sharded",
+        "secondMinusFirst": {
+          "full": 206,
+          "compact": 188,
+          "baseline": 0
+        }
+      },
+      "workflow-layout": {
+        "firstLayout": "direct",
+        "secondLayout": "sharded",
+        "secondMinusFirst": {
+          "full": 1287,
+          "compact": 1260,
+          "baseline": 0
+        }
+      }
+    },
+    "cacheOrBilledTokenSavings": false,
+    "accounting": {
+      "runCount": 75,
+      "sampleTask": "construct-create-order",
+      "sample": {
+        "full": {
+          "envelopeBytes": 18704,
+          "envelopeSha256": "sha256:cdb00b1531699862a6aa00c22a3909b6a018f2b7209f9089f97721aef749575f",
+          "sharedContextTokens": 68,
+          "formatSpecificInstructionTokens": 86,
+          "toolResultContextTokens": 499,
+          "documentTokens": 4142,
+          "componentTokenSum": 4795,
+          "boundaryTokenDelta": 0,
+          "totalTaskInputTokens": 4795
+        },
+        "compact": {
+          "envelopeBytes": 18761,
+          "envelopeSha256": "sha256:04653671421e5f17f6e04a356565f0905a5a296c543d5af7e8dd7af788a77300",
+          "sharedContextTokens": 68,
+          "formatSpecificInstructionTokens": 99,
+          "toolResultContextTokens": 504,
+          "documentTokens": 4114,
+          "componentTokenSum": 4785,
+          "boundaryTokenDelta": 0,
+          "totalTaskInputTokens": 4785
+        },
+        "baseline": {
+          "envelopeBytes": 9835,
+          "envelopeSha256": "sha256:b0f21fb549a326f7038e505d426f747a4a26a930ca19780dcf22e376c7366aac",
+          "sharedContextTokens": 68,
+          "formatSpecificInstructionTokens": 115,
+          "toolResultContextTokens": 201,
+          "documentTokens": 1770,
+          "componentTokenSum": 2154,
+          "boundaryTokenDelta": 0,
+          "totalTaskInputTokens": 2154
+        }
+      }
+    },
+    "readerControls": {
+      "included": true,
+      "symmetricPreinstalled": true,
+      "docaiOnlyExclusion": false,
+      "baselineOnlyExclusion": false,
+      "missingReaderVersion": false,
+      "hiddenInstructions": false
+    },
+    "projectionIdentities": {
+      "storefront": [
+        {
+          "projectionId": "b32:vjb6ukulldji3iam5c3fgnte3e",
+          "projectionDigest": "sha256:aa43ea2a8b58d28da00ce8b6533664d9bd4614ac8b4f3e3711aa0cb179396628"
+        }
+      ],
+      "workflow": [
+        {
+          "projectionId": "b32:vjb6ukulldji3iam5c3fgnte3e",
+          "projectionDigest": "sha256:aa43ea2a8b58d28da00ce8b6533664d9bd4614ac8b4f3e3711aa0cb179396628"
+        }
+      ],
+      "routing": [
+        {
+          "projectionId": "b32:vjb6ukulldji3iam5c3fgnte3e",
+          "projectionDigest": "sha256:aa43ea2a8b58d28da00ce8b6533664d9bd4614ac8b4f3e3711aa0cb179396628"
+        }
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "id": "storefront/construct-create-order",
+      "taskClass": "SEND construction",
+      "totals": {
+        "full": 4795,
+        "compact": 4785,
+        "baseline": 2154
+      }
+    },
+    {
+      "id": "storefront/handle-order-created",
+      "taskClass": "RECEIVE handling",
+      "totals": {
+        "full": 4790,
+        "compact": 4780,
+        "baseline": 1755
+      }
+    },
+    {
+      "id": "storefront/handle-order-accepted-reply",
+      "taskClass": "reply handling",
+      "totals": {
+        "full": 4789,
+        "compact": 4779,
+        "baseline": 2148
+      }
+    },
+    {
+      "id": "storefront/recover-order-created",
+      "taskClass": "failure recovery",
+      "totals": {
+        "full": 4792,
+        "compact": 4782,
+        "baseline": 1757
+      }
+    },
+    {
+      "id": "workflow/alpha-required-selective",
+      "taskClass": "workflow operation",
+      "totals": {
+        "full": 4043,
+        "compact": 4097,
+        "baseline": 875
+      }
+    },
+    {
+      "id": "workflow/alpha-required-whole",
+      "taskClass": "workflow operation",
+      "totals": {
+        "full": 4625,
+        "compact": 4677,
+        "baseline": 875
+      }
+    },
+    {
+      "id": "workflow/alpha-supplemental-selective",
+      "taskClass": "supplemental workflow",
+      "totals": {
+        "full": 5079,
+        "compact": 5126,
+        "baseline": 1016
+      }
+    },
+    {
+      "id": "workflow/alpha-supplemental-whole",
+      "taskClass": "supplemental workflow",
+      "totals": {
+        "full": 4917,
+        "compact": 4966,
+        "baseline": 1016
+      }
+    },
+    {
+      "id": "workflow/alpha-direct-workflow",
+      "taskClass": "workflow completion",
+      "totals": {
+        "full": 4644,
+        "compact": 4696,
+        "baseline": 871
+      }
+    },
+    {
+      "id": "workflow/middle-reference",
+      "taskClass": "supplemental reference",
+      "totals": {
+        "full": 3590,
+        "compact": 3637,
+        "baseline": 742
+      }
+    },
+    {
+      "id": "routing/operation-direct",
+      "taskClass": "operation routing",
+      "totals": {
+        "full": 4084,
+        "compact": 4072,
+        "baseline": 2103
+      }
+    },
+    {
+      "id": "routing/operation-sharded",
+      "taskClass": "operation routing",
+      "totals": {
+        "full": 4815,
+        "compact": 4782,
+        "baseline": 2103
+      }
+    },
+    {
+      "id": "routing/workflow-direct",
+      "taskClass": "workflow routing",
+      "totals": {
+        "full": 3542,
+        "compact": 3565,
+        "baseline": 842
+      }
+    },
+    {
+      "id": "routing/workflow-sharded",
+      "taskClass": "workflow routing",
+      "totals": {
+        "full": 4829,
+        "compact": 4825,
+        "baseline": 842
+      }
+    },
+    {
+      "id": "routing/unprojected-direct",
+      "taskClass": "unprojected routing",
+      "totals": {
+        "full": 1829,
+        "compact": 1854,
+        "baseline": 301
+      }
+    },
+    {
+      "id": "routing/unprojected-sharded",
+      "taskClass": "unprojected routing",
+      "totals": {
+        "full": 2035,
+        "compact": 2042,
+        "baseline": 301
+      }
+    },
+    {
+      "id": "routing/operation-load-all",
+      "taskClass": "operation routing",
+      "totals": {
+        "full": 5126,
+        "compact": 5094,
+        "baseline": 2104
+      }
+    },
+    {
+      "id": "routing/workflow-load-all",
+      "taskClass": "workflow routing",
+      "totals": {
+        "full": 4851,
+        "compact": 4847,
+        "baseline": 845
+      }
+    },
+    {
+      "id": "routing/unprojected-load-all",
+      "taskClass": "unprojected routing",
+      "totals": {
+        "full": 2028,
+        "compact": 2035,
+        "baseline": 293
+      }
+    },
+    {
+      "id": "routing/full-profile-fallback",
+      "taskClass": "operation routing",
+      "totals": {
+        "full": 4817,
+        "compact": 5584,
+        "baseline": 2103
+      }
+    },
+    {
+      "id": "routing/workflow-false-positive",
+      "taskClass": "workflow routing",
+      "totals": {
+        "full": 5252,
+        "compact": 5258,
+        "baseline": 979
+      }
+    },
+    {
+      "id": "routing/unprojected-false-positive",
+      "taskClass": "unprojected routing",
+      "totals": {
+        "full": 2309,
+        "compact": 2340,
+        "baseline": 301
+      }
+    },
+    {
+      "id": "routing/workflow-overlap-load-all",
+      "taskClass": "workflow routing",
+      "totals": {
+        "full": 4999,
+        "compact": 5004,
+        "baseline": 845
+      }
+    },
+    {
+      "id": "routing/unprojected-overlap-load-all",
+      "taskClass": "unprojected routing",
+      "totals": {
+        "full": 2531,
+        "compact": 2559,
+        "baseline": 293
+      }
+    },
+    {
+      "id": "routing/workflow-existing-false-positive-load-all",
+      "taskClass": "workflow routing",
+      "totals": {
+        "full": 5270,
+        "compact": 5276,
+        "baseline": 979
+      }
+    }
+  ],
+  "sourceShardTasks": [
+    {
+      "id": "resolve-source-b-provenance",
+      "totals": {
+        "sharded": 1674,
+        "direct": 1797
+      }
+    },
+    {
+      "id": "resolve-all-source-provenance",
+      "totals": {
+        "sharded": 2608,
+        "direct": 1643
+      }
+    }
+  ],
+  "scopeAggregates": {
+    "storefront": {
+      "full": {
+        "p50": 4790,
+        "p95": 4795,
+        "maximum": 4795
+      },
+      "compact": {
+        "p50": 4780,
+        "p95": 4785,
+        "maximum": 4785
+      },
+      "baseline": {
+        "p50": 1757,
+        "p95": 2154,
+        "maximum": 2154
+      }
+    },
+    "workflow": {
+      "full": {
+        "p50": 4625,
+        "p95": 5079,
+        "maximum": 5079
+      },
+      "compact": {
+        "p50": 4677,
+        "p95": 5126,
+        "maximum": 5126
+      },
+      "baseline": {
+        "p50": 875,
+        "p95": 1016,
+        "maximum": 1016
+      }
+    },
+    "routing": {
+      "full": {
+        "p50": 4815,
+        "p95": 5270,
+        "maximum": 5270
+      },
+      "compact": {
+        "p50": 4782,
+        "p95": 5584,
+        "maximum": 5584
+      },
+      "baseline": {
+        "p50": 845,
+        "p95": 2104,
+        "maximum": 2104
+      }
+    }
+  }
+}

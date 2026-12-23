@@ -1,0 +1,63 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "token-evidence",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "projection-identities",
+        "fact": "projectionIdentities",
+        "projected": {
+          "value": {
+            "storefront": [
+              {
+                "projectionId": "b32:vjb6ukulldji3iam5c3fgnte3e",
+                "projectionDigest": "sha256:aa43ea2a8b58d28da00ce8b6533664d9bd4614ac8b4f3e3711aa0cb179396628"
+              }
+            ],
+            "workflow": [
+              {
+                "projectionId": "b32:vjb6ukulldji3iam5c3fgnte3e",
+                "projectionDigest": "sha256:aa43ea2a8b58d28da00ce8b6533664d9bd4614ac8b4f3e3711aa0cb179396628"
+              }
+            ],
+            "routing": [
+              {
+                "projectionId": "b32:vjb6ukulldji3iam5c3fgnte3e",
+                "projectionDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/tokenEvidenceExpectations/0",
+      "equals": {
+        "caseId": "projection-identities",
+        "value": {
+          "storefront": [
+            {
+              "projectionId": "b32:vjb6ukulldji3iam5c3fgnte3e",
+              "projectionDigest": "sha256:aa43ea2a8b58d28da00ce8b6533664d9bd4614ac8b4f3e3711aa0cb179396628"
+            }
+          ],
+          "workflow": [
+            {
+              "projectionId": "b32:vjb6ukulldji3iam5c3fgnte3e",
+              "projectionDigest": "sha256:aa43ea2a8b58d28da00ce8b6533664d9bd4614ac8b4f3e3711aa0cb179396628"
+            }
+          ],
+          "routing": [
+            {
+              "projectionId": "b32:vjb6ukulldji3iam5c3fgnte3e",
+              "projectionDigest": "sha256:aa43ea2a8b58d28da00ce8b6533664d9bd4614ac8b4f3e3711aa0cb179396628"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

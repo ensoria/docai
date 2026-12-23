@@ -36,11 +36,11 @@ export function runCompleteFixtureCorpus(corpusDir, { requireComplete = false } 
     .rules.map(entry => entry.rule_id));
   validateCorpusManifest(manifest, catalog);
   verifyBase(root, manifest);
-  const failures = new Map(), modes = new Map();
+  const failures = new Map(), modes = new Map(), tokenEvidenceCache = new Map();
   const corpus = runFixtureCorpus(root, (_file, entry) => {
     try {
       const result = entry.kind === "complete-source-scenario"
-        ? validateCompleteSourceFixture(root, entry) : validateCompleteFixtureRecipe(root, entry);
+        ? validateCompleteSourceFixture(root, entry, { tokenEvidenceCache }) : validateCompleteFixtureRecipe(root, entry);
       modes.set(entry.id, result.mode);
       return result;
     } catch (error) {

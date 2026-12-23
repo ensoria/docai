@@ -1,0 +1,67 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "token-evidence",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "artifact-bindings",
+        "fact": "artifactBindings",
+        "projected": {
+          "value": {
+            "storefront": {
+              "tasks.json": "0000000000000000000000000000000000000000000000000000000000000000",
+              "retrieval-runs.json": "sha256:4d9f51901a13545ce4f91b3ef66400c0a63303ef8eedc490fd3f6e79844f5b9c",
+              "RESULTS.md": "sha256:d992ff5a300de3900915ca757a7016300f74fa6aaa466456a1bd4c67f15507cc"
+            },
+            "workflow": {
+              "workflow-tasks.json": "sha256:afcf9f5dd0bfe018efcda2328df344d1a6203c012f50d4fd517a883d82725bc0",
+              "workflow-retrieval-runs.json": "sha256:903ecefa116e63d77250ea17b9d2c2e9cec82bf5613ab675a5a41066f492043e",
+              "WORKFLOW-RESULTS.md": "sha256:e2e14c73d1a9184262ebb7d6d368d7bfd08b049a279ccde41963bbc1aa2b615d"
+            },
+            "routing": {
+              "routing-tasks.json": "sha256:5be60cec2632311884a7a80913433dd0ecc8963e7dbe4c9015adbe27ccd7f0c2",
+              "routing-retrieval-runs.json": "sha256:6d8661d80ff6bfc2296e2ca715dd1b7659c8803ec101c17f40e8ba17c52fc04d",
+              "ROUTING-RESULTS.md": "sha256:c9097cff8817c11678479a98c6dd76abf6a4537806c4effc1176ae477732092d"
+            },
+            "sourceShards": {
+              "measurement-input.json": "sha256:65c912a6cdfbcb0d5d0a3f7cfd105d89f3576127dc5aebdc7692f4346fe0899f",
+              "retrieval-runs.json": "sha256:d79070c4a51792b49a3c215e8bfd3d4800a63b2828b511809dd73ee2a15ee06d",
+              "RESULTS.md": "sha256:893c5d2c7e275d6e75a63fb0423b52d6599c1267244ddf2dc8870eed52cf1401"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/tokenEvidenceExpectations/0",
+      "equals": {
+        "caseId": "artifact-bindings",
+        "value": {
+          "storefront": {
+            "tasks.json": "sha256:92e4a2b500ed3a4771c696b4c89105be153694f103862496eac685d223cbb2bb",
+            "retrieval-runs.json": "sha256:4d9f51901a13545ce4f91b3ef66400c0a63303ef8eedc490fd3f6e79844f5b9c",
+            "RESULTS.md": "sha256:d992ff5a300de3900915ca757a7016300f74fa6aaa466456a1bd4c67f15507cc"
+          },
+          "workflow": {
+            "workflow-tasks.json": "sha256:afcf9f5dd0bfe018efcda2328df344d1a6203c012f50d4fd517a883d82725bc0",
+            "workflow-retrieval-runs.json": "sha256:903ecefa116e63d77250ea17b9d2c2e9cec82bf5613ab675a5a41066f492043e",
+            "WORKFLOW-RESULTS.md": "sha256:e2e14c73d1a9184262ebb7d6d368d7bfd08b049a279ccde41963bbc1aa2b615d"
+          },
+          "routing": {
+            "routing-tasks.json": "sha256:5be60cec2632311884a7a80913433dd0ecc8963e7dbe4c9015adbe27ccd7f0c2",
+            "routing-retrieval-runs.json": "sha256:6d8661d80ff6bfc2296e2ca715dd1b7659c8803ec101c17f40e8ba17c52fc04d",
+            "ROUTING-RESULTS.md": "sha256:c9097cff8817c11678479a98c6dd76abf6a4537806c4effc1176ae477732092d"
+          },
+          "sourceShards": {
+            "measurement-input.json": "sha256:65c912a6cdfbcb0d5d0a3f7cfd105d89f3576127dc5aebdc7692f4346fe0899f",
+            "retrieval-runs.json": "sha256:d79070c4a51792b49a3c215e8bfd3d4800a63b2828b511809dd73ee2a15ee06d",
+            "RESULTS.md": "sha256:893c5d2c7e275d6e75a63fb0423b52d6599c1267244ddf2dc8870eed52cf1401"
+          }
+        }
+      }
+    }
+  ]
+}

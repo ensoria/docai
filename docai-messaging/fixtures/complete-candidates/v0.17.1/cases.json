@@ -318,14 +318,16 @@
     },
     {
       "id": "R8-COMPLETE-019",
-      "facets_complete": false,
+      "facets_complete": true,
       "facets": [
         "convention-closure",
         "required-workflow-closure",
         "transitive-conventions",
         "selector-trust",
         "supplemental-workflow-fallback",
-        "direct-workflow-fallback"
+        "direct-workflow-fallback",
+        "measured-convention-costs",
+        "measured-workflow-fallbacks"
       ]
     },
     {
@@ -444,8 +446,23 @@
     },
     {
       "id": "R8-COMPLETE-029",
-      "facets_complete": false,
-      "facets": []
+      "facets_complete": true,
+      "facets": [
+        "artifact-bindings",
+        "projection-identities",
+        "catalog-forms",
+        "false-positive-shards",
+        "load-all-shards",
+        "source-transitive-closure",
+        "profile-fallback-cost",
+        "task-totals-quantiles",
+        "scope-aggregates",
+        "per-task-totals",
+        "core-task-totals",
+        "regression-disclosure",
+        "routing-layout-controls",
+        "cache-claim-boundary"
+      ]
     },
     {
       "id": "R8-COMPLETE-030",
@@ -545,8 +562,14 @@
     },
     {
       "id": "R8-COMPLETE-038",
-      "facets_complete": false,
-      "facets": []
+      "facets_complete": true,
+      "facets": [
+        "component-accounting",
+        "instruction-overhead-boundary",
+        "total-input-accounting",
+        "reader-accounting-symmetry",
+        "reader-implementation-identity"
+      ]
     },
     {
       "id": "R8-1X-001",
@@ -17427,6 +17450,890 @@
         {
           "requirement": "R8-COMPLETE-010",
           "facet": "trait-header-merge"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-convention-costs-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-convention-costs-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-019",
+          "facet": "measured-convention-costs"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-convention-costs-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-convention-costs-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-019",
+          "facet": "measured-convention-costs"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-workflow-fallbacks-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-workflow-fallbacks-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-019",
+          "facet": "measured-workflow-fallbacks"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-workflow-fallbacks-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-workflow-fallbacks-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-019",
+          "facet": "measured-workflow-fallbacks"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-artifact-bindings-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-artifact-bindings-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "artifact-bindings"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-artifact-bindings-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-artifact-bindings-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "artifact-bindings"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-projection-identities-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-projection-identities-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "projection-identities"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-projection-identities-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-projection-identities-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "projection-identities"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-catalog-forms-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-catalog-forms-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "catalog-forms"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-catalog-forms-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-catalog-forms-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "catalog-forms"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-false-positive-shards-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-false-positive-shards-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "false-positive-shards"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-false-positive-shards-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-false-positive-shards-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "false-positive-shards"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-load-all-shards-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-load-all-shards-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "load-all-shards"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-load-all-shards-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-load-all-shards-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "load-all-shards"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-source-transitive-closure-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-source-transitive-closure-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "source-transitive-closure"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-source-transitive-closure-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-source-transitive-closure-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "source-transitive-closure"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-profile-fallback-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-profile-fallback-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "profile-fallback-cost"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-profile-fallback-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-profile-fallback-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "profile-fallback-cost"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-task-aggregates-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-task-aggregates-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "task-totals-quantiles"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-task-aggregates-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-task-aggregates-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "task-totals-quantiles"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-scope-aggregates-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-scope-aggregates-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "scope-aggregates"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-scope-aggregates-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-scope-aggregates-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "scope-aggregates"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-task-totals-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-task-totals-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "per-task-totals"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-task-totals-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-task-totals-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "per-task-totals"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-core-task-totals-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-core-task-totals-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "core-task-totals"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-core-task-totals-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-core-task-totals-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "core-task-totals"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-regressions-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-regressions-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "regression-disclosure"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-regressions-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-regressions-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "regression-disclosure"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-routing-controls-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-routing-controls-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "routing-layout-controls"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-routing-controls-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-routing-controls-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "routing-layout-controls"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-cache-claim-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-cache-claim-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "cache-claim-boundary"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-cache-claim-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-cache-claim-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-029",
+          "facet": "cache-claim-boundary"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-component-accounting-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-component-accounting-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-038",
+          "facet": "component-accounting"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-component-accounting-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-component-accounting-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-038",
+          "facet": "component-accounting"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-instruction-accounting-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-instruction-accounting-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-038",
+          "facet": "instruction-overhead-boundary"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-instruction-accounting-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-instruction-accounting-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-038",
+          "facet": "instruction-overhead-boundary"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-total-accounting-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-total-accounting-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-038",
+          "facet": "total-input-accounting"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-total-accounting-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-total-accounting-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-038",
+          "facet": "total-input-accounting"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-included-reader-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-included-reader-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-038",
+          "facet": "reader-accounting-symmetry"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-included-reader-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-included-reader-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-038",
+          "facet": "reader-accounting-symmetry"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-symmetric-preinstalled-reader-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-symmetric-preinstalled-reader-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-038",
+          "facet": "reader-accounting-symmetry"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-symmetric-preinstalled-reader-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-symmetric-preinstalled-reader-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-038",
+          "facet": "reader-accounting-symmetry"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-docai-only-exclusion-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-docai-only-exclusion-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-038",
+          "facet": "reader-accounting-symmetry"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-docai-only-exclusion-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-docai-only-exclusion-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-038",
+          "facet": "reader-accounting-symmetry"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-baseline-only-exclusion-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-baseline-only-exclusion-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-038",
+          "facet": "reader-accounting-symmetry"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-baseline-only-exclusion-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-baseline-only-exclusion-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-038",
+          "facet": "reader-accounting-symmetry"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-missing-reader-version-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-missing-reader-version-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-038",
+          "facet": "reader-implementation-identity"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-missing-reader-version-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-missing-reader-version-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-038",
+          "facet": "reader-implementation-identity"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-explicit-reader-identity-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-explicit-reader-identity-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-038",
+          "facet": "reader-implementation-identity"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-explicit-reader-identity-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-explicit-reader-identity-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-038",
+          "facet": "reader-implementation-identity"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-hidden-reader-instructions-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/token-evidence-hidden-reader-instructions-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-038",
+          "facet": "instruction-overhead-boundary"
+        }
+      ]
+    },
+    {
+      "id": "token-evidence-hidden-reader-instructions-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/token-evidence-hidden-reader-instructions-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "rule_ids": [
+        "DM-TOKEN-001"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-038",
+          "facet": "instruction-overhead-boundary"
         }
       ]
     }

@@ -23,7 +23,8 @@
 | Task 10: Core publication gate | 完了。[PUBLICATION.json](fixtures/core/v0.17.1/PUBLICATION.json)と[PUBLICATION-REVIEW](fixtures/core/v0.17.1/PUBLICATION-REVIEW.md)でscope / manifest / adaptersをbindingし、read-only CLIと人手reviewを公開gateにした。 |
 | Task 11: complete validators | 下記の機能は実装済み。元計画のcomplete-scope一括完了判定は未完了として保持し、整理だけでTask全体を完了へ変えない。 |
 | Task 12: complete positive candidate | 完了（現candidateの有限scope）。両profile各17 paths、11 operations、5 Workflows、1 Reference。MATRIX-001–005の有限gate / reviewとsource traceabilityを完了。汎用generator・whole-source completenessや公開readinessの認定ではない。 |
-| Task 13–16 | complete focused corpus、token evidence、RC、stable freezeは未完了。後掲checklistを使う。 |
+| Task 13–14 | 0.17.1 candidateの全38適用要件の正負証跡と総task token evidenceを統合した。first-1.x / Headersの条件付きrelease項目はTask 15で扱う。 |
+| Task 15–16 | RC、stable freezeは未完了。後掲checklistを使う。 |
 
 ### 最新の検証済みbaseline（2026-11-02、Source / Contract Corpus Promotion）
 
@@ -34,21 +35,18 @@
 - Candidate: source四files＋explicit manifest、projector `1.0.5`、publication policy `1.0.0`。[Workflow snapshot / SHA記録](fixtures/complete-candidates/v0.17.1/SOURCE-TRACEABILITY.md#workflow-contributor-snapshot--2026-10-29)のmetadata / retrieval実結果は2026-10-29にユーザー受入済み。受入済みの[operation-shard snapshot](fixtures/complete-candidates/v0.17.1/SOURCE-TRACEABILITY.md#operation-shard-contributor-snapshot--2026-10-27)・[projector 1.0.3 snapshot](fixtures/complete-candidates/v0.17.1/SOURCE-TRACEABILITY.md#refreshed-contributor-snapshot--2026-10-27)・[旧language/semantic snapshot](fixtures/complete-candidates/v0.17.1/SOURCE-TRACEABILITY.md#finite-language-and-semantic-review--2026-10-24)のH evidenceを自動継承しない。
 - language/semantic結果は2026-10-24にユーザーが受入（`67cb116`）。一般generator・将来snapshot・本番business / Kafka / OAuth品質、token効率・配置最適性の認定ではない。content / policy変更時は再reviewする。
 
-## 初版完成までの見通し — 2026-11-02暫定更新
+## 初版完成までの見通し — Task 14統合後の暫定更新
 
-完成とは既存Task 11–16のexit criteriaを満たすstable `v1.0.0` conformance corpusであり、任意入力の汎用generator / converterや全将来機能の実装ではない。Coreは完了、complete validators / 回帰testsとpositive pairは既存。candidateには要件inventory・75JSON recipes（source13 / 文書62）/ cases.json / coverage gateがあるが、全38 complete要求のfacet証拠と総task token evidenceが未完了で、RC / stable corpus・conformance / release-readiness CLIも未作成。Task 13の未チェック機能群は全て未実装という意味ではなく、既存code / testsを再利用して公開可能な証跡へ対応させ、不足だけをTDDで補う。
+完成とは既存Task 11–16のexit criteriaを満たすstable `v1.0.0` conformance corpusであり、任意入力の汎用generator / converterや全将来機能の実装ではない。Core、0.17.1 candidateの適用要件38件、総task token evidenceが揃った。RC / stable corpus、conformance / release-readiness CLIと1.0.0同期義務が残る。
 
 | 残る成果物 | 暫定checkpoint数 | 主な不確実性 |
 |---|---|---|
-| Bindings grammar / source比較の既知境界 | 完了（残0） | Message / failure-shapeのASCII-space tableとReply Channelの末尾拡張・empty heading formsをordinary / source照合で検証。Task 11全体の判定は別。 |
-| Task 13 complete / first-1.x compatibility corpus・coverage / checker統合 | 2–4 | §8対既存証跡の一対一inventoryで判明する実装不足 |
-| Task 14 総task token測定・公平なbaseline・再現性 / regression証跡 | 2–3 | retrieval会計とbaselineの同一contract化 |
-| Task 15 RC corpus・version移行・source / semantic / independent review | 1–2 | hardcoded version境界とreview blocker / 追加RC |
+| Task 15 RC corpus・version移行・source / semantic / independent review | 1–2 | version境界、first-1.x二件、Headers一意性、review blocker / 追加RC |
 | Task 16 stable freeze・readiness gate・最終検証 / 公開文書 | 1 | final RCがblockerなしであること |
 
-残り合計6–10のまとまったcheckpointを仮置きする（source / contract promotionを一成果物として進め、前回7–11から更新。全38 publication rowsはopenのまま、Headers新規範はTask 13 / 15のversion移行と統合）。1単位は関連する設計・実装・tests・review・証跡まで揃えた成果物で、返信回数や既存の細分化commit数ではない。実測生産性に基づく納期や上限ではなく、重要な新規gap / RCやり直し・利用制限・人手待ちで増える。現時点では経過日数 / 時間を確約しない。次はTask 13 coverage inventory確定時に再見積もり、各checkpoint終了時に成果物・残gap・見積変動を報告する。未検証を完了扱いせず、将来一般化だけの懸念を理由なく初版blockerへ追加しない。
+残り合計2–3のまとまったcheckpointを仮置きする。RC reviewでmeaning-changing変更が必要な場合は追加RCを作る。実装単位の見積もりであり納期の確約ではない。
 
-**次scope:** Catalog Routing and Profile Fallback Measurementのレビュー後、[Task 14](#task-14-token-measurement-evidence-を作る)の全計測artifact統合と019・029・038のversioned証跡gateを進める。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
+**次scope:** Task 14統合証跡のレビュー後、[Task 15](#task-15-v100-rc1-corpus-を作りreview-loop-を閉じる)のRC corpusと1.0.0同期義務を進める。Headers一意性、first-1.x readerの条件付き義務を保持し、公開判定はTask 15–16で行う。
 
 ## 共通の実装・公開制約
 
@@ -519,7 +517,7 @@
 
 - [x] **Names / Defaults（006、020）:** `tools/tests/complete-corpus.test.mjs` と名前・既定値の対象テストでREDを再現し、GREENにしてから `focused/{valid,invalid}/` と `cases.json` へ登録する。§3.5の四入力のUTF-8 byte長、SHA-256/base32、operation全体とprimary/reply共有message scopeを別々に確認する。正常導出、overrideの優先・検証・refactor前後の安定性、source ID再利用、欠落時のprimary/Reply別fallbackを固定する。最終名が同じでもoverride設定の変更がprojection identityへ反映されることを別に検証する。実SHAから得た衝突候補をsource IDとoverrideに使い、26→52文字展開と展開後衝突を再現する。導出同士のprefix衝突と全digest一致はfixture専用の決定論的digest入力で分岐を検証し、既知SHAベクトルによる実ハッシュの証拠と区別する。順序入替でも同じ名前集合・失敗理由になることを確かめる。既定値は既存 `validateSchemaFieldSourceExpectations` を活用し、Draft 07 annotationとAsyncAPI 3.0/3.1の有効値を分ける。Server VariableはCONVENTIONSの置換契約、Channel ParameterはChannel Parametersの送信・アドレス構成契約へ結び、exact-versionのsource定義と適用可否を先に確認する。defaultでRequired/Presenceを書き換えず、optionalの保持、値が定義域を外れる場合、明記された置換・送信規則の欠落を別々に検証する。AsyncAPI schemaの有効値をexact-version adapterが対象runtimeで維持できない場合は、規範どおり最小単位のunsupportedを期待し、annotationへの降格を拒否する。
 - [x] **Schema / Generation（009、010、011、027、035）:** `tools/tests/document-set.test.mjs` と既存Core fixtureを出発点に、`validateSchemaFieldSourceExpectations` と `validateSchemaExampleSourceExpectations` が実際に算出する範囲から昇格する。後者は数値区間の一部とcapabilityの分岐を扱うため、`example-ready` を実exampleの検証成功と見なさない。§3.6の機能表をfacetへ分解し、source keyword/dialectからの実判定、参照・合成、exact constraint評価、局所replacementと兄弟保存をRED→GREENで追加。実際に検証した例、証明できる空集合、権威入力の矛盾、例の生成・検証能力不足、制約に適合する例でのbusiness知識不足を別に確かめる。優先順位は設定値とfact入力から評価し、既存 `evaluateIncompleteSourceExpectations` の `JSON.stringify` 比較をexact JSONの同値証拠に流用しない。polymorphic fallbackはmedia type・nullability・兄弟表現を保持し、例・表・全variantsを局所unknownに置く。Workflowはpurposeと成功結果それぞれの欠落・公開不可・表現不能をsource段で検証する。自然言語の忠実性は合成sourceと人手レビューの証拠を使い、文数validatorだけで決めない。
-- [ ] **残りのdocument / reader corpus:** COVERAGEの `Corpus` 行を実際のcase IDとfacetに展開し、既存Core・unit・candidateの証拠を再利用する。足りない文書grammar、retrieval、exact comparison、byte入力を個別に追加し、0.17.1のpaired rootsとsource inputsを保つ。0.17.1に適用しないfirst-1.x / Headersは条件付きで追跡する。新しいreader kindが必要なら入力と観測結果を別途確認する。Task 14の計測およびgate接続が必要な029、038と、019の計測facetを保留して境界を記録する。
+- [x] **残りのdocument / reader corpus:** COVERAGEの `Corpus` 行を実際のcase IDとfacetに展開し、既存Core・unit・candidateの証拠を再利用する。足りない文書grammar、retrieval、exact comparison、byte入力を個別に追加し、0.17.1のpaired rootsとsource inputsを保つ。0.17.1に適用しないfirst-1.x / Headersは条件付きで追跡する。新しいreader kindが必要なら入力と観測結果を別途確認する。029、038と019の計測facetはTask 14の統合証跡gateで閉じる。
 
 各実装単位でfocused RED→GREEN、Core・既定Complete・corpus mode、一次診断、対象の全suiteと入力不変を確認する。strictは適用行に不足があれば失敗することを確かめる。Task 13/14の全適用facetの正負証拠が揃ってからstrict成功を求め、RC/stableの公開判定はTask 15/16に委ねる。全体の残りは実装単位を暫定6–10とした見積もりを維持し、Names / Defaultsの実装結果から再見積もりする。
 
@@ -1004,19 +1002,27 @@ Schema / Generationのうち、010と011のsource機能認識・実example検証
 - Create: `docai-messaging/tools/token-evidence-requirements.txt`
 - Create: complete candidate `evaluations/tasks.json`
 - Create: complete candidate `evaluations/retrieval-runs.json`
-- Create: complete candidate `TOKEN-EVIDENCE.md` and `evaluations/RESULTS.md`
+- Create: complete candidate `TOKEN-EVIDENCE.md`, `evaluations/evidence-summary.json` and `evaluations/RESULTS.md`
 
 - [x] `token-evidence-requirements.txt` に `tiktoken==0.13.0` を固定する。
 - [x] tokenizer は `o200k_base`、count input は exact UTF-8 loaded context とする。
-- [ ] representative task corpus に SEND construction、RECEIVE handling、reply handling、failure recovery、workflow completion を含める。
-- [ ] 各 task で root row considered、loaded shards、false positives、load-all、profile fallback、whole-CONVENTIONS fallback、required/supplemental paths を記録する。
-- [ ] DocAI full、DocAI compact、reference-resolved AsyncAPI baseline に同じ client-visible contract と task boundary を与える。
-- [ ] format-specific parser instruction tokens と retrieval tool-result tokens を各方式の total に含める。
-- [ ] per-task totals と nearest-rank p50/p95/max を計算する。
-- [ ] compact/sharding/selective convention が total task tokens を増やす case は regression として開示し、その scope への無条件 savings claim を禁止する。
-- [ ] cache/billed-token claim は、この初版では行わない。将来行う場合だけ README §6.2 の cold/warm sequence と provider cache evidence を別計画で追加する。
-- [ ] Run: `python3 docai-messaging/tools/build-token-evidence.py docai-messaging/fixtures/complete-candidates/v0.17.1/evaluations/tasks.json`
-- [ ] Expected: deterministic `retrieval-runs.json` と `RESULTS.md`、同じ input で byte-identical 再生成。
+- [x] representative task corpus に SEND construction、RECEIVE handling、reply handling、failure recovery、workflow completion を含める。
+- [x] 各 task で root row considered、loaded shards、false positives、load-all、profile fallback、whole-CONVENTIONS fallback、required/supplemental paths を記録する。
+- [x] DocAI full、DocAI compact、reference-resolved AsyncAPI baseline に同じ client-visible contract と task boundary を与える。
+- [x] format-specific parser instruction tokens と retrieval tool-result tokens を各方式の total に含める。
+- [x] per-task totals と nearest-rank p50/p95/max を計算する。
+- [x] compact/sharding/selective convention が total task tokens を増やす case は regression として開示し、その scope への無条件 savings claim を禁止する。
+- [x] cache/billed-token claim は、この初版では行わない。将来行う場合だけ README §6.2 の cold/warm sequence と provider cache evidence を別計画で追加する。
+- [x] Run: `python3 docai-messaging/tools/build-token-evidence.py docai-messaging/fixtures/complete-candidates/v0.17.1/evaluations/tasks.json`
+- [x] Expected: deterministic `retrieval-runs.json` と `RESULTS.md`、同じ input で byte-identical 再生成。
+
+#### Integrated Token Measurement Evidence and Candidate Coverage Closure
+
+[統合TOKEN-EVIDENCE.md](fixtures/complete-candidates/v0.17.1/TOKEN-EVIDENCE.md) と [evidence-summary.json](fixtures/complete-candidates/v0.17.1/evaluations/evidence-summary.json) を生成し、3 candidate scopesの25 tasks / 75 runsとCore Source Shardの2 controlsを区別して結合した。入力・計測JSON・reportのSHA-256、projection identity、routing / fallback trace、同一task比較、scope別統計と個別totalを固定した。Full / Compact / baselineのcombined p50は4790 / 4780 / 875、p95は5252 / 5276 / 2148、maxは5270 / 5584 / 2154。scenario-weighted aggregateであり、production distributionや無条件savingsを主張しない。
+
+019・029・038へ52 source recipes（26 valid / 26 invalid）を追加した。readerのincluded / 対称preinstalled / 片側除外 / version欠落 / instruction隠蔽は実入力を既存accounting validatorに通す。新規 `DM-TOKEN-001` はout-of-band evidence projection mismatchに限定し、ordinary document validationは従来どおり。offline `--integrate --validate` は再導出したtrace・envelope bytes・記録算術・artifact bindingsを照合し、pin済みtokenizerの `--integrate --check` は厳密token数を再計算する。独立レビューの指摘に従い、実測差の符号を前提とせず、load-all kindを明示されたtask selectionで分類した。
+
+最終検証: 新規52 recipes（負例26件は誤投影のみの個別修復で全通過）、対象計測tests 13/13、Core 264/264、既定Complete 17 paths、pin済み再計測を確認。39 pinsと既存886 case definitions、既存rulesは維持。strict corpus 938/938、適用要件open 0、条件付き3件、exit 0。全suite 2398/2398（fail / skip / cancelled 0、1312526.62875 ms）、差分check成功。現在のcandidateでTask 13の全適用facetとTask 14の計測証跡が揃った。Task 15の条件付き3件とRC review、Task 16のstable freezeが残る。コミット案 `test(messaging): integrate token evidence and close complete coverage`。
 
 #### Catalog Routing and Profile Fallback Measurement — 2026-12-23
 
@@ -1129,7 +1135,7 @@ pin済みtokenizerで既存4件と新規6件の `--check` を確認。独立再�
 - [ ] checker の parser、validator、corpus expectation が分離されている。
 - [ ] source-aware validation と ordinary reader validation が分離されている。
 - [ ] full/compact comparison が README §3.4 で許可された差だけを除外している。
-- [ ] token evidence が README §6.2 の total-task accounting を満たす。
+- [x] token evidence が README §6.2 の total-task accounting を満たす。
 - [ ] RC 以降の corpus が immutable で、meaning-changing change は新しい version/RC に分離される。
 - [ ] stable release gate が README、fixture、checker、evidence の同時 freeze を要求する。
 

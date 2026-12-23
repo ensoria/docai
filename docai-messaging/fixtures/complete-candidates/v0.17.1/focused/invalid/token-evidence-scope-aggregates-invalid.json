@@ -1,0 +1,129 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "token-evidence",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "scope-aggregates",
+        "fact": "scopeAggregates",
+        "projected": {
+          "value": {
+            "storefront": {
+              "full": {
+                "p50": 4790,
+                "p95": 4795,
+                "maximum": 4795
+              },
+              "compact": {
+                "p50": 4780,
+                "p95": 4785,
+                "maximum": 4785
+              },
+              "baseline": {
+                "p50": 1757,
+                "p95": 2154,
+                "maximum": 2154
+              }
+            },
+            "workflow": {
+              "full": {
+                "p50": 4625,
+                "p95": 5079,
+                "maximum": 5079
+              },
+              "compact": {
+                "p50": 4677,
+                "p95": 5126,
+                "maximum": 5126
+              },
+              "baseline": {
+                "p50": 875,
+                "p95": 1016,
+                "maximum": 1016
+              }
+            },
+            "routing": {
+              "full": {
+                "p50": 4815,
+                "p95": 5270,
+                "maximum": 4815
+              },
+              "compact": {
+                "p50": 4782,
+                "p95": 5584,
+                "maximum": 5584
+              },
+              "baseline": {
+                "p50": 845,
+                "p95": 2104,
+                "maximum": 2104
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/tokenEvidenceExpectations/0",
+      "equals": {
+        "caseId": "scope-aggregates",
+        "value": {
+          "storefront": {
+            "full": {
+              "p50": 4790,
+              "p95": 4795,
+              "maximum": 4795
+            },
+            "compact": {
+              "p50": 4780,
+              "p95": 4785,
+              "maximum": 4785
+            },
+            "baseline": {
+              "p50": 1757,
+              "p95": 2154,
+              "maximum": 2154
+            }
+          },
+          "workflow": {
+            "full": {
+              "p50": 4625,
+              "p95": 5079,
+              "maximum": 5079
+            },
+            "compact": {
+              "p50": 4677,
+              "p95": 5126,
+              "maximum": 5126
+            },
+            "baseline": {
+              "p50": 875,
+              "p95": 1016,
+              "maximum": 1016
+            }
+          },
+          "routing": {
+            "full": {
+              "p50": 4815,
+              "p95": 5270,
+              "maximum": 5270
+            },
+            "compact": {
+              "p50": 4782,
+              "p95": 5584,
+              "maximum": 5584
+            },
+            "baseline": {
+              "p50": 845,
+              "p95": 2104,
+              "maximum": 2104
+            }
+          }
+        }
+      }
+    }
+  ]
+}

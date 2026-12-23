@@ -503,6 +503,12 @@
       "readme_section": "§3.4 Output Profiles and Incomplete Information",
       "description": "A compact-only same_as marker replaces one payload representation, resolves directly backward to a complete expanded structured representation in the same channel file, preserves direction semantics and paired-full canonical equality, and declares a channel-file retrieval unit; full profiles, failure shapes, cross-file or recursive targets, and incomplete or raw representations are ineligible.",
       "scope": "complete"
+    },
+    {
+      "rule_id": "DM-TOKEN-001",
+      "readme_section": "§6.2 Token Measurement Evidence / §8 Compliance Checklist",
+      "description": "Versioned out-of-band measurement evidence projections agree with verified artifact facts and symmetric reader accounting controls. This source-scenario diagnostic applies to measurement evidence, outside ordinary document validation.",
+      "scope": "complete"
     }
   ]
 }

@@ -8,6 +8,9 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import shutil
+import tempfile
+from copy import deepcopy
 from typing import Any
 
 sys.dont_write_bytecode = True
@@ -413,29 +416,294 @@ def json_bytes(value: dict) -> bytes:
     return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
 
+def evaluation_paths(input_path: Path, scope: str) -> tuple[Path, Path]:
+    names = {
+        "storefront-operation-pilot": ("retrieval-runs.json", "RESULTS.md"),
+        "workflow-retrieval-pilot": ("workflow-retrieval-runs.json", "WORKFLOW-RESULTS.md"),
+        "routing-retrieval-pilot": ("routing-retrieval-runs.json", "ROUTING-RESULTS.md"),
+    }
+    return tuple(input_path.parent / name for name in names[scope])
+
+
+def verified_evaluation(input_path: Path, encoding, offline: bool) -> tuple[dict, dict]:
+    raw, config = read_json(input_path)
+    validate_input(config)
+    evidence_path, results_path = evaluation_paths(input_path, config["scope"])
+    existing = read_json(evidence_path)[1] if offline else None
+    evidence = build(input_path, raw, config, encoding, existing)
+    require(evidence_path.read_bytes() == json_bytes(evidence)
+            and results_path.read_bytes() == render_results(evidence).encode("utf-8"),
+            f"recorded measurement evidence is stale: {input_path.name}")
+    bindings = {file.name: sha256_bytes(file.read_bytes()) for file in (input_path, evidence_path, results_path)}
+    return evidence, bindings
+
+
+def verified_legacy_evaluation(offline: bool) -> tuple[dict, dict]:
+    legacy = TOOL_DIR.parent / "fixtures" / "core" / "v0.17.1" / "evaluations" / "source-shards"
+    builder = TOOL_DIR / "build-source-shard-token-evidence.py"
+    if offline:
+        result = subprocess.run([sys.executable, str(builder), "--validate", str(legacy / "measurement-input.json")],
+                                capture_output=True, text=True)
+        require(result.returncode == 0, f"legacy source shard evidence failed: {result.stderr.strip()}")
+    else:
+        with tempfile.TemporaryDirectory(prefix="docai-token-summary-") as temporary:
+            root = Path(temporary)
+            shutil.copytree(legacy, root, dirs_exist_ok=True)
+            result = subprocess.run([sys.executable, str(builder), str(root / "measurement-input.json")],
+                                    capture_output=True, text=True)
+            require(result.returncode == 0, f"legacy source shard recount failed: {result.stderr.strip()}")
+            for name in ("retrieval-runs.json", "RESULTS.md"):
+                require((root / name).read_bytes() == (legacy / name).read_bytes(),
+                        f"legacy source shard recount differs: {name}")
+    files = ("measurement-input.json", "retrieval-runs.json", "RESULTS.md")
+    bindings = {name: sha256_bytes((legacy / name).read_bytes()) for name in files}
+    return read_json(legacy / "retrieval-runs.json")[1], bindings
+
+
+def reader_controls(config: dict) -> dict:
+    def preinstalled(name):
+        return {"mode": "preinstalled", "implementation": {"id": name + "-reader", "version": "1.0.0"}}
+
+    included = deepcopy(config)
+    included["readerAccounting"] = {run: {"mode": "included"} for run in RUNS}
+    symmetric = deepcopy(included)
+    symmetric["readerAccounting"] = {run: preinstalled(run) for run in RUNS}
+    docai_only = deepcopy(included)
+    for run in ("full", "compact"):
+        docai_only["readerAccounting"][run] = preinstalled(run)
+    baseline_only = deepcopy(included)
+    baseline_only["readerAccounting"]["baseline"] = preinstalled("baseline")
+    missing_version = deepcopy(symmetric)
+    del missing_version["readerAccounting"]["full"]["implementation"]["version"]
+    hidden_instructions = deepcopy(symmetric)
+    hidden_instructions["formatSpecificInstructions"]["baseline"] = ""
+    results = {}
+    for name, control in {
+        "included": included, "symmetricPreinstalled": symmetric,
+        "docaiOnlyExclusion": docai_only, "baselineOnlyExclusion": baseline_only,
+        "missingReaderVersion": missing_version, "hiddenInstructions": hidden_instructions,
+    }.items():
+        try:
+            validate_input(control)
+            results[name] = True
+        except EvidenceError:
+            results[name] = False
+    require(results == {"included": True, "symmetricPreinstalled": True, "docaiOnlyExclusion": False,
+                        "baselineOnlyExclusion": False, "missingReaderVersion": False, "hiddenInstructions": False},
+            "reader accounting controls disagree with the intended symmetric boundary")
+    return results
+
+
+def integrated_summary(input_path: Path, encoding, offline: bool) -> dict:
+    files = {"storefront": "tasks.json", "workflow": "workflow-tasks.json", "routing": "routing-tasks.json"}
+    require(input_path.name == files["storefront"], "integrated evidence entry must be tasks.json")
+    evaluations, bindings = {}, {}
+    for name, filename in files.items():
+        evaluations[name], bindings[name] = verified_evaluation(input_path.parent / filename, encoding, offline)
+    legacy, bindings["sourceShards"] = verified_legacy_evaluation(offline)
+    require(all(item["tokenizer"] == TOKENIZER and item["targetModel"] is None for item in [*evaluations.values(), legacy]),
+            "integrated artifacts use different tokenizers or target model")
+    require(all(item["cacheOrBilledTokenSavings"] is False for item in evaluations.values())
+            and legacy["claim"]["cacheOrBilledTokenSavings"] is False, "cache evidence is outside this measured scope")
+    tasks = [{**task, "id": f"{scope}/{task['id']}"} for scope, record in evaluations.items() for task in record["tasks"]]
+    required_classes = {"SEND construction", "RECEIVE handling", "reply handling", "failure recovery", "workflow completion"}
+    classes = sorted({task["taskClass"] for task in tasks})
+    require(required_classes <= set(classes), "representative task classes are missing")
+    aggregates, comparisons = summarize(tasks)
+    route_types = ("Sources", "Operations", "Workflows", "Unprojected Operations")
+    forms = {kind: set() for kind in route_types}
+    false_positives = {}
+    load_all = {}
+    for task in tasks:
+        for profile in ("full", "compact"):
+            run = task["runs"][profile]
+            trace = run["trace"]
+            for kind in route_types:
+                forms[kind].add(trace["catalogForms"][kind])
+                considered = trace["consideredRootRows"][kind]
+                loaded = trace["loadedIndexShards"][kind]
+                require(set(loaded) <= set(considered), f"unconsidered loaded shard: {task['id']} {kind}")
+                false = trace["falsePositiveIndexShards"][kind]
+                require(set(false) <= set(loaded), f"false-positive shard was not loaded: {task['id']} {kind}")
+                if false and kind not in false_positives:
+                    false_positives[kind] = {"task": task["id"], "profile": profile, "paths": false}
+            if trace["loadAllFallback"] and task["id"].startswith("routing/"):
+                kind = ("Workflows" if "expectedWorkflow" in task else "Unprojected Operations"
+                        if "expectedIdentity" in task else "Operations")
+                considered = trace["consideredRootRows"][kind]
+                loaded = trace["loadedIndexShards"][kind]
+                require(set(considered) == set(loaded) and bool(loaded), f"load-all omitted a shard: {task['id']}")
+                if kind not in load_all or len(loaded) > len(load_all[kind]["paths"]):
+                    load_all[kind] = {"task": task["id"], "profile": profile, "paths": loaded}
+    for kind, observed in forms.items():
+        require({"direct", "sharded"} <= observed, f"missing direct or sharded form: {kind}")
+    require(set(false_positives) == set(route_types), "missing false-positive catalog kind")
+    legacy_all = next(task for task in legacy["tasks"] if task["runs"]["sharded"]["loadAllSources"])
+    legacy_run = legacy_all["runs"]["sharded"]
+    require(set(legacy_run["consideredRootRows"]) == set(legacy_run["loadedSourceShards"]), "legacy source load-all omitted a shard")
+    load_all["Sources"] = {"task": "sourceShards/" + legacy_all["id"], "profile": "full", "paths": legacy_run["loadedSourceShards"]}
+    require(set(load_all) == set(route_types), "missing load-all catalog kind")
+    legacy_exact = next(task["runs"]["sharded"] for task in legacy["tasks"] if task["runs"]["sharded"]["transitiveSourceShards"])
+    fallback = next(task for task in evaluations["routing"]["tasks"] if task["id"] == "full-profile-fallback")
+    full, compact = fallback["runs"]["full"], fallback["runs"]["compact"]
+    require(compact["trace"]["fullProfileFallback"] and compact["trace"]["profileFallbackDecision"]["selectedRoot"] == "full"
+            and compact["loadedDocuments"][0]["path"] == "compact/INDEX.md"
+            and compact["loadedDocuments"][1:] == full["loadedDocuments"], "profile fallback evidence is incomplete")
+    workflow = {task["id"]: task for task in evaluations["workflow"]["tasks"]}
+    required = workflow["alpha-required-selective"]["runs"]["full"]
+    supplemental = workflow["alpha-supplemental-selective"]["runs"]["full"]
+    direct = workflow["alpha-direct-workflow"]["runs"]["full"]
+    reference = workflow["middle-reference"]["runs"]["full"]
+    require(required["trace"]["selectedOperations"] == ["a-operation", "m-operation"]
+            and required["trace"]["requiredContextPaths"] == ["workflows/alpha-delivery.md"]
+            and not required["trace"]["conventionSelection"]["wholeFile"], "required workflow closure measurement is incomplete")
+    units = [document["unit"] for document in supplemental["loadedDocuments"] if document.get("unit")]
+    require(units == ["selected-sections", "whole-fallback"]
+            and supplemental["trace"]["conventionSelection"]["workflowFallbacks"] == ["workflows/alpha-observability.md"]
+            and direct["trace"]["conventionSelection"]["wholeFileReason"] == "direct-workflow"
+            and not reference["trace"]["conventionSelection"]["wholeFile"], "workflow fallback measurements are incomplete")
+    controls = evaluations["workflow"]["conventionControls"]
+    require({"required-workflow", "supplemental-workflow"} <= controls.keys()
+            and all(control["baseline"] == 0 for control in controls.values()), "missing same-task convention cost controls")
+    run_count = sum(len(task["runs"]) for task in tasks)
+    for task in tasks:
+        for measured in task["runs"].values():
+            require(all(measured["measurement"][field] > 0 for field in COMPONENTS), "missing measured task context")
+    sample = evaluations["storefront"]["tasks"][0]["runs"]
+    facts = {
+        "conventionCosts": controls,
+        "workflowFallbacks": {
+            "requiredOperations": required["trace"]["selectedOperations"],
+            "requiredPaths": required["trace"]["requiredContextPaths"],
+            "supplementalPaths": supplemental["trace"]["conventionSelection"]["workflowFallbacks"],
+            "supplementalUnits": units, "directWholeFile": direct["trace"]["conventionSelection"]["wholeFile"],
+            "referenceWholeFile": reference["trace"]["conventionSelection"]["wholeFile"],
+        },
+        "catalogForms": {kind: sorted(observed) for kind, observed in forms.items()},
+        "falsePositiveShards": false_positives,
+        "loadAllShards": load_all,
+        "sourceTransitiveClosure": {"paths": legacy_exact["transitiveSourceShards"], "fixedPoint": legacy_exact["fixedPoint"]},
+        "profileFallback": {"entryPath": compact["loadedDocuments"][0]["path"], "selectedRoot": "full",
+                            "targetPaths": [item["path"] for item in full["loadedDocuments"]],
+                            "fullTokens": full["totalTaskInputTokens"], "fallbackTokens": compact["totalTaskInputTokens"],
+                            "delta": compact["totalTaskInputTokens"] - full["totalTaskInputTokens"]},
+        "taskTotals": {"taskClasses": classes, "taskCount": len(tasks), "runCount": run_count, "aggregates": aggregates,
+                       "sourceShardAggregates": legacy["aggregates"]},
+        "regressions": {name: {"tasks": value["regressedTasks"], "aggregates": value["regressedAggregates"],
+                               "allMeasuredTotalsLower": value["allMeasuredTotalsLower"]} for name, value in comparisons.items()},
+        "routingControls": evaluations["routing"]["routingControls"],
+        "cacheOrBilledTokenSavings": False,
+        "accounting": {"runCount": run_count, "sampleTask": "construct-create-order",
+                       "sample": {name: {**run["measurement"], "totalTaskInputTokens": run["totalTaskInputTokens"]}
+                                  for name, run in sample.items()}},
+        "readerControls": reader_controls(read_json(input_path)[1]),
+        "projectionIdentities": {
+            scope: [dict(zip(("projectionId", "projectionDigest"), pair)) for pair in sorted({
+                (run["trace"]["identity"]["projectionId"], run["trace"]["identity"]["projectionDigest"])
+                for task in record["tasks"] for name, run in task["runs"].items() if name != "baseline"
+            })] for scope, record in evaluations.items()
+        },
+    }
+    per_task = [{"id": task["id"], "taskClass": task["taskClass"],
+                 "totals": {name: run["totalTaskInputTokens"] for name, run in task["runs"].items()}}
+                for task in tasks]
+    return {
+        "schemaVersion": "1.0.0", "docaiMessaging": "0.17.1", "tokenizer": TOKENIZER,
+        "targetModel": None, "artifactBindings": bindings,
+        "scope": "complete-candidate measured scenario corpus; source-shard controls are separate",
+        "facts": facts, "tasks": per_task,
+        "sourceShardTasks": [{"id": task["id"], "totals": {name: run["totalTaskInputTokens"] for name, run in task["runs"].items()}}
+                             for task in legacy["tasks"]],
+        "scopeAggregates": {name: record["aggregates"] for name, record in evaluations.items()},
+    }
+
+
+def render_summary(evidence: dict) -> str:
+    facts = evidence["facts"]
+    lines = [
+        "# Token Measurement Evidence — 0.17.1 candidate", "",
+        "This versioned out-of-band artifact integrates 25 candidate measurement tasks and two separately scoped Core Source Shard controls. It records total task input for the measured scenarios. It does not advertise publication-wide, provider-billed or cache savings.", "",
+        "Tokenizer: tiktoken 0.13.0, o200k_base; target model: unspecified. Candidate budget: 8192 raw input tokens. Core Source Shard controls use their own 4096-token budget. Every candidate task has full, compact and baseline runs. Repeated control tasks are intentionally scenario-weighted in the combined nearest-rank aggregates; baseline representations differ by scope and results do not estimate a production distribution.", "",
+        "## Source and accounting boundary", "",
+        "The [storefront results](evaluations/RESULTS.md) use the selected reference-resolved AsyncAPI 3.1.0 contract and authoritative behavior; [workflow results](evaluations/WORKFLOW-RESULTS.md) use the source-compared synthetic context and reference facts; [routing results](evaluations/ROUTING-RESULTS.md) use restamped temporary validated fixture layouts and explicitly synthetic omitted-operation facts. Core [Source Shard controls](../../core/v0.17.1/evaluations/source-shards/RESULTS.md) isolate source catalog selection and transitive provenance. The linked run artifacts retain task selections, exact document bytes or digests, source/projection identities, considered and loaded routes, required/supplemental paths, fallback traces and each component count.", "",
+        "Executable tooling is outside the model input on every side. The shared task/code context, format-specific instructions, canonical retrieval tool result and loaded UTF-8 document units are framed and tokenized together. Preinstalled reader exclusion is accepted only for named/versioned implementations with the same boundary on every representation; instruction and tool-result context remains included. The actual measurements use included accounting. Full and compact use the same selected contract, with whole channel retrieval and explicit conventional or profile fallback when required.", "",
+        "## Candidate per-task totals", "", "| Task | Full | Compact | Baseline |", "|---|---:|---:|---:|",
+    ]
+    for task in evidence["tasks"]:
+        lines.append("| " + task["id"] + " | " + " | ".join(str(task["totals"][run]) for run in RUNS) + " |")
+    lines.extend(["", "| Scope / statistic | Full | Compact | Baseline |", "|---|---:|---:|---:|"])
+    for scope, aggregate in [("Combined", facts["taskTotals"]["aggregates"]), *evidence["scopeAggregates"].items()]:
+        for key in ("p50", "p95", "maximum"):
+            lines.append("| " + scope + " " + key + " | " + " | ".join(str(aggregate[run][key]) for run in RUNS) + " |")
+    lines.extend(["", "## Core Source Shard controls", "", "| Task | Sharded | Direct |", "|---|---:|---:|"])
+    for task in evidence["sourceShardTasks"]:
+        lines.append(f"| {task['id']} | {task['totals']['sharded']} | {task['totals']['direct']} |")
+    for key in ("p50", "p95", "maximum"):
+        values = facts["taskTotals"]["sourceShardAggregates"]
+        lines.append(f"| {key} | {values['sharded'][key]} | {values['direct'][key]} |")
+    lines.extend(["", "## Routing and fallback coverage", "",
+                  "| Catalog | Forms | False-positive witness | Load-all witness |", "|---|---|---|---|"])
+    for kind, forms in facts["catalogForms"].items():
+        false, all_ = facts["falsePositiveShards"][kind], facts["loadAllShards"][kind]
+        lines.append(f"| {kind} | {', '.join(forms)} | {false['task']} | {all_['task']} |")
+    lines.extend(["", "Required workflow selective minus whole-first inputs: " +
+                  ", ".join(f"{key} {value:+d}" for key, value in facts["conventionCosts"]["required-workflow"].items()) + ".",
+                  "Supplemental workflow selective minus whole-first inputs: " +
+                  ", ".join(f"{key} {value:+d}" for key, value in facts["conventionCosts"]["supplemental-workflow"].items()) + ".",
+                  f"Full-profile fallback charges {facts['profileFallback']['fallbackTokens']} tokens versus {facts['profileFallback']['fullTokens']} full-entry tokens. The earlier selected convention unit and subsequent whole fallback are both charged.",
+                  "", "## Regression disclosure", ""])
+    for name, result in facts["regressions"].items():
+        lines.append(f"- {name}: increased tasks {len(result['tasks'])}; increased aggregate statistics {', '.join(result['aggregates']) or 'none'}. The exact task IDs and all comparison deltas are retained in the run and summary artifacts.")
+    lines.extend(["", "The measured routing layouts change multiple catalog forms together. Their comparisons show the combined layout costs, and cannot establish savings for an individual feature in other tasks. Supplemental workflow fallback regresses relative to loading all conventions first; Core source-shard positive and negative controls retain their separate scoped decisions. No unqualified optimization or cache/billed-token claim is made.", "",
+                  "## Reproduction", "",
+                  "Install the pinned [requirements](../../../tools/token-evidence-requirements.txt) and run from the repository root:", "",
+                  "```sh",
+                  "python3 docai-messaging/tools/build-token-evidence.py --integrate --check docai-messaging/fixtures/complete-candidates/v0.17.1/evaluations/tasks.json",
+                  "```", "",
+                  "Omit `--check` to regenerate this integrated artifact after verifying the constituent measurements. `--integrate --validate` checks exact byte bindings, regenerated retrieval traces, counted-envelope hashes and recorded arithmetic without importing the tokenizer. Exact token recount is the pinned-environment check.", "",
+                  "[Machine-readable integrated evidence](evaluations/evidence-summary.json) binds constituent artifact hashes and the coverage facts.", ""])
+    return "\n".join(lines)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--reader-control", action="store_true", help="evaluate reader accounting supplied as JSON on stdin")
     modes.add_argument("--validate-input", action="store_true", help="validate task and reader accounting input only")
     modes.add_argument("--validate", action="store_true", help="verify recorded input bytes, traces and arithmetic without tokenizer")
     modes.add_argument("--check", action="store_true", help="recompute exact token counts and compare committed evidence")
+    parser.add_argument("--integrate", action="store_true", help="verify and integrate all versioned measurement artifacts")
     parser.add_argument("tasks", type=Path)
     args = parser.parse_args()
     try:
         input_path = args.tasks.resolve()
         raw, config = read_json(input_path)
         validate_input(config)
+        if args.reader_control:
+            control = json.load(sys.stdin)
+            require(isinstance(control, dict) and set(control) == {"readerAccounting", "formatSpecificInstructions"},
+                    "invalid reader control envelope")
+            config.update(control)
+            try:
+                validate_input(config)
+                accepted = True
+            except EvidenceError:
+                accepted = False
+            print(json.dumps({"accepted": accepted}))
+            return 0
         if args.validate_input:
             print("validated task corpus input")
             return 0
-        workflow = config["scope"] == "workflow-retrieval-pilot"
-        routing = config["scope"] == "routing-retrieval-pilot"
-        evidence_path = input_path.parent / ("routing-retrieval-runs.json" if routing else "workflow-retrieval-runs.json" if workflow else "retrieval-runs.json")
-        results_path = input_path.parent / ("ROUTING-RESULTS.md" if routing else "WORKFLOW-RESULTS.md" if workflow else "RESULTS.md")
-        existing = read_json(evidence_path)[1] if args.validate else None
         encoding = None if args.validate else tokenizer_for(config["tokenizer"])
-        result = build(input_path, raw, config, encoding, existing)
-        outputs = {evidence_path: json_bytes(result), results_path: render_results(result).encode("utf-8")}
+        if args.integrate:
+            result = integrated_summary(input_path, encoding, args.validate)
+            outputs = {input_path.parent / "evidence-summary.json": json_bytes(result),
+                       input_path.parent.parent / "TOKEN-EVIDENCE.md": render_summary(result).encode("utf-8")}
+        else:
+            evidence_path, results_path = evaluation_paths(input_path, config["scope"])
+            existing = read_json(evidence_path)[1] if args.validate else None
+            result = build(input_path, raw, config, encoding, existing)
+            outputs = {evidence_path: json_bytes(result), results_path: render_results(result).encode("utf-8")}
         if args.validate or args.check:
             for file, expected in outputs.items():
                 require(file.read_bytes() == expected, f"recorded evidence is stale: {file.name}")
