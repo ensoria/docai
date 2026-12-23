@@ -131,3 +131,100 @@ test("offline evidence verification rejects stale and unaccounted run context", 
     assert.match(result.stderr, pattern);
   }
 });
+
+const workflowInputPath = path.join(candidate, "evaluations", "workflow-tasks.json");
+
+test("workflow measurements retain required closure and charge every fallback retrieval unit", () => {
+  const result = invoke("--validate", workflowInputPath);
+  assert.equal(result.status, 0, result.stderr);
+  const evidence = read(path.join(candidate, "evaluations", "workflow-retrieval-runs.json"));
+  const tasks = new Map(evidence.tasks.map(task => [task.id, task]));
+  for (const profile of ["full", "compact"]) {
+    const required = tasks.get("alpha-required-selective").runs[profile];
+    assert.deepEqual(required.trace.selectedOperations, ["a-operation", "m-operation"]);
+    assert.deepEqual(required.trace.requiredContextPaths, ["workflows/alpha-delivery.md"]);
+    assert.deepEqual(required.trace.loadedWorkflowPaths, ["workflows/alpha-delivery.md"]);
+    assert.deepEqual(required.trace.loadedSupplementalContextPaths, []);
+    assert.deepEqual(required.trace.workflowLookups, []);
+    assert.equal(required.trace.operationLookups.length, 2);
+    assert.deepEqual(required.trace.operationLookups[1].falsePositiveIndexPaths, ["indexes/operations-broad.md"]);
+    assert.deepEqual(required.trace.falsePositiveIndexShards.Operations, []);
+    assert.equal(required.trace.conventionSelection.wholeFile, false);
+    const initial = required.loadedDocuments.find(document => document.unit === "selected-sections");
+    const convention = fs.readFileSync(path.join(candidate, profile, "CONVENTIONS.md"));
+    const exact = Buffer.concat(initial.ranges.map(([start, end]) => convention.subarray(start, end)));
+    assert.equal(initial.bytes, exact.length);
+    assert.match(exact.toString("utf8"), /^> docai-messaging:/u);
+    assert.match(exact.toString("utf8"), /> docai-identity:/u);
+    assert.doesNotMatch(exact.toString("utf8"), /## Environments/u);
+    const fallback = tasks.get("alpha-supplemental-selective").runs[profile];
+    assert.deepEqual(fallback.trace.conventionSelection.workflowFallbacks, ["workflows/alpha-observability.md"]);
+    assert.equal(fallback.trace.conventionSelection.wholeFile, true);
+    const conventionLoads = fallback.loadedDocuments.filter(document => document.path === `${profile}/CONVENTIONS.md`);
+    assert.deepEqual(conventionLoads.map(document => document.unit), ["selected-sections", "whole-fallback"]);
+    assert.equal(conventionLoads[0].sha256, initial.sha256);
+    assert.equal(conventionLoads[1].bytes, convention.length);
+    assert.ok(fallback.loadedDocuments.indexOf(conventionLoads[1]) <
+      fallback.loadedDocuments.findIndex(document => document.path.endsWith("alpha-observability.md")));
+    const direct = tasks.get("alpha-direct-workflow").runs[profile];
+    assert.equal(direct.trace.conventionSelection.wholeFileReason, "direct-workflow");
+    assert.deepEqual(direct.trace.workflowLookups.map(lookup => lookup.selector), [{ name: "Alpha delivery" }]);
+    assert.equal(direct.loadedDocuments.filter(document => document.path === `${profile}/CONVENTIONS.md`).length, 1);
+    const reference = tasks.get("middle-reference").runs[profile];
+    assert.deepEqual(reference.trace.falsePositiveIndexShards.Operations, ["indexes/operations-broad.md"]);
+    assert.deepEqual(reference.trace.loadedSupplementalContextPaths, ["references/middle-operations.md"]);
+    assert.equal(reference.trace.conventionSelection.wholeFile, false);
+  }
+  for (const [group, selective, whole] of [
+    ["required-workflow", "alpha-required-selective", "alpha-required-whole"],
+    ["supplemental-workflow", "alpha-supplemental-selective", "alpha-supplemental-whole"]
+  ]) {
+    const first = tasks.get(selective), second = tasks.get(whole);
+    assert.deepEqual(first.runs.baseline, second.runs.baseline);
+    for (const run of ["full", "compact", "baseline"]) assert.equal(evidence.conventionControls[group][run],
+      first.runs[run].totalTaskInputTokens - second.runs[run].totalTaskInputTokens);
+  }
+  assert.ok(evidence.conventionControls["required-workflow"].full < 0);
+  assert.ok(evidence.conventionControls["supplemental-workflow"].full > 0);
+  const baseline = tasks.get("alpha-supplemental-selective").runs.baseline;
+  const source = JSON.parse(baseline.loadedDocuments[0].normalizedText);
+  assert.deepEqual(Object.keys(source.operations), ["a-operation", "m-operation"]);
+  assert.deepEqual(Object.keys(source.workflows), ["alpha-delivery", "alpha-observability"]);
+  assert.ok(source.operationDefaults);
+  assert.deepEqual(source.conventionDependencies.operations, { "a-operation": [], "m-operation": [] });
+  assert.deepEqual(source.conventionDependencies.workflows, { "alpha-delivery": [], "alpha-observability": [] });
+  const referenceSource = tasks.get("middle-reference").runs.baseline.loadedDocuments[1].normalizedText;
+  assert.ok(referenceSource.startsWith("\uFEFF"));
+  assert.ok(referenceSource.includes("\r\n"));
+});
+
+test("workflow controls reject task mismatch, ineligible supplemental selection and omitted fallback bytes", t => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "docai-workflow-evidence-"));
+  t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+  for (const entry of ["full", "compact", "source", "evaluations"]) {
+    fs.cpSync(path.join(candidate, entry), path.join(directory, entry), { recursive: true });
+  }
+  const input = path.join(directory, "evaluations", "workflow-tasks.json");
+  const evidence = path.join(directory, "evaluations", "workflow-retrieval-runs.json");
+  const originalInput = read(input);
+  const mismatched = structuredClone(originalInput);
+  mismatched.tasks[1].taskPrompt += " Different contract.";
+  fs.writeFileSync(input, JSON.stringify(mismatched));
+  let result = invoke("--validate-input", input);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /compare the same task/);
+  const unauthorized = structuredClone(originalInput);
+  unauthorized.tasks.at(-1).selectedSupplemental = ["workflows/alpha-observability.md"];
+  fs.writeFileSync(input, JSON.stringify(unauthorized));
+  result = invoke("--validate", input);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /supplemental path is not independently eligible/);
+  fs.copyFileSync(workflowInputPath, input);
+  const altered = read(evidence);
+  const run = altered.tasks.find(task => task.id === "alpha-supplemental-selective").runs.full;
+  run.loadedDocuments = run.loadedDocuments.filter(document => document.unit !== "whole-fallback");
+  fs.writeFileSync(evidence, JSON.stringify(altered));
+  result = invoke("--validate", input);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /recorded documents are stale/);
+});

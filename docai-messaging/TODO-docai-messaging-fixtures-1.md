@@ -48,7 +48,7 @@
 
 残り合計6–10のまとまったcheckpointを仮置きする（source / contract promotionを一成果物として進め、前回7–11から更新。全38 publication rowsはopenのまま、Headers新規範はTask 13 / 15のversion移行と統合）。1単位は関連する設計・実装・tests・review・証跡まで揃えた成果物で、返信回数や既存の細分化commit数ではない。実測生産性に基づく納期や上限ではなく、重要な新規gap / RCやり直し・利用制限・人手待ちで増える。現時点では経過日数 / 時間を確約しない。次はTask 13 coverage inventory確定時に再見積もり、各checkpoint終了時に成果物・残gap・見積変動を報告する。未検証を完了扱いせず、将来一般化だけの懸念を理由なく初版blockerへ追加しない。
 
-**次scope:** Storefront Operation Token Pilotのレビュー後、[Task 14](#task-14-token-measurement-evidence-を作る)のWorkflow・全routing form・fallback計測と019・029・038の証跡gateを進める。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
+**次scope:** Workflow and Convention Retrieval Measurementのレビュー後、[Task 14](#task-14-token-measurement-evidence-を作る)の全routing form・残るload-all / profile fallback計測と019・029・038の証跡gateを進める。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
 
 ## 共通の実装・公開制約
 
@@ -1017,6 +1017,18 @@ Schema / Generationのうち、010と011のsource機能認識・実example検証
 - [ ] cache/billed-token claim は、この初版では行わない。将来行う場合だけ README §6.2 の cold/warm sequence と provider cache evidence を別計画で追加する。
 - [ ] Run: `python3 docai-messaging/tools/build-token-evidence.py docai-messaging/fixtures/complete-candidates/v0.17.1/evaluations/tasks.json`
 - [ ] Expected: deterministic `retrieval-runs.json` と `RESULTS.md`、同じ input で byte-identical 再生成。
+
+#### Workflow and Convention Retrieval Measurement — 2026-12-23
+
+既存の4 storefront taskの計測・artifactを維持し、[workflow-tasks.json](fixtures/complete-candidates/v0.17.1/evaluations/workflow-tasks.json) に6件の独立した比較taskを追加した。source監査済みのAlpha delivery / Alpha observabilityを使い、required Workflowからstep operationを再帰取得し、a-operation → required Workflow → a-operationの循環を一度の取得で閉じる。middle operationを辿るときのbroad shard false-positiveを各lookupで記録し、task全体で実際にalphaのため必要なbroad shardをfalse-positiveとして二重計上しない。文書pathで指示されたrequired / supplemental Workflowは名前索引を余分に取得せず、直指定Workflowだけ名前routingを使う。
+
+同一task・同一baselineでselective / whole-firstを比較する。none selectorのselectiveは元CONVENTIONSのopening metadataとidentity trailerのexact byte rangeを取り、supplemental Workflowの独立証明がない場合はその後にwhole CONVENTIONSを追加取得して両方のcostを計上する。直指定Workflowはwholeを使う。middle taskはReference Materialを選択してもWorkflow fallbackは生じない。source比較済みsynthetic contextはAsyncAPI入力が存在しないため、baselineは選択されたauthoritative operation・Workflow・operation defaults・conventionDependenciesと必要なreferenceのraw bytesを使ったsource-normalized JSONとし、storefrontのreference-resolved AsyncAPI baselineとは別artifactに保持する。選択範囲はpublication manifestのsource placementを使う。独立レビューの指摘で、baselineに空の明示依存宣言も保持した。
+
+[WORKFLOW-RESULTS.md](fixtures/complete-candidates/v0.17.1/evaluations/WORKFLOW-RESULTS.md) の実測では、required Workflow taskのselective minus whole-firstはFull -582 / Compact -580 tokens、supplemental Workflow taskはFull +162 / Compact +160 tokens（同一baseline delta 0）。直指定WorkflowとReference Materialも実測。全6 taskのp50 / p95 / maxはFull 4625 / 5079 / 5079、Compact 4677 / 5126 / 5126、source-normalized baseline 875 / 1016 / 1016。両profileとCompact vs Fullの回帰を開示した。選択取得はsource closure前提の実験controlであり、無条件savings・cache・billed-token claimはない。全routing formと残るload-all / profile fallback、versioned evidence gateは次単位に残し019・029・038をopen維持する。
+
+pin済みtokenizerで既存4件と新規6件の `--check` を確認。独立再レビューで阻害事項なし。対象計測tests 30/30、Core 264/264、既定Complete 17 paths、corpus 886/886、strictは未充足3件と条件付き3件で期待exit 1。全suite 2395/2395（fail / skip 0）。
+
+コミット案 `test(messaging): measure workflow convention retrieval and fallbacks`。
 
 #### Storefront Operation Token Pilot — 2026-12-23
 
