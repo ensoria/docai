@@ -503,7 +503,7 @@ function idInRoute(id, route) {
   return asciiCompare(route.firstId, id) <= 0 && asciiCompare(id, route.lastId) <= 0;
 }
 
-function resolveShardedSourceRefs(file, parsedRefs, routes, allRows) {
+export function resolveShardedSourceRefs(file, parsedRefs, routes, allRows) {
   const diagnostics = [];
   const allIds = allRows.map((row) => row.id);
   const requestedIds = parsedRefs === "all" ? allIds : parsedRefs;

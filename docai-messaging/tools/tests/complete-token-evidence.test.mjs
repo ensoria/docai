@@ -228,3 +228,85 @@ test("workflow controls reject task mismatch, ineligible supplemental selection 
   assert.equal(result.status, 1);
   assert.match(result.stderr, /recorded documents are stale/);
 });
+
+const routingInputPath = path.join(candidate, "evaluations", "routing-tasks.json");
+
+test("routing controls measure all catalog forms and false-positive paths with whole-set validation", () => {
+  const result = invoke("--validate", routingInputPath);
+  assert.equal(result.status, 0, result.stderr);
+  const evidence = read(path.join(candidate, "evaluations", "routing-retrieval-runs.json"));
+  const tasks = new Map(evidence.tasks.map(task => [task.id, task]));
+  assert.equal(tasks.size, 15);
+  for (const profile of ["full", "compact"]) {
+    const traces = evidence.tasks.map(task => task.runs[profile].trace);
+    for (const kind of ["Sources", "Operations", "Workflows", "Unprojected Operations"]) {
+      assert.ok(traces.some(trace => trace.catalogForms[kind] === "direct"), kind);
+      assert.ok(traces.some(trace => trace.catalogForms[kind] === "sharded"), kind);
+      assert.ok(traces.some(trace => trace.falsePositiveIndexShards[kind].length > 0), kind);
+    }
+    const sourceFalse = tasks.get("unprojected-direct").runs[profile].trace;
+    assert.deepEqual(sourceFalse.falsePositiveIndexShards.Sources, ["indexes/sources-contexts-behavior.md"]);
+    assert.deepEqual(sourceFalse.sourceProvenance.loadedPaths,
+      ["indexes/sources-asyncapi.md", "indexes/sources-contexts-behavior.md"]);
+    assert.deepEqual(tasks.get("operation-load-all").runs[profile].trace.falsePositiveIndexShards.Operations,
+      ["indexes/operations-middle.md"]);
+    const workflowFalse = tasks.get("workflow-false-positive").runs[profile].trace;
+    assert.deepEqual(workflowFalse.falsePositiveIndexShards.Workflows, ["indexes/workflows-outer.md"]);
+    assert.deepEqual(tasks.get("workflow-existing-false-positive-load-all").runs[profile].trace.falsePositiveIndexShards.Workflows,
+      workflowFalse.falsePositiveIndexShards.Workflows);
+    const unprojected = tasks.get("unprojected-false-positive").runs[profile].trace;
+    assert.deepEqual(unprojected.falsePositiveIndexShards["Unprojected Operations"], ["indexes/unprojected-context.md"]);
+    assert.equal(unprojected.selectedUnprojectedKeys.length, 1);
+    assert.equal(unprojected.candidateUnprojectedKeys.length, 2);
+    const allUnprojected = tasks.get("unprojected-overlap-load-all").runs[profile].trace;
+    assert.equal(allUnprojected.loadAllFallback, true);
+    assert.equal(allUnprojected.loadedIndexShards["Unprojected Operations"].length, 3);
+    assert.equal(allUnprojected.candidateUnprojectedKeys.length, 3);
+    assert.deepEqual(allUnprojected.selectedUnprojectedKeys, unprojected.selectedUnprojectedKeys);
+    const allWorkflows = tasks.get("workflow-overlap-load-all").runs[profile].trace;
+    assert.equal(allWorkflows.loadAllFallback, true);
+    assert.deepEqual(allWorkflows.loadedIndexShards.Workflows, ["indexes/workflows-inner.md", "indexes/workflows-outer.md"]);
+    assert.equal(allWorkflows.workflowLookups[0].candidateWorkflowNames.length, 5);
+    assert.equal(allWorkflows.workflowLookups[0].selector, null);
+  }
+  for (const pair of [["operation-direct", "operation-sharded"], ["workflow-direct", "workflow-sharded"],
+    ["unprojected-direct", "unprojected-sharded"]]) {
+    const [first, second] = pair.map(id => tasks.get(id));
+    assert.deepEqual(first.runs.baseline, second.runs.baseline);
+    for (const profile of ["full", "compact"]) {
+      assert.equal(first.runs[profile].trace.identity.projectionDigest, second.runs[profile].trace.identity.projectionDigest);
+      assert.notEqual(first.runs[profile].trace.identity.setDigest, second.runs[profile].trace.identity.setDigest);
+    }
+  }
+  const fallback = tasks.get("full-profile-fallback").runs;
+  assert.equal(fallback.full.trace.fullProfileFallback, false);
+  assert.equal(fallback.compact.trace.fullProfileFallback, true);
+  assert.equal(fallback.compact.trace.profileFallbackDecision.selectedRoot, "full");
+  assert.equal(fallback.compact.trace.entryProfileIdentity.projectionDigest, fallback.full.trace.identity.projectionDigest);
+  assert.equal(fallback.compact.loadedDocuments[0].path, "compact/INDEX.md");
+  assert.deepEqual(fallback.compact.loadedDocuments.slice(1), fallback.full.loadedDocuments);
+  assert.ok(fallback.compact.totalTaskInputTokens > fallback.full.totalTaskInputTokens);
+});
+
+test("routing controls reject different task contracts and stale fallback context", t => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "docai-routing-evidence-"));
+  t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+  for (const entry of ["full", "compact", "source", "focused", "evaluations", "cases.json"]) {
+    fs.cpSync(path.join(candidate, entry), path.join(directory, entry), { recursive: true });
+  }
+  const input = path.join(directory, "evaluations", "routing-tasks.json");
+  const evidence = path.join(directory, "evaluations", "routing-retrieval-runs.json");
+  const mismatched = read(input);
+  mismatched.tasks[1].taskPrompt += " Different operation.";
+  fs.writeFileSync(input, JSON.stringify(mismatched));
+  let result = invoke("--validate-input", input);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /compare the same task/);
+  fs.copyFileSync(routingInputPath, input);
+  const altered = read(evidence);
+  altered.tasks.find(task => task.id === "full-profile-fallback").runs.compact.loadedDocuments.shift();
+  fs.writeFileSync(evidence, JSON.stringify(altered));
+  result = invoke("--validate", input);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /recorded documents are stale/);
+});

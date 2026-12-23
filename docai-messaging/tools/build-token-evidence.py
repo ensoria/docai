@@ -73,7 +73,7 @@ def validate_input(value: dict[str, Any]) -> None:
         "schemaVersion", "scope", "docaiMessaging", "tokenizer", "targetModel", "tokenBudget",
         "readerAccounting", "formatSpecificInstructions", "tasks",
     }, "invalid task corpus fields")
-    require(value["schemaVersion"] == "1.0.0" and value["scope"] in ("storefront-operation-pilot", "workflow-retrieval-pilot")
+    require(value["schemaVersion"] == "1.0.0" and value["scope"] in ("storefront-operation-pilot", "workflow-retrieval-pilot", "routing-retrieval-pilot")
             and value["docaiMessaging"] == "0.17.1", "unregistered task corpus scope")
     require(value["tokenizer"] == TOKENIZER and value["targetModel"] is None, "tokenizer must be pinned o200k_base")
     require(type(value["tokenBudget"]) is int and value["tokenBudget"] > 0, "invalid token budget")
@@ -88,21 +88,47 @@ def validate_input(value: dict[str, Any]) -> None:
     require(isinstance(tasks, list) and tasks, "task corpus must be nonempty")
     ids = set()
     workflow = value["scope"] == "workflow-retrieval-pilot"
+    routing = value["scope"] == "routing-retrieval-pilot"
     for task in tasks:
-        require(isinstance(task, dict) and set(task) == {
-            "id", "taskClass", "selectionInput", "expectedOperation", "taskPrompt", "expectedCodeContext",
-            *({"conventionPolicy", "selectedSupplemental", "controlGroup"} if workflow else set()),
-        }, "invalid task fields")
+        common = {"id", "taskClass", "selectionInput", "expectedOperation", "taskPrompt", "expectedCodeContext"}
+        optional = {"expectedWorkflow", "expectedIdentity", "expectedReason", "sourceId"} if routing else set()
+        required = common | ({"conventionPolicy", "selectedSupplemental", "controlGroup"} if workflow or routing else set())
+        if routing:
+            required |= {"layout", "routingPolicy", "profilePolicy"}
+        require(isinstance(task, dict) and required <= set(task) <= required | optional, "invalid task fields")
         require(all(nonempty(task[field]) for field in ("id", "taskClass", "taskPrompt"))
                 and isinstance(task["expectedCodeContext"], str), "invalid task context")
         require(task["id"] not in ids, f"duplicate task id: {task['id']}")
         ids.add(task["id"])
         selector = task["selectionInput"]
         require(isinstance(selector, dict) and len(selector) == 1
-                and all(key in (("operation", "workflow") if workflow else ("operation", "message"))
+                and all(key in (("operation", "workflow", "sourceId", "intent", "message") if routing
+                                else ("operation", "workflow") if workflow else ("operation", "message"))
                         and nonempty(item) for key, item in selector.items()),
                 "pilot task needs one supported exact selector")
-        if workflow:
+        if routing:
+            require(task["layout"] in ("direct", "sharded", "unprojected-direct", "workflow-overlap", "unprojected-overlap")
+                    and task["routingPolicy"] in ("exact", "load-all")
+                    and task["profilePolicy"] in ("supported", "full-fallback")
+                    and task["conventionPolicy"] == "whole" and task["selectedSupplemental"] == []
+                    and (task["controlGroup"] is None or nonempty(task["controlGroup"])),
+                    "invalid routing control")
+            require((task["routingPolicy"] == "load-all") == ("intent" in selector), "routing selector policy mismatch")
+            if "expectedWorkflow" in task:
+                require(nonempty(task["expectedWorkflow"]) and task["expectedOperation"] is None
+                        and task["profilePolicy"] == "supported" and "expectedIdentity" not in task
+                        and (task["routingPolicy"] == "load-all" or selector.get("workflow") == task["expectedWorkflow"]),
+                        "invalid workflow routing target")
+            elif "expectedIdentity" in task:
+                require(all(nonempty(task.get(key)) for key in ("sourceId", "expectedIdentity", "expectedReason"))
+                        and task["expectedOperation"] is None and task["profilePolicy"] == "supported"
+                        and (task["routingPolicy"] == "load-all" or selector.get("sourceId") == task["sourceId"]),
+                        "invalid unprojected routing target")
+            else:
+                require(nonempty(task["expectedOperation"]) and (task["routingPolicy"] == "load-all"
+                        or selector.get("operation") == task["expectedOperation"] or "message" in selector),
+                        "invalid operation routing target")
+        elif workflow:
             require(task["conventionPolicy"] in ("selective", "whole")
                     and (task["controlGroup"] is None or nonempty(task["controlGroup"]))
                     and isinstance(task["selectedSupplemental"], list)
@@ -115,6 +141,13 @@ def validate_input(value: dict[str, Any]) -> None:
                     "workflow task selector mismatch")
         else:
             require(nonempty(task["expectedOperation"]), "invalid expected operation")
+    if routing:
+        for group in {task["controlGroup"] for task in tasks if task["controlGroup"] is not None}:
+            pair = [task for task in tasks if task["controlGroup"] == group]
+            require(len(pair) == 2 and len({task["layout"] for task in pair}) == 2
+                    and all({key: item for key, item in pair[0].items() if key not in ("id", "layout")}
+                            == {key: item for key, item in other.items() if key not in ("id", "layout")} for other in pair[1:]),
+                    f"routing control group {group} must compare the same task")
     if workflow:
         for group in {task["controlGroup"] for task in tasks if task["controlGroup"] is not None}:
             pair = [task for task in tasks if task["controlGroup"] == group]
@@ -131,7 +164,7 @@ def load_traces(input_path: Path) -> list[dict[str, Any]]:
     return json.loads(run.stdout)
 
 
-def document_context(candidate: Path, documents: list[dict], run: str):
+def document_context(candidate: Path, documents: list[dict], run: str, virtual=False):
     payloads, metadata, raw_documents = [], [], []
     paths = set()
     for document in documents:
@@ -141,7 +174,7 @@ def document_context(candidate: Path, documents: list[dict], run: str):
         require(identity not in paths and nonempty(relative) and "\n" not in relative
                 and "\r" not in relative, "invalid or duplicate loaded document path")
         paths.add(identity)
-        if run == "baseline":
+        if run == "baseline" or virtual:
             require(set(document) == {"path", "text"} and isinstance(document["text"], str),
                     "baseline must expose normalized document bytes")
             raw = document["text"].encode("utf-8")
@@ -176,6 +209,8 @@ def document_context(candidate: Path, documents: list[dict], run: str):
         record = {"path": relative, "bytes": len(raw), "sha256": sha256_bytes(raw)}
         if run == "baseline":
             record["normalizedText"] = document["text"]
+        elif virtual:
+            record["fixtureText"] = document["text"]
         if unit is not None:
             record["unit"] = unit
             if "ranges" in document:
@@ -190,7 +225,7 @@ def document_context(candidate: Path, documents: list[dict], run: str):
 
 
 def assemble(candidate: Path, config: dict, task: dict, run: str, trace: dict):
-    documents, metadata, raw_documents = document_context(candidate, trace["loadedDocuments"], run)
+    documents, metadata, raw_documents = document_context(candidate, trace["loadedDocuments"], run, config["scope"] == "routing-retrieval-pilot")
     tool_result = {key: value for key, value in trace.items() if key != "loadedDocuments"}
     tool_result["loadedDocumentPaths"] = [item["path"] for item in metadata]
     if config["scope"] == "workflow-retrieval-pilot":
@@ -287,6 +322,7 @@ def build(input_path: Path, raw_input: bytes, config: dict, encoding=None, recor
         tasks.append({**task, "runs": runs})
     aggregates, comparisons = summarize(tasks)
     workflow = config["scope"] == "workflow-retrieval-pilot"
+    routing = config["scope"] == "routing-retrieval-pilot"
     controls = {}
     if workflow:
         for group in sorted({task["controlGroup"] for task in tasks if task["controlGroup"] is not None}):
@@ -295,6 +331,14 @@ def build(input_path: Path, raw_input: bytes, config: dict, encoding=None, recor
             require(selective["runs"]["baseline"] == whole["runs"]["baseline"], "control baseline differs")
             controls[group] = {run: selective["runs"][run]["totalTaskInputTokens"] - whole["runs"][run]["totalTaskInputTokens"]
                                for run in RUNS}
+    routing_controls = {}
+    if routing:
+        for group in sorted({task["controlGroup"] for task in tasks if task["controlGroup"] is not None}):
+            first, second = [task for task in tasks if task["controlGroup"] == group]
+            require(first["runs"]["baseline"] == second["runs"]["baseline"], "routing control baseline differs")
+            routing_controls[group] = {"firstLayout": first["layout"], "secondLayout": second["layout"],
+                "secondMinusFirst": {run: second["runs"][run]["totalTaskInputTokens"] - first["runs"][run]["totalTaskInputTokens"]
+                                     for run in RUNS}}
     return {
         "schemaVersion": config["schemaVersion"], "scope": config["scope"], "docaiMessaging": config["docaiMessaging"],
         "generatedBy": {"tool": "build-token-evidence.py", "version": "1.0.0"},
@@ -303,26 +347,34 @@ def build(input_path: Path, raw_input: bytes, config: dict, encoding=None, recor
         "evaluatedProfiles": ["full", "compact"],
         "readerAccounting": config["readerAccounting"], "formatSpecificInstructions": config["formatSpecificInstructions"],
         "readerAccountingBoundary": "Executable retrieval and validation tooling runs outside the input envelope for every representation; all format-specific instructions and retrieval tool-result context are included. A preinstalled-reader exclusion requires named and versioned implementations on every side.",
-        "retrievalUnitPolicy": ("DocAI loads complete selected channel and workflow files. Selective convention units use exact source byte ranges; a subsequent whole-file fallback counts both retrievals. The baseline loads the selected authoritative context and reference material." if workflow else
+        "retrievalUnitPolicy": ("Routing controls load exact whole-file units from restamped synthetic recipe layouts; profile fallback includes both entry and target INDEX files." if routing else
+            "DocAI loads complete selected channel and workflow files. Selective convention units use exact source byte ranges; a subsequent whole-file fallback counts both retrievals. The baseline loads the selected authoritative context and reference material." if workflow else
             "DocAI loads complete selected channel files and whole conventions for these tasks. The baseline loads selected reference-resolved operation and behavior units."),
-        "normalizationBoundary": "DocAI document bytes are unchanged. Baseline selected JSON is reserialized with exact numbers and source member order. Envelope framing and canonical JSON tool results use UTF-8 and LF.",
-        "baselineRepresentation": ("Selected authoritative synthetic context configuration, including workflow closure, operation defaults and relevant supplemental reference content; these source operations have no AsyncAPI document." if workflow else
+        "normalizationBoundary": ("Routing controls use exact UTF-8 bytes of validated and restamped synthetic layouts, with logical catalog rows and non-index contract prefixes compared to the candidate. Baseline selected JSON is reserialized with exact numbers and source member order. Envelope framing and canonical JSON tool results use UTF-8 and LF." if routing else
+            "DocAI document bytes are unchanged. Baseline selected JSON is reserialized with exact numbers and source member order. Envelope framing and canonical JSON tool results use UTF-8 and LF."),
+        "baselineRepresentation": ("Selected source-resolved AsyncAPI/behavior or synthetic context facts; unprojected routing uses the explicit synthetic marker fact, not an AsyncAPI contract." if routing else
+            "Selected authoritative synthetic context configuration, including workflow closure, operation defaults and relevant supplemental reference content; these source operations have no AsyncAPI document." if workflow else
             "Selected reference-resolved AsyncAPI 3.1.0 operation plus authoritative common and operation-specific behavior configuration."),
         "tasks": tasks, "aggregates": aggregates, "comparisons": comparisons,
         **({"conventionControls": controls} if workflow else {}),
+        **({"routingControls": routing_controls} if routing else {}),
         "cacheOrBilledTokenSavings": False,
     }
 
 
 def render_results(evidence: dict) -> str:
     workflow = evidence["scope"] == "workflow-retrieval-pilot"
+    routing = evidence["scope"] == "routing-retrieval-pilot"
     lines = [
-        "# Workflow and convention retrieval token measurement" if workflow else "# Storefront operation token measurement pilot", "",
-        ("This bounded Task 14 checkpoint measures required and supplemental workflow closure, direct workflow retrieval and reference selection. Catalog-form controls and publication-wide optimization evidence remain pending." if workflow else
+        "# Catalog routing and profile fallback token measurement" if routing else "# Workflow and convention retrieval token measurement" if workflow else "# Storefront operation token measurement pilot", "",
+        ("These bounded synthetic routing controls compare validated direct/sharded layouts and load-all/profile fallback. Compared layouts may change more than one catalog form, so their deltas apply to the combined layouts. The original candidate contract-file prefixes and logical Sources, Operations and Workflows rows are checked against each layout. The synthetic unprojected markers establish fixture routing facts only. These measurements do not establish publication readiness." if routing else
+         "This bounded Task 14 checkpoint measures required and supplemental workflow closure, direct workflow retrieval and reference selection. Catalog-form controls and publication-wide optimization evidence remain pending." if workflow else
          "This is a bounded Task 14 checkpoint for the reviewed storefront operations. It records complete task input totals for these four tasks; workflow retrieval, catalog-form controls and publication-wide optimization evidence remain pending."), "",
         "Tokenizer: tiktoken 0.13.0 / o200k_base. No target model or provider usage is asserted. The raw input budget is " + str(evidence["tokenBudget"]) + " tokens.", "",
-        (("Each run counts the exact UTF-8 framed prompt/code context, format-specific instructions, canonical JSON tool result and loaded document context as one envelope. " if workflow else "Each run counts the exact UTF-8 framed task prompt/code context, format-specific instructions, canonical JSON retrieval tool result and loaded document context as one concatenated envelope. ") +
-         ("The source-compared synthetic operations have no AsyncAPI source; the baseline selects the authoritative workflow, operation defaults and reference facts from the context configuration. Selective retrieval is an experimental control using the already audited source closure, not a publication claim. Where supplemental workflow retrieval triggers whole-CONVENTIONS, the initial selective bytes and the subsequent whole file are both counted." if workflow else
+        (("Each run counts the exact UTF-8 framed prompt/code context, format-specific instructions, canonical JSON tool result and loaded document context as one envelope. " if routing else
+         "Each run counts the exact UTF-8 framed prompt/code context, format-specific instructions, canonical JSON tool result and loaded document context as one envelope. " if workflow else "Each run counts the exact UTF-8 framed task prompt/code context, format-specific instructions, canonical JSON retrieval tool result and loaded document context as one concatenated envelope. ") +
+         ("Routing layouts are materialized from existing valid recipes and restamped in temporary roots. The unprojected marker is a synthetic fixture fact. A full-profile fallback charges the entry compact INDEX and all selected full documents." if routing else
+          "The source-compared synthetic operations have no AsyncAPI source; the baseline selects the authoritative workflow, operation defaults and reference facts from the context configuration. Selective retrieval is an experimental control using the already audited source closure, not a publication claim. Where supplemental workflow retrieval triggers whole-CONVENTIONS, the initial selective bytes and the subsequent whole file are both counted." if workflow else
           "Standalone component token counts can differ from the concatenated total at boundaries. The baseline contains reference-resolved selected AsyncAPI operation/message/reply contracts plus the selected authoritative behavior and common conventions; unrelated operations and messages are omitted. DocAI loads the whole selected channel and all conventions for these tasks.") +
          " The reader accounting mode is " + evidence["readerAccounting"]["full"]["mode"] + " for all three representations. Executable retrieval and validation tools run outside the envelope on both sides; their format-specific instructions and tool results are counted in full. No billed-token or cache claim is made."), "",
         "| Task | Full | Compact | Baseline | Compact − full | Compact − baseline |",
@@ -334,6 +386,12 @@ def render_results(evidence: dict) -> str:
     lines.extend(["", "| Statistic | Full | Compact | Baseline |", "|---|---:|---:|---:|"])
     for key in ("p50", "p95", "maximum"):
         lines.append("| " + key + " | " + " | ".join(str(evidence["aggregates"][run][key]) for run in RUNS) + " |")
+    if routing:
+        lines.extend(["", "## Routing layout controls", "", "Second layout minus first layout (negative means lower).", "",
+                      "| Same task | First → second | Full | Compact | Baseline |", "|---|---|---:|---:|---:|"])
+        for group, item in evidence["routingControls"].items():
+            lines.append(f"| {group} | {item['firstLayout']} → {item['secondLayout']} | "
+                         + " | ".join(f"{item['secondMinusFirst'][run]:+d}" for run in RUNS) + " |")
     if workflow:
         lines.extend(["", "## Convention retrieval controls", "", "Selective minus whole-first total input tokens (negative means lower).", "",
                       "| Same task | Full | Compact | Baseline |", "|---|---:|---:|---:|"])
@@ -347,7 +405,7 @@ def render_results(evidence: dict) -> str:
     over_budget = [f"{task['id']} ({run})" for task in evidence["tasks"] for run in RUNS
                    if task["runs"][run]["totalTaskInputTokens"] > evidence["tokenBudget"]]
     lines.extend(["", "Over-budget runs: " + (", ".join(over_budget) or "none") + ".", "",
-                  "The pilot does not authorize an unqualified publication-wide savings claim. Detailed per-run context, token breakdown and byte digests are recorded in " + ("[workflow-retrieval-runs.json](workflow-retrieval-runs.json)." if workflow else "[retrieval-runs.json](retrieval-runs.json).") + "", ""])
+                  "The pilot does not authorize an unqualified publication-wide savings claim. Detailed per-run context, token breakdown and byte digests are recorded in " + ("[routing-retrieval-runs.json](routing-retrieval-runs.json)." if routing else "[workflow-retrieval-runs.json](workflow-retrieval-runs.json)." if workflow else "[retrieval-runs.json](retrieval-runs.json).") + "", ""])
     return "\n".join(lines)
 
 
@@ -371,8 +429,9 @@ def main() -> int:
             print("validated task corpus input")
             return 0
         workflow = config["scope"] == "workflow-retrieval-pilot"
-        evidence_path = input_path.parent / ("workflow-retrieval-runs.json" if workflow else "retrieval-runs.json")
-        results_path = input_path.parent / ("WORKFLOW-RESULTS.md" if workflow else "RESULTS.md")
+        routing = config["scope"] == "routing-retrieval-pilot"
+        evidence_path = input_path.parent / ("routing-retrieval-runs.json" if routing else "workflow-retrieval-runs.json" if workflow else "retrieval-runs.json")
+        results_path = input_path.parent / ("ROUTING-RESULTS.md" if routing else "WORKFLOW-RESULTS.md" if workflow else "RESULTS.md")
         existing = read_json(evidence_path)[1] if args.validate else None
         encoding = None if args.validate else tokenizer_for(config["tokenizer"])
         result = build(input_path, raw, config, encoding, existing)

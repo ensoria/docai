@@ -48,7 +48,7 @@
 
 残り合計6–10のまとまったcheckpointを仮置きする（source / contract promotionを一成果物として進め、前回7–11から更新。全38 publication rowsはopenのまま、Headers新規範はTask 13 / 15のversion移行と統合）。1単位は関連する設計・実装・tests・review・証跡まで揃えた成果物で、返信回数や既存の細分化commit数ではない。実測生産性に基づく納期や上限ではなく、重要な新規gap / RCやり直し・利用制限・人手待ちで増える。現時点では経過日数 / 時間を確約しない。次はTask 13 coverage inventory確定時に再見積もり、各checkpoint終了時に成果物・残gap・見積変動を報告する。未検証を完了扱いせず、将来一般化だけの懸念を理由なく初版blockerへ追加しない。
 
-**次scope:** Workflow and Convention Retrieval Measurementのレビュー後、[Task 14](#task-14-token-measurement-evidence-を作る)の全routing form・残るload-all / profile fallback計測と019・029・038の証跡gateを進める。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
+**次scope:** Catalog Routing and Profile Fallback Measurementのレビュー後、[Task 14](#task-14-token-measurement-evidence-を作る)の全計測artifact統合と019・029・038のversioned証跡gateを進める。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
 
 ## 共通の実装・公開制約
 
@@ -1017,6 +1017,18 @@ Schema / Generationのうち、010と011のsource機能認識・実example検証
 - [ ] cache/billed-token claim は、この初版では行わない。将来行う場合だけ README §6.2 の cold/warm sequence と provider cache evidence を別計画で追加する。
 - [ ] Run: `python3 docai-messaging/tools/build-token-evidence.py docai-messaging/fixtures/complete-candidates/v0.17.1/evaluations/tasks.json`
 - [ ] Expected: deterministic `retrieval-runs.json` と `RESULTS.md`、同じ input で byte-identical 再生成。
+
+#### Catalog Routing and Profile Fallback Measurement — 2026-12-23
+
+[Routing tasks](fixtures/complete-candidates/v0.17.1/evaluations/routing-tasks.json) の15件を計測した。既存valid recipeのdirect / sharded / unprojected-direct layoutを一時rootにmaterializeし、既存restampを適用してwhole-set validityとfull/compact pairを検証する。元candidateのSources・Operations・Workflowsの論理rowおよび非index contract prefixを比較し、routing形態だけのcontrolled variationであることを確認する。Workflowの重複rangeとUnprojected Operation Shardsのsource contributorによるfalse-positiveをsynthetic controlとして構成した。実際のcandidate rootとsource / projection manifestは変更しない。synthetic unprojected factは既存fixture上の比較用事実で、authoritative AsyncAPIの追加操作とは称さない。
+
+全4 catalog kindのdirect / sharded form、considered / loaded / false-positive shard paths、operation・Workflow・unprojectedのload-all候補と別途選んだtask target、選択されたsource IDのfixed point、compact entryからfullへのidentity検証済みfallbackを記録する。Sourcesのload-all / transitive contributor cycleは既存Core [source-shard evidence](fixtures/core/v0.17.1/evaluations/source-shards/RESULTS.md) が対象。独立レビューを受け、load-all時にexact rangeで既に発生したfalse-positiveも保持するよう修正し、direct source provenanceにはINDEXを記録した。Workflowの既存false-positiveを含むload-allを追加検証して再レビューで阻害事項なし。
+
+[ROUTING-RESULTS.md](fixtures/complete-candidates/v0.17.1/evaluations/ROUTING-RESULTS.md) の実測では同一taskのsharded minus direct layoutのFull / Compact差はoperation +731 / +710、Workflow +1287 / +1260、unprojected +206 / +188 tokens（各baseline delta 0）。layout複数catalogの差を含むため単一shard機能の一般savingsとしない。full-profile fallbackはFull 4817 / fallback 5584で+767 tokens。15件のp50 / p95 / maxはFull 4815 / 5270 / 5270、Compact 4782 / 5584 / 5584、baseline 845 / 2104 / 2104。profile/format/layout回帰を開示しcache・billed-token claimなし。baselineは選択されたsource契約またはsynthetic fixture factとして区別した。
+
+pin済みtokenizerで15件をbyte-identical再計算し、既存storefront 4件・workflow 6件もoffline再検証した。routing evidenceの入力・profile fallback bytes・false-positive・same-task controlの回帰testを追加。次単位は全計測artifact統合、019・029・038のversioned positive/negative gateとcoverage closure。対象計測tests 32/32、Core 264/264、既定Complete 17 paths。corpus 886/886、strictは未充足3件・条件付き3件で期待exit 1、全suite 2397/2397（fail / skip 0）。
+
+コミット案 `test(messaging): measure catalog routing and profile fallbacks`。
 
 #### Workflow and Convention Retrieval Measurement — 2026-12-23
 

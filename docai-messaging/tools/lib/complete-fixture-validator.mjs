@@ -23,6 +23,10 @@ function decodeReplacementBytes(source) {
 }
 
 export function validateCompleteFixtureRecipe(root, entry) {
+  return withCompleteFixtureRecipe(root, entry, ({ result, recipe }) => ({ ...result, mode: recipe.mode }));
+}
+
+export function withCompleteFixtureRecipe(root, entry, consume) {
   const recipe = readCorpusJson(containedPath(root, entry.path));
   objectKeys(recipe, ["mode", "changes", "assertions"], ["workflowSemanticPaths"], "recipe");
   requireValue(Array.isArray(recipe.changes) && Array.isArray(recipe.assertions), "recipe changes/assertions must be arrays");
@@ -87,7 +91,7 @@ export function validateCompleteFixtureRecipe(root, entry) {
     const result = entry.kind === "complete-pair" ? validateCompleteProfilePair(full, compact, options)
       : validateCompleteDocumentSet(entry.kind === "complete-full" ? full : compact, options);
     assertCorpusFacts(result.facts, recipe.assertions);
-    return { ...result, mode: recipe.mode };
+    return consume({ temporary, result, recipe });
   } finally {
     fs.rmSync(temporary, { recursive: true, force: true });
   }
