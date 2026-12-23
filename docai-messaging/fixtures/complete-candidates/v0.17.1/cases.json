@@ -166,7 +166,7 @@
     },
     {
       "id": "R8-COMPLETE-010",
-      "facets_complete": false,
+      "facets_complete": true,
       "facets": [
         "typed-containers-and-scalar-constraints",
         "exact-intersection",
@@ -210,7 +210,11 @@
         "constraint-disjoint-variant-mapping",
         "explicit-overlap-rule",
         "overlap-branch-selection",
-        "overlap-capability-boundary"
+        "overlap-capability-boundary",
+        "trait-header-merge",
+        "trait-target-precedence",
+        "trait-component-resolution",
+        "trait-resolution-boundary"
       ]
     },
     {
@@ -17007,6 +17011,422 @@
         {
           "requirement": "R8-COMPLETE-010",
           "facet": "explicit-overlap-rule"
+        }
+      ]
+    },
+    {
+      "id": "schema-trait-resolution-resolved-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/schema-trait-resolution-resolved-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "trait-header-merge"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "trait-target-precedence"
+        },
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "trait-component-resolution"
+        }
+      ]
+    },
+    {
+      "id": "schema-trait-resolution-target-overridden-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-trait-resolution-target-overridden-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "trait-target-precedence"
+        }
+      ]
+    },
+    {
+      "id": "schema-trait-resolution-required-array-unioned-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-trait-resolution-required-array-unioned-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "trait-target-precedence"
+        }
+      ]
+    },
+    {
+      "id": "schema-trait-resolution-exact-number-narrowed-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-trait-resolution-exact-number-narrowed-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "trait-component-resolution"
+        }
+      ]
+    },
+    {
+      "id": "schema-trait-resolution-patch-null-deletion-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-trait-resolution-patch-null-deletion-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "trait-header-merge"
+        }
+      ]
+    },
+    {
+      "id": "schema-trait-resolution-target-null-default-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-trait-resolution-target-null-default-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "trait-target-precedence"
+        }
+      ]
+    },
+    {
+      "id": "schema-trait-resolution-trait-order-reversed-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-trait-resolution-trait-order-reversed-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "trait-header-merge"
+        }
+      ]
+    },
+    {
+      "id": "schema-trait-resolution-referenced-header-field-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-trait-resolution-referenced-header-field-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "trait-component-resolution"
+        }
+      ]
+    },
+    {
+      "id": "schema-trait-resolution-receive-optionality-lost-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-trait-resolution-receive-optionality-lost-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "trait-target-precedence"
+        }
+      ]
+    },
+    {
+      "id": "schema-trait-resolution-unavailable-valid",
+      "kind": "complete-source-scenario",
+      "path": "focused/valid/schema-trait-resolution-unavailable-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "trait-resolution-boundary"
+        }
+      ]
+    },
+    {
+      "id": "schema-trait-resolution-missing-trait-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-trait-resolution-missing-trait-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "trait-resolution-boundary"
+        }
+      ]
+    },
+    {
+      "id": "schema-trait-resolution-external-trait-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-trait-resolution-external-trait-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "trait-resolution-boundary"
+        }
+      ]
+    },
+    {
+      "id": "schema-trait-resolution-trait-cycle-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-trait-resolution-trait-cycle-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "trait-resolution-boundary"
+        }
+      ]
+    },
+    {
+      "id": "schema-trait-resolution-wrong-component-kind-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-trait-resolution-wrong-component-kind-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "trait-resolution-boundary"
+        }
+      ]
+    },
+    {
+      "id": "schema-trait-resolution-forbidden-payload-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-trait-resolution-forbidden-payload-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "trait-resolution-boundary"
+        }
+      ]
+    },
+    {
+      "id": "schema-trait-resolution-forbidden-nested-traits-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-trait-resolution-forbidden-nested-traits-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "trait-resolution-boundary"
+        }
+      ]
+    },
+    {
+      "id": "schema-trait-resolution-missing-schema-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-trait-resolution-missing-schema-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "trait-resolution-boundary"
+        }
+      ]
+    },
+    {
+      "id": "schema-trait-resolution-recursive-schema-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-trait-resolution-recursive-schema-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "trait-resolution-boundary"
+        }
+      ]
+    },
+    {
+      "id": "schema-trait-resolution-message-cycle-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-trait-resolution-message-cycle-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "trait-resolution-boundary"
+        }
+      ]
+    },
+    {
+      "id": "schema-trait-resolution-no-header-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-trait-resolution-no-header-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "trait-resolution-boundary"
+        }
+      ]
+    },
+    {
+      "id": "schema-trait-resolution-unrecognized-dialect-reference-invalid",
+      "kind": "complete-source-scenario",
+      "path": "focused/invalid/schema-trait-resolution-unrecognized-dialect-reference-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-005"
+      ],
+      "rule_ids": [
+        "DM-MSG-005"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "trait-resolution-boundary"
+        }
+      ]
+    },
+    {
+      "id": "schema-trait-resolution-header-document-valid",
+      "kind": "complete-pair",
+      "path": "focused/valid/schema-trait-resolution-header-document-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": [],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "trait-header-merge"
+        }
+      ]
+    },
+    {
+      "id": "schema-trait-resolution-header-document-drift-invalid",
+      "kind": "complete-pair",
+      "path": "focused/invalid/schema-trait-resolution-header-document-drift-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "rule_ids": [
+        "DM-PROFILE-003"
+      ],
+      "facets": [
+        {
+          "requirement": "R8-COMPLETE-010",
+          "facet": "trait-header-merge"
         }
       ]
     }

@@ -313,6 +313,17 @@ test("variant overlap witnesses prove constraint disjointness and explicit branc
     assert.deepEqual(diagnostics.map(item => item.ruleId), entry.expected_rule_ids, entry.id);
   }
 });
+test("message trait witnesses resolve component headers and preserve target precedence", () => {
+  const manifest = readCorpusJson(path.join(candidate, "cases.json"));
+  const entries = manifest.cases.filter(item => item.id.startsWith("schema-trait-resolution-"));
+  assert.equal(entries.length, 23);
+  for (const entry of entries) {
+    const validate = entry.kind === "complete-source-scenario"
+      ? validateCompleteSourceFixture : validateCompleteFixtureRecipe;
+    const { diagnostics } = validate(candidate, entry);
+    assert.deepEqual(diagnostics.map(item => item.ruleId), entry.expected_rule_ids, entry.id);
+  }
+});
 test("projection-drift recipes cannot use publication-scoped example adapters", t => {
   const root = copyCandidate(t), manifest = readCorpusJson(path.join(root, "cases.json"));
   const entry = manifest.cases.find(item => item.id === "profile-equivalence-projection-digest-only-invalid");
@@ -608,10 +619,10 @@ test("versioned complete corpus exercises every complete rule with positive and 
     assert.ok(result.ruleCoverage[rule].valid.length > 0, `${rule}: missing positive evidence`);
     assert.ok(result.ruleCoverage[rule].invalid.length > 0, `${rule}: missing negative evidence`);
   }
-  assert.equal(result.coverage.open.length, 4);
+  assert.deepEqual(result.coverage.open.map(row => row.id), ["R8-COMPLETE-019", "R8-COMPLETE-029", "R8-COMPLETE-038"]);
   assert.deepEqual(result.coverage.rows.filter(row => row.covered).map(row => row.id),
     ["R8-COMPLETE-001", "R8-COMPLETE-002", "R8-COMPLETE-003", "R8-COMPLETE-004", "R8-COMPLETE-005", "R8-COMPLETE-006",
-      "R8-COMPLETE-007", "R8-COMPLETE-008", "R8-COMPLETE-009", "R8-COMPLETE-011", "R8-COMPLETE-012", "R8-COMPLETE-013",
+      "R8-COMPLETE-007", "R8-COMPLETE-008", "R8-COMPLETE-009", "R8-COMPLETE-010", "R8-COMPLETE-011", "R8-COMPLETE-012", "R8-COMPLETE-013",
       "R8-COMPLETE-014", "R8-COMPLETE-015",
       "R8-COMPLETE-016", "R8-COMPLETE-017",
       "R8-COMPLETE-018", "R8-COMPLETE-020", "R8-COMPLETE-021", "R8-COMPLETE-022", "R8-COMPLETE-023", "R8-COMPLETE-024", "R8-COMPLETE-025",
@@ -689,6 +700,9 @@ test("versioned source and document witnesses exercise promoted contract facets"
     "schema-variant-overlap-all-matching-document-valid", "schema-variant-overlap-exactly-one-document-drift-invalid",
     "schema-variant-overlap-null-domain-document-valid", "schema-variant-overlap-null-const-violation-invalid",
     "schema-variant-overlap-null-missing-tag-invalid",
+    "schema-trait-resolution-resolved-valid", "schema-trait-resolution-target-overridden-invalid",
+    "schema-trait-resolution-unavailable-valid", "schema-trait-resolution-trait-cycle-invalid",
+    "schema-trait-resolution-header-document-valid", "schema-trait-resolution-header-document-drift-invalid",
     "raw-xml-invalid", "raw-yaml-invalid", "raw-parameterized-json-invalid",
     "binding-server-valid", "binding-server-invalid"]) {
     assert.equal(result.cases.find(item => item.id === id)?.passed, true, `${id}\n${result.report}`);
@@ -705,5 +719,5 @@ test("versioned source and document witnesses exercise promoted contract facets"
   const reference = result.cases.find(item => item.id === "reference-malformed-utf8-invalid");
   assert.equal(reference?.rules, "DM-ID-004");
   assert.equal(reference.cascades, "DM-IDX-005");
-  assert.equal(result.coverage.open.length, 4);
+  assert.deepEqual(result.coverage.open.map(row => row.id), ["R8-COMPLETE-019", "R8-COMPLETE-029", "R8-COMPLETE-038"]);
 });

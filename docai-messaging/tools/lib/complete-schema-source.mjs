@@ -153,16 +153,27 @@ function validateConstraint(keyword, value, path) {
   requireValue(valid, `invalid schema constraint ${keyword} at ${path}`);
 }
 
-function resolveReference(reference, root) {
-  if (!reference.startsWith("#")) return null;
+export function resolveReference(reference, root, componentDocument = false) {
+  if (typeof reference !== "string" || !reference.startsWith("#")) return null;
   let fragment;
   try { fragment = decodeURIComponent(reference.slice(1)); } catch { return null; }
-  if (fragment === "") return { value: root, path: "#" };
+  if (fragment === "") return componentDocument ? null : { value: root, path: "#" };
   if (!fragment.startsWith("/") || /~(?![01])/u.test(fragment)) return null;
   const tokens = fragment.slice(1).split("/")
     .map(encoded => encoded.replaceAll("~1", "/").replaceAll("~0", "~"));
   let value = root;
   let path = "#";
+  if (componentDocument) {
+    if (tokens.length < 3 || tokens[0] !== "components" || tokens[1] !== "schemas") return null;
+    const components = root.get("components");
+    const schemas = components instanceof Map ? components.get("schemas") : null;
+    if (!(schemas instanceof Map)) return null;
+    const name = tokens[2];
+    value = schemas.get(name);
+    path = pointer("#/components/schemas", name);
+    tokens.splice(0, 3);
+    if (value instanceof Map && value.has("$id")) return null;
+  }
   for (let index = 0; index < tokens.length; index += 1) {
     if (!(value instanceof Map) || (value !== root && value.has("$id"))) return null;
     const keyword = tokens[index];

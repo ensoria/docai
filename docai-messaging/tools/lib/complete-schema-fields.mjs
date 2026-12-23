@@ -1,6 +1,7 @@
 import { objectKeys, requireValue } from "./complete-corpus-contract.mjs";
 import { parseExactJson, stringifyExactJson } from "./json-value.mjs";
 import { dataDomain, inspectSchemaFieldMappingSource, matchSchema, proveEmpty } from "./complete-schema-source.mjs";
+import { resolveMessageTraitHeaderSource } from "./complete-schema-traits.mjs";
 import { normalizeSchemaFieldIntersection } from "./complete-schema-field-intersection.mjs";
 import { evaluateSchemaFieldSourceExpectations } from "./validators/core.mjs";
 import { CONSTRAINT_KEYWORDS, constraintsCompatibleWithType, constraintsSatisfiable, escapePathSegment,
@@ -113,13 +114,23 @@ export function validateSchemaFieldMappingProjection(projected) {
 
 export function evaluateSchemaFieldMappingCase(entry) {
   objectKeys(entry, ["caseId", "sourceSpecification", "schemaSource", "direction", "objectOpennessDefault", "projected"],
-    [], "schema field mapping case");
+    ["messageComponent"], "schema field mapping case");
   const { sourceSpecification, schemaSource, direction, objectOpennessDefault } = entry;
   requireValue(sources.includes(sourceSpecification) && typeof schemaSource === "string" && ["SEND", "RECEIVE"].includes(direction)
     && [null, "closed", "open-any"].includes(objectOpennessDefault), "invalid schema field mapping source");
-  const { schema, issues } = inspectSchemaFieldMappingSource(schemaSource, sourceSpecification);
+  const traitSource = entry.messageComponent === undefined ? schemaSource
+    : resolveMessageTraitHeaderSource(schemaSource, sourceSpecification, entry.messageComponent);
+  if (traitSource === undefined) return { projected: unavailableFieldMapping("trait-resolution-unavailable") };
+  const { schema, issues } = inspectSchemaFieldMappingSource(traitSource, sourceSpecification);
   if (issues.length > 0) return { projected: unavailableFieldMapping("unsupported-schema-feature") };
-  return { projected: deriveSchemaFieldMapping(schema, sourceSpecification, direction, objectOpennessDefault) };
+  const projected = deriveSchemaFieldMapping(schema, sourceSpecification, direction, objectOpennessDefault);
+  if (entry.messageComponent !== undefined && projected.reason === null) {
+    const root = projected.rows.find(row => row.path === "$");
+    if (projected.payloadNullable !== "no" || (root !== undefined && root.type !== "object" && !root.type.startsWith("map<string, "))) {
+      return { projected: unavailableFieldMapping("trait-resolution-unavailable") };
+    }
+  }
+  return { projected };
 }
 
 function unavailableFieldMapping(reason) {

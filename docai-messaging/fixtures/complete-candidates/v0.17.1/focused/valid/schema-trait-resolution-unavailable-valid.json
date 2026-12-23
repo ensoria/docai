@@ -1,0 +1,253 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "missing-trait",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"asyncapi\":\"3.1.0\",\"components\":{\"messages\":{\"Selected\":{\"traits\":[{\"$ref\":\"#/components/messageTraits/Missing\"}],\"headers\":{\"type\":\"object\"}}},\"messageTraits\":{},\"schemas\":{}}}",
+        "messageComponent": "Selected",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": null,
+          "rows": [],
+          "reason": "trait-resolution-unavailable"
+        }
+      },
+      {
+        "caseId": "external-trait",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"asyncapi\":\"3.1.0\",\"components\":{\"messages\":{\"Selected\":{\"traits\":[{\"$ref\":\"other.json#/components/messageTraits/X\"}],\"headers\":{\"type\":\"object\"}}},\"messageTraits\":{},\"schemas\":{}}}",
+        "messageComponent": "Selected",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": null,
+          "rows": [],
+          "reason": "trait-resolution-unavailable"
+        }
+      },
+      {
+        "caseId": "trait-cycle",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"asyncapi\":\"3.1.0\",\"components\":{\"messages\":{\"Selected\":{\"traits\":[{\"$ref\":\"#/components/messageTraits/A\"}]}},\"messageTraits\":{\"A\":{\"$ref\":\"#/components/messageTraits/B\"},\"B\":{\"$ref\":\"#/components/messageTraits/A\"}},\"schemas\":{}}}",
+        "messageComponent": "Selected",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": null,
+          "rows": [],
+          "reason": "trait-resolution-unavailable"
+        }
+      },
+      {
+        "caseId": "wrong-component-kind",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"asyncapi\":\"3.1.0\",\"components\":{\"messages\":{\"Selected\":{\"traits\":[{\"$ref\":\"#/components/schemas/Exact\"}]}},\"messageTraits\":{},\"schemas\":{\"Exact\":{\"type\":\"integer\",\"minimum\":9007199254740993}}}}",
+        "messageComponent": "Selected",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": null,
+          "rows": [],
+          "reason": "trait-resolution-unavailable"
+        }
+      },
+      {
+        "caseId": "forbidden-payload",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"asyncapi\":\"3.1.0\",\"components\":{\"messages\":{\"Selected\":{\"traits\":[{\"payload\":{\"type\":\"string\"},\"headers\":{\"type\":\"object\"}}]}},\"messageTraits\":{},\"schemas\":{}}}",
+        "messageComponent": "Selected",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": null,
+          "rows": [],
+          "reason": "trait-resolution-unavailable"
+        }
+      },
+      {
+        "caseId": "forbidden-nested-traits",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"asyncapi\":\"3.1.0\",\"components\":{\"messages\":{\"Selected\":{\"traits\":[{\"traits\":[],\"headers\":{\"type\":\"object\"}}]}},\"messageTraits\":{},\"schemas\":{}}}",
+        "messageComponent": "Selected",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": null,
+          "rows": [],
+          "reason": "trait-resolution-unavailable"
+        }
+      },
+      {
+        "caseId": "missing-schema",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"asyncapi\":\"3.1.0\",\"components\":{\"messages\":{\"Selected\":{\"traits\":[{\"headers\":{\"$ref\":\"#/components/schemas/Nope\"}}]}},\"messageTraits\":{},\"schemas\":{}}}",
+        "messageComponent": "Selected",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": null,
+          "rows": [],
+          "reason": "trait-resolution-unavailable"
+        }
+      },
+      {
+        "caseId": "recursive-schema",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"asyncapi\":\"3.1.0\",\"components\":{\"messages\":{\"Selected\":{\"traits\":[{\"headers\":{\"$ref\":\"#/components/schemas/Loop\"}}]}},\"messageTraits\":{},\"schemas\":{\"Loop\":{\"type\":\"object\",\"properties\":{\"next\":{\"$ref\":\"#/components/schemas/Loop\"}}}}}}",
+        "messageComponent": "Selected",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": null,
+          "rows": [],
+          "reason": "trait-resolution-unavailable"
+        }
+      },
+      {
+        "caseId": "message-cycle",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"asyncapi\":\"3.1.0\",\"components\":{\"messages\":{\"Selected\":{\"$ref\":\"#/components/messages/Selected\"}},\"messageTraits\":{},\"schemas\":{}}}",
+        "messageComponent": "Selected",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": null,
+          "rows": [],
+          "reason": "trait-resolution-unavailable"
+        }
+      },
+      {
+        "caseId": "no-header",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"asyncapi\":\"3.1.0\",\"components\":{\"messages\":{\"Selected\":{\"traits\":[{\"description\":\"only metadata\"}]}},\"messageTraits\":{},\"schemas\":{}}}",
+        "messageComponent": "Selected",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": null,
+          "rows": [],
+          "reason": "trait-resolution-unavailable"
+        }
+      },
+      {
+        "caseId": "unrecognized-dialect-reference",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"asyncapi\":\"3.1.0\",\"components\":{\"messages\":{\"Selected\":{\"traits\":[{\"headers\":{\"$schema\":\"https://example.test/unsupported\",\"$ref\":\"#/components/schemas/Header\"}}]}},\"messageTraits\":{},\"schemas\":{\"Header\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"x\":{\"type\":\"string\"}}}}}}",
+        "messageComponent": "Selected",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": null,
+          "rows": [],
+          "reason": "trait-resolution-unavailable"
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "missing-trait",
+        "payloadNullable": null,
+        "rows": [],
+        "reason": "trait-resolution-unavailable"
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/1",
+      "equals": {
+        "caseId": "external-trait",
+        "payloadNullable": null,
+        "rows": [],
+        "reason": "trait-resolution-unavailable"
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/2",
+      "equals": {
+        "caseId": "trait-cycle",
+        "payloadNullable": null,
+        "rows": [],
+        "reason": "trait-resolution-unavailable"
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/3",
+      "equals": {
+        "caseId": "wrong-component-kind",
+        "payloadNullable": null,
+        "rows": [],
+        "reason": "trait-resolution-unavailable"
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/4",
+      "equals": {
+        "caseId": "forbidden-payload",
+        "payloadNullable": null,
+        "rows": [],
+        "reason": "trait-resolution-unavailable"
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/5",
+      "equals": {
+        "caseId": "forbidden-nested-traits",
+        "payloadNullable": null,
+        "rows": [],
+        "reason": "trait-resolution-unavailable"
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/6",
+      "equals": {
+        "caseId": "missing-schema",
+        "payloadNullable": null,
+        "rows": [],
+        "reason": "trait-resolution-unavailable"
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/7",
+      "equals": {
+        "caseId": "recursive-schema",
+        "payloadNullable": null,
+        "rows": [],
+        "reason": "trait-resolution-unavailable"
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/8",
+      "equals": {
+        "caseId": "message-cycle",
+        "payloadNullable": null,
+        "rows": [],
+        "reason": "trait-resolution-unavailable"
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/9",
+      "equals": {
+        "caseId": "no-header",
+        "payloadNullable": null,
+        "rows": [],
+        "reason": "trait-resolution-unavailable"
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/10",
+      "equals": {
+        "caseId": "unrecognized-dialect-reference",
+        "payloadNullable": null,
+        "rows": [],
+        "reason": "trait-resolution-unavailable"
+      }
+    }
+  ]
+}
