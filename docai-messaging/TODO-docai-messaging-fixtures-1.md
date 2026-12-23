@@ -48,7 +48,7 @@
 
 残り合計6–10のまとまったcheckpointを仮置きする（source / contract promotionを一成果物として進め、前回7–11から更新。全38 publication rowsはopenのまま、Headers新規範はTask 13 / 15のversion移行と統合）。1単位は関連する設計・実装・tests・review・証跡まで揃えた成果物で、返信回数や既存の細分化commit数ではない。実測生産性に基づく納期や上限ではなく、重要な新規gap / RCやり直し・利用制限・人手待ちで増える。現時点では経過日数 / 時間を確約しない。次はTask 13 coverage inventory確定時に再見積もり、各checkpoint終了時に成果物・残gap・見積変動を報告する。未検証を完了扱いせず、将来一般化だけの懸念を理由なく初版blockerへ追加しない。
 
-**次scope:** Message Trait Schema Resolution and Schema Coverage Closureのレビュー後、[Task 14](#task-14-token-measurement-evidence-を作る)の計測設計と019・029・038の未充足facetを進める。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
+**次scope:** Storefront Operation Token Pilotのレビュー後、[Task 14](#task-14-token-measurement-evidence-を作る)のWorkflow・全routing form・fallback計測と019・029・038の証跡gateを進める。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
 
 ## 共通の実装・公開制約
 
@@ -1006,8 +1006,8 @@ Schema / Generationのうち、010と011のsource機能認識・実example検証
 - Create: complete candidate `evaluations/retrieval-runs.json`
 - Create: complete candidate `TOKEN-EVIDENCE.md` and `evaluations/RESULTS.md`
 
-- [ ] `token-evidence-requirements.txt` に `tiktoken==0.13.0` を固定する。
-- [ ] tokenizer は `o200k_base`、count input は exact UTF-8 loaded context とする。
+- [x] `token-evidence-requirements.txt` に `tiktoken==0.13.0` を固定する。
+- [x] tokenizer は `o200k_base`、count input は exact UTF-8 loaded context とする。
 - [ ] representative task corpus に SEND construction、RECEIVE handling、reply handling、failure recovery、workflow completion を含める。
 - [ ] 各 task で root row considered、loaded shards、false positives、load-all、profile fallback、whole-CONVENTIONS fallback、required/supplemental paths を記録する。
 - [ ] DocAI full、DocAI compact、reference-resolved AsyncAPI baseline に同じ client-visible contract と task boundary を与える。
@@ -1017,6 +1017,16 @@ Schema / Generationのうち、010と011のsource機能認識・実example検証
 - [ ] cache/billed-token claim は、この初版では行わない。将来行う場合だけ README §6.2 の cold/warm sequence と provider cache evidence を別計画で追加する。
 - [ ] Run: `python3 docai-messaging/tools/build-token-evidence.py docai-messaging/fixtures/complete-candidates/v0.17.1/evaluations/tasks.json`
 - [ ] Expected: deterministic `retrieval-runs.json` と `RESULTS.md`、同じ input で byte-identical 再生成。
+
+#### Storefront Operation Token Pilot — 2026-12-23
+
+初版のTask 14を一つの計測基盤checkpointに区切った。既存Source Shard builderからexact UTF-8 framing・tokenizer・nearest-rankの共通primitiveを抽出し、新しい `build-token-evidence.py` とpin済みrequirementsを追加した。candidateの [tasks.json](fixtures/complete-candidates/v0.17.1/evaluations/tasks.json) はSEND construction、RECEIVE handling、Reply、failure recoveryの4タスクを保持。whole-file convention / whole-channel取得は既存のvalidated routing factsから算出し、full / compact profile等価とsource-aware auditを通す。baselineは同一operationの明示message / Reply / channel referenceを解決し、共通設定・当該operationのauthoritative behavior / failure handlingを保持して他operationを除外する。exact JSONで再serializationしたbaseline bytesとDocAIの元bytesをframingし、共通task context・方式固有instruction・tool resultを含めた連結全体のtokensを計測した。
+
+[RESULTS.md](fixtures/complete-candidates/v0.17.1/evaluations/RESULTS.md) と `retrieval-runs.json` を生成した。tokenizerはtiktoken 0.13.0 / o200k_base、直接encoding指定なのでtarget modelはnull、budgetは比較用8192 tokens。p50 / p95 / maxはFull 4790 / 4795 / 4795、Compact 4780 / 4785 / 4785、baseline 1757 / 2154 / 2154。全4タスクでCompactはFullより10 tokens低いが、両DocAI profileはbaselineより多い。無条件savings claimは行わず、cache・billed tokensも主張しない。実行tool codeは双方とも入力envelope外であり、instructionとretrieval tool resultは双方で数える。preinstalled reader exclusionは明示id/versionと対称accountingを要求するinput validationを追加し、欠落・片側のみの除外・instruction隠蔽の負例を検証した。
+
+`--validate` はtokenizer不要で入力・retrieval trace・envelope bytes/digest・記録算術を確認し、`--check` はpin済みtokenizerで全countsを再計算してbyte一致を確認する。既存Core Source Shard計測はtemp copyで再生成してJSONとMarkdownのbytes一致を確認した。独立レビューで阻害事項なし。Workflow・direct / sharded / unprojected routing全形式・false-positive / load-all / profile / whole-CONVENTIONS workflow fallbackの比較、計測artifactの全適用facet gateは次単位で扱う。029・038・019はopenを維持する。対象計測tests 28/28、Core 264/264、既定Complete 17 paths、corpus 886/886、strictは未充足3件・条件付き3件で期待exit 1。全suite 2393/2393（fail / skip 0）。
+
+コミット案 `test(messaging): add reproducible storefront token measurement pilot`。
 
 **Review gate:** `characters / 4`、provider-reported usage、`o200k_base` の結果を混在させない。
 

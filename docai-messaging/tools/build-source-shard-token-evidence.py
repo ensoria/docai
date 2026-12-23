@@ -4,14 +4,16 @@ from __future__ import annotations
 
 import argparse
 import base64
-import hashlib
-import importlib.metadata
 import json
-import math
 from pathlib import Path
 import re
 import sys
 from typing import Any
+
+sys.dont_write_bytecode = True
+from lib.token_evidence_accounting import (
+    EvidenceError, canonical_json, frame, nearest_rank, sha256_bytes, token_count, tokenizer_for,
+)
 
 
 BUILDER_VERSION = "1.1.0"
@@ -46,14 +48,6 @@ IDENTITY_PATTERN = re.compile(
 )
 
 
-class EvidenceError(ValueError):
-    pass
-
-
-def sha256_bytes(value: bytes) -> str:
-    return f"sha256:{hashlib.sha256(value).hexdigest()}"
-
-
 def derive_short_id(digest: str) -> str:
     if not isinstance(digest, str) or not re.fullmatch(r"sha256:[0-9a-f]{64}", digest):
         raise EvidenceError("projection digest has an invalid sha256 form")
@@ -82,15 +76,6 @@ def read_json(path: Path) -> tuple[bytes, dict[str, Any]]:
     if not isinstance(value, dict):
         raise EvidenceError(f"{path} must contain a JSON object")
     return raw, value
-
-
-def canonical_json(value: Any) -> str:
-    return json.dumps(
-        value,
-        ensure_ascii=False,
-        sort_keys=True,
-        separators=(",", ":"),
-    )
 
 
 def resolve_inside(root: Path, relative: str, label: str) -> Path:
@@ -358,12 +343,6 @@ def tool_result_context(task: dict[str, Any], run_name: str, run: dict[str, Any]
     }
 
 
-def frame(label: str, payload: bytes) -> bytes:
-    header = f"@@BEGIN {label} bytes={len(payload)}@@\n".encode("utf-8")
-    footer = f"\n@@END {label}@@\n".encode("utf-8")
-    return header + payload + footer
-
-
 def document_payload(document_set: Path, paths: list[str]) -> tuple[bytes, list[dict[str, Any]]]:
     chunks: list[bytes] = []
     documents: list[dict[str, Any]] = []
@@ -379,32 +358,6 @@ def document_payload(document_set: Path, paths: list[str]) -> tuple[bytes, list[
             "sha256": digest,
         })
     return b"".join(chunks), documents
-
-
-def tokenizer_for(value: dict[str, str]):
-    try:
-        import tiktoken
-    except ModuleNotFoundError as error:
-        raise EvidenceError(
-            "tiktoken is not installed; install the artifact-local requirements.txt"
-        ) from error
-    installed = importlib.metadata.version(value["library"])
-    if installed != value["version"]:
-        raise EvidenceError(
-            f"tiktoken version mismatch: expected {value['version']}, found {installed}"
-        )
-    encoding = tiktoken.get_encoding(value["encoding"])
-    if encoding.name != value["encoding"]:
-        raise EvidenceError(f"tokenizer encoding mismatch: {encoding.name}")
-    return encoding
-
-
-def token_count(encoding, value: bytes) -> int:
-    try:
-        text = value.decode("utf-8")
-    except UnicodeDecodeError as error:
-        raise EvidenceError("measurement component is not valid UTF-8") from error
-    return len(encoding.encode(text, disallowed_special=()))
 
 
 def assemble_run(
@@ -478,11 +431,6 @@ def measure_run(
         },
         "totalTaskInputTokens": total_tokens,
     }
-
-
-def nearest_rank(values: list[int], percentile: float) -> int:
-    ordered = sorted(values)
-    return ordered[math.ceil(percentile * len(ordered)) - 1]
 
 
 def aggregate(tasks: list[dict[str, Any]], run_name: str) -> dict[str, int]:
