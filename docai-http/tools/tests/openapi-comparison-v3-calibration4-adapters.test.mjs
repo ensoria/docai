@@ -18,6 +18,31 @@ const SECRET = "calibration4-test-secret";
 const plan = readPlan();
 const prompt = buildCalibrationPrompts({ plan, packet: readTaskPacket(plan) })[0];
 
+test("B2 duplicate native JSON members preserve wire evidence and unknown usage", async () => {
+  for (const wire of [
+    '{"status":"incomplete","status":"completed","usage":{"input_tokens":1}}',
+    '{"status":"completed","usage":{"input_tokens":100000,"input_tokens":1,"output_tokens":2,"total_tokens":3}}',
+    '{"status":"completed","usage":{"input_tokens":100000,"\\u0069nput_tokens":1,"output_tokens":2,"total_tokens":3}}',
+  ]) {
+    await assert.rejects(createOpenAIAdapter({ apiKey: SECRET, fetchImpl: async () => new Response(wire) })
+      .execute({ prompt, modelResolution: resolution("openai") }), error =>
+      error instanceof ProviderResponseError && error.response_body === wire
+      && error.usage.accounting_status === "unknown");
+  }
+});
+
+test("B3 OpenAI output item states participate in completion", async () => {
+  for (const status of ["incomplete", "in_progress", "failed", "unknown", null, "completed"]) {
+    const raw = documentedNativeResponse("openai", "openai-model", "answer");
+    raw.output[0].status = status;
+    const result = await createOpenAIAdapter({ apiKey: SECRET, fetchImpl: async () => response(raw) })
+      .execute({ prompt, modelResolution: resolution("openai") });
+    assert.equal(result.completion.complete, status === "completed");
+    assert.equal(result.usage.total_tokens, 3);
+    assert.deepEqual(result.raw_response, raw);
+  }
+});
+
 for (const [provider, label, mutate] of nestedLocationCases) {
   test(`E1/E3 round2 adapter rejects ${provider} ${label}`, async () => {
     const raw = documentedNativeResponse(provider, `${provider}-model`, "answer");

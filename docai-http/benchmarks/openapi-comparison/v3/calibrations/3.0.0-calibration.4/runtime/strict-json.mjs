@@ -1,5 +1,21 @@
 import { types } from "node:util";
 
+// Scan JSON tokens before decoding the object, since JSON.parse collapses names.
+export function rejectDuplicateMembers(text) {
+  const stack = [];
+  for (const token of text.matchAll(/"(?:[^"\\]|\\[\s\S])*"|[{}\[\]:,]/g)) {
+    const value = token[0];
+    if (value === "{") stack.push(new Set());
+    else if (value === "[") stack.push(null);
+    else if (value === "}" || value === "]") stack.pop();
+    else if (value.startsWith('"') && stack.at(-1) && /^\s*:/.test(text.slice(token.index + value.length))) {
+      const name = JSON.parse(value);
+      if (stack.at(-1).has(name)) throw new SyntaxError("Duplicate JSON member");
+      stack.at(-1).add(name);
+    }
+  }
+}
+
 export function assertPlainJson(value, location = "value", ancestors = new Set()) {
   if (types.isProxy(value)) {
     throw new TypeError(`${location} must be plain JSON; Proxy values are not allowed`);

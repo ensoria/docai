@@ -370,7 +370,9 @@ Implementation plan:
   (2026-12-24 UTC). Reliability threshold unchanged.
 - [ ] Complete the independent authority/transaction and final integration
   review using the [external reviewer handoff](OPENAPI-COMPARISON-V3-CALIBRATION4-PREFLIGHT-FOLLOWUP.md#outstanding-authority-review-procedure).
-  An interrupted review is not acceptance; do not freeze before this gate.
+  External review of 83babfefc7e5e700c8ad6485683ae524f4875399 completed with
+  six new findings. Re-review required; do not freeze before acceptance.
+  See the [integration follow-up checklist](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md#independent-integration-review-follow-up).
 - [ ] Independently review and freeze a successor calibration; obtain new
   explicit approval for its exact Live request/token/cost envelope. Keep .3
   unchanged and primary work blocked until a verified calibration gate passes.

@@ -1,6 +1,6 @@
 import { promptMessages } from "./prompt.mjs";
 import { types } from "node:util";
-import { assertPlainJson } from "./strict-json.mjs";
+import { assertPlainJson, rejectDuplicateMembers } from "./strict-json.mjs";
 import { normalizeProviderUsage } from "./provider-usage.mjs";
 import {
   ProviderResponseError,
@@ -108,10 +108,15 @@ export function providerCompletion(provider, response) {
   const stopReasons = [response?.incomplete_details?.reason, response?.stop_reason, response?.stopReason,
     ...(Array.isArray(response?.candidates) ? response.candidates.map(candidate => candidate?.finishReason) : [])]
     .filter(reason => reason !== null && reason !== undefined);
-  return completion({ providerStatus, stopReason: stopReasons[0] ?? null, stopReasons,
+  const result = completion({ providerStatus, stopReason: stopReasons[0] ?? null, stopReasons,
     successStatuses: provider === "anthropic" ? [] : ["completed"],
     successStopReasons: provider === "anthropic" ? ["end_turn", "stop_sequence"] : provider === "google" ? ["STOP"] : [],
   });
+  if (provider === "openai" && Array.isArray(response?.output)
+      && response.output.some(item => isNativeObject(item) && Object.hasOwn(item, "status") && item.status !== "completed")) {
+    return { ...result, complete: false, category: "incomplete" };
+  }
+  return result;
 }
 
 export function providerRequestId(body, headers = undefined, apiKey = undefined) {
@@ -154,6 +159,7 @@ export function completion({
 
 function parseJsonOrText(text, apiKey) {
   try {
+    rejectDuplicateMembers(text);
     const value = JSON.parse(text);
     assertPlainJson(value, "native response");
     // The parsed number alone cannot reveal rounding (including overwritten members).

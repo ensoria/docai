@@ -946,7 +946,10 @@ function canonicalJson(value) {
 
 function validateCheckedInDomainInputs(plan, privateRequired) {
   const models = readCanonicalJson(MODEL_RESOLUTIONS_FILE, `${PACKAGE_RELATIVE_PATH}/model-resolutions.json`);
-  validateModelResolutions(plan, models);
+  // Only called after authenticated frozen-package validation. Historical
+  // integrity is independent of present-day eligibility to publish or send.
+  const options = { checkedOn: models.catalog_checked_on };
+  validateModelResolutions(plan, models, options);
   const metricsPresent = fs.existsSync(METRICS_FILE);
   const promptsPresent = fs.existsSync(PRIVATE_PROMPTS_FILE);
   if (metricsPresent !== promptsPresent) throw new Error("private prompts and context metrics must either both exist or both be absent");
@@ -954,7 +957,7 @@ function validateCheckedInDomainInputs(plan, privateRequired) {
   if (metricsPresent) {
     const metrics = readCanonicalJson(METRICS_FILE, `${PACKAGE_RELATIVE_PATH}/private/contexts/calibration-metrics.json`);
     const estimate = readCanonicalJson(COST_ESTIMATE_FILE, `${PACKAGE_RELATIVE_PATH}/cost-estimate.json`);
-    validateCostEstimate(plan, estimate, models, metrics);
+    validateCostEstimate(plan, estimate, models, metrics, options);
   }
   const schedule = fs.readFileSync(path.join(PACKAGE_DIR, "calibration-schedule.jsonl"), "utf8")
     .trimEnd().split("\n").map((line) => JSON.parse(line));

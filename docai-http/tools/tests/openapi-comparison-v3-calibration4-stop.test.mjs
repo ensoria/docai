@@ -86,9 +86,11 @@ for (const extra of [{ outputs: [{ text: "contradictory answer" }] }, { candidat
   });
 }
 
-test("E3 rereview precision-loss wire evidence stops without fabricating counts or resending", async () => {
+for (const [label, wire] of [
+  ["precision-loss", '{"output_text":"\\u0073ynthetic-key","usage":{"input_tokens":9007199254740993}}'],
+  ["B2 duplicate usage", '{"output_text":"\\u0073ynthetic-key","usage":{"input_tokens":100000,"\\u0069nput_tokens":1,"output_tokens":2,"total_tokens":3}}'],
+]) test(`E3 rereview ${label} wire evidence stops without fabricating counts or resending`, async () => {
   const { createOpenAIAdapter } = await f.load("openai-adapter");
-  const wire = '{"output_text":"\\u0073ynthetic-key","usage":{"input_tokens":9007199254740993}}';
   let calls = 0;
   const adapter = createOpenAIAdapter({ apiKey: "synthetic-key", fetchImpl: async () => {
     calls++;
@@ -107,6 +109,24 @@ test("E3 rereview precision-loss wire evidence stops without fabricating counts 
   assert.deepEqual(f.verifier.verifyCalibrationEvidence(ledger).failures, []);
   await f.runner.runApprovedCalibration(options);
   assert.equal(calls, 1);
+});
+
+test("B3 incomplete OpenAI message is retained without semantic scoring", async () => {
+  const { createOpenAIAdapter } = await f.load("openai-adapter");
+  const options = f.execution(async ({ prompt, modelResolution }) => {
+    if (prompt.target.provider !== "openai") return f.response(prompt);
+    const expected = f.response(prompt);
+    const raw = documentedNativeResponse("openai", expected.resolved_model, expected.content_text);
+    raw.output[0].status = "incomplete";
+    return createOpenAIAdapter({ apiKey: "synthetic-key", fetchImpl: async () => new Response(JSON.stringify(raw)) })
+      .execute({ prompt, modelResolution });
+  });
+  await f.runner.runApprovedCalibration(options);
+  const ledger = f.ledger(options.store);
+  const run = ledger.runs[0];
+  assert.equal(run.transport_status, "incomplete");
+  assert.equal(run.accuracy_status, "not-evaluated");
+  assert.deepEqual(f.verifier.verifyCalibrationEvidence(ledger).failures, []);
 });
 
 function fatalLedger(reason) {

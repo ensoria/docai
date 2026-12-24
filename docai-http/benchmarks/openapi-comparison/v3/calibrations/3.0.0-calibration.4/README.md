@@ -27,8 +27,11 @@ offline integrity versus current-UTC send eligibility. See
 `MODEL-COST-PREFLIGHT.md` for the prospective non-invoice envelope. Verified
 execution/budget handling is scoped-accepted. Phase7A implements offline freeze
 closure and transactional publication in disposable synthetic fixtures only.
-Phase6B whole-package checks/review and phase7B actual anchoring/publication
-remain pending. No Live or full-suite success is claimed. See
+Phase6B whole-package review remains open after the independent review of
+commit `83babfefc7e5e700c8ad6485683ae524f4875399`. The prior offline suite
+passed 719/719, independently reproduced, but six integration findings require
+correction and re-review. Phase7B actual anchoring/publication remains pending.
+No Live success is claimed. See
 `TEST-MIGRATION.md` for inherited coverage and migration state.
 
 Package state is determined by `plan.json` and `freeze-manifest.json`, not this

@@ -120,3 +120,31 @@ the successor checks pass. The listed corrections must be performed offline.
 These findings are not failing Live results, and no synthetic score should be
 published as evidence of DocAI HTTP superiority. The pre-remediation 665/665
 passing test history is retained, not reinterpreted as independent acceptance.
+
+## Independent Integration Review Follow-up
+
+External review of commit `83babfefc7e5e700c8ad6485683ae524f4875399`
+confirmed 719/719 tests and the basic freeze design, but returned
+revise-and-rereview (three blocking, two important, one minor findings).
+The previous eleven scoped findings remain closed; the following six are
+tracked separately. No production publication or Live authorization.
+
+- [ ] B1 (blocking): require authoritative frozen-package verification within
+  runner preflight; do not delegate acceptance to the caller.
+- [x] B2 (blocking): reject duplicate native JSON member names, including
+  decoded-equivalent names; retain redacted wire evidence and stop with
+  unknown accounting. Adapter and durable-stop regressions passed.
+- [x] B3 (blocking): incorporate supplied OpenAI output-item completion
+  states in shared completion derivation; do not score incomplete answers.
+  Adapter and retained-run regressions passed.
+- [x] I1 (important): validate historical frozen domain inputs at the
+  authenticated catalog date, keeping current-date checks for new publication
+  and sends. Regression passed for post-expiry check and zero sends.
+- [ ] I2 (important): ensure exclusive batch execution ownership before
+  retained state is read and before any provider send; verify with concurrent
+  process regression tests.
+- [x] M1 (minor): distinguish the previous 719-test success from pending
+  integration acceptance in package documentation.
+- [ ] Run the full successor suite and release readiness again after all
+  corrections; obtain independent re-review of the six findings and final
+  integration acceptance.

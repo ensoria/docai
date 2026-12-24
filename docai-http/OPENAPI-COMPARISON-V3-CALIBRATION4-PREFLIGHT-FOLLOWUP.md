@@ -158,7 +158,12 @@ passed, and all five draft checks passed with zero provider calls. Regenerated
 schedule, prompt and context-metric bytes matched. Historical runtime
 reproduction remains explicitly not reproduced under the approved policy.
 This evidence supports, but does not replace, independent authority and final
-integration acceptance. Do not publish or send Live requests yet.
+integration acceptance. A subsequent external review of
+`83babfefc7e5e700c8ad6485683ae524f4875399` reproduced 719/719 tests and
+accepted the basic freeze design, but found three blocking, two important
+and one minor issue. Track their corrections and re-review under
+[integration review follow-up](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md#independent-integration-review-follow-up).
+Do not publish or send Live requests yet.
 
 ### Independent Reviewer Handoff
 

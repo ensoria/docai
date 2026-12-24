@@ -441,6 +441,19 @@ test("draft CLI publishes once using the reviewed synthetic anchor time", async 
   } finally { f.cleanup(); }
 });
 
+test("I1 historical sealed checks remain valid after the reviewed price window", async () => {
+  const f = await cliFixture();
+  try {
+    const expired = { TASK5_TEST_NOW: "2027-01-01T00:00:00Z" };
+    for (const args of [["--check"], ["--check", "--private-required"], ["--write", "--private-required"]]) {
+      const result = f.spawn("freeze", args, expired);
+      assert.equal(result.status, 0, result.stderr);
+    }
+    assert.notEqual(f.spawn("run-calibration", ["--execute"], expired).status, 0);
+    assert.equal(f.calls(), 0);
+  } finally { f.cleanup(); }
+});
+
 test("sealed fixture public CLI tolerates only absent private inputs; private-required refuses them", async () => {
   const f = await cliFixture();
   try {
