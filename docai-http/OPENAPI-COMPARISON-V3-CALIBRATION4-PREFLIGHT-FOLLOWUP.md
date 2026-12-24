@@ -169,7 +169,9 @@ under the approved historical policy. The independent re-review of
 `8639042e6ed5e62855a56466b101a26147b38f7c` reproduced those results, closed
 four findings and identified two follow-ups to complete I2 and M1.
 Both are implemented and the complete successor suite passed 729/729.
-The final independent acceptance remains outstanding.
+An independent scoped review accepted F1 and F2 at
+`8067324de7b8d584513e52b1e63c9e9f3f0799e8` and reproduced both terminal-path
+tests. The final independent integration verdict remains outstanding.
 See the [re-review follow-up](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md#independent-re-review-follow-up).
 Do not publish or send Live requests yet.
 

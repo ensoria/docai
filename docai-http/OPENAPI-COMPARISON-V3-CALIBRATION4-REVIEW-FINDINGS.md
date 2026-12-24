@@ -177,5 +177,12 @@ withheld overall acceptance pending two follow-ups:
   a fresh preflight with canonical storage made no additional sends.
   All 26 test files passed (729/729, no failures, skips or cancellations)
   at test concurrency 4; readiness and the zero-call dry run also passed.
-- [ ] Obtain independent review of F1/F2 and final integration acceptance.
-  No production freeze or Live execution before acceptance.
+- [x] Obtain independent scoped review of F1/F2. A fresh reviewer accepted
+  both changes at `8067324de7b8d584513e52b1e63c9e9f3f0799e8` against
+  `8639042e6ed5e62855a56466b101a26147b38f7c`, without new findings.
+  Both F1 tests passed independently; stopped and complete send counts
+  stayed at 1 and 24 respectively. The reviewer inspected the CLI and
+  documentation but did not rerun the full suite or review unrelated areas.
+- [ ] Obtain final integration acceptance for the corrected draft. The
+  scoped verdict does not replace the final verdict. No production freeze
+  or Live execution before acceptance.
