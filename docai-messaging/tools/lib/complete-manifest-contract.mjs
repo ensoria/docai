@@ -11,14 +11,25 @@ const authorities = {
   "operation-summaries": [C, R, A], "operation-tasks": [C, R, B],
   "storefront-context-selection": [B], "workflow-labels": [C]
 };
-const adapters = [
+const publicationIds = new Map([
+  ["0.17.1", "docai-messaging-complete-fixture-publication"],
+  ["1.0.0", "docai-messaging-conformance"]
+]);
+
+export function matchesPublicationScope(manifest) {
+  const id = publicationIds.get(manifest?.docaiMessaging);
+  return id !== undefined && manifest.publicationPolicy?.id === id
+    && manifest.publicationPolicy.version === "1.0.0";
+}
+
+const adapters = (version) => [
   ["behavior-source", "complete-contexts@fixture-1", "1.0.0"],
   ["behavior-source", "complete-representations@fixture-1", "1.0.0"],
   ["behavior-source", "behavior-configuration@fixture-1", "1.0.0"],
   ["header-encoding", "kafka-record-headers;value-encoding=utf-8", "1.0.0"],
-  ["payload-wire", "application/json", "docai-messaging-0.17.1"],
+  ["payload-wire", "application/json", `docai-messaging-${version}`],
   ["payload-wire", "text/csv;charset=utf-8", "complete-fixture-csv-1.0.0"],
-  ["schema", "application/vnd.aai.asyncapi+json;version=3.1.0", "docai-messaging-0.17.1"],
+  ["schema", "application/vnd.aai.asyncapi+json;version=3.1.0", `docai-messaging-${version}`],
   ["source", "AsyncAPI 3.1.0", "1.0.0"]
 ];
 const record = v => v !== null && typeof v === "object" && !Array.isArray(v);
@@ -60,7 +71,7 @@ export function auditCompleteManifestShape(m) {
   }
   const issues = [];
   const require = (ok, message) => { if (!ok) issues.push(prefix(message)); };
-  require(m.manifestVersion === "1.0.0" && m.docaiMessaging === "0.17.1", "unsupported manifest or DocAI version");
+  require(m.manifestVersion === "1.0.0" && publicationIds.has(m.docaiMessaging), "unsupported manifest or DocAI version");
   require(isDeepStrictEqual(m.generator, {
     id: "docai-messaging-complete-fixture-projector", version: "1.0.5"
   }), "generator identity/version differs from reviewed policy");
@@ -80,13 +91,13 @@ export function auditCompleteManifestShape(m) {
   }
   const actualAdapters = Array.isArray(m.adapters) && m.adapters.every(e => keys(e, ["class", "target", "ruleVersion"]))
     ? m.adapters.map(e => JSON.stringify([e.class, e.target, e.ruleVersion])).sort() : null;
-  require(isDeepStrictEqual(actualAdapters, adapters.map(e => JSON.stringify(e)).sort()), "adapter descriptors differ from reviewed rules");
+  require(isDeepStrictEqual(actualAdapters, adapters(m.docaiMessaging).map(e => JSON.stringify(e)).sort()), "adapter descriptors differ from reviewed rules");
   require(Array.isArray(m.sources) && m.sources.every(e => keys(e,
     ["sourceId", "location", "revision", "sha256", "specification", "type"])), "unexpected source binding shape");
   const p = m.publicationPolicy;
   require(record(p) && Object.keys(p).every(key => ["id", "version", "catalogSummaries",
     "catalogPlacement", "channelPlacement", "contextPlacement", "relatedNavigation"].includes(key))
-    && p.id === "docai-messaging-complete-fixture-publication" && p.version === "1.0.0", "publicationPolicy identity/settings differ from reviewed scope");
+    && matchesPublicationScope(m), "publicationPolicy identity/settings differ from reviewed scope");
   // These blocks already have their own closed-shape and semantic diagnostics.
   // Do not turn their errors into manifest-contract errors or hardcode their values.
   return issues;

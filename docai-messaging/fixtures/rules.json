@@ -15,7 +15,7 @@
     {
       "rule_id": "DM-META-001",
       "readme_section": "§3 File Structure",
-      "description": "Opening metadata uses the required standard keys in their defined order with valid standard values, separators, and value escapes.",
+      "description": "Opening metadata uses the required standard keys in their defined order with valid standard values, separators, and value escapes. A reader enforces supported versions and the future-key boundary of §3.1.",
       "scope": "core"
     },
     {
@@ -237,7 +237,7 @@
     {
       "rule_id": "DM-MSG-001",
       "readme_section": "§4.1 Section Rules — Message sections",
-      "description": "Primary and reply header and payload-field tables use direction-correct Required or Presence columns and values, valid Nullable values and unknown markers, and direction-correct root-row invariants.",
+      "description": "Primary and reply header and payload-field tables use direction-correct Required or Presence columns and values, valid Nullable values and unknown markers, and direction-correct root-row invariants. From 1.0.0 each logical Headers table has unique decoded Name cells.",
       "scope": "core"
     },
     {
@@ -405,7 +405,7 @@
     {
       "rule_id": "DM-PARSE-002",
       "readme_section": "§3.5 Canonical Syntax and Boundaries",
-      "description": "Pipe tables use source-level boundary pipes, escape parity, separators, and consistent column counts.",
+      "description": "Pipe tables use source-level boundary pipes, escape parity, separators, and consistent column counts. Exact-column reader inputs obey the version and suffix boundaries of §3.1.",
       "scope": "core"
     },
     {

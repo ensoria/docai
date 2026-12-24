@@ -1,0 +1,457 @@
+{
+  "schema_version": 1,
+  "docai_messaging": "1.0.0",
+  "base_files": {
+    "full/CONVENTIONS.md": "8fed1a7505f2144ffcf3670e2511e21193cff61f1971d817ce541f106c75ce7f",
+    "full/INDEX.md": "065fde6f21b358acd7e00874b4d6fd66f864a0350e3a428a25b1366b78e1b806",
+    "full/channels/alpha.md": "ed2c73eb73980d01dabad997f538da7bf57a458b5f102e9a672af91072e41472",
+    "full/channels/middle.md": "6fba901e3a130276bd27dc0e9b513a99cfc9586775b995e921d44af903dd48ea",
+    "full/channels/orders.md": "e5d8d7668150699f276cd162653e0ef782892c0788e68fa2cd188b93b5bfccd4",
+    "full/channels/representations.md": "e12dbeaec9b17aaa47c96f5d2a7941dad65a239f5d4e8e8642dcd68bc6d344be",
+    "full/channels/zeta.md": "59f7d3d5378fa261736cd896e0939cbcc5fafb64da4bb7b5fea04c3f64d653d5",
+    "full/indexes/operations-broad.md": "ca6e1eb29af22ea886f34a2cf6cd6bae893514f9b7ad23982ba48b791d4501f5",
+    "full/indexes/operations-middle.md": "d198091645fae2181cbbccfe2537eaca97a755c20d2371226300ea4f6b99db97",
+    "full/indexes/sources-asyncapi.md": "b2d06365c9fd523ba857cf653af6ef977654f729bc2a15db08b80cb5375e7de1",
+    "full/indexes/sources-contexts-behavior.md": "48e82c94f71e369957c49ad4e48e91f283e804ae3db965e66d67769d019f32f6",
+    "full/references/middle-operations.md": "3e7beb1d34012fdf18d45a19b907a4b051d33fe2a050c274a454d5f80ba53d2d",
+    "full/workflows/alpha-delivery.md": "173c77dfe764eb20b3b45322894d434ad93fd8c85bfb65a201f92df41469948a",
+    "full/workflows/alpha-observability.md": "5a3c531806fe3bf09b984562fa7fe04c7b316d6aeb171e5860ca1532bb37decc",
+    "full/workflows/state-none.md": "18b5d2c76e3688484e86159a44f71726695363646346402b4651afc7487d22d4",
+    "full/workflows/state-unknown.md": "c7230c2142fbbc0937f2a6d6d72a98b50d8b938934681f75915493d5c55c58c0",
+    "full/workflows/state-unsupported.md": "5b824895713dd69972273a2d92166ce889b043c6cdcefe88695173bb29fc9efc",
+    "compact/CONVENTIONS.md": "b7b0fb6ce38e365aa7d425466806781d1ac2e7a4c9bf5383977d1c05f04d28a9",
+    "compact/INDEX.md": "63b569582747266546b45daff0e49dd9a524a58cd962a84b8fa61fccd8fbf8fa",
+    "compact/channels/alpha.md": "14440eb4259ff49c3925f1f70e1dade8c67a4adc61f516038f9525191bfbc56c",
+    "compact/channels/middle.md": "8f42a48d6b09ee5f33788244f495f7cae9cefda28f08379f2db3b5506a21b338",
+    "compact/channels/orders.md": "91dee0b971aa7774e28bc8b643eb66e7254aaee00a63f6b71a165ca1b77e2be8",
+    "compact/channels/representations.md": "4b3e5a726fa94a3dc7ffd42a0f6b6b455681f2ecfd10c09b38ba13f528be5539",
+    "compact/channels/zeta.md": "4ed2c484043b0c3a0b5d1e88f7dde7ef645f74a7dfe8ec9b609339e6bfc75d1b",
+    "compact/indexes/operations-broad.md": "a1abfa3e2d64002fe7e9dcdfa02e58a9ea103cb1bab50161dc5654e0bd14ecb5",
+    "compact/indexes/operations-middle.md": "0dca64b022a6fd56a3abaf90248fac2066e1c491521583253477d01f7674a57c",
+    "compact/indexes/sources-asyncapi.md": "bb1600e2f5ec40034cd3c7ca4460a68885a4b3117e2d829616c6867adb4d89fe",
+    "compact/indexes/sources-contexts-behavior.md": "b131c87567f4d2dd56fffd67ec8c7159591d42e7dffa831b3dee434e9a403399",
+    "compact/references/middle-operations.md": "0c96e7feefe449f95bdc95f1bbe763953c26c3aa707f8d5e3d9dc08e5f4bead3",
+    "compact/workflows/alpha-delivery.md": "d6b55c937d06b749f3db2bf5d85056be759c8fa239eb3a734a018d4d4b564227",
+    "compact/workflows/alpha-observability.md": "164e91201145661bf604f05aa3ac2fabae969040eb7bca6d4c8c263b2241a587",
+    "compact/workflows/state-none.md": "a1298498ad37cfe7afea9d60bbe12f1ae77ca0396f3fc7498faa78d1a73719fe",
+    "compact/workflows/state-unknown.md": "519278925fa6bd8643f15d7d8b38c457d7e8ff15ff93316baf99cf1e71ffa867",
+    "compact/workflows/state-unsupported.md": "507fd26b24aa5ed4bcff7fb86abf3846a5d009f8c797d9eef6ff97565163a0b9",
+    "source/complete-contexts.json": "8b1d2ad744ed2950849a1182aaed15ecdbfb4da92f0ac2086b6cb92a9242771f",
+    "source/complete-representations.json": "4199393498f7aa3e81e69b5bb5842fc55c076365c082b75a129a8a4d336d677e",
+    "source/projection-input-manifest.json": "18bb7a851ce0e616984f2bb053664307ba430e1d647c564303db6958a129cb56",
+    "source/storefront-behavior.json": "8a8bf42c303213a3d167a5c9cbd58acc682ccb38761b9e6bdd12d63531a3de43",
+    "source/storefront.asyncapi.json": "779c5c57a09c348ab398f22b558a474dfdccc509b74e83a38815f80cde6bdd97"
+  },
+  "cases": [
+    {
+      "id": "metadata-future-before-extension-valid",
+      "kind": "reader-metadata",
+      "path": "focused/valid/metadata-future-before-extension-valid.json",
+      "requirement": "R8-1X-001",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "metadata-future-multiple-valid",
+      "kind": "reader-metadata",
+      "path": "focused/valid/metadata-future-multiple-valid.json",
+      "requirement": "R8-1X-001",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "metadata-same-minor-extension-valid",
+      "kind": "reader-metadata",
+      "path": "focused/valid/metadata-same-minor-extension-valid.json",
+      "requirement": "R8-1X-001",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "metadata-invalid-name-invalid",
+      "kind": "reader-metadata",
+      "path": "focused/invalid/metadata-invalid-name-invalid.json",
+      "requirement": "R8-1X-001",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-META-001"
+      ]
+    },
+    {
+      "id": "metadata-invalid-leading-digit-invalid",
+      "kind": "reader-metadata",
+      "path": "focused/invalid/metadata-invalid-leading-digit-invalid.json",
+      "requirement": "R8-1X-001",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-META-001"
+      ]
+    },
+    {
+      "id": "metadata-wrong-escape-invalid",
+      "kind": "reader-metadata",
+      "path": "focused/invalid/metadata-wrong-escape-invalid.json",
+      "requirement": "R8-1X-001",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-META-001"
+      ]
+    },
+    {
+      "id": "metadata-before-known-invalid",
+      "kind": "reader-metadata",
+      "path": "focused/invalid/metadata-before-known-invalid.json",
+      "requirement": "R8-1X-001",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-META-001"
+      ]
+    },
+    {
+      "id": "metadata-after-extension-invalid",
+      "kind": "reader-metadata",
+      "path": "focused/invalid/metadata-after-extension-invalid.json",
+      "requirement": "R8-1X-001",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-META-001"
+      ]
+    },
+    {
+      "id": "metadata-duplicate-invalid",
+      "kind": "reader-metadata",
+      "path": "focused/invalid/metadata-duplicate-invalid.json",
+      "requirement": "R8-1X-001",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-META-004"
+      ]
+    },
+    {
+      "id": "metadata-same-minor-invalid",
+      "kind": "reader-metadata",
+      "path": "focused/invalid/metadata-same-minor-invalid.json",
+      "requirement": "R8-1X-001",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-META-001"
+      ]
+    },
+    {
+      "id": "metadata-new-patch-invalid",
+      "kind": "reader-metadata",
+      "path": "focused/invalid/metadata-new-patch-invalid.json",
+      "requirement": "R8-1X-001",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-META-001"
+      ]
+    },
+    {
+      "id": "metadata-unsupported-major-invalid",
+      "kind": "reader-metadata",
+      "path": "focused/invalid/metadata-unsupported-major-invalid.json",
+      "requirement": "R8-1X-001",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-META-001"
+      ]
+    },
+    {
+      "id": "metadata-draft-major-invalid",
+      "kind": "reader-metadata",
+      "path": "focused/invalid/metadata-draft-major-invalid.json",
+      "requirement": "R8-1X-001",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-META-001"
+      ]
+    },
+    {
+      "id": "columns-headers-future-valid",
+      "kind": "reader-table",
+      "path": "focused/valid/columns-headers-future-valid.json",
+      "requirement": "R8-1X-002",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "columns-headers-reversed-valid",
+      "kind": "reader-table",
+      "path": "focused/valid/columns-headers-reversed-valid.json",
+      "requirement": "R8-1X-002",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "columns-failure-future-valid",
+      "kind": "reader-table",
+      "path": "focused/valid/columns-failure-future-valid.json",
+      "requirement": "R8-1X-002",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "columns-failure-extension-valid",
+      "kind": "reader-table",
+      "path": "focused/valid/columns-failure-extension-valid.json",
+      "requirement": "R8-1X-002",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "columns-headers-before-prefix-invalid",
+      "kind": "reader-table",
+      "path": "focused/invalid/columns-headers-before-prefix-invalid.json",
+      "requirement": "R8-1X-002",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PARSE-002"
+      ]
+    },
+    {
+      "id": "columns-headers-split-prefix-invalid",
+      "kind": "reader-table",
+      "path": "focused/invalid/columns-headers-split-prefix-invalid.json",
+      "requirement": "R8-1X-002",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PARSE-002"
+      ]
+    },
+    {
+      "id": "columns-failure-split-prefix-invalid",
+      "kind": "reader-table",
+      "path": "focused/invalid/columns-failure-split-prefix-invalid.json",
+      "requirement": "R8-1X-002",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PARSE-002"
+      ]
+    },
+    {
+      "id": "columns-headers-extension-first-invalid",
+      "kind": "reader-table",
+      "path": "focused/invalid/columns-headers-extension-first-invalid.json",
+      "requirement": "R8-1X-002",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PARSE-002"
+      ]
+    },
+    {
+      "id": "columns-failure-extension-first-invalid",
+      "kind": "reader-table",
+      "path": "focused/invalid/columns-failure-extension-first-invalid.json",
+      "requirement": "R8-1X-002",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PARSE-002"
+      ]
+    },
+    {
+      "id": "columns-headers-same-minor-invalid",
+      "kind": "reader-table",
+      "path": "focused/invalid/columns-headers-same-minor-invalid.json",
+      "requirement": "R8-1X-002",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PARSE-002"
+      ]
+    },
+    {
+      "id": "columns-failure-unsupported-major-invalid",
+      "kind": "reader-table",
+      "path": "focused/invalid/columns-failure-unsupported-major-invalid.json",
+      "requirement": "R8-1X-002",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PARSE-002"
+      ]
+    },
+    {
+      "id": "columns-headers-known-duplicate-invalid",
+      "kind": "reader-table",
+      "path": "focused/invalid/columns-headers-known-duplicate-invalid.json",
+      "requirement": "R8-1X-002",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-PARSE-002"
+      ]
+    },
+    {
+      "id": "headers-receive-duplicate-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/headers-receive-duplicate-invalid.json",
+      "requirement": "RELEASE-HDR-001",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ]
+    },
+    {
+      "id": "headers-receive-conflict-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/headers-receive-conflict-invalid.json",
+      "requirement": "RELEASE-HDR-001",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ]
+    },
+    {
+      "id": "headers-receive-distinct-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/headers-receive-distinct-valid.json",
+      "requirement": "RELEASE-HDR-001",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "headers-send-duplicate-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/headers-send-duplicate-invalid.json",
+      "requirement": "RELEASE-HDR-001",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ]
+    },
+    {
+      "id": "headers-send-conflict-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/headers-send-conflict-invalid.json",
+      "requirement": "RELEASE-HDR-001",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ]
+    },
+    {
+      "id": "headers-send-distinct-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/headers-send-distinct-valid.json",
+      "requirement": "RELEASE-HDR-001",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "headers-reply-duplicate-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/headers-reply-duplicate-invalid.json",
+      "requirement": "RELEASE-HDR-001",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ]
+    },
+    {
+      "id": "headers-reply-conflict-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/headers-reply-conflict-invalid.json",
+      "requirement": "RELEASE-HDR-001",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ]
+    },
+    {
+      "id": "headers-reply-distinct-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/headers-reply-distinct-valid.json",
+      "requirement": "RELEASE-HDR-001",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "headers-ascii-trim-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/headers-ascii-trim-invalid.json",
+      "requirement": "RELEASE-HDR-001",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ]
+    },
+    {
+      "id": "headers-pipe-decoded-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/headers-pipe-decoded-invalid.json",
+      "requirement": "RELEASE-HDR-001",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ]
+    },
+    {
+      "id": "headers-unicode-distinct-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/headers-unicode-distinct-valid.json",
+      "requirement": "RELEASE-HDR-001",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "headers-different-messages-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/headers-different-messages-valid.json",
+      "requirement": "RELEASE-HDR-001",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "headers-compact-defaults-valid",
+      "kind": "complete-compact",
+      "path": "focused/valid/headers-compact-defaults-valid.json",
+      "requirement": "RELEASE-HDR-001",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "headers-compact-defaults-duplicate-invalid",
+      "kind": "complete-compact",
+      "path": "focused/invalid/headers-compact-defaults-duplicate-invalid.json",
+      "requirement": "RELEASE-HDR-001",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-MSG-001"
+      ]
+    },
+    {
+      "id": "headers-inline-failure-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/headers-inline-failure-valid.json",
+      "requirement": "RELEASE-HDR-001",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "headers-inline-failure-duplicate-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/headers-inline-failure-duplicate-invalid.json",
+      "requirement": "RELEASE-HDR-001",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-FAIL-003"
+      ]
+    },
+    {
+      "id": "headers-common-failure-valid",
+      "kind": "complete-full",
+      "path": "focused/valid/headers-common-failure-valid.json",
+      "requirement": "RELEASE-HDR-001",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "headers-common-failure-duplicate-invalid",
+      "kind": "complete-full",
+      "path": "focused/invalid/headers-common-failure-duplicate-invalid.json",
+      "requirement": "RELEASE-HDR-001",
+      "expected": "invalid",
+      "expected_rule_ids": [
+        "DM-CONV-004"
+      ]
+    }
+  ]
+}

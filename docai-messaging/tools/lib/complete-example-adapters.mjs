@@ -2,13 +2,9 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { TextDecoder } from "node:util";
+import { matchesPublicationScope } from "./complete-manifest-contract.mjs";
 
 const CSV_ADAPTER_IDENTITY = {
-  docaiMessaging: "0.17.1",
-  publicationPolicy: {
-    id: "docai-messaging-complete-fixture-publication",
-    version: "1.0.0"
-  },
   adapterClass: "payload-wire",
   target: "text/csv;charset=utf-8",
   ruleVersion: "complete-fixture-csv-1.0.0",
@@ -79,14 +75,8 @@ function decodeCsvExample(source) {
   return new Map(headers.map((header, index) => [header, values[index]]));
 }
 
-function exactPublicationScope(manifest) {
-  return manifest?.docaiMessaging === CSV_ADAPTER_IDENTITY.docaiMessaging
-    && manifest?.publicationPolicy?.id === CSV_ADAPTER_IDENTITY.publicationPolicy.id
-    && manifest?.publicationPolicy?.version === CSV_ADAPTER_IDENTITY.publicationPolicy.version;
-}
-
 export function resolveTrustedCompleteExampleAdapters(manifest) {
-  if (!exactPublicationScope(manifest) || !Array.isArray(manifest.adapters)) return [];
+  if (!matchesPublicationScope(manifest) || !Array.isArray(manifest.adapters)) return [];
   const mappings = manifest.adapters.filter((entry) => (
     entry?.class === CSV_ADAPTER_IDENTITY.adapterClass
       && entry.target === CSV_ADAPTER_IDENTITY.target

@@ -1,0 +1,18 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| message-id | string | yes | no | `minLength=1`; Message identifier used for deduplication. |",
+      "to": "| message-id | string | yes | no | `minLength=1`; Message identifier used for deduplication. |\n| message-id | string | yes | no | `minLength=1`; Message identifier used for deduplication. |"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/fileCount",
+      "equals": 17
+    }
+  ]
+}

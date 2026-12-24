@@ -1,3 +1,4 @@
+import { FORMAT_VERSION, readerCompatibility } from "./reader-version.mjs";
 import { diagnostic } from "./diagnostics.mjs";
 
 const STANDARD_KEYS = [
@@ -9,7 +10,6 @@ const STANDARD_KEYS = [
   "source_refs"
 ];
 const EXTENSION_KEY = /^x-[a-z0-9][a-z0-9._-]*$/;
-const FORMAT_VERSION = /^(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)$/;
 const PROFILES = new Set(["full", "compact"]);
 const COVERAGE_VALUES = new Set(["complete", "requires-source"]);
 const KNOWLEDGE_VALUES = new Set(["complete", "requires-input"]);
@@ -88,7 +88,7 @@ function validateStandardValues(source, entries, allowUnknownProfile) {
   return null;
 }
 
-export function parseOpeningMetadata(input, { allowUnknownProfile = false } = {}) {
+export function parseOpeningMetadata(input, { allowUnknownProfile = false, readerVersion } = {}) {
   const source = sourceLine(input);
   if (typeof source.text !== "string" || /[\r\n]/.test(source.text)) {
     return failure(source, "Opening metadata must occupy exactly one source line.");
@@ -128,11 +128,20 @@ export function parseOpeningMetadata(input, { allowUnknownProfile = false } = {}
   }
   const invalidStandardValue = validateStandardValues(source, entries, allowUnknownProfile);
   if (invalidStandardValue !== null) return invalidStandardValue;
-  for (const [key] of entries.slice(STANDARD_KEYS.length)) {
-    if (!EXTENSION_KEY.test(key)) {
+  const compatibility = readerCompatibility(entries[0][1], readerVersion);
+  if (compatibility === "unsupported") return failure(source, "Unsupported DocAI Messaging version.");
+  const retained = entries.slice(0, STANDARD_KEYS.length);
+  let extensions = false;
+  for (const entry of entries.slice(STANDARD_KEYS.length)) {
+    const [key] = entry;
+    if (EXTENSION_KEY.test(key)) {
+      extensions = true;
+      retained.push(entry);
+    } else if (compatibility !== "future" || extensions || key.startsWith("x-")
+      || !/^[a-z][a-z0-9._-]*$/.test(key)) {
       return failure(source, `Unknown or invalid metadata key '${key}' is not permitted.`);
     }
   }
 
-  return { value: Object.fromEntries(entries), diagnostics: [] };
+  return { value: Object.fromEntries(retained), diagnostics: [] };
 }

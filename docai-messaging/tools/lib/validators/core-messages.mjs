@@ -3,7 +3,7 @@ import { compareExactJsonNumbers, equalExactJson, greatestCommonDivisor, parseEx
 import { scanMarkdown } from "../markdown.mjs";
 import { canonicalizeMediaType, jsonRepresentationMediaType, knownStructuredWireMediaType } from "../media-type.mjs";
 import { validateSentenceLine } from "../sentence.mjs";
-import { parsePipeTable } from "../tables.mjs";
+import { matchesColumnPrefix as validHeader, parsePipeTable } from "../tables.mjs";
 import { bindingCoreLines } from "./core-binding-extensions.mjs";
 import {
   collectPostTableMarkers as postTableMarkers,
@@ -68,14 +68,6 @@ function standardColumns(direction, firstColumn) {
   return direction === "SEND"
     ? [firstColumn, "Type", "Required", "Nullable", "Constraints / Meaning"]
     : [firstColumn, "Type", "Presence", "Nullable", "Meaning"];
-}
-
-function validHeader(actual, expected) {
-  const prefix = actual.slice(0, expected.length);
-  const suffix = actual.slice(expected.length);
-  return prefix.length === expected.length
-    && prefix.every((cell, index) => cell === expected[index])
-    && suffix.every((cell) => cell.startsWith("x-") && cell.length > 2);
 }
 
 function tableAt(lines, startIndex) {
@@ -156,6 +148,16 @@ function validateDirectionTable(file, lines, startIndex, direction, firstColumn,
       table.startLine,
       `${direction} Message tables require the direction-correct columns, values, unknown markers, and root-row invariants.`
     )];
+  }
+  if (firstColumn === "Name" && /^[1-9]/.test(file.metadata?.["docai-messaging"])) {
+    const names = new Set();
+    for (const [index, [name]] of table.rows.entries()) {
+      if (names.has(name)) {
+        return [messageDiagnostic("DM-MSG-001", file, table.startLine + 2 + index,
+          "Each logical Headers table requires unique decoded Name cells.")];
+      }
+      names.add(name);
+    }
   }
   return [];
 }

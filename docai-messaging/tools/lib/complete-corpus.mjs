@@ -16,7 +16,7 @@ function filesUnder(root, relative) {
     return fs.statSync(file).isDirectory() ? filesUnder(root, child) : [child];
   });
 }
-function verifyBase(root, manifest) {
+export function verifyBase(root, manifest) {
   const actual = ["full", "compact", "source"].flatMap(dir => filesUnder(root, dir)).sort();
   const expected = Object.keys(manifest.base_files).sort();
   requireValue(JSON.stringify(actual) === JSON.stringify(expected), "base membership differs from pinned files");

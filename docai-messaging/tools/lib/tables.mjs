@@ -1,3 +1,4 @@
+import { readerCompatibility } from "./reader-version.mjs";
 import { diagnostic } from "./diagnostics.mjs";
 
 function sourceLine(input, index) {
@@ -86,4 +87,29 @@ export function parsePipeTable(inputs) {
     },
     diagnostics: []
   };
+}
+
+export function matchesColumnPrefix(actual, expected, allowFuture = false) {
+  if (!expected.every((cell, index) => actual[index] === cell)) return false;
+  let extensions = false;
+  for (const column of actual.slice(expected.length)) {
+    if (column.startsWith("x-") && column.length > 2) {
+      extensions = true;
+    } else if (!allowFuture || extensions || !column || column === "x-" || expected.includes(column)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+export function readExactColumnTable(inputs, expected, { readerVersion, documentVersion }) {
+  const parsed = parsePipeTable(inputs);
+  if (!parsed.value) return parsed;
+  const compatibility = readerCompatibility(documentVersion, readerVersion);
+  const { header, rows } = parsed.value;
+  if (compatibility === "unsupported" || !matchesColumnPrefix(header, expected, compatibility === "future")) {
+    return failure(sourceLine(inputs[0], 0), "Unsupported version or invalid standard and extension column boundaries.");
+  }
+  return { ...parsed, value: { ...parsed.value, header: header.slice(0, expected.length),
+    rows: rows.map(row => row.slice(0, expected.length)) } };
 }

@@ -1,0 +1,18 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| message-id | string | always | no | `minLength=1`; Message identifier retained across redelivery. |",
+      "to": "| message-id | string | always | no | `minLength=1`; Message identifier retained across redelivery. |\n| message-id | int | always | no | `minLength=1`; Message identifier retained across redelivery. |"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/fileCount",
+      "equals": 17
+    }
+  ]
+}
