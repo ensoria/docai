@@ -165,8 +165,12 @@ and one minor issue. Track their corrections and re-review under
 [integration review follow-up](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md#independent-integration-review-follow-up).
 All six corrections have now been implemented and the complete successor
 suite passed 727/727, with no failures or skips. Release readiness passed
-under the approved historical policy. The independent re-review verdict
-remains outstanding.
+under the approved historical policy. The independent re-review of
+`8639042e6ed5e62855a56466b101a26147b38f7c` reproduced those results, closed
+four findings and identified two follow-ups to complete I2 and M1.
+Both are implemented and the complete successor suite passed 729/729.
+The final independent acceptance remains outstanding.
+See the [re-review follow-up](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md#independent-re-review-follow-up).
 Do not publish or send Live requests yet.
 
 ### Independent Reviewer Handoff

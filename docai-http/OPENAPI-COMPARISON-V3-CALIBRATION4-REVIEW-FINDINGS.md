@@ -155,5 +155,27 @@ tracked separately. No production publication or Live authorization.
   release readiness passed under the approved historical policy.
   Test processes had real credentials and Live authorization removed;
   all provider responses were synthetic.
-- [ ] Obtain independent re-review of the six findings and final integration
-  acceptance. No production freeze or Live execution before acceptance.
+- [x] Obtain the independent re-review of commit
+  `8639042e6ed5e62855a56466b101a26147b38f7c`. It reproduced 727/727 tests,
+  closed B1, B2, B3 and I1, and accepted the lock and crash behavior in I2.
+  I2 and M1 were partially closed; the remaining issues are tracked below.
+
+## Independent Re-review Follow-up
+
+The re-review accepted the freeze design and benchmark methodology, but
+withheld overall acceptance pending two follow-ups:
+
+- [x] F1 (blocking; remaining I2): make Live execution use the canonical
+  per-version on-disk ledger under the execution lock. The runner no longer
+  accepts any caller-provided store. Tests use the same paths in disposable
+  sealed checkouts and synthetic transport.
+- [x] F2 (minor; remaining M1): sync the package README, TODO and review
+  record with the independent re-review and outstanding acceptance gate.
+- [x] Verify both F1 terminal paths and rerun the complete successor suite.
+  In both cases (one send followed by an accounting-unknown stop, and all
+  24 sends completed), alternate file and memory stores were rejected and
+  a fresh preflight with canonical storage made no additional sends.
+  All 26 test files passed (729/729, no failures, skips or cancellations)
+  at test concurrency 4; readiness and the zero-call dry run also passed.
+- [ ] Obtain independent review of F1/F2 and final integration acceptance.
+  No production freeze or Live execution before acceptance.

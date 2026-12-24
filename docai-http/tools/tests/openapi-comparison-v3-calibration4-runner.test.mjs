@@ -2,8 +2,43 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { fixture } from "./calibration4-stop-helpers.mjs";
+import { fixture, watchWrites } from "./calibration4-stop-helpers.mjs";
 import { pinFixtureAuthority } from "./calibration4-freeze-helpers.mjs";
+
+for (const terminal of ["stopped", "complete"]) {
+  test(`F1 ${terminal} calibration cannot send again via another store`, async t => {
+    const f = await fixture(); t.after(f.cleanup);
+    let sends = 0;
+    const execute = async ({ prompt }) => {
+      sends++;
+      return f.response(prompt, terminal === "stopped" ? { input_tokens: 1000000, output_tokens: 2, total_tokens: 1000002 } : undefined);
+    };
+    const input = f.execution(execute);
+    const first = await f.runner.runApprovedCalibration(input);
+    assert.equal(first.checkpoint.status, terminal);
+    assert.equal(first.checkpoint.stop_reason, terminal === "stopped" ? "accounting-unknown" : null);
+    const expected = terminal === "stopped" ? 1 : 24;
+    assert.equal(sends, expected);
+    const writes = watchWrites(f.store);
+    const alternate = new f.runner.FileRunStore({
+      runsDir: path.join(f.packageDir, "private/runs/alternate"),
+      checkpointsDir: path.join(f.packageDir, "private/checkpoints/alternate"),
+    });
+    for (const store of [alternate, new f.runner.MemoryRunStore()]) {
+      await assert.rejects(f.runner.runApprovedCalibration({ ...input, store }), /unknown option store/);
+      assert.equal(sends, expected);
+      assert.deepEqual(store.listAttempts(), []);
+      assert.deepEqual(store.listRuns(), []);
+      assert.equal(store.readCheckpoint(), null);
+    }
+    assert.equal(fs.existsSync(alternate.runsDir), false);
+    assert.equal(fs.existsSync(alternate.checkpointsDir), false);
+    const resumed = await f.runner.runApprovedCalibration(f.execution(execute));
+    assert.deepEqual(resumed.checkpoint, first.checkpoint);
+    assert.equal(sends, expected);
+    assert.equal(writes(), 0);
+  });
+}
 
 test("B1 direct runner preflight requires the published authoritative package", async t => {
   const f = await fixture(); t.after(f.cleanup);
@@ -26,8 +61,8 @@ test("B1 direct runner preflight requires the published authoritative package", 
 
 test("checker returns the verified report and never exposes invalid checkpoint claims", async (t) => {
   const f = await fixture(); t.after(f.cleanup);
-  const store = new f.runner.MemoryRunStore();
-  const execution = f.execution(async () => { throw new Error("synthetic stop"); }, store);
+  const { store } = f;
+  const execution = f.execution(async () => { throw new Error("synthetic stop"); });
   const result = await f.runner.runApprovedCalibration(execution);
   assert.equal(result.report.usage.complete, false);
   const { checkCalibrationRunState } = await f.load("check-runs");
@@ -35,7 +70,7 @@ test("checker returns the verified report and never exposes invalid checkpoint c
   const checked = checkCalibrationRunState(input);
   assert.deepEqual(checked.failures, []);
   assert.deepEqual(checked.report, f.runner.buildCalibrationReport({ evidence: f.verifier.verifyCalibrationEvidence(f.ledger(store)).evidence }));
-  store.checkpoints.get("calibration").status = "complete";
+  store.writeCheckpoint("calibration", { ...store.readCheckpoint(), status: "complete" });
   const invalid = checkCalibrationRunState(input);
   assert.ok(invalid.failures.length > 0);
   assert.equal(invalid.report, null);
@@ -83,38 +118,31 @@ test("runner revision binds native pricing and semantic reconstruction dependenc
   }
 });
 
-test("runner rejects store accessors and Proxy prototypes before invoking traps", async t => {
+test("runner rejects the store option without reading it", async t => {
   const f = await fixture(); t.after(f.cleanup);
   let calls = 0;
   const options = f.execution(async ({ prompt }) => { calls++; return f.response(prompt); });
-  for (const method of ["listAttempts", "listRuns", "appendAttempt", "appendRun", "readCheckpoint", "writeCheckpoint"]) {
-    let getters = 0;
-    const store = new f.runner.MemoryRunStore();
-    Object.defineProperty(store, method, { get() { getters++; throw new Error("getter invoked"); } });
-    await assert.rejects(f.runner.runApprovedCalibration({ ...options, store }));
-    assert.equal(getters, 0, method);
-  }
-  let traps = 0;
-  const store = Object.create(new Proxy({}, { get() { traps++; }, getOwnPropertyDescriptor() { traps++; }, getPrototypeOf() { traps++; } }));
-  await assert.rejects(f.runner.runApprovedCalibration({ ...options, store }));
-  assert.equal(traps, 0); assert.equal(calls, 0);
+  let getters = 0;
+  Object.defineProperty(options, "store", { get() { getters++; throw new Error("getter invoked"); } });
+  await assert.rejects(f.runner.runApprovedCalibration(options), /unknown option store/);
+  assert.equal(getters, 0); assert.equal(calls, 0);
 });
 
 test("runner completion report includes every charge without rereading after final write", async (t) => {
   const f = await fixture(); t.after(f.cleanup);
-  const store = new f.runner.MemoryRunStore();
   let calls = 0;
-  const write = store.writeCheckpoint.bind(store);
-  store.writeCheckpoint = (batch, checkpoint) => {
-    write(batch, checkpoint);
+  const prototype = f.runner.FileRunStore.prototype;
+  const write = prototype.writeCheckpoint;
+  prototype.writeCheckpoint = function (batch, checkpoint) {
+    write.call(this, batch, checkpoint);
     if (checkpoint.status === "complete") {
-      store.listAttempts = store.listRuns = store.readCheckpoint = () => { throw new Error("post-finish reread"); };
+      this.listAttempts = this.listRuns = this.readCheckpoint = () => { throw new Error("post-finish reread"); };
     }
   };
   const result = await f.runner.runApprovedCalibration(f.execution(async ({ prompt }) => {
     calls += 1;
     return f.response(prompt);
-  }, store));
+  }));
   assert.equal(result.report.status, "complete");
   assert.equal(result.report.counts.completed, 24);
   assert.equal(result.report.counts.attempts, 24);

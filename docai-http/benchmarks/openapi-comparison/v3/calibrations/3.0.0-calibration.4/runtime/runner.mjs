@@ -22,6 +22,9 @@ const ATTEMPT_CAP = 100;
 const PACKAGE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPOSITORY_ROOT = path.resolve(PACKAGE_DIR, "..", "..", "..", "..", "..", "..");
 const APPROVED_PRIVATE_ROOT = path.resolve(PRIVATE_DIR);
+const LIVE_PLAN_VERSION = "3.0.0-calibration.4";
+const LIVE_RUNS_DIR = path.join(APPROVED_PRIVATE_ROOT, "runs", LIVE_PLAN_VERSION);
+const LIVE_CHECKPOINTS_DIR = path.join(APPROVED_PRIVATE_ROOT, "checkpoints", LIVE_PLAN_VERSION);
 const IMMEDIATE_PROVIDER_STOPS = new Set(["authentication_error", "billing_error", "model_unavailable"]);
 const LIVE_PREFLIGHTS = new WeakMap();
 
@@ -175,12 +178,12 @@ export const validateLiveCalibrationPreflight = validateLivePreflight;
 
 export async function runApprovedCalibration(input) {
   requirePlainExecutionInput(input);
-  const { plan, prompts, execute, approval, adapters, store, tasks, modelResolutions, clock, runnerRevision, livePreflight } = input;
+  const { plan, prompts, execute, approval, adapters, tasks, modelResolutions, clock, runnerRevision, livePreflight } = input;
   const selected = selectCalibrationPrompts({ plan, prompts });
   validateAdapterContainer(adapters);
   if (execute !== true) return { checkpoint: dryRunCheckpoint(plan, runnerRevision ?? "dry-run", clock), report: buildCalibrationPlanningReport({ plan, apiKeyPresence: adapterKeyPresence(adapters) }) };
-  if (approval !== "3.0.0-calibration.4") throw new Error("calibration execution requires explicit approval for 3.0.0-calibration.4");
-  requireRunStore(store); requireRevision(runnerRevision);
+  if (approval !== LIVE_PLAN_VERSION) throw new Error(`calibration execution requires explicit approval for ${LIVE_PLAN_VERSION}`);
+  requireRevision(runnerRevision);
   if (typeof clock !== "function" || types.isProxy(clock)) throw new TypeError("clock must be a non-Proxy function");
   const evidencePlan = plan.status === "calibration-frozen" ? readPlan() : plan;
   const taskMap = taskMapFor(evidencePlan, tasks);
@@ -190,6 +193,7 @@ export async function runApprovedCalibration(input) {
   if (buildRunnerRevision() !== runnerRevision) throw new Error("validated Live preflight runner revision is stale");
   const release = acquireExecutionOwnership();
   try {
+    const store = new FileRunStore({ runsDir: LIVE_RUNS_DIR, checkpointsDir: LIVE_CHECKPOINTS_DIR });
     return await executeOwnedCalibration({ plan, evidencePlan, selected, taskMap, store, runnerRevision, clock, preflight });
   } finally {
     release();
@@ -327,7 +331,7 @@ function initializeRunStore(store) { if (store instanceof FileRunStore) store.in
 // One owner per calibration package, independent of caller-selected store paths.
 // A process crash leaves the lock in place; recovery requires operator review.
 function acquireExecutionOwnership() {
-  const directory = path.join(APPROVED_PRIVATE_ROOT, "checkpoints", "3.0.0-calibration.4");
+  const directory = LIVE_CHECKPOINTS_DIR;
   initializePrivateDirectory(directory);
   const file = path.join(directory, "calibration.execution.lock");
   let fd;
@@ -432,22 +436,9 @@ function validateResponse(response) { const keys = ["content_text", "completion"
 function writeCheckpoint(plan, store, attempts, runs, revision, clock, stopReason = null, inFlightAttempt = null, updatedAt = null) { store.writeCheckpoint(BATCH_ID, checkpointRecord(plan, stopReason ? "stopped" : "open", stopReason, attempts.length + (inFlightAttempt ? 1 : 0), runs.map((run) => run.run_id), inFlightAttempt, revision, updatedAt ?? timestamp(clock))); }
 function checkpointRecord(plan, status, stopReason, attemptCount, completed, inFlightAttempt, revision, updatedAt) { return { checkpoint_version: "1", benchmark_id: plan.benchmark_id, plan_version: plan.plan_version, batch_id: BATCH_ID, status, stop_reason: stopReason, attempt_count: attemptCount, completed_run_ids: [...completed], in_flight_attempt: inFlightAttempt, runner_revision: revision, updated_at: updatedAt }; }
 function dryRunCheckpoint(plan, revision, clock) { return checkpointRecord(plan, "dry-run", null, 0, [], null, revision, timestamp(clock ?? (() => new Date().toISOString()))); }
-function requirePlainExecutionInput(value) { requirePlainOptions(value, "calibration execution input", ["plan", "prompts", "execute", "approval", "adapters", "store", "tasks", "modelResolutions", "clock", "runnerRevision", "livePreflight"]); for (const field of ["plan", "prompts", "execute", "approval", "tasks", "modelResolutions", "runnerRevision", "livePreflight"]) if (Object.hasOwn(value, field)) assertPlainJson(value[field], `calibration execution input.${field}`); for (const field of ["store", "clock", "adapters"]) if (Object.hasOwn(value, field) && types.isProxy(value[field])) throw new TypeError(`${field} must not be a Proxy`); }
+function requirePlainExecutionInput(value) { requirePlainOptions(value, "calibration execution input", ["plan", "prompts", "execute", "approval", "adapters", "tasks", "modelResolutions", "clock", "runnerRevision", "livePreflight"]); for (const field of ["plan", "prompts", "execute", "approval", "tasks", "modelResolutions", "runnerRevision", "livePreflight"]) if (Object.hasOwn(value, field)) assertPlainJson(value[field], `calibration execution input.${field}`); for (const field of ["clock", "adapters"]) if (Object.hasOwn(value, field) && types.isProxy(value[field])) throw new TypeError(`${field} must not be a Proxy`); }
 function requirePlainReportInput(value) { if (types.isProxy(value)) throw new TypeError("report input must not be a Proxy"); if (!value || typeof value !== "object" || Array.isArray(value) || Object.getPrototypeOf(value) !== Object.prototype) throw new TypeError("report input must be a plain object"); }
 function requirePlainOptions(value, name, allowed) { if (types.isProxy(value)) throw new TypeError(`${name} must not be a Proxy`); if (!value || typeof value !== "object" || Array.isArray(value) || Object.getPrototypeOf(value) !== Object.prototype) throw new TypeError(`${name} must be a plain object`); for (const key of Reflect.ownKeys(value)) { if (typeof key !== "string" || !allowed.includes(key)) throw new Error(`${name} has unknown option ${String(key)}`); const descriptor = Object.getOwnPropertyDescriptor(value, key); if (!descriptor?.enumerable || !("value" in descriptor)) throw new TypeError(`${name}.${key} must be own enumerable data`); } }
-function requireRunStore(store) {
-  if (!store || typeof store !== "object" || types.isProxy(store)) throw new TypeError("store must be a non-Proxy object");
-  for (const method of ["listAttempts", "listRuns", "appendAttempt", "appendRun", "readCheckpoint", "writeCheckpoint"]) {
-    let owner = store, descriptor;
-    while (owner !== null) {
-      if (types.isProxy(owner)) throw new TypeError("store prototype must not be a Proxy");
-      descriptor = Object.getOwnPropertyDescriptor(owner, method);
-      if (descriptor) break;
-      owner = Object.getPrototypeOf(owner);
-    }
-    if (!descriptor || !("value" in descriptor) || typeof descriptor.value !== "function" || types.isProxy(descriptor.value)) throw new TypeError(`store.${method} must be a data method`);
-  }
-}
 function requirePath(value, name) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`${name} must be a non-empty string`); } function requireRevision(value) { if (typeof value !== "string" || value.trim() === "") throw new TypeError("runnerRevision must be a non-empty string"); } function requireBatchId(value) { if (value !== BATCH_ID) throw new Error(`batch id must be ${BATCH_ID}`); } function timestamp(clock) { const value = clock(); if (typeof value !== "string" || !Number.isFinite(Date.parse(value))) throw new Error("clock must return an ISO-compatible timestamp"); return value; } function token(value) { return Number.isFinite(value) && value >= 0 ? value : 0; }
 function appendJsonLine(state, value) {
   const snapshot = clonePlainJson(value, "JSONL record");

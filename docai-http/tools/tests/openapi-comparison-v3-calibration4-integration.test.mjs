@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
-import { before, after, test } from "node:test";
+import { before, beforeEach, after, test } from "node:test";
 import { fixture, predecessor, watchWrites } from "./calibration4-stop-helpers.mjs";
 import { documentedNativeResponse, setNativeText } from "./calibration4-evidence-helpers.mjs";
 
 let f;
 before(async () => { f = await fixture(); });
+beforeEach(() => f.resetLedger());
 after(() => f?.cleanup());
 
 for (const provider of ["openai", "google"]) test(`fix1 documented ${provider} native envelope through actual adapter and shared verifier`, async () => {
@@ -29,7 +30,7 @@ for (const provider of ["openai", "google"]) test(`fix1 documented ${provider} n
   const options = f.execution(async ({ prompt: current }) => current.run_id === prompt.run_id ? response : f.response(current));
   const result = await f.runner.runApprovedCalibration(options);
   assert.equal(result.checkpoint.status, "complete");
-  assert.deepEqual(f.verifier.verifyCalibrationEvidence(f.ledger(options.store)).failures, []);
+  assert.deepEqual(f.verifier.verifyCalibrationEvidence(f.ledger(f.store)).failures, []);
 });
 
 test("fix1 documented shapes remain closed to changed settings, tool steps and misplaced signatures", async () => {
@@ -74,8 +75,8 @@ test("Task5 retains v4 records, v2 native charges and all canonical outcomes", a
   const result = await f.runner.runApprovedCalibration(options);
   assert.equal(calls, 24);
   assert.equal(result.checkpoint.status, "complete");
-  assert.ok(options.store.listRuns().every(r => r.record_version === "4" && r.contract_status === "valid"));
-  assert.ok(options.store.listAttempts().every(a => a.record_version === "2" && a.accounting.usage.usage_version === "2" && a.accounting.charge.status === "complete"));
+  assert.ok(f.store.listRuns().every(r => r.record_version === "4" && r.contract_status === "valid"));
+  assert.ok(f.store.listAttempts().every(a => a.record_version === "2" && a.accounting.usage.usage_version === "2" && a.accounting.charge.status === "complete"));
   assert.equal(result.report.usage.unknown_attempts, 0);
   assert.ok(result.report.usage.estimated_usd > 0);
 });
@@ -88,9 +89,9 @@ test("Task5 accepts fixed OpenAI request echoes but not changed billing/settings
   const options = f.execution(async ({ prompt }) => f.response(prompt, undefined, prompt.target.provider === "openai" ? echoes : {}));
   const result = await f.runner.runApprovedCalibration(options);
   assert.equal(result.checkpoint.status, "complete");
-  assert.equal(options.store.listAttempts().length, 24);
+  assert.equal(f.store.listAttempts().length, 24);
   const account = (await f.load("record")).reconstructAttemptAccounting;
-  const first = options.store.listAttempts()[0];
+  const first = f.store.listAttempts()[0];
   for (const extra of [{ reasoning: { effort: "high" } }, { tools: [{ type: "web_search" }] }, { max_output_tokens: 8192 }]) {
     const retained = account({ provider: first.provider, targetId: first.target_id, rawResponse: { ...first.response.raw_response, ...extra } });
     assert.equal(retained.charge.estimated_usd, null);
@@ -107,12 +108,12 @@ for (const location of ["response", "usage"]) for (const iterations of [null, []
   const result = await f.runner.runApprovedCalibration(options);
   assert.equal(calls, 5);
   assert.equal(result.checkpoint.stop_reason, "accounting-unknown");
-  const terminal = options.store.listAttempts().at(-1);
+  const terminal = f.store.listAttempts().at(-1);
   assert.deepEqual((location === "usage" ? terminal.response.raw_response.usage : terminal.response.raw_response).iterations, iterations);
   assert.equal(terminal.accounting.charge.estimated_usd, null);
   assert.equal(result.report.usage.complete, false);
   assert.equal(result.report.usage.known_total_tokens, 15, "known native counters from the unpriced attempt remain visible");
-  const retained = f.ledger(options.store), writes = watchWrites(options.store);
+  const retained = f.ledger(f.store), writes = watchWrites(f.store);
   await f.runner.runApprovedCalibration(options);
   assert.equal(calls, 5); assert.equal(writes(), 0);
   for (const missing of [true, false]) {
@@ -152,16 +153,16 @@ for (const extra of [{ model: null }, { model: "wrong" }, { modelVersion: "wrong
     const result = await f.runner.runApprovedCalibration(options);
     assert.equal(calls, 1);
     assert.equal(result.checkpoint.stop_reason, "accounting-unknown");
-    assert.deepEqual(options.store.listAttempts()[0].response.raw_response, expected.raw_response);
-    assert.equal(options.store.listAttempts()[0].accounting.charge.estimated_usd, null);
-    if (Object.hasOwn(extra, "model")) assert.equal(options.store.listRuns()[0].resolved_model, null);
+    assert.deepEqual(f.store.listAttempts()[0].response.raw_response, expected.raw_response);
+    assert.equal(f.store.listAttempts()[0].accounting.charge.estimated_usd, null);
+    if (Object.hasOwn(extra, "model")) assert.equal(f.store.listRuns()[0].resolved_model, null);
   });
 }
 
 test("Task5 re-derives charges and rejects forged policy, rates, totals and opaque evidence", async () => {
   const options = f.execution(async ({ prompt }) => f.response(prompt));
   await f.runner.runApprovedCalibration(options);
-  const original = f.ledger(options.store);
+  const original = f.ledger(f.store);
   for (const mutate of [
     a => { a.response.usage.total_tokens++; },
     a => { a.accounting.charge.estimated_usd = 0; },
@@ -183,6 +184,7 @@ test("Task5 re-derives charges and rejects forged policy, rates, totals and opaq
 
 test("Task5 HTTP errors are charge-bearing; ambiguous transports stop unknown with no retry", async () => {
   for (const transport of [false, true]) {
+    f.resetLedger();
     let calls = 0;
     const options = f.execution(async ({ prompt }) => {
       calls++;
@@ -215,8 +217,8 @@ test("Task5 exact USD budget includes cache lifetimes and every HTTP charge", as
   assert.equal(calls, 9, "near budget must permit the next request; exact budget must stop");
   assert.equal(result.checkpoint.stop_reason, "cost-ceiling");
   assert.equal(result.report.usage.estimated_usd, f.cost.calibration.cost_ceiling_usd);
-  assert.equal(options.store.listAttempts()[1].status, "provider-error");
-  const retained = f.ledger(options.store);
+  assert.equal(f.store.listAttempts()[1].status, "provider-error");
+  const retained = f.ledger(f.store);
   for (const missing of [true, false]) {
     const ledger = structuredClone(retained); ledger.checkpoint = predecessor(ledger);
     if (missing) ledger.runs.pop();
@@ -224,7 +226,7 @@ test("Task5 exact USD budget includes cache lifetimes and every HTTP charge", as
     assert.deepEqual(recovered.failures, []);
     assert.equal(recovered.reconciliation.checkpoint.stop_reason, "cost-ceiling");
   }
-  const writes = watchWrites(options.store);
+  const writes = watchWrites(f.store);
   await f.runner.runApprovedCalibration(options); assert.equal(calls, 9); assert.equal(writes(), 0);
 });
 
@@ -253,7 +255,7 @@ test("Task5 unknown usage preserves partial response and never parses or retries
   });
   const result = await f.runner.runApprovedCalibration(options);
   assert.equal(calls, 1); assert.equal(result.checkpoint.stop_reason, "accounting-unknown");
-  const run = options.store.listRuns()[0];
+  const run = f.store.listRuns()[0];
   assert.equal(run.transport_status, "incomplete"); assert.equal(run.format_status, "incomplete");
   assert.equal(run.content_json, null); assert.equal(run.raw_response.usage, null);
   assert.equal(result.report.usage.total_tokens, null, "unknown totals are not zero");
@@ -263,7 +265,7 @@ test("Task5 unknown usage preserves partial response and never parses or retries
 test("Task5 gate keeps 23/one thresholds and treats 24 semantic failures as automatic decisions", async () => {
   const options = f.execution(async ({ prompt }) => f.response(prompt));
   await f.runner.runApprovedCalibration(options);
-  const original = f.ledger(options.store);
+  const original = f.ledger(f.store);
   const gate = await f.load("gate");
   const account = (await f.load("record")).nativeAccountingForAttempt;
   function evidence(mutate) {
@@ -301,7 +303,7 @@ test("Task5 dated offline evidence remains valid while future frozen preflight a
   const stale = f.execution(async ({ prompt }) => { calls++; return f.response(prompt); });
   const stopped = f.execution(async ({ prompt }) => f.response(prompt, undefined, { iterations: null }));
   await f.runner.runApprovedCalibration(stopped);
-  const ledger = f.ledger(stopped.store);
+  const ledger = f.ledger(f.store);
   const before = f.verifier.verifyCalibrationEvidence(ledger);
   assert.deepEqual(before.failures, []);
   try {
@@ -311,7 +313,7 @@ test("Task5 dated offline evidence remains valid while future frozen preflight a
     assert.deepEqual(f.verifier.verifyCalibrationEvidence(ledger).evidence, before.evidence);
     assert.throws(() => f.execution(async () => { calls++; }), /expired|valid|date|window|through/i);
     assert.equal(calls, 0);
-    const writes = watchWrites(stale.store);
+    const writes = watchWrites(f.store);
     await assert.rejects(f.runner.runApprovedCalibration(stale), /expired|valid|date|window|through/i);
     assert.equal(writes(), 0); assert.equal(calls, 0);
     await assert.rejects(f.runner.runApprovedCalibration({ ...stale, checkedOn: "2026-12-22" }), /unknown option/);

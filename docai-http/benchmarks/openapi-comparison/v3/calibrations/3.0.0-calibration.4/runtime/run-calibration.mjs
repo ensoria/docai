@@ -8,10 +8,10 @@ import { createAnthropicAdapter } from "./anthropic-adapter.mjs";
 import { readTaskPacket } from "./contract.mjs";
 import { createGoogleAdapter } from "./google-adapter.mjs";
 import { validateFrozenPackage } from "./freeze.mjs";
-import { PACKAGE_DIR, PRIVATE_DIR, readPlan } from "./paths.mjs";
+import { PACKAGE_DIR, readPlan } from "./paths.mjs";
 import { createOpenAIAdapter } from "./openai-adapter.mjs";
 import { buildCalibrationPrompts } from "./prompt.mjs";
-import { FileRunStore, buildRunnerRevision, runApprovedCalibration, validateLivePreflight } from "./runner.mjs";
+import { buildRunnerRevision, runApprovedCalibration, validateLivePreflight } from "./runner.mjs";
 
 const APPROVAL = "3.0.0-calibration.4";
 
@@ -46,12 +46,8 @@ async function main() {
   const preflight = validateLivePreflight({
     plan, prompts, adapters, modelResolutions, costEstimate, metricsPacket, freezeManifest, runnerRevision,
   });
-  const store = new FileRunStore({
-    runsDir: path.join(PRIVATE_DIR, "runs", plan.plan_version),
-    checkpointsDir: path.join(PRIVATE_DIR, "checkpoints", plan.plan_version),
-  });
   const result = await runApprovedCalibration({
-    plan, prompts, execute: true, approval: APPROVAL, adapters, store,
+    plan, prompts, execute: true, approval: APPROVAL, adapters,
     tasks: packet.tasks.filter((task) => plan.calibration.task_ids.includes(task.id)),
     modelResolutions, runnerRevision, livePreflight: preflight,
     clock: () => new Date().toISOString(),

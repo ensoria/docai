@@ -27,11 +27,15 @@ offline integrity versus current-UTC send eligibility. See
 `MODEL-COST-PREFLIGHT.md` for the prospective non-invoice envelope. Verified
 execution/budget handling is scoped-accepted. Phase7A implements offline freeze
 closure and transactional publication in disposable synthetic fixtures only.
-Phase6B whole-package review remains open after the independent review of
-commit `83babfefc7e5e700c8ad6485683ae524f4875399`. The prior offline suite
-passed 719/719, independently reproduced, but six integration findings require
-correction and re-review. Phase7B actual anchoring/publication remains pending.
-No Live success is claimed. See
+Phase6B whole-package review remains open. The six integration findings from
+the review of `83babfefc7e5e700c8ad6485683ae524f4875399` received corrections
+and the independent re-review of `8639042e6ed5e62855a56466b101a26147b38f7c`
+reproduced 727/727 offline tests. It closed B1, B2, B3 and I1, confirmed the
+concurrent-execution lock, and requested two follow-ups: fixed execution
+storage (F1) and this progress update (F2). Both follow-ups are implemented;
+the subsequent full offline suite passed 729/729. Independent acceptance is
+pending. Phase7B anchoring/publication and Live
+execution have not occurred. See
 `TEST-MIGRATION.md` for inherited coverage and migration state.
 
 Package state is determined by `plan.json` and `freeze-manifest.json`, not this
@@ -53,6 +57,12 @@ itself and matches the supplied plan, manifest, prompts, cost inputs and
 runner revision to the checked-in artifacts. Callers cannot substitute a
 validator. Execution also rechecks the published package and revision before
 reading retained state.
+
+The runner uses only `private/runs/3.0.0-calibration.4/calibration/` for
+attempts and runs and `private/checkpoints/3.0.0-calibration.4/calibration.json`
+for the checkpoint. Neither the CLI nor the direct execution API accepts
+alternate storage, including a memory store. Tests with synthetic provider
+responses execute in disposable checkouts using the same storage rules.
 
 Only one runner may own a batch in the same local package at a time. The
 exclusive lock is `private/checkpoints/3.0.0-calibration.4/calibration.execution.lock`.

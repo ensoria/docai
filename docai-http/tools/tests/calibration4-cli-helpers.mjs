@@ -70,8 +70,7 @@ globalThis.fetch = async (url, options) => {
       const file = fs.realpathSync(path.join(f.packageDir, "runtime/run-calibration.mjs"));
       return spawnChild(process.execPath, ["--import", preload, file, "--execute"], { cwd: fs.realpathSync(f.root), env: { ...env, ...overrides }, stdio: ["ignore", "pipe", "pipe"] });
     }
-    const store = new f.runner.FileRunStore({ runsDir: path.join(f.packageDir, "private/runs", f.plan.plan_version), checkpointsDir: path.join(f.packageDir, "private/checkpoints", f.plan.plan_version) });
     const requests = () => fs.existsSync(transportLog) ? fs.readFileSync(transportLog, "utf8").trim().split("\n").filter(Boolean).map(JSON.parse) : [];
-    return { ...f, freeze, candidateFile, spawn, spawnAsync, store, assertFrozen, requests, calls: () => requests().length };
+    return { ...f, freeze, candidateFile, spawn, spawnAsync, assertFrozen, requests, calls: () => requests().length };
   } catch (error) { f.cleanup(); throw error; }
 }

@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
-import { after, before, test } from "node:test";
+import { after, before, beforeEach, test } from "node:test";
 import { fixture, predecessor, revision, watchWrites } from "./calibration4-stop-helpers.mjs";
 import { documentedNativeResponse } from "./calibration4-evidence-helpers.mjs";
 
 let f;
 let accounting;
 before(async () => { f = await fixture(); accounting = (await f.load("record")).nativeAccountingForAttempt; });
+beforeEach(() => f.resetLedger());
 after(() => f?.cleanup());
 const fatalReasons = ["implementation-defect", "authentication_error", "billing_error", "model_unavailable"];
 
@@ -22,7 +23,7 @@ test("E1/E3 round2 unsupported message text is retained and stops durably withou
   const options = f.execution(adapter.execute);
   const result = await f.runner.runApprovedCalibration(options);
   assert.equal(result.checkpoint.stop_reason, "accounting-unknown");
-  const ledger = f.ledger(options.store);
+  const ledger = f.ledger(f.store);
   assert.equal(ledger.attempts[0].status, "provider-error");
   assert.deepEqual(ledger.attempts[0].error.response_body, raw);
   assert.equal(ledger.attempts[0].accounting.usage.total_tokens, 3);
@@ -46,7 +47,7 @@ test("E3 malformed successful response retains native body, known counts and dur
   const options = f.execution(adapter.execute);
   const result = await f.runner.runApprovedCalibration(options);
   assert.equal(result.checkpoint.stop_reason, "accounting-unknown");
-  const ledger = f.ledger(options.store);
+  const ledger = f.ledger(f.store);
   assert.equal(ledger.attempts[0].status, "provider-error");
   assert.deepEqual(ledger.attempts[0].error.response_body, raw);
   assert.equal(ledger.attempts[0].accounting.usage.total_tokens, 3);
@@ -71,7 +72,7 @@ for (const extra of [{ outputs: [{ text: "contradictory answer" }] }, { candidat
     });
     const result = await f.runner.runApprovedCalibration(options);
     assert.equal(result.checkpoint.stop_reason, "accounting-unknown");
-    const ledger = f.ledger(options.store);
+    const ledger = f.ledger(f.store);
     const attempt = ledger.attempts.at(-1);
     assert.equal(attempt.status, "provider-error");
     assert.deepEqual(attempt.error.response_body, raw);
@@ -99,7 +100,7 @@ for (const [label, wire] of [
   const options = f.execution(adapter.execute);
   const result = await f.runner.runApprovedCalibration(options);
   assert.equal(result.checkpoint.stop_reason, "accounting-unknown");
-  const ledger = f.ledger(options.store);
+  const ledger = f.ledger(f.store);
   const attempt = ledger.attempts[0];
   assert.equal(attempt.status, "provider-error");
   assert.equal(attempt.error.response_body, wire.replace("\\u0073ynthetic-key", "<redacted>"));
@@ -122,7 +123,7 @@ test("B3 incomplete OpenAI message is retained without semantic scoring", async 
       .execute({ prompt, modelResolution });
   });
   await f.runner.runApprovedCalibration(options);
-  const ledger = f.ledger(options.store);
+  const ledger = f.ledger(f.store);
   const run = ledger.runs[0];
   assert.equal(run.transport_status, "incomplete");
   assert.equal(run.accuracy_status, "not-evaluated");
@@ -198,12 +199,12 @@ test("fatal-stop validation still returns failures for malformed attempts", () =
 
 for (const reason of [...fatalReasons, "token-ceiling", "cost-ceiling", "attempt-cap", "operator-stop"]) {
   test(`persisted ${reason} returns unchanged with zero calls or writes`, async () => {
-    const store = new f.runner.MemoryRunStore();
+    const { store } = f;
     const ledger = fatalLedger(fatalReasons.includes(reason) ? reason : "implementation-defect");
     if (!fatalReasons.includes(reason)) { ledger.attempts = []; ledger.runs = []; Object.assign(ledger.checkpoint, { stop_reason: reason, attempt_count: 0, completed_run_ids: [] }); }
     ledger.attempts.forEach((attempt) => store.appendAttempt(attempt)); ledger.runs.forEach((run) => store.appendRun(run)); store.writeCheckpoint("calibration", ledger.checkpoint);
     const before = f.ledger(store); const writes = watchWrites(store); let calls = 0;
-    const options = f.execution(async ({ prompt }) => { calls += 1; return f.response(prompt); }, store);
+    const options = f.execution(async ({ prompt }) => { calls += 1; return f.response(prompt); });
     const result = await f.runner.runApprovedCalibration(options);
     assert.equal(calls, 0); assert.equal(writes(), 0);
     assert.deepEqual(f.ledger(store), before);
@@ -217,9 +218,9 @@ test("first implementation defect stops one call; same preflight re-entry does n
   const options = f.execution(async ({ prompt }) => { calls += 1; if (calls === 1) throw new Error("injected implementation defect"); return f.response(prompt); });
   const first = await f.runner.runApprovedCalibration(options);
   assert.equal(first.checkpoint.stop_reason, "implementation-defect"); assert.equal(calls, 1);
-  const retained = f.ledger(options.store); const writes = watchWrites(options.store);
+  const retained = f.ledger(f.store); const writes = watchWrites(f.store);
   const second = await f.runner.runApprovedCalibration(options);
-  assert.equal(calls, 1); assert.equal(writes(), 0); assert.deepEqual(f.ledger(options.store), retained);
+  assert.equal(calls, 1); assert.equal(writes(), 0); assert.deepEqual(f.ledger(f.store), retained);
   assert.deepEqual(second.checkpoint, first.checkpoint); assert.deepEqual(second.report, first.report);
 });
 
@@ -228,7 +229,7 @@ test("completed resume is idempotent including checkpoint timestamp and writes",
   const options = f.execution(async ({ prompt }) => { calls += 1; return f.response(prompt); });
   const first = await f.runner.runApprovedCalibration(options);
   assert.equal(first.checkpoint.status, "complete"); assert.equal(calls, 24);
-  const writes = watchWrites(options.store);
+  const writes = watchWrites(f.store);
   options.clock = () => { throw new Error("terminal re-entry must not need a clock tick"); };
   const second = await f.runner.runApprovedCalibration(options);
   assert.deepEqual(second.checkpoint, first.checkpoint); assert.equal(calls, 24); assert.equal(writes(), 0);
@@ -248,7 +249,7 @@ for (const reason of ["authentication_error", "billing_error", "model_unavailabl
     });
     const first = await f.runner.runApprovedCalibration(options);
     assert.equal(first.checkpoint.stop_reason, reason); assert.equal(calls, reason === "token-ceiling" ? 3 : 1);
-    const writes = watchWrites(options.store);
+    const writes = watchWrites(f.store);
     const second = await f.runner.runApprovedCalibration(options);
     assert.deepEqual(second.checkpoint, first.checkpoint); assert.equal(calls, reason === "token-ceiling" ? 3 : 1); assert.equal(writes(), 0);
   });
@@ -266,16 +267,16 @@ for (const reason of [...fatalReasons, "nonfatal"]) {
         ledger.runs[0] = f.verifier.deriveCanonicalRun({ plan: f.plan, prompt: f.prompts[0], task: f.tasks.find((task) => task.id === f.prompts[0].task_id), attempts: ledger.attempts, runnerRevision: revision });
       }
       const checkpoint = predecessor(ledger);
-      ledger.attempts.forEach((attempt) => options.store.appendAttempt(attempt));
-      if (!missingRun) ledger.runs.forEach((run) => options.store.appendRun(run));
-      options.store.writeCheckpoint("calibration", checkpoint);
+      ledger.attempts.forEach((attempt) => f.store.appendAttempt(attempt));
+      if (!missingRun) ledger.runs.forEach((run) => f.store.appendRun(run));
+      f.store.writeCheckpoint("calibration", checkpoint);
       options.clock = () => ledger.attempts.at(-1).ended_at;
       const result = await f.runner.runApprovedCalibration(options);
       assert.equal(result.checkpoint.status, reason === "nonfatal" ? "complete" : "stopped");
       assert.equal(result.checkpoint.stop_reason, reason === "nonfatal" ? null : reason);
       assert.equal(calls, reason === "nonfatal" ? 23 : 0);
-      assert.deepEqual(f.verifier.verifyCalibrationEvidence(f.ledger(options.store)).failures, []);
-      const writes = watchWrites(options.store);
+      assert.deepEqual(f.verifier.verifyCalibrationEvidence(f.ledger(f.store)).failures, []);
+      const writes = watchWrites(f.store);
       await f.runner.runApprovedCalibration(options);
       assert.equal(writes(), 0); assert.equal(calls, reason === "nonfatal" ? 23 : 0);
     });
@@ -288,22 +289,23 @@ test("unqualified retained transport failure recovers unknown terminal stop with
   const ledger = fatalLedger("implementation-defect");
   Object.assign(ledger.attempts[0], { status: "transport-error", error: { name: "ProviderTransportError", message: "synthetic disconnect", category: "transport_error", retryable: true, usable_response: false } });
   ledger.attempts[0].accounting = accounting(ledger.attempts[0]);
-  options.store.appendAttempt(ledger.attempts[0]);
-  options.store.writeCheckpoint("calibration", predecessor(ledger));
+  f.store.appendAttempt(ledger.attempts[0]);
+  f.store.writeCheckpoint("calibration", predecessor(ledger));
   options.clock = () => "2026-11-09T00:00:01.000Z";
   const result = await f.runner.runApprovedCalibration(options);
   assert.equal(result.checkpoint.status, "stopped"); assert.equal(calls, 0);
   assert.equal(result.checkpoint.stop_reason, "accounting-unknown");
-  assert.equal(options.store.listAttempts().length, 1);
-  assert.deepEqual(f.verifier.verifyCalibrationEvidence(f.ledger(options.store)).failures, []);
+  assert.equal(f.store.listAttempts().length, 1);
+  assert.deepEqual(f.verifier.verifyCalibrationEvidence(f.ledger(f.store)).failures, []);
 });
 
 test("fatal checkpoint tampering rejects before runner calls or writes", async () => {
   for (const drift of [{ status: "open", stop_reason: null }, { status: "stopped", stop_reason: "billing_error" }]) {
-    const store = new f.runner.MemoryRunStore(); const ledger = fatalLedger("implementation-defect");
+    f.resetLedger();
+    const { store } = f; const ledger = fatalLedger("implementation-defect");
     ledger.attempts.forEach((attempt) => store.appendAttempt(attempt)); ledger.runs.forEach((run) => store.appendRun(run)); store.writeCheckpoint("calibration", { ...ledger.checkpoint, ...drift });
     let calls = 0; const writes = watchWrites(store); const retained = f.ledger(store);
-    await assert.rejects(f.runner.runApprovedCalibration(f.execution(async () => { calls += 1; }, store)), /fatal evidence/);
+    await assert.rejects(f.runner.runApprovedCalibration(f.execution(async () => { calls += 1; })), /fatal evidence/);
     assert.equal(calls, 0); assert.equal(writes(), 0); assert.deepEqual(f.ledger(store), retained);
   }
 });

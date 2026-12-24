@@ -5,12 +5,11 @@ import path from "node:path";
 import { fixture, predecessor } from "./calibration4-stop-helpers.mjs";
 
 async function partial(f) {
-  const store = new f.runner.MemoryRunStore();
-  await f.runner.runApprovedCalibration(f.execution(async ({ prompt }) => f.response(prompt, { input_tokens: 1000000, output_tokens: 2, total_tokens: 1000002 }), store));
-  const ledger = f.ledger(store);
+  await f.runner.runApprovedCalibration(f.execution(async ({ prompt }) => f.response(prompt, { input_tokens: 1000000, output_tokens: 2, total_tokens: 1000002 })));
+  const ledger = f.ledger();
   const verified = f.verifier.verifyCalibrationEvidence(ledger);
   assert.deepEqual(verified.failures, []);
-  return { store, ledger, evidence: verified.evidence };
+  return { ledger, evidence: verified.evidence };
 }
 
 test("report accepts only genuine evidence and bounded invocation metadata", async (t) => {
@@ -35,11 +34,10 @@ test("report accepts only genuine evidence and bounded invocation metadata", asy
 
 test("verified attempts and report are independent of all source store mutations", async (t) => {
   const f = await fixture(); t.after(f.cleanup);
-  const { evidence, store } = await partial(f);
+  const { evidence } = await partial(f);
   assert.ok(Object.isFrozen(evidence.attempts));
   const before = f.runner.buildCalibrationReport({ evidence });
-  store.attempts.length = 0; store.runs.length = 0; store.checkpoints.clear();
-  store.listAttempts = store.listRuns = store.readCheckpoint = () => { throw new Error("must not reread"); };
+  f.resetLedger();
   assert.deepEqual(f.runner.buildCalibrationReport({ evidence }), before);
   fs.appendFileSync(path.join(f.packageDir, "runtime/runner.mjs"), "\n// changed revision\n");
   assert.throws(() => f.runner.buildCalibrationReport({ evidence }), /revision/);

@@ -65,10 +65,18 @@ export async function fixture() {
     }
     Object.assign(plan, frozen);
     revision = runner.buildRunnerRevision();
-    function execution(execute, store = new runner.MemoryRunStore()) {
+    const store = new runner.FileRunStore({
+      runsDir: path.join(packageDir, "private/runs", plan.plan_version),
+      checkpointsDir: path.join(packageDir, "private/checkpoints", plan.plan_version),
+    });
+    function resetLedger() {
+      for (const file of ledgerFiles(store)) fs.rmSync(file, { force: true });
+      store.initialize();
+    }
+    function execution(execute) {
       const adapters = Object.fromEntries(plan.targets.map(({ provider }) => [provider, { provider, api_key_status: "present", execute }]));
       const livePreflight = runner.validateLivePreflight({ plan: frozen, prompts, adapters, modelResolutions: models, costEstimate: cost, metricsPacket: metrics, freezeManifest: sealed.manifest, runnerRevision: revision });
-      return { plan: frozen, prompts, adapters, modelResolutions: models, tasks, store, livePreflight, runnerRevision: revision, clock: () => "2026-11-09T00:00:00.000Z", execute: true, approval: plan.plan_version };
+      return { plan: frozen, prompts, adapters, modelResolutions: models, tasks, livePreflight, runnerRevision: revision, clock: () => "2026-11-09T00:00:00.000Z", execute: true, approval: plan.plan_version };
     }
     const { normalizeProviderUsage } = await load("provider-usage");
     const { providerCompletion } = await load("provider-adapter-utils");
@@ -83,20 +91,24 @@ export async function fixture() {
       else raw.output_text = content;
       return { content_text: content, completion: providerCompletion(provider, raw), usage: normalizeProviderUsage({ provider, nativeUsage: raw.usage }), resolved_model: model, provider_request_id: "synthetic-request", raw_response: raw };
     }
-    const ledger = (store) => ({ plan, prompts, tasks, attempts: store.listAttempts(), runs: store.listRuns(), checkpoint: store.readCheckpoint(), expectedRunnerRevision: revision });
-    return { root, packageDir, load, runner, verifier, errors, plan, prompts, tasks, execution, response, ledger, cost, models, metrics, sealed,
+    const ledger = (source = store) => ({ plan, prompts, tasks, attempts: source.listAttempts(), runs: source.listRuns(), checkpoint: source.readCheckpoint(), expectedRunnerRevision: revision });
+    return { root, packageDir, load, runner, verifier, errors, plan, prompts, tasks, execution, response, store, resetLedger, ledger, cost, models, metrics, sealed,
       setNow: value => { now = HostDate.parse(value); }, cleanup: () => { restoreClock(); fs.rmSync(root, { recursive: true, force: true }); } };
   } catch (error) { restoreClock(); fs.rmSync(root, { recursive: true, force: true }); throw error; }
 }
 
 export function watchWrites(store) {
-  let writes = 0;
-  for (const name of ["appendAttempt", "appendRun", "writeCheckpoint", "initialize"]) {
-    if (typeof store[name] !== "function") continue;
-    const original = store[name].bind(store);
-    store[name] = (...args) => { writes += 1; return original(...args); };
-  }
-  return () => writes;
+  const snapshot = () => ledgerFiles(store).map(file => {
+    const stat = fs.statSync(file, { bigint: true, throwIfNoEntry: false });
+    return stat ? `${stat.ino}:${stat.size}:${stat.mtimeNs}:${stat.ctimeNs}` : "";
+  });
+  const before = snapshot();
+  return () => snapshot().filter((state, index) => state !== before[index]).length;
+}
+
+function ledgerFiles(store) {
+  return [path.join(store.runsDir, "calibration/attempts.jsonl"), path.join(store.runsDir, "calibration/runs.jsonl"),
+    path.join(store.checkpointsDir, "calibration.json")];
 }
 
 export function predecessor(ledger) {
