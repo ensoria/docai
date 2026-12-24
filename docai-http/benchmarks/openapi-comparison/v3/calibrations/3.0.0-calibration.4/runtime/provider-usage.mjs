@@ -141,13 +141,22 @@ export function normalizeProviderUsage(input) {
     const tools = counter(n, names[5]);
     if (tools !== null && tools !== 0) issue("tool-use accounting is unsupported by text/no-tools policy");
     ledger.input_components = [component("uncached", difference(ledger.input_tokens, read)), component("cache-read", read)];
-    for (const key of modalityFields) {
+    const modalityTotals = [ledger.input_tokens, ledger.final_output_tokens, read, tools];
+    for (const [index, key] of modalityFields.entries()) {
       if (n[key] === undefined) continue;
       if (!Array.isArray(n[key])) { issue(`invalid ${key}`, "invalid"); continue; }
+      const counts = [];
+      const seenModalities = new Set();
       for (const row of n[key]) {
         const detail = fields(row, ["modality", interactions ? "tokens" : "tokenCount"], key);
-        counter(detail, interactions ? "tokens" : "tokenCount");
+        counts.push(counter(detail, interactions ? "tokens" : "tokenCount"));
         if (detail.modality !== (interactions ? "text" : "TEXT")) issue(`unsupported ${key} modality`);
+        if (seenModalities.has(detail.modality)) issue(`duplicate ${key} modality`, "invalid");
+        seenModalities.add(detail.modality);
+      }
+      const subtotal = sum(...counts);
+      if (modalityTotals[index] !== null && subtotal !== null && subtotal !== modalityTotals[index]) {
+        issue(`${key} breakdown differs from aggregate`, "invalid");
       }
     }
   }

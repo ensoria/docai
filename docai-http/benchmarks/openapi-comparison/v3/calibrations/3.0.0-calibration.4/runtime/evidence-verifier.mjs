@@ -175,7 +175,6 @@ export function reconcileCalibrationEvidence(input) {
   const missingTerminalRuns = [];
   try {
     for (const [runId, attempts] of attemptsByRun) {
-      attempts.sort((left, right) => left.attempt_number - right.attempt_number);
       const terminal = attempts.at(-1);
       if (!isTerminalAttempt(terminal, attempts.length) || runsById.has(runId)) continue;
       const prompt = promptsById.get(runId);
@@ -239,7 +238,7 @@ function canonicalCrashWindow(retained, attemptsByRun, missingTerminalRuns) {
 
 function fatalStopReason(attempt, run) {
   if (attempt === null || typeof attempt !== "object") return null;
-  if ((run?.implementation_defect === true && attempt.attempt_number === run.attempt_count) || attempt.status === "implementation-defect") return "implementation-defect";
+  if ((run?.implementation_defect === true && attempt.attempt_number === run.attempt_count && attempt.accounting.charge.status === "complete") || attempt.status === "implementation-defect") return "implementation-defect";
   if (attempt.status === "provider-error" && FATAL_STOP_REASONS.has(attempt.error?.category)) return attempt.error.category;
   return null;
 }
@@ -309,6 +308,9 @@ export function requireVerifiedEvidence(value) {
 
 function deriveResponseRun(identity, prompt, task, attempt, firstStartedAt) {
   const response = attempt.response;
+  if (attempt.accounting.charge.status !== "complete") {
+    return deriveImplementationDefectRun(identity, attempt, { response, reason: "native accounting is incomplete or invalid" }, firstStartedAt);
+  }
   const incomplete = response.completion.complete !== true;
   let parsed = null;
   try {
@@ -466,6 +468,11 @@ function validateAttempts({ plan, prompts, attempts, expectedRunnerRevision, fai
       if (!prompt) throw new Error("has unknown canonical run identity");
       validateIdentity(plan, prompt, attempt, label);
       validateAttempt(attempt, expectedRunnerRevision);
+      const previous = attempts[index - 1];
+      const expectedOrdinal = previous === undefined ? 1 : prompts.get(previous.run_id).calibration_ordinal + (previous.run_id === attempt.run_id ? 0 : 1);
+      if (prompt.calibration_ordinal !== expectedOrdinal) throw new Error("attempt violates global canonical serial schedule");
+      if (previous && Date.parse(attempt.started_at) < Date.parse(previous.ended_at)) throw new Error("global serial attempts overlap");
+      if (previous?.run_id === attempt.run_id && attempt.attempt_number !== previous.attempt_number + 1) throw new Error("global attempt order violates retry sequence");
       const key = `${attempt.run_id}\0${attempt.attempt_number}`;
       if (seen.has(key)) throw new Error("duplicates a retained attempt number");
       seen.add(key);
@@ -476,7 +483,6 @@ function validateAttempts({ plan, prompts, attempts, expectedRunnerRevision, fai
     }
   });
   for (const [runId, runAttempts] of byRun) {
-    runAttempts.sort((left, right) => left.attempt_number - right.attempt_number);
     if (runAttempts.length > 2) failures.push(`${runId} exceeds one transport retry`);
     runAttempts.forEach((attempt, index) => {
       if (attempt.attempt_number !== index + 1) failures.push(`${runId} attempt numbers must be contiguous from 1`);
@@ -523,7 +529,9 @@ function validateCheckpoint({ plan, checkpoint, attempts, attemptsByRun, retaine
     if (!Number.isInteger(checkpoint.attempt_count) || checkpoint.attempt_count < 0) throw new Error("attempt_count must be a nonnegative integer");
     if (!Array.isArray(checkpoint.completed_run_ids) || checkpoint.completed_run_ids.some((id) => typeof id !== "string")) throw new Error("completed_run_ids must be a string array");
     if (new Set(checkpoint.completed_run_ids).size !== checkpoint.completed_run_ids.length) throw new Error("completed_run_ids must be unique");
-    if (!sameMembers(checkpoint.completed_run_ids, [...retainedRuns.keys()])) throw new Error("completed_run_ids do not match retained runs");
+    if (!isDeepStrictEqual(checkpoint.completed_run_ids, [...retainedRuns.keys()])) throw new Error("completed_run_ids do not match retained runs");
+    const canonicalIds = canonicalInputs(plan).prompts.map(prompt => prompt.run_id);
+    if (!isDeepStrictEqual(checkpoint.completed_run_ids, canonicalIds.slice(0, retainedRuns.size))) throw new Error("completed runs violate global canonical serial schedule");
     const unresolvedIntent = validateInFlightIntent({
       plan,
       intent: checkpoint.in_flight_attempt,
@@ -535,6 +543,14 @@ function validateCheckpoint({ plan, checkpoint, attempts, attemptsByRun, retaine
     requireRunnerRevision(checkpoint.runner_revision, "checkpoint runner_revision");
     if (checkpoint.runner_revision !== expectedRunnerRevision) throw new Error("runner_revision does not match expectedRunnerRevision");
     if (!validTimestamp(checkpoint.updated_at)) throw new Error("updated_at must be an ISO-compatible timestamp");
+    const previousEnd = attempts.at(-1)?.ended_at;
+    if (previousEnd && Date.parse(checkpoint.updated_at) < Date.parse(previousEnd)) throw new Error("checkpoint predates latest retained attempt");
+    if (unresolvedIntent) {
+      const intent = checkpoint.in_flight_attempt;
+      if (intent.run_id !== canonicalIds[retainedRuns.size]) throw new Error("in-flight attempt violates global canonical serial schedule");
+      if (previousEnd && Date.parse(intent.started_at) < Date.parse(previousEnd)) throw new Error("in-flight attempt overlaps retained attempt");
+      if (Date.parse(checkpoint.updated_at) < Date.parse(intent.started_at)) throw new Error("checkpoint predates in-flight attempt");
+    }
     if (checkpoint.attempt_count !== attempts.length + (unresolvedIntent ? 1 : 0)) throw new Error("attempt_count does not match retained attempts and in-flight intent");
     if (checkpoint.status === "complete") {
       if (retainedRuns.size !== promptsCount(plan)) throw new Error("complete checkpoint requires all canonical run records");
@@ -563,7 +579,7 @@ function validateInFlightIntent({ plan, intent, prompts, attemptsByRun, retained
   const matchingAttempt = runAttempts.find((attempt) => attempt.attempt_number === intent.attempt_number);
   if (matchingAttempt) {
     if (matchingAttempt.started_at !== intent.started_at) throw new Error("in_flight_attempt timestamp does not match its terminal attempt");
-    return false;
+    throw new Error("in_flight_attempt already has a retained terminal attempt");
   }
   if (retainedRuns.has(intent.run_id)) throw new Error("in_flight_attempt belongs to a completed run");
   if (intent.attempt_number !== runAttempts.length + 1) throw new Error("in_flight_attempt does not follow the retained attempt sequence");
@@ -727,7 +743,6 @@ function requireRunnerRevision(value, name) { if (typeof value !== "string" || v
 function validTimestamp(value) { return typeof value === "string" && Number.isFinite(Date.parse(value)); }
 function isTerminalAttempt(attempt) { return ATTEMPT_STATUSES.has(attempt?.status); }
 function promptsCount(plan) { return plan.calibration.planned_requests; }
-function sameMembers(left, right) { return isDeepStrictEqual([...left].sort(), [...right].sort()); }
 function failed(failures) { return { failures, evidence: null }; }
 function message(error) { return error instanceof Error ? error.message : String(error); }
 function deepFreeze(value) { if (value && typeof value === "object") { Object.values(value).forEach(deepFreeze); Object.freeze(value); } return value; }

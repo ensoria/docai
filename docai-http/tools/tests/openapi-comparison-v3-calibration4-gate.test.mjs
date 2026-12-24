@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { nativeAttempt } from "./calibration4-evidence-helpers.mjs";
+import { nativeAttempt, setNativeText } from "./calibration4-evidence-helpers.mjs";
 import { nativeAccountingForAttempt } from "../../benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.4/runtime/record.mjs";
 import { providerCompletion } from "../../benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.4/runtime/provider-adapter-utils.mjs";
 
@@ -134,12 +134,12 @@ function checkpoint(runs) {
   return { checkpoint_version: "1", benchmark_id: PLAN.benchmark_id, plan_version: PLAN.plan_version, batch_id: "calibration", status: "complete", stop_reason: null, attempt_count: runs.length, completed_run_ids: runs.map((run) => run.run_id), in_flight_attempt: null, runner_revision: REVISION, updated_at: "2026-09-10T00:00:01.000Z" };
 }
 
-function setInvalidContract(ledger, index) { ledger.attempts[index].response.content_text = "{}"; rederive(ledger, index); }
+function setInvalidContract(ledger, index) { setNativeText(ledger.attempts[index], "{}"); rederive(ledger, index); }
 function setSemanticFail(ledger, index) {
   const outcome = structuredClone(TASKS.find((task) => task.id === ledger.prompts[index].task_id).private.expected_outcome);
   if (outcome.request) outcome.request.path.value = "/not-the-expected-path";
   else outcome.steps.items[0].request.path.value = "/not-the-expected-path";
-  ledger.attempts[index].response.content_text = JSON.stringify(outcome);
+  setNativeText(ledger.attempts[index], JSON.stringify(outcome));
   rederive(ledger, index);
   assert.equal(ledger.runs[index].accuracy_status, "fail");
 }

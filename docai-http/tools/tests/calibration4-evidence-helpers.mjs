@@ -11,16 +11,27 @@ export function nativeResponse(prompt, task, plan) {
       : { total_input_tokens: 10, total_output_tokens: 20, total_thought_tokens: 0, total_cached_tokens: 0, total_tool_use_tokens: 0, total_tokens: 30 };
   const raw = { id: `response-${prompt.calibration_ordinal}`, model, usage,
     ...(provider === "anthropic" ? { stop_reason: "end_turn" } : { status: "completed" }) };
-  return { content_text: JSON.stringify(task.private.expected_outcome), completion: providerCompletion(provider, raw),
+  const content = JSON.stringify(task.private.expected_outcome);
+  setNativeText({ provider, response: { raw_response: raw } }, content);
+  return { content_text: content, completion: providerCompletion(provider, raw),
     usage: normalizeProviderUsage({ provider, nativeUsage: usage }), resolved_model: model,
     provider_request_id: `request-${prompt.calibration_ordinal}`, raw_response: raw };
+}
+
+export function setNativeText(attempt, text) {
+  attempt.response.content_text = text;
+  const raw = attempt.response.raw_response;
+  if (attempt.provider === "anthropic") raw.content = [{ type: "text", text }];
+  else raw.output_text = text;
 }
 
 export function nativeAttempt(prompt, tasks, plan, revision) {
   const attempt = {
     record_version: "2", benchmark_id: plan.benchmark_id, plan_version: plan.plan_version, batch_id: "calibration", run_id: prompt.run_id,
     api_id: prompt.api_id, task_id: prompt.task_id, target_id: prompt.target.id, provider: prompt.target.provider, condition: prompt.condition,
-    repetition: prompt.repetition, attempt_number: 1, started_at: "2026-11-13T00:00:00.000Z", ended_at: "2026-11-13T00:00:01.000Z",
+    repetition: prompt.repetition, attempt_number: 1,
+    started_at: new Date(Date.parse("2026-09-08T00:00:00.000Z") + (prompt.calibration_ordinal - 1) * 2000).toISOString(),
+    ended_at: new Date(Date.parse("2026-09-08T00:00:01.000Z") + (prompt.calibration_ordinal - 1) * 2000).toISOString(),
     status: "response", provider_call: true, response: nativeResponse(prompt, tasks.find(t => t.id === prompt.task_id), plan), error: null, runner_revision: revision,
   };
   attempt.accounting = nativeAccountingForAttempt(attempt);
@@ -47,3 +58,11 @@ export function documentedNativeResponse(provider, model, text) {
   };
   throw new Error("documented response fixture requires OpenAI or Google");
 }
+
+export const nestedLocationCases = [
+  ["openai", "message direct text", raw => { raw.output[0].text = "contradiction"; }],
+  ["openai", "message null text", raw => { raw.output[0].text = null; }],
+  ["openai", "reasoning null text", raw => { raw.output.push({ type: "reasoning", text: null }); }],
+  ["google", "non-thought summary", (raw, answer) => { raw.outputs = [{ text: answer, summary: [{ text: "contradiction" }] }]; }],
+  ["google", "metadata candidate refusal", raw => { raw.candidates = [{ finishReason: "STOP", refusal: { text: "B" } }]; }],
+];

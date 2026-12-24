@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { documentedNativeResponse } from "./calibration4-evidence-helpers.mjs";
+import { documentedNativeResponse, nestedLocationCases } from "./calibration4-evidence-helpers.mjs";
 
 import { createAnthropicAdapter } from "../../benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.4/runtime/anthropic-adapter.mjs";
 import { createGoogleAdapter } from "../../benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.4/runtime/google-adapter.mjs";
@@ -17,6 +17,150 @@ import { promptMessages } from "../../benchmarks/openapi-comparison/v3/calibrati
 const SECRET = "calibration4-test-secret";
 const plan = readPlan();
 const prompt = buildCalibrationPrompts({ plan, packet: readTaskPacket(plan) })[0];
+
+for (const [provider, label, mutate] of nestedLocationCases) {
+  test(`E1/E3 round2 adapter rejects ${provider} ${label}`, async () => {
+    const raw = documentedNativeResponse(provider, `${provider}-model`, "answer");
+    mutate(raw, "answer");
+    const create = provider === "openai" ? createOpenAIAdapter : createGoogleAdapter;
+    await assert.rejects(create({ apiKey: SECRET, fetchImpl: async () => response(raw) })
+      .execute({ prompt, modelResolution: resolution(provider) }), error =>
+      error instanceof ProviderResponseError && assert.deepEqual(error.response_body, raw) === undefined
+      && error.usage.total_tokens === 3);
+  });
+}
+
+test("E1/E3 round2 preserves documented OpenAI reasoning and Google thought metadata", async () => {
+  const raw = documentedNativeResponse("openai", "openai-model", "answer");
+  raw.output.unshift({ id: "synthetic-reasoning", type: "reasoning", summary: [{ type: "summary_text", text: "hidden" }] });
+  const result = await createOpenAIAdapter({ apiKey: SECRET, fetchImpl: async () => response(raw) })
+    .execute({ prompt, modelResolution: resolution("openai") });
+  assert.equal(result.content_text, "answer");
+  assert.deepEqual(result.raw_response, raw);
+  const google = documentedNativeResponse("google", "google-model", "answer");
+  google.outputs = [{ text: "answer" }];
+  google.candidates = [{ finishReason: "STOP", index: 0 }];
+  const matching = await createGoogleAdapter({ apiKey: SECRET, fetchImpl: async () => response(google) })
+    .execute({ prompt, modelResolution: resolution("google") });
+  assert.equal(matching.content_text, "answer");
+  assert.deepEqual(matching.raw_response, google);
+});
+
+test("E1 answer is extracted from redacted native evidence", async () => {
+  const raw = { ...providers[0].response, output_text: SECRET };
+  const result = await createOpenAIAdapter({ apiKey: SECRET, fetchImpl: async () => response(raw) })
+    .execute({ prompt, modelResolution: resolution("openai") });
+  assert.equal(result.content_text, result.raw_response.output_text);
+});
+
+test("E3 malformed content preserves the original object and usage", async () => {
+  const raw = { ...providers[1].response, content: {} };
+  await assert.rejects(createAnthropicAdapter({ apiKey: SECRET, fetchImpl: async () => response(raw) })
+    .execute({ prompt, modelResolution: resolution("anthropic") }), error =>
+    error instanceof ProviderResponseError && assert.deepEqual(error.response_body, raw) === undefined
+      && error.usage.input_tokens === 1);
+});
+
+test("E3 overflow retains redacted original wire text", async () => {
+  const wire = '{"model":"openai-model","status":"completed","output_text":"'+SECRET+'","usage":{"input_tokens":1e999}}';
+  await assert.rejects(createOpenAIAdapter({ apiKey: SECRET, fetchImpl: async () => ({
+    ok: true, status: 200, text: async () => wire,
+  }) }).execute({ prompt, modelResolution: resolution("openai") }), error =>
+    error instanceof ProviderResponseError && error.response_body === wire.replace(SECRET, "<redacted>"));
+});
+
+test("E3 invalid JSON retains redacted original wire text", async () => {
+  const wire = '{"output_text":"'+SECRET+'",';
+  await assert.rejects(createOpenAIAdapter({ apiKey: SECRET, fetchImpl: async () => ({
+    ok: true, status: 200, text: async () => wire,
+  }) }).execute({ prompt, modelResolution: resolution("openai") }), error =>
+    error instanceof ProviderResponseError && error.response_body === wire.replace(SECRET, "<redacted>"));
+});
+
+test("E1 rereview checks every simultaneous Google answer representation", async () => {
+  const base = documentedNativeResponse("google", "google-model", "A");
+  const execute = raw => createGoogleAdapter({ apiKey: SECRET, fetchImpl: async () => response(raw) })
+    .execute({ prompt, modelResolution: resolution("google") });
+  for (const extra of [
+    { outputs: [{ text: "B" }] },
+    { output: [{ text: "B" }] },
+    { candidates: [{ content: { parts: [{ text: "B" }] }, finishReason: "STOP" }] },
+    { candidates: [{ content: { parts: [{ text: "A" }] }, parts: [{ text: "B" }], finishReason: "STOP" }] },
+    { output_text: "A", outputs: [{ text: "A" }], output: [{ text: "B" }] },
+  ]) {
+    const raw = { ...base, ...extra };
+    await assert.rejects(execute(raw), error => error instanceof ProviderResponseError
+      && assert.deepEqual(error.response_body, raw) === undefined && error.usage.total_tokens === 3);
+  }
+  const agreeing = { ...base, output_text: "A", outputs: [{ text: "A" }], output: { text: "A" },
+    candidates: [{ finishReason: "STOP" }, { content: { parts: [{ text: "hidden", thought: true }, { text: "A" }] }, finishReason: "STOP" }] };
+  assert.equal((await execute(agreeing)).content_text, "A");
+});
+
+test("E3 rereview rejects present malformed containers even beside a valid answer", async () => {
+  const cases = [
+    [0, { output: null }], [0, { output: [null] }], [0, { output: [{}] }],
+    [0, { output: [{ type: "message", content: null }] }],
+    [0, { output: [{ type: "message", content: [null] }] }],
+    [0, { output: [{ type: "message", content: [{ text: "{}", content: null }] }] }],
+    [0, { output: [{ type: "message", content: [{ type: "output_text", text: "{}" }] },
+      { type: "text", content: [{ type: "output_text", text: "contradiction" }] }] }],
+    [0, { output: [{ type: "reasoning", summary: null }] }],
+    [1, { content: null }], [1, { content: [null] }], [1, { content: [{}] }],
+    [1, { content: [{ type: "text", text: "{}", parts: null }] }],
+    [2, { steps: null }], [2, { steps: [{ type: "model_output", content: null }] }],
+    [2, { steps: [{ type: "thought", signature: "synthetic", summary: null }] }],
+    [2, { outputs: null }], [2, { output: {} }], [2, { outputs: [null] }],
+    [2, { candidates: null }], [2, { candidates: {} }], [2, { candidates: [null] }],
+    [2, { candidates: [{}] }], [2, { candidates: [{ finishReason: "STOP", content: null }] }],
+    [2, { candidates: [{ content: { parts: null }, finishReason: "STOP" }] }],
+    [2, { candidates: [{ content: { parts: [{ text: "{}" }] }, parts: null, finishReason: "STOP" }] }],
+    [2, { candidates: [{ finishReason: "STOP", candidates: [null] }] }],
+    [2, { outputs: [{ text: "{}", steps: [{ text: "contradiction" }] }] }],
+    [2, { outputs: [{ text: "{}", thought: "true" }] }],
+  ];
+  for (const [index, extra] of cases) {
+    const provider = providers[index];
+    const raw = { ...provider.response, ...extra };
+    await assert.rejects(provider.create({ apiKey: SECRET, fetchImpl: async () => response(raw) })
+      .execute({ prompt, modelResolution: resolution(provider.name.toLowerCase()) }), error =>
+      error instanceof ProviderResponseError && assert.deepEqual(error.response_body, raw) === undefined
+      && error.usage.total_tokens === 3, JSON.stringify(extra));
+  }
+});
+
+test("E3 rereview preserves finite nonrepresentable numeric wire lexemes", async () => {
+  for (const count of ["9007199254740993", "9007199254740992", "9.007199254740993e15", "1.00000000000000001", "1e-999"]) {
+    const wire = '{"output_text":"'+SECRET+'","usage":{"input_tokens":'+count+'}}';
+    await assert.rejects(createOpenAIAdapter({ apiKey: SECRET, fetchImpl: async () => ({
+      ok: true, status: 200, text: async () => wire,
+    }) }).execute({ prompt, modelResolution: resolution("openai") }), error =>
+      error instanceof ProviderResponseError && error.response_body === wire.replace(SECRET, "<redacted>"), count);
+  }
+});
+
+test("E3 rereview masks an escaped credential in an unterminated wire string", async () => {
+  const escaped = "\\u0063" + SECRET.slice(1);
+  const wire = '{"usage":{"input_tokens":1},"output_text":"' + escaped;
+  await assert.rejects(createOpenAIAdapter({ apiKey: SECRET, fetchImpl: async () => ({
+    ok: true, status: 200, text: async () => wire,
+  }) }).execute({ prompt, modelResolution: resolution("openai") }), error =>
+    error instanceof ProviderResponseError && error.response_body.includes('"input_tokens":1')
+      && error.response_body.includes("<redacted>") && !JSON.stringify(error).includes(SECRET.slice(1)));
+});
+
+test("E3 rereview preserves representable numeric spellings and redacts escaped credentials in unsafe wire evidence", async () => {
+  const escaped = "\\u0063" + SECRET.slice(1);
+  const wire = '{"output_text":"' + escaped + '","usage":{"input_tokens":9007199254740993}}';
+  const execute = body => createOpenAIAdapter({ apiKey: SECRET, fetchImpl: async () => ({
+    ok: true, status: 200, text: async () => body,
+  }) }).execute({ prompt, modelResolution: resolution("openai") });
+  await assert.rejects(execute(wire), error => error instanceof ProviderResponseError
+    && error.response_body === wire.replace(escaped, "<redacted>"));
+  const safe = await execute('{"output_text":"123456789012345678901","model":"openai-model","status":"completed","usage":{"input_tokens":1.0,"output_tokens":2e0}}');
+  assert.equal(safe.content_text, "123456789012345678901");
+  assert.equal(safe.usage.total_tokens, 3);
+});
 
 test("fix1 Google documented thought summaries and signatures never enter final model-output text", async () => {
   const raw = documentedNativeResponse("google", "gemini-3.8-flash", "final answer");

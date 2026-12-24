@@ -9,6 +9,138 @@ import { evaluateTaskSemantics } from "../../benchmarks/openapi-comparison/v3/ca
 const packet = readTaskPacket(), tasks = packet.tasks, ledger = readEvidenceLedger();
 const grade = (answer, task, condition = "docai-selected") => grader.gradeParsedResponse({ parsed: parseProviderText(JSON.stringify(answer)), task, condition });
 const visit = (v, fn) => { if (!v || typeof v !== "object") return; fn(v); for (const child of Object.values(v)) visit(child, fn); };
+for (const [name, index, mutate, expected] of [
+  ["M1 missing checkout auth", 4, a => a.steps.items[1].request.headers.items.shift(), "fail"],
+  ["M1 conflicting cart parameter", 4, a => { a.steps.items[0].request.path_parameters.items[0].value.value = "wrong-cart"; }, "fail"],
+  ["M2 extra part", 1, a => a.request.parts.items.push({ ...structuredClone(a.request.parts.items[1]), name: "extra" }), "fail"],
+  ["M2 invented metadata filename", 1, a => a.request.validation.items.push({ target: "metadata", constraint: "filename-required", value: { status: "known", value: true } }), "fail"],
+  ["M3 literal payment inputs", 4, a => { a.steps.items[1].request.body.value.amount.value = 1200; a.steps.items[1].request.body.value.currency.value = "JPY"; }, "pass"],
+  ["M4 documented payment retry", 4, a => {
+    const r = structuredClone(a.failure_recovery.items[0]);
+    r.operation.value.path.value = "/v1/payments";
+    r.action.value.request_equivalence = "byte-identical";
+    r.preserve.items = [r.preserve.items[0], { ...r.preserve.items[2], target: { kind: "generated", rule: "opaque-string", scope: "payment" } }];
+    a.failure_recovery.items.push(r);
+  }, "pass"],
+]) test(name, () => {
+  const task = tasks[index], a = structuredClone(task.private.expected_outcome);
+  mutate(a);
+  assert.equal(grade(a, task).accuracy_status, expected);
+});
+test("M5 omitted available auth is missed, not an unsupported guess", () => {
+  const a = structuredClone(tasks[0].private.expected_outcome);
+  a.request.headers.items.shift();
+  assert.equal(grade(a, tasks[0]).uncertainty_status, "missed-fact");
+});
+test("M6 duplicate keys including escape-equivalent keys are exceptional", () => {
+  const original = JSON.stringify(tasks[0].private.expected_outcome);
+  for (const prefix of ['"request":null,', '"re\\u0071uest":null,']) {
+    const parsed = parseProviderText("{" + prefix + original.slice(1));
+    assert.equal(parsed.format_status, "invalid-json");
+    assert.equal(grader.gradeParsedResponse({ parsed, task: tasks[0], condition: "docai-selected" }).accuracy_status, "not-evaluated");
+  }
+  for (const text of ['{"x":{"a":1,"\\u0061":2}}', '```json\n{"x":{"a":1,"a":1}}\n```']) {
+    assert.equal(parseProviderText(text).format_status, "invalid-json");
+  }
+  assert.equal(parseProviderText('{"x":{"a":1},"y":{"a":2}}').format_status, "raw-json");
+});
+test("M3 preserves dependency identity and rejects wrong literal values", () => {
+  const task = tasks[4], a = structuredClone(task.private.expected_outcome);
+  a.steps.items[0].request.path_parameters.items[0].value.value = task.public.inputs.cart_id;
+  assert.equal(grade(a, task).accuracy_status, "pass");
+  a.steps.items[1].request.body.value.amount.value = 1201;
+  assert.equal(grade(a, task).accuracy_status, "fail");
+  a.steps.items[1].request.body.value.amount.value = 1200;
+  a.steps.items[1].request.body.value.cart_id.value = task.public.inputs.cart_id;
+  assert.equal(grade(a, task).accuracy_status, "fail");
+});
+test("M4 additional recovery cannot replay with an unsafe key or request", () => {
+  const task = tasks[4], a = structuredClone(task.private.expected_outcome);
+  const r = structuredClone(a.failure_recovery.items[0]);
+  r.operation.value.path.value = "/v1/payments";
+  r.action.value.request_equivalence = "byte-identical";
+  r.preserve.items.splice(1, 1);
+  r.preserve.items[1].target.scope = "payment";
+  a.failure_recovery.items.push(r);
+  assert.equal(grade(a, task).accuracy_status, "pass");
+  for (const mutate of [
+    v => { v.action.value.key_strategy = "new"; },
+    v => { v.action.value.request_equivalence = "changed"; },
+    v => { v.repeat_side_effect.value = true; },
+    v => { v.operation.value.path.value = "/v1/payments/unknown"; },
+    v => { v.preserve.items[1].target.scope = "order"; },
+    v => { v.action.value.max_attempts = { status: "known", value: 3 }; },
+  ]) {
+    const bad = structuredClone(a);
+    mutate(bad.failure_recovery.items.at(-1));
+    assert.equal(grade(bad, task).accuracy_status, "fail");
+  }
+});
+test("M4 rejected payment permits a corrected logical attempt only", () => {
+  const task = tasks[4], a = structuredClone(task.private.expected_outcome);
+  const r = structuredClone(a.failure_recovery.items[0]);
+  r.operation.value.path.value = "/v1/payments";
+  r.trigger.value.category = "rejected-input";
+  r.action.value = { kind: "correct-and-retry", key_strategy: "new", request_equivalence: "changed" };
+  const originalKey = { ...r.preserve.items[2], target: { kind: "generated", rule: "opaque-string", scope: "payment" } };
+  r.preserve.items = [];
+  a.failure_recovery.items.push(r);
+  const result = grade(a, task);
+  assert.equal(result.contract_status, "valid");
+  assert.equal(result.accuracy_status, "pass", JSON.stringify(result));
+  for (const mutate of [
+    v => { v.trigger.value.category = "ambiguous-outcome"; },
+    v => { v.trigger.value.status = 422; },
+    v => { v.action.value.key_strategy = "preserve"; },
+    v => { v.action.value.request_equivalence = "semantically-identical"; },
+    v => { v.repeat_side_effect.value = true; },
+    v => { v.preserve.items.push(originalKey); },
+    v => { v.preserve.items.push({ ...originalKey, target: { kind: "external-input", name: "card_token" } }); },
+    v => { v.action.value.max_attempts = { status: "known", value: 3 }; },
+  ]) {
+    const bad = structuredClone(a);
+    mutate(bad.failure_recovery.items.at(-1));
+    const rejected = grade(bad, task);
+    assert.equal(rejected.contract_status, "valid");
+    assert.equal(rejected.accuracy_status, "fail");
+  }
+});
+test("M4 other documented checkout recovery policies remain bounded", () => {
+  const task = tasks[4];
+  for (const [step, category, action, keep] of [
+    [0, "rejected-input", { kind: "correct-and-retry", key_strategy: "none", request_equivalence: "unchanged" }, false],
+    [2, "rejected-input", { kind: "correct-and-retry", key_strategy: "new", request_equivalence: "changed" }, false],
+    [2, "retryable-error", { kind: "retry", key_strategy: "preserve", request_equivalence: "semantically-identical" }, true],
+    [2, "early-event", { kind: "continue", key_strategy: "preserve", request_equivalence: "semantically-identical" }, true],
+    [1, "conflict", { kind: "select-original-or-new", key_strategy: "original-or-new", request_equivalence: "not-applicable" }, false],
+    [2, "conflict", { kind: "select-original-or-new", key_strategy: "original-or-new", request_equivalence: "not-applicable" }, false],
+  ]) {
+    const a = structuredClone(task.private.expected_outcome);
+    const r = structuredClone(a.failure_recovery.items[0]);
+    r.operation.value.path.value = a.steps.items[step].request.path.value;
+    r.trigger.value.category = category;
+    if (category === "conflict") Object.assign(r.trigger.value, { status: 409, code: "idempotency_conflict" });
+    r.action.value = action;
+    if (!keep) r.preserve.items = [];
+    a.failure_recovery.items.push(r);
+    const result = grade(a, task);
+    assert.equal(result.contract_status, "valid");
+    assert.equal(result.accuracy_status, "pass", JSON.stringify(result));
+    for (const mutate of [
+      v => { v.action.value.key_strategy = action.key_strategy === "new" ? "preserve" : "new"; },
+      v => { v.repeat_side_effect.value = true; },
+      v => { v.operation.value.path.value = "/v1/unknown"; },
+      v => { v.action.value.request_equivalence = action.request_equivalence === "changed" ? "unchanged" : "changed"; },
+      v => { v.trigger.value.code = "invented_error"; },
+    ]) {
+      const bad = structuredClone(a);
+      mutate(bad.failure_recovery.items.at(-1));
+      const rejected = grade(bad, task);
+      assert.equal(rejected.contract_status, "valid");
+      assert.equal(rejected.accuracy_status, "fail");
+    }
+  }
+});
 for (const task of tasks) test(`audit baseline: ${task.id}`, () => {
   const r = grade(task.private.expected_outcome, task);
   assert.equal(r.contract_status, "valid"); assert.equal(r.accuracy_status, "pass");

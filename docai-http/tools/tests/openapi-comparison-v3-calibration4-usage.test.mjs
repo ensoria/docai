@@ -85,6 +85,42 @@ test("Google generateContent counts use the same reviewed inclusion relationship
   assert.equal(usage.accounting_status, "complete");
 });
 
+for (const [envelope, native, details, modality, countKey] of [
+  ["Interactions", { ...google(), total_cached_tokens: 25 },
+    ["input_tokens_by_modality", "output_tokens_by_modality", "cached_tokens_by_modality", "tool_use_tokens_by_modality"], "text", "tokens"],
+  ["GenerateContent", { promptTokenCount: 100, candidatesTokenCount: 20, thoughtsTokenCount: 80,
+    totalTokenCount: 200, cachedContentTokenCount: 25, toolUsePromptTokenCount: 0 },
+    ["promptTokensDetails", "candidatesTokensDetails", "cacheTokensDetails", "toolUsePromptTokensDetails"], "TEXT", "tokenCount"],
+]) {
+  test(`${envelope} reconciles supplied text modality details without double counting`, () => {
+    const row = count => ({ modality, [countKey]: count });
+    const populated = { ...native, ...Object.fromEntries(details.map((key, index) => [key, [row([100, 20, 25, 0][index])]])) };
+    const checked = normalize("google", populated);
+    assert.deepEqual(checked, normalize("google", native));
+    assert.deepEqual(checked.input_components.map(c => c.tokens), [75, 25]);
+    assert.equal(checked.output_tokens, 100);
+    assert.equal(checked.accounting_status, "complete");
+    assert.equal(normalize("google", { ...populated, [details[3]]: [] }).accounting_status, "complete");
+    const missingAggregate = { ...populated };
+    delete missingAggregate[envelope === "Interactions" ? "total_input_tokens" : "promptTokenCount"];
+    const missing = normalize("google", missingAggregate);
+    assert.equal(missing.accounting_status, "unknown");
+    assert.equal(missing.input_tokens, null, "optional breakdown cannot substitute for missing native total");
+    const missingDetailCount = normalize("google", { ...populated, [details[0]]: [{ modality }] });
+    assert.notEqual(missingDetailCount.accounting_status, "complete");
+    assert.equal(missingDetailCount.input_tokens, 100);
+    assert.equal(normalize("google", { ...populated, [details[0]]: [row(-1)] }).accounting_status, "invalid");
+    for (const [index, total] of [100, 20, 25, 0].entries()) {
+      for (const broken of [[row(total + 1)], ...(total ? [[row(total - 1)], []] : []), [row(0), row(total)]]) {
+        const usage = normalize("google", { ...populated, [details[index]]: broken });
+        assert.equal(usage.accounting_status, "invalid", `${details[index]} ${JSON.stringify(broken)}`);
+        assert.ok(usage.issues.some(message => message.includes(details[index])));
+        assert.equal(usage.total_tokens, 200, "preserve known aggregate evidence");
+      }
+    }
+  });
+}
+
 for (const [provider, fixture, field] of [["openai", openai, "input_tokens"], ["anthropic", anthropic, "cache_read_input_tokens"], ["google", google, "total_thought_tokens"]]) {
   for (const bad of [-1, 1.5, Infinity, NaN, "10", {}, Number.MAX_SAFE_INTEGER + 1]) {
     test(`${provider} rejects invalid ${field}: ${String(bad)}`, () => {

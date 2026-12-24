@@ -91,6 +91,15 @@ which is a cache-read subset. GenerateContent's corresponding fields are
 `candidatesTokenCount`, `thoughtsTokenCount`, `promptTokenCount`, and
 `cachedContentTokenCount`. These two native naming families must not be mixed.
 Modality breakdowns are explanatory, not additional billing components.
+Under the bounded text/no-tools policy (E4 review correction, 2026-12-22 UTC),
+an omitted optional modality breakdown is permitted. If supplied, each
+breakdown must contain supported unique modalities and its nonnegative safe
+integer counts must reconcile with the corresponding aggregate: prompt input,
+final generated response (not thought tokens), cached input or tool-use
+prompt. A missing required counter remains unknown; a contradictory
+breakdown or duplicate modality invalidates accounting. Neither a detail
+count nor the cache subset is billed again. Preserve the original usage and
+known aggregate counters for diagnostic evidence.
 
 Implicit caching can apply without request cache options. Cached-read rates
 must be explicit; no cache-write/storage category is invented. Missing cache
@@ -156,10 +165,11 @@ returns a numerical estimate. Display rounding belongs to the presentation
 layer, never the budget-stop accumulator.
 
 `model_resolution_id` is an explicit packet identifier, not a model-name
-resolver. The later authority must validate it against the actual requested
-and resolved model, settings, rate tiers, dates and sources. These standalone
-helpers perform no catalog lookup and authorize nothing. The draft
-`estimate-cost.mjs` remains deliberately unavailable.
+resolver. The execution preflight validates the candidate packet against the
+actual requested and resolved model, settings, rate tiers, dates and sources.
+These standalone helpers perform no catalog lookup and authorize nothing.
+`estimate-cost.mjs` validates the reviewed draft candidate; neither its output
+nor a successful offline dated integrity check authorizes execution.
 
 ## Completion And Errors
 
@@ -182,8 +192,21 @@ HTTP errors retain redacted `raw_response`/`response_body`, UsageLedger and
 provider `completion`; error-classification `stop_reason` stays separate.
 Missing usage on an HTTP failure is unknown, never evidence of a free request.
 Response-bearing errors remain nonretryable. A transport/read failure without
-a usable body retains the existing transport error classification; its possible
-charge and stopping implications require execution-layer policy review.
+a usable body retains the existing transport error classification; an unknown
+potential charge requires a durable stop, not another request.
+
+The retained answer text is derived using the same provider-specific extraction
+as the adapter, from the redacted native response. Supported simultaneous
+answer representations must agree; malformed or unsupported native answer
+containers are not normal model answers. A safely representable malformed
+response retains its redacted object and known usage counts. If the wire body
+cannot be represented without losing numeric precision or is invalid JSON,
+retain safely redacted wire evidence instead of silently rounding/coercing it;
+do not infer accounting from that fallback. Such accounting defects are not
+given a model semantic score. The runner stops durably on unknown charge and
+does not resend the response-bearing request. Verification checks the canonical
+serial attempt order, nonoverlapping timestamps and checkpoint chronology,
+including reconciliation after interruption.
 
 Completion sources: [OpenAI Responses](https://developers.openai.com/api/reference/resources/responses/methods/create),
 [Anthropic stop reasons](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons),

@@ -1,5 +1,6 @@
 import { promptMessages } from "./prompt.mjs";
 import { types } from "node:util";
+import { assertPlainJson } from "./strict-json.mjs";
 import { normalizeProviderUsage } from "./provider-usage.mjs";
 import {
   ProviderResponseError,
@@ -53,7 +54,7 @@ export async function fetchProviderJson({
     );
   }
 
-  const body = parseJsonOrText(text);
+  const body = redactValue(parseJsonOrText(text, apiKey), apiKey);
   const requestId = providerRequestId(body, response.headers, apiKey);
   if (!response.ok) {
     const classification = classifyProviderError(response.status, body);
@@ -71,18 +72,27 @@ export async function fetchProviderJson({
       },
     );
   }
-  if (!body || typeof body !== "object" || Array.isArray(body)) {
-    throw new ProviderResponseError(`${provider} API returned a non-object response`, {
+  let contentText;
+  try {
+    if (!body || typeof body !== "object" || Array.isArray(body)) throw new Error("non-object response");
+    contentText = nativeProviderText(provider.toLowerCase(), body);
+    const completion = providerCompletion(provider.toLowerCase(), body);
+    if ([completion.provider_status, completion.stop_reason, body.model, body.modelVersion].some(v => v != null && typeof v !== "string")) throw new Error("invalid response metadata");
+  } catch {
+    throw new ProviderResponseError(`${provider} API returned malformed native response`, {
       httpStatus: response.status,
       category: "provider_response_format",
       providerRequestId: requestId,
-      responseBody: redactValue(body, apiKey),
+      responseBody: body,
+      usage: normalizeProviderUsage({ provider: provider.toLowerCase(), nativeUsage: nativeProviderUsage(provider.toLowerCase(), body) }),
+      completion: { ...providerCompletion(provider.toLowerCase(), body), complete: false, category: "incomplete" },
     });
   }
   return {
     body,
+    content_text: contentText,
     provider_request_id: requestId,
-    raw_response: redactValue(body, apiKey),
+    raw_response: body,
   };
 }
 
@@ -142,12 +152,195 @@ export function completion({
   };
 }
 
-function parseJsonOrText(text) {
+function parseJsonOrText(text, apiKey) {
   try {
-    return JSON.parse(text);
+    const value = JSON.parse(text);
+    assertPlainJson(value, "native response");
+    // The parsed number alone cannot reveal rounding (including overwritten members).
+    for (const [token] of text.matchAll(/"(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/gs)) {
+      if (token.startsWith('"')) continue;
+      const number = Number(token);
+      if (!Number.isFinite(number) || (Number.isInteger(number) && !Number.isSafeInteger(number))
+          || decimalIdentity(token) !== decimalIdentity(String(number))) throw new Error("nonrepresentable native number");
+    }
+    return value;
   } catch {
-    return text;
+    return redactWireText(text, apiKey);
   }
+}
+
+function decimalIdentity(token) {
+  const [mantissa, exponent = "0"] = token.toLowerCase().split("e");
+  const negative = mantissa.startsWith("-");
+  const [whole, fraction = ""] = mantissa.replace(/^-/, "").split(".");
+  const digits = (whole + fraction).replace(/^0+/, "");
+  if (!digits) return negative ? "-0" : "0";
+  const significant = digits.replace(/0+$/, "");
+  const power = BigInt(exponent) - BigInt(fraction.length) + BigInt(digits.length - significant.length);
+  return `${negative ? "-" : ""}${significant}e${power}`;
+}
+
+function redactWireText(text, apiKey) {
+  if (!apiKey) return text;
+  // Preserve numeric lexemes and all safe fragments. An undecodable escaped
+  // fragment cannot be proved credential-free, so mask it conservatively.
+  const redacted = text.replace(/"(?:[^"\\]|\\[\s\S])*(?:"|\\?$)|[^"]+/g, fragment => {
+    if (!fragment.startsWith('"')) return fragment.includes("\\") ? "<redacted>" : fragment;
+    try {
+      const decoded = JSON.parse(fragment);
+      const safe = redactText(decoded, apiKey);
+      return safe === decoded ? fragment : JSON.stringify(safe);
+    } catch {
+      return fragment.includes("\\") ? '"<redacted>"' : fragment;
+    }
+  });
+  return redactText(redacted, apiKey);
+}
+
+export function nativeProviderText(provider, response) {
+  if (!isNativeObject(response)) throw new Error("invalid native response");
+  if (provider === "anthropic") {
+    if (!Object.hasOwn(response, "content")) return "";
+    return joinNativeText(nativeBlocks(response.content).map(block => {
+      nativeText(block.type);
+      if (block.type === "text") {
+        checkNativeFields(block, ["type", "text"]);
+        return nativeText(block.text);
+      }
+      if (block.type === "thinking") {
+        checkNativeFields(block, ["type", "thinking", "signature"]);
+        nativeText(block.thinking);
+        if (Object.hasOwn(block, "signature")) nativeText(block.signature);
+      } else if (block.type === "redacted_thinking") {
+        checkNativeFields(block, ["type", "data"]);
+        if (Object.hasOwn(block, "data")) nativeText(block.data);
+      } else throw new Error("unsupported Anthropic content block");
+      return "";
+    }));
+  }
+  const representations = [];
+  if (Object.hasOwn(response, "output_text")) representations.push(nativeText(response.output_text));
+  if (provider === "openai" && Object.hasOwn(response, "output")) {
+    representations.push(joinNativeText(nativeBlocks(response.output).map(item => {
+      if (item.type === "message" || !Object.hasOwn(item, "type")) {
+        checkNativeFields(item, ["id", "type", "role", "status", "content"]);
+        return joinNativeText(nativeBlocks(item.content).map(checkedNativeTextBlock));
+      }
+      if (item.type !== "reasoning") throw new Error("unsupported OpenAI output item");
+      checkNativeFields(item, ["id", "type", "status", "summary", "encrypted_content"]);
+      if (Object.hasOwn(item, "summary")) nativeBlocks(item.summary).forEach(block => {
+        checkNativeFields(block, ["type", "text"]);
+        if (block.type !== "summary_text") throw new Error("invalid OpenAI reasoning summary block");
+        nativeText(block.text);
+      });
+      return "";
+    })));
+  } else if (provider === "google") {
+    if (Object.hasOwn(response, "steps")) {
+      const steps = nativeBlocks(response.steps);
+      const answer = joinNativeText(steps.map(step => {
+        nativeText(step.type);
+        if (step.type === "model_output") checkNativeFields(step, ["type", "content"]);
+        if (step.type === "thought") {
+          checkNativeFields(step, ["type", "signature", "summary"]);
+          nativeText(step.signature);
+        }
+        if (Object.hasOwn(step, "summary")) nativeBlocks(step.summary).forEach(googleNativeNode);
+        const content = step.type === "model_output" || Object.hasOwn(step, "content")
+          ? joinNativeText(nativeBlocks(step.content).map(googleNativeNode)) : "";
+        return step.type === "model_output" ? content : "";
+      }));
+      if (steps.some(step => step.type === "model_output")) representations.push(answer);
+    }
+    for (const key of ["outputs", "output"]) {
+      if (Object.hasOwn(response, key)) representations.push(googleNativeContainer(response[key]));
+    }
+    if (Object.hasOwn(response, "candidates")) {
+      for (const candidate of nativeBlocks(response.candidates)) {
+        checkNativeFields(candidate, [...GOOGLE_ANSWER_FIELDS, "finishReason", "index", "safetyRatings", "citationMetadata"]);
+        if (Object.hasOwn(candidate, "finishReason")) nativeText(candidate.finishReason);
+        if (GOOGLE_ANSWER_FIELDS.some(key => Object.hasOwn(candidate, key))) representations.push(googleAnswerText(candidate));
+        else if (!Object.hasOwn(candidate, "finishReason")) throw new Error("invalid metadata-only candidate");
+      }
+    }
+  }
+  return agreeingNativeText(representations);
+}
+
+function isNativeObject(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function nativeBlocks(value) {
+  if (!Array.isArray(value) || value.some(block => !isNativeObject(block) || Object.keys(block).length === 0)) throw new Error("invalid native content blocks");
+  return value;
+}
+
+function checkNativeFields(value, allowed) {
+  if (Object.keys(value).some(key => !allowed.includes(key))) throw new Error("unsupported field for native answer node");
+}
+
+function nativeText(value) {
+  if (typeof value !== "string") throw new Error("invalid native answer text");
+  return value;
+}
+
+function joinNativeText(values) {
+  return values.filter(Boolean).join("\n");
+}
+
+function agreeingNativeText(values) {
+  if (values.some(value => value !== values[0])) throw new Error("conflicting native answer representations");
+  return values[0] ?? "";
+}
+
+function checkedNativeTextBlock(block) {
+  if (Object.hasOwn(block, "type")) nativeText(block.type);
+  if (Object.hasOwn(block, "text")) nativeText(block.text);
+  if (block.type === "output_text") {
+    // record.mjs already enforces this leaf's closed shape for complete
+    // accounting; preserve response-bearing billing-defect evidence.
+    for (const key of ["content", "parts", "output", "outputs", "output_text", "steps", "candidates", "summary"]) {
+      if (Object.hasOwn(block, key)) throw new Error("unsupported nested native answer container");
+    }
+    return nativeText(block.text);
+  }
+  if (!Object.hasOwn(block, "type") && Object.hasOwn(block, "text")) {
+    checkNativeFields(block, ["text", "annotations", "logprobs"]);
+    return nativeText(block.text);
+  }
+  if (block.type === "refusal") {
+    checkNativeFields(block, ["type", "refusal"]);
+    nativeText(block.refusal);
+    return "";
+  }
+  throw new Error("invalid native text block");
+}
+
+function googleNativeContainer(value) {
+  return Array.isArray(value) ? joinNativeText(nativeBlocks(value).map(googleNativeNode)) : googleNativeNode(value);
+}
+
+const GOOGLE_ANSWER_FIELDS = ["text", "parts", "content", "output", "outputs"];
+
+function googleNativeNode(node) {
+  if (!isNativeObject(node) || Object.keys(node).length === 0) throw new Error("invalid Google content object");
+  checkNativeFields(node, [...GOOGLE_ANSWER_FIELDS, "type", "role", "thought"]);
+  if (Object.hasOwn(node, "type")) nativeText(node.type);
+  if (Object.hasOwn(node, "thought") && typeof node.thought !== "boolean") throw new Error("invalid Google thought flag");
+  const answer = googleAnswerText(node);
+  return node.type === "thought" || node.thought === true ? "" : answer;
+}
+
+function googleAnswerText(node) {
+  const values = [];
+  if (Object.hasOwn(node, "text")) values.push(nativeText(node.text));
+  if (Object.hasOwn(node, "parts")) values.push(joinNativeText(nativeBlocks(node.parts).map(googleNativeNode)));
+  for (const key of ["content", "output", "outputs"]) {
+    if (Object.hasOwn(node, key)) values.push(googleNativeContainer(node[key]));
+  }
+  if (values.length === 0) throw new Error("missing Google content representation");
+  return agreeingNativeText(values);
 }
 
 function classifyProviderError(status, body) {

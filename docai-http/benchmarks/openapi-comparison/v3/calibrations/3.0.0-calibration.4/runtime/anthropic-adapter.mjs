@@ -47,11 +47,7 @@ export function createAnthropicAdapter(input = {}) {
       });
       const response = fetched.body;
       return {
-        content_text: (response.content ?? [])
-          .filter((content) => content.type === "text")
-          .map((content) => content.text ?? "")
-          .filter(Boolean)
-          .join("\n"),
+        content_text: fetched.content_text,
         completion: providerCompletion("anthropic", response),
         usage: normalizeProviderUsage({ provider: "anthropic", nativeUsage: nativeProviderUsage("anthropic", response) }),
         resolved_model: response.model ?? modelResolution.resolved_model,

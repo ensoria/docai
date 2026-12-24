@@ -1,12 +1,113 @@
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { fixture, predecessor, revision, watchWrites } from "./calibration4-stop-helpers.mjs";
+import { documentedNativeResponse } from "./calibration4-evidence-helpers.mjs";
 
 let f;
 let accounting;
 before(async () => { f = await fixture(); accounting = (await f.load("record")).nativeAccountingForAttempt; });
 after(() => f?.cleanup());
 const fatalReasons = ["implementation-defect", "authentication_error", "billing_error", "model_unavailable"];
+
+test("E1/E3 round2 unsupported message text is retained and stops durably without resending", async () => {
+  const { createOpenAIAdapter } = await f.load("openai-adapter");
+  const expected = f.response(f.prompts[0]);
+  const raw = documentedNativeResponse("openai", expected.resolved_model, expected.content_text);
+  raw.output[0].text = "contradiction";
+  let calls = 0;
+  const adapter = createOpenAIAdapter({ apiKey: "synthetic-key", fetchImpl: async () => {
+    calls++;
+    return new Response(JSON.stringify(raw), { status: 200 });
+  } });
+  const options = f.execution(adapter.execute);
+  const result = await f.runner.runApprovedCalibration(options);
+  assert.equal(result.checkpoint.stop_reason, "accounting-unknown");
+  const ledger = f.ledger(options.store);
+  assert.equal(ledger.attempts[0].status, "provider-error");
+  assert.deepEqual(ledger.attempts[0].error.response_body, raw);
+  assert.equal(ledger.attempts[0].accounting.usage.total_tokens, 3);
+  assert.equal(ledger.attempts[0].accounting.charge.estimated_usd, null);
+  assert.equal(ledger.runs[0].accuracy_status, "not-evaluated");
+  assert.deepEqual(f.verifier.verifyCalibrationEvidence(ledger).failures, []);
+  await f.runner.runApprovedCalibration(options);
+  assert.equal(calls, 1);
+});
+
+test("E3 malformed successful response retains native body, known counts and durable stop", async () => {
+  const { createOpenAIAdapter } = await f.load("openai-adapter");
+  const model = f.models.targets[0].resolved_model;
+  const raw = { model, status: "completed", output: {}, usage: { input_tokens: 1, output_tokens: 2,
+    total_tokens: 3, input_tokens_details: { cached_tokens: 0, cache_write_tokens: 0 } } };
+  let calls = 0;
+  const adapter = createOpenAIAdapter({ apiKey: "synthetic-key", fetchImpl: async () => {
+    calls++;
+    return new Response(JSON.stringify(raw), { status: 200 });
+  } });
+  const options = f.execution(adapter.execute);
+  const result = await f.runner.runApprovedCalibration(options);
+  assert.equal(result.checkpoint.stop_reason, "accounting-unknown");
+  const ledger = f.ledger(options.store);
+  assert.equal(ledger.attempts[0].status, "provider-error");
+  assert.deepEqual(ledger.attempts[0].error.response_body, raw);
+  assert.equal(ledger.attempts[0].accounting.usage.total_tokens, 3);
+  assert.equal(ledger.runs[0].accuracy_status, "not-evaluated");
+  assert.deepEqual(f.verifier.verifyCalibrationEvidence(ledger).failures, []);
+  await f.runner.runApprovedCalibration(options);
+  assert.equal(calls, 1);
+});
+
+for (const extra of [{ outputs: [{ text: "contradictory answer" }] }, { candidates: [null] }]) {
+  test(`E1/E3 rereview Google ${Object.keys(extra)[0]} stops durably with native evidence`, async () => {
+    const { createGoogleAdapter } = await f.load("google-adapter");
+    let calls = 0, googleCalls = 0, raw;
+    const options = f.execution(async ({ prompt, modelResolution }) => {
+      calls++;
+      if (prompt.target.provider !== "google") return f.response(prompt);
+      raw = { ...f.response(prompt).raw_response, ...extra };
+      return createGoogleAdapter({ apiKey: "synthetic-key", fetchImpl: async () => {
+        googleCalls++;
+        return new Response(JSON.stringify(raw), { status: 200 });
+      } }).execute({ prompt, modelResolution });
+    });
+    const result = await f.runner.runApprovedCalibration(options);
+    assert.equal(result.checkpoint.stop_reason, "accounting-unknown");
+    const ledger = f.ledger(options.store);
+    const attempt = ledger.attempts.at(-1);
+    assert.equal(attempt.status, "provider-error");
+    assert.deepEqual(attempt.error.response_body, raw);
+    assert.equal(attempt.accounting.usage.total_tokens, 3);
+    assert.equal(attempt.accounting.charge.estimated_usd, null);
+    assert.equal(ledger.runs.at(-1).accuracy_status, "not-evaluated");
+    assert.deepEqual(f.verifier.verifyCalibrationEvidence(ledger).failures, []);
+    const before = calls;
+    await f.runner.runApprovedCalibration(options);
+    assert.equal(calls, before);
+    assert.equal(googleCalls, 1);
+  });
+}
+
+test("E3 rereview precision-loss wire evidence stops without fabricating counts or resending", async () => {
+  const { createOpenAIAdapter } = await f.load("openai-adapter");
+  const wire = '{"output_text":"\\u0073ynthetic-key","usage":{"input_tokens":9007199254740993}}';
+  let calls = 0;
+  const adapter = createOpenAIAdapter({ apiKey: "synthetic-key", fetchImpl: async () => {
+    calls++;
+    return new Response(wire, { status: 200 });
+  } });
+  const options = f.execution(adapter.execute);
+  const result = await f.runner.runApprovedCalibration(options);
+  assert.equal(result.checkpoint.stop_reason, "accounting-unknown");
+  const ledger = f.ledger(options.store);
+  const attempt = ledger.attempts[0];
+  assert.equal(attempt.status, "provider-error");
+  assert.equal(attempt.error.response_body, wire.replace("\\u0073ynthetic-key", "<redacted>"));
+  assert.equal(attempt.accounting.usage.input_tokens, null);
+  assert.equal(attempt.accounting.charge.estimated_usd, null);
+  assert.equal(ledger.runs[0].accuracy_status, "not-evaluated");
+  assert.deepEqual(f.verifier.verifyCalibrationEvidence(ledger).failures, []);
+  await f.runner.runApprovedCalibration(options);
+  assert.equal(calls, 1);
+});
 
 function fatalLedger(reason) {
   const prompt = f.prompts[0];
@@ -122,7 +223,7 @@ for (const reason of ["authentication_error", "billing_error", "model_unavailabl
       const costTokens = Math.ceil(f.cost.calibration.cost_ceiling_usd * 1000000 / f.models.targets[0].pricing.usd_per_million_tokens.output) + 1;
       assert.ok(costTokens < f.cost.calibration.total_tokens_ceiling);
       return f.response(prompt, reason === "token-ceiling"
-        ? { input_tokens: 215609, output_tokens: 0, total_tokens: 215609 }
+        ? { input_tokens: Math.ceil(f.cost.calibration.total_tokens_ceiling / 3), output_tokens: 0, total_tokens: Math.ceil(f.cost.calibration.total_tokens_ceiling / 3) }
         : { input_tokens: 0, output_tokens: costTokens, total_tokens: costTokens });
     });
     const first = await f.runner.runApprovedCalibration(options);
@@ -148,6 +249,7 @@ for (const reason of [...fatalReasons, "nonfatal"]) {
       ledger.attempts.forEach((attempt) => options.store.appendAttempt(attempt));
       if (!missingRun) ledger.runs.forEach((run) => options.store.appendRun(run));
       options.store.writeCheckpoint("calibration", checkpoint);
+      options.clock = () => ledger.attempts.at(-1).ended_at;
       const result = await f.runner.runApprovedCalibration(options);
       assert.equal(result.checkpoint.status, reason === "nonfatal" ? "complete" : "stopped");
       assert.equal(result.checkpoint.stop_reason, reason === "nonfatal" ? null : reason);

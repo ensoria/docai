@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { nativeAttempt } from "./calibration4-evidence-helpers.mjs";
+import { nativeAttempt, setNativeText, documentedNativeResponse, nestedLocationCases } from "./calibration4-evidence-helpers.mjs";
 import { accountingStopReason, nativeAccountingForAttempt, reconstructAttemptAccounting, validateAttemptAccounting } from "../../benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.4/runtime/record.mjs";
 import { providerCompletion } from "../../benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.4/runtime/provider-adapter-utils.mjs";
 
@@ -29,6 +29,152 @@ const packet = readTaskPacket(plan);
 const prompts = buildCalibrationPrompts({ plan, packet });
 const tasks = packet.tasks.filter((task) => plan.calibration.task_ids.includes(task.id));
 
+for (const [provider, label, mutate] of nestedLocationCases) {
+  test(`E1/E3 round2 retained ${provider} ${label} cannot score`, () => {
+    const prompt = prompts.find(p => p.target.provider === provider);
+    const original = responseAttempt(prompt);
+    const raw = documentedNativeResponse(provider, original.response.resolved_model, original.response.content_text);
+    mutate(raw, original.response.content_text);
+    original.response.raw_response = raw;
+    original.response.completion = providerCompletion(provider, raw);
+    original.accounting = nativeAccountingForAttempt(original);
+    original.response.usage = original.accounting.usage;
+    assert.equal(original.accounting.charge.status, "unknown");
+    assert.equal(original.accounting.usage.total_tokens, 3);
+    assert.throws(() => deriveCanonicalRun({ plan, prompt, task: taskFor(prompt), attempts: [original], runnerRevision: RUNNER_REVISION }));
+    const retained = terminalAttempt(prompt, "provider-error", {
+      name: "ProviderResponseError", message: "malformed native response", http_status: 200,
+      category: "provider_response_format", stop_reason: null, provider_request_id: null,
+      response_body: raw, retryable: false, usable_response: true,
+    });
+    const run = deriveCanonicalRun({ plan, prompt, task: taskFor(prompt), attempts: [retained], runnerRevision: RUNNER_REVISION });
+    assert.equal(run.accuracy_status, "not-evaluated");
+    assert.deepEqual(run.raw_response, raw);
+    assert.equal(run.usage.total_tokens, 3);
+  });
+}
+
+test("E1/E3 round2 documented OpenAI reasoning remains priced and excluded from answer", () => {
+  const prompt = prompts.find(p => p.target.provider === "openai");
+  const attempt = responseAttempt(prompt);
+  const raw = documentedNativeResponse("openai", attempt.response.resolved_model, attempt.response.content_text);
+  raw.output.unshift({ id: "synthetic-reasoning", type: "reasoning", summary: [{ type: "summary_text", text: "hidden" }] });
+  attempt.response.raw_response = raw;
+  attempt.response.completion = providerCompletion("openai", raw);
+  attempt.accounting = nativeAccountingForAttempt(attempt);
+  attempt.response.usage = attempt.accounting.usage;
+  assert.equal(attempt.accounting.charge.status, "complete");
+  assert.equal(deriveCanonicalRun({ plan, prompt, task: taskFor(prompt), attempts: [attempt], runnerRevision: RUNNER_REVISION }).accuracy_status, "pass");
+});
+
+test("E1/E3 rereview retained conflicts and malformed aliases never mint a semantic score", () => {
+  const prompt = prompts.find(p => p.target.provider === "google");
+  const original = responseAttempt(prompt);
+  const answer = original.response.content_text;
+  const raw = documentedNativeResponse("google", original.response.resolved_model, answer);
+  for (const extra of [
+    { outputs: [{ text: "{}" }] }, { output: [{ text: "{}" }] },
+    { candidates: [{ content: { parts: [{ text: "{}" }] }, finishReason: "STOP" }] },
+    { candidates: [null] }, { candidates: {} }, { outputs: null }, { output: {} },
+    { candidates: [{ finishReason: "STOP", candidates: [null] }] },
+    { outputs: [{ text: answer, steps: [{ text: "{}" }] }] },
+  ]) {
+    const response = { ...raw, ...extra };
+    const accounting = reconstructAttemptAccounting({ provider: "google", targetId: prompt.target.id, rawResponse: response });
+    assert.equal(accounting.charge.status, "unknown", JSON.stringify(extra));
+    assert.equal(accounting.usage.total_tokens, 3);
+    const forged = structuredClone(original);
+    forged.response.raw_response = response;
+    forged.response.usage = accounting.usage;
+    forged.response.completion = providerCompletion("google", response);
+    forged.accounting = accounting;
+    assert.throws(() => deriveCanonicalRun({ plan, prompt, task: taskFor(prompt), attempts: [forged], runnerRevision: RUNNER_REVISION }));
+    const retained = terminalAttempt(prompt, "provider-error", {
+      name: "ProviderResponseError", message: "malformed native response", http_status: 200,
+      category: "provider_response_format", stop_reason: null, provider_request_id: null,
+      response_body: response, retryable: false, usable_response: true,
+    });
+    const run = deriveCanonicalRun({ plan, prompt, task: taskFor(prompt), attempts: [retained], runnerRevision: RUNNER_REVISION });
+    assert.equal(run.accuracy_status, "not-evaluated");
+    assert.deepEqual(run.raw_response, response);
+    assert.equal(run.usage.total_tokens, 3);
+  }
+  const agreeing = { ...raw, outputs: [{ text: answer }], output: { text: answer },
+    candidates: [{ finishReason: "STOP" }, { content: { parts: [{ text: "hidden thought", thought: true }, { text: answer }] }, finishReason: "STOP" }] };
+  const accounting = reconstructAttemptAccounting({ provider: "google", targetId: prompt.target.id, rawResponse: agreeing });
+  assert.equal(accounting.charge.status, "complete");
+  original.response.raw_response = agreeing;
+  original.response.completion = providerCompletion("google", agreeing);
+  original.response.usage = accounting.usage;
+  original.accounting = accounting;
+  assert.equal(deriveCanonicalRun({ plan, prompt, task: taskFor(prompt), attempts: [original], runnerRevision: RUNNER_REVISION }).accuracy_status, "pass");
+});
+
+test("E3 rereview retained malformed OpenAI and Anthropic containers preserve known usage without a score", () => {
+  for (const [provider, extra] of [
+    ["openai", { output: [{ type: "message", content: null }] }],
+    ["openai", { output: [{ type: "reasoning", summary: null }] }],
+    ["openai", { output: [{ type: "message", content: [{ text: "{}", content: null }] }] }],
+    ["openai", { output: [{ type: "text", content: [{ type: "output_text", text: "{}" }] }] }],
+    ["openai", { created_at: 9007199254740992 }],
+    ["anthropic", { content: null }],
+    ["anthropic", { content: [{}] }],
+    ["anthropic", { content: [{ type: "text", text: "{}", parts: null }] }],
+  ]) {
+    const prompt = prompts.find(p => p.target.provider === provider);
+    const raw = { ...responseAttempt(prompt).response.raw_response, ...extra };
+    const accounting = reconstructAttemptAccounting({ provider, targetId: prompt.target.id, rawResponse: raw });
+    assert.equal(accounting.charge.status, "unknown");
+    assert.equal(accounting.usage.total_tokens, 30);
+    const retained = terminalAttempt(prompt, "provider-error", {
+      name: "ProviderResponseError", message: "malformed response", http_status: 200,
+      category: "provider_response_format", stop_reason: null, provider_request_id: null,
+      response_body: raw, retryable: false, usable_response: true,
+    });
+    const run = deriveCanonicalRun({ plan, prompt, task: taskFor(prompt), attempts: [retained], runnerRevision: RUNNER_REVISION });
+    assert.equal(run.accuracy_status, "not-evaluated");
+    assert.deepEqual(run.raw_response, raw);
+  }
+});
+
+test("E2 unknown accounting retains native evidence but does not score", () => {
+  const attempt = responseAttempt(prompts[0]);
+  attempt.response.raw_response.model = "unreviewed-model";
+  attempt.accounting = nativeAccountingForAttempt(attempt);
+  const run = deriveCanonicalRun({ plan, prompt: prompts[0], task: taskFor(prompts[0]), attempts: [attempt], runnerRevision: RUNNER_REVISION });
+  assert.equal(run.accuracy_status, "not-evaluated");
+  assert.deepEqual(run.raw_response, attempt.response.raw_response);
+  assert.equal(run.usage.total_tokens, 30);
+});
+
+test("E5 rejects swapped global attempts even when individual records are valid", () => {
+  const ledger = syntheticLedger();
+  [ledger.attempts[0], ledger.attempts[1]] = [ledger.attempts[1], ledger.attempts[0]];
+  assert.equal(verifyCalibrationEvidence(ledger).evidence, null);
+  assert.equal(reconcileCalibrationEvidence(ledger).reconciliation, null);
+});
+
+test("E5 rejects overlapping canonical attempts and their crash reconciliation", () => {
+  const ledger = syntheticLedger();
+  const last = ledger.attempts.at(-1);
+  const prior = ledger.attempts.at(-2);
+  last.started_at = prior.started_at;
+  last.ended_at = prior.ended_at;
+  ledger.runs[ledger.runs.length - 1] = deriveCanonicalRun({ plan, prompt: prompts.at(-1), task: taskFor(prompts.at(-1)), attempts: [last], runnerRevision: RUNNER_REVISION });
+  assert.equal(verifyCalibrationEvidence(ledger).evidence, null);
+  ledger.runs.pop();
+  ledger.checkpoint = stalePredecessor(ledger, last.run_id);
+  assert.equal(reconcileCalibrationEvidence(ledger).reconciliation, null);
+});
+
+test("M6 retained native duplicate answer members are format-invalid", () => {
+  const attempt = responseAttempt(prompts[0]);
+  setNativeText(attempt, '{"uncertainties":[],"uncertainties":null}');
+  const run = deriveCanonicalRun({ plan, prompt: prompts[0], task: taskFor(prompts[0]), attempts: [attempt], runnerRevision: RUNNER_REVISION });
+  assert.equal(run.format_status, "invalid-json");
+  assert.equal(run.accuracy_status, "not-evaluated");
+});
+
 test("rejects fabricated all-pass claims without a provider call", () => {
   let providerCalls = 0;
   const fabricatedAllPass = syntheticLedger({ fabricateRuns: true });
@@ -47,7 +193,7 @@ test("rejects a retained payload mismatch behind a claimed-pass run", () => {
   const result = verifyCalibrationEvidence(ledger);
 
   assert.equal(result.evidence, null);
-  assert.match(result.failures.join("\n"), /derived run mismatch/);
+  assert.match(result.failures.join("\n"), /content_text differs from native evidence/);
 });
 
 test("verifies an entire canonical 24-run ledger and mints immutable evidence", () => {
@@ -126,9 +272,9 @@ test("derives complete deterministic records for every terminal path", async (t)
   const prompt = prompts[0];
   const task = taskFor(prompt);
   const invalidResponse = responseAttempt(prompt);
-  invalidResponse.response.content_text = "not JSON";
+  setNativeText(invalidResponse, "not JSON");
   const incompleteResponse = responseAttempt(prompt);
-  incompleteResponse.response.content_text = '{"partial":';
+  setNativeText(incompleteResponse, '{"partial":');
   incompleteResponse.response.raw_response.status = "incomplete";
   incompleteResponse.response.raw_response.incomplete_details = { reason: "max_tokens" };
   incompleteResponse.response.completion = {
@@ -1211,10 +1357,7 @@ function taskFor(prompt) {
 }
 
 function responseAttempt(prompt) {
-  const attempt = nativeAttempt(prompt, tasks, plan, RUNNER_REVISION);
-  attempt.started_at = "2026-09-08T00:00:00.000Z";
-  attempt.ended_at = "2026-09-08T00:00:01.000Z";
-  return attempt;
+  return nativeAttempt(prompt, tasks, plan, RUNNER_REVISION);
 }
 
 function incompleteAttempt(prompt) {
@@ -1284,7 +1427,7 @@ function checkpoint(runs) {
     completed_run_ids: runs.map((run) => run.run_id),
     in_flight_attempt: null,
     runner_revision: RUNNER_REVISION,
-    updated_at: "2026-09-08T00:00:01.000Z",
+    updated_at: runs.at(-1)?.ended_at ?? "2026-09-08T00:00:01.000Z",
   };
 }
 

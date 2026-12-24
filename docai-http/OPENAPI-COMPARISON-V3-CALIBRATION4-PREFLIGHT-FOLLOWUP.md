@@ -66,6 +66,15 @@ publication. Do not extend an expired packet's validity or select January
 prices automatically. If execution must span a pricing transition, explicitly
 review the pricing-period and stop-policy design before freezing.
 
+After the later independent methodology review corrections, the same 24
+prompt identities were regenerated on 2026-12-22 UTC. The revised draft packet
+uses 232101 approximate input tokens, 255324 contingent input, 393216 generated,
+and a 648540 projected token stop. Its December cost stop is USD7.202513
+(machine value remains unrounded), superseding the earlier scenario above.
+The exact model panel and December rates are unchanged. A future January
+estimate must be recalculated from the revised metrics and freshly checked
+official rates, not copied from the earlier scenario.
+
 Verification: candidate estimator reported `candidate-valid-not-authorized`.
 The independent pricing reviewer approved the updated model/rate packet with
 a minor stale-date documentation finding (corrected). The first full suite
@@ -140,9 +149,16 @@ review. Before production publication, an independent reviewer must inspect
 the calibration.4 authority implementation and the current complete package
 against the approved design and plan, including its source-ledger and prompt
 parity, grading and accounting contracts, and offline regression evidence.
-The previously interrupted authority review has no verdict. The current
-passing readiness status and refreshed draft pricing do not resolve that review
-or authorize publication. Do not publish or send Live requests yet.
+The previously interrupted authority review has no verdict. As of 2026-12-24
+UTC, all eleven methodology and execution findings have been corrected and
+independently accepted in their respective scopes (see the
+[remediation checklist](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md)).
+The full offline suite passed 719/719 with no skips, historical-policy readiness
+passed, and all five draft checks passed with zero provider calls. Regenerated
+schedule, prompt and context-metric bytes matched. Historical runtime
+reproduction remains explicitly not reproduced under the approved policy.
+This evidence supports, but does not replace, independent authority and final
+integration acceptance. Do not publish or send Live requests yet.
 
 ### Independent Reviewer Handoff
 
@@ -170,3 +186,37 @@ or an explicit no-blocker verdict for the reviewed draft. No live inference,
 production pin/publication, historical modification or disclosure of API keys
 is needed for this review. The pricing packet is date-sensitive and must be
 rechecked immediately before any later publication.
+
+### Outstanding Authority Review Procedure
+
+If the independent authority review cannot be completed in the coding-agent
+environment, ask an independent code reviewer with access to the current branch
+to examine the following successor-only files and their interactions:
+
+- `runtime/freeze.mjs` and `runtime/freeze-authority.mjs`: the approved
+  exact-manifest commitment, inventory and one-time publication contract.
+- `runtime/check-plan.mjs`, `runtime/run-calibration.mjs` and
+  `runtime/runner.mjs`: consistency of the frozen-preflight and runtime revision
+  interfaces with the documented authority boundary.
+- `README.md` (Exact Manifest Authority and Publication Outcomes), and
+  `docai-http/tools/tests/openapi-comparison-v3-calibration4-authority.test.mjs`,
+  `openapi-comparison-v3-calibration4-freeze.test.mjs` and the successor
+  freeze/CLI helpers: correspondence of the documented guarantee, tests and
+  implementation.
+
+Runtime files and README above are relative to
+`docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.4/`.
+The reviewer should record the reviewed commit, read the authority section of
+the approved design, inspect the listed source and existing offline tests,
+and report blocking/important findings, file and line, or explicit approval
+with any limitations. Do not publish a manifest, set the production authority
+digest, run paid inference or share private responses/key values. The task is
+an ordinary independent source review, not an instruction for an external
+service to execute the benchmark. Use the already recorded offline test
+evidence or run the existing tests in a local checkout with no provider keys
+or Live approval environment variables set. A review should not modify the
+reviewed draft; proposed corrections should be reported to the maintainer.
+
+The prior authority review was interrupted before returning a verdict; no
+pass has been inferred. Acceptance of other components of the package does
+not substitute for acceptance of this boundary.

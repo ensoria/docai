@@ -47,7 +47,7 @@ export function createGoogleAdapter(input = {}) {
       });
       const response = fetched.body;
       return {
-        content_text: extractGoogleText(response),
+        content_text: fetched.content_text,
         completion: providerCompletion("google", response),
         usage: normalizeProviderUsage({ provider: "google", nativeUsage: nativeProviderUsage("google", response) }),
         resolved_model: response.model ?? response.modelVersion ?? modelResolution.resolved_model,
@@ -56,16 +56,4 @@ export function createGoogleAdapter(input = {}) {
       };
     },
   };
-}
-
-function extractGoogleText(response) {
-  if (typeof response.output_text === "string") return response.output_text;
-  return collectText(response.steps ?? response.outputs ?? response.output ?? response.candidates ?? []);
-}
-
-function collectText(value) {
-  if (Array.isArray(value)) return value.map(collectText).filter(Boolean).join("\n");
-  if (!value || typeof value !== "object") return "";
-  if (typeof value.text === "string") return value.text;
-  return collectText(value.parts ?? value.content ?? value.output ?? value.outputs ?? []);
 }

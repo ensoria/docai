@@ -60,6 +60,10 @@ for (const mode of ["openai-billing", "google-tool"]) test(`fix1 actual CLI ${mo
   assert.equal(f.store.readCheckpoint().stop_reason, "accounting-unknown");
   const last = f.store.listAttempts().at(-1);
   assert.equal(last.accounting.charge.estimated_usd, null);
+  const lastRun = f.store.listRuns().at(-1);
+  assert.equal(lastRun.accuracy_status, "not-evaluated");
+  assert.equal(lastRun.implementation_defect, true);
+  assert.deepEqual(lastRun.raw_response, last.response.raw_response);
   if (mode === "openai-billing") assert.equal(last.response.raw_response.output[0].content[0].billing_addon, null);
   else assert.equal(last.response.raw_response.steps.at(-1).type, "function_call");
   const before = f.calls();

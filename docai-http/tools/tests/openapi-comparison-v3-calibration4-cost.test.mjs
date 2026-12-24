@@ -150,8 +150,8 @@ test("checked-in candidate data reproduce against generated full-payload metrics
   const estimate = read("cost-estimate.json");
   assert.doesNotThrow(() => validateCostEstimate(plan, estimate, packet, read("private/contexts/calibration-metrics.json"), offline));
   assert.equal(estimate.valid_through, "2026-12-31");
-  assert.equal(estimate.calibration.total_tokens_ceiling, 646827);
-  assert.ok(Math.abs(estimate.calibration.cost_ceiling_usd - 7.19266325) < 1e-12);
+  assert.equal(estimate.calibration.total_tokens_ceiling, 648540);
+  assert.ok(Math.abs(estimate.calibration.cost_ceiling_usd - 7.202513) < 1e-12);
 });
 
 test("dated integrity remains reproducible while default UTC eligibility expires", () => {

@@ -66,11 +66,12 @@ for each provider. All input-category extrema are priced through priceUsage;
 the largest category covers mixtures of those disjoint categories. No second
 independent billing formula is used and no cache-hit saving is assumed.
 
-24 requests, eight/provider: 230544 approximate input, 253611 contingent input,
-393216 requested generated allocation, **646827 projected token stop** and
-**USD 7.19266325 projected cost stop**. Per provider: 84537 contingent input +
-131072 generated = 215609 tokens; USD maxima OpenAI 4.98887250, Anthropic 1.648868,
-Google 0.55492275. Machine artifacts retain unrounded sums. Display decimals
+After methodology remediation and prompt regeneration, 24 requests,
+eight/provider: 232101 approximate input, 255324 contingent input,
+393216 requested generated allocation, **648540 projected token stop** and
+**USD 7.202513 projected cost stop**. Per provider: 85108 contingent input +
+131072 generated = 216180 tokens; USD maxima OpenAI 4.996010, Anthropic 1.651152,
+Google 0.555351. Machine artifacts retain unrounded sums. Display decimals
 are not budget accumulators. These are planning thresholds, not guaranteed
 invoice caps: tokenization, request overhead and provider behavior may differ.
 

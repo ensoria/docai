@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { readAnswerPointer, referenceIdentity, validateAnswerRelations, collectionIdentity, isAnswerCollectionPath, stableJson, walk } from "./answer-values.mjs";
+import { readAnswerPointer, referenceIdentity, validateAnswerRelations, collectionIdentity, isAnswerCollectionPath, stableJson, walk, resolveTaskInput } from "./answer-values.mjs";
 import { assertPlainJson } from "./strict-json.mjs";
 
 const CONDITIONS = new Set(["openapi-raw", "openapi-sliced", "openapi-enriched", "docai-selected"]);
@@ -16,6 +16,11 @@ export function evaluateTaskSemantics({ answer, task, condition, ledger }) {
     if (v.status === "unknown" || v.status === "partial") failures.push({ predicate_id: "language:required-knowledge", path, category: "required-knowledge", message: "Required answer knowledge is incomplete" });
   });
   const env = environment();
+  env.inputs = task.public.inputs;
+  env.identityInputs = new Set();
+  walk(task.private.expected_outcome, "", (v, path) => {
+    if (v.kind === "task-input" && /\/(?:keep|preserve)\//.test(path)) env.identityInputs.add(v.name);
+  });
   const expected = task.private.expected_outcome;
   // These existing source-mapped key facts require visible ASCII strings, which UUIDs satisfy.
   const keyFacts = new Set(["common:create-idempotency", "checkout:payment-idempotency", "checkout:order-idempotency"]);
@@ -39,7 +44,8 @@ export function evaluateTaskSemantics({ answer, task, condition, ledger }) {
     if (policyCollection(assertion.path) && Array.isArray(resolved.value?.items)) {
       const canonical = readAnswerPointer(expected, assertion.path).value;
       for (const [i, item] of resolved.value.items.entries()) {
-        if (!(canonical?.items ?? []).some((v) => collectionIdentity(item, assertion.path) === collectionIdentity(v, assertion.path))) {
+        if (!(canonical?.items ?? []).some((v) => collectionIdentity(item, assertion.path) === collectionIdentity(v, assertion.path))
+            && !documentedCheckoutRecovery(task, assertion.path, item, env)) {
           failures.push({ predicate_id, path: `${assertion.path}/items/${i}`, category: assertion.failure_category, message: "Additional policy or state has no documented counterpart" });
         }
       }
@@ -49,7 +55,7 @@ export function evaluateTaskSemantics({ answer, task, condition, ledger }) {
     const available = row ? row.availability[condition] === "available" : !(missingKey && task.private.fact_inventory[missingKey].includes(assertion.fact_id));
     const canonical = readAnswerPointer(expected, assertion.path).value;
     const claim = claimState(resolved, assertion.value, assertion.path, env, canonical);
-    const status = available ? (claim === "unknown" ? "missed-fact" : "none")
+    const status = available ? (["unknown", "absent"].includes(claim) ? "missed-fact" : "none")
       : claim === "unknown" ? (reportedGap(answer, resolved, assertion.value, assertion.path, env, canonical) ? "reported-gap" : "none") : claim === "known" ? "unsupported-guess" : "none";
     diagnostics.push({ predicate_id, fact_id: assertion.fact_id, path: assertion.path, availability: available ? "available" : "missing", status });
   }
@@ -79,6 +85,12 @@ function assertionResult(resolved, assertion, env) {
 }
 
 function match(actual, expected, path, env, subset = false) {
+  // Supplied values are interchangeable only at value-bearing request positions.
+  if (env.inputs && /^(?:\/request|\/steps\/items\/\d+\/request)\/(?:body\/value\/|path_parameters\/items\/\d+\/value\/)/.test(path)
+      && expected?.kind === "task-input" && !env.identityInputs.has(expected.name)) {
+    const resolved = actual?.kind === "task-input" && Object.hasOwn(env.inputs, actual.name) ? resolveTaskInput(actual, env.inputs) : actual;
+    return isDeepStrictEqual(resolved, resolveTaskInput(expected, env.inputs));
+  }
   if (expected === null || typeof expected !== "object") return isDeepStrictEqual(actual, expected);
   if (actual === null || typeof actual !== "object") return false;
   if (expected.kind && ["task-input", "external-input", "generated", "step-output"].includes(expected.kind)) return matchReference(actual, expected, env);
@@ -260,3 +272,53 @@ function sameMember(actual, expected, path, env) {
 }
 function escape(value) { return value.replaceAll("~", "~0").replaceAll("/", "~1"); }
 function policyCollection(path) { return /\/(?:retry|failure_recovery|webhook_reconciliation|reconciliation|states_after_success|record_states)$/.test(path); }
+
+function documentedCheckoutRecovery(task, path, item, env) {
+  if (task.id !== "complete-checkout-workflow" || path !== "/failure_recovery") return false;
+  const template = structuredClone(task.private.expected_outcome.failure_recovery.items[0]);
+  const location = "/failure_recovery/items/0";
+  const [cart, payment, order] = task.private.expected_outcome.steps.items;
+  const matches = () => match(item, template, location, copy(env));
+  if (item.trigger.value?.category === "conflict") {
+    template.trigger.value = { category: "conflict", status: 409, code: "idempotency_conflict" };
+    template.action.value = { kind: "select-original-or-new", key_strategy: "original-or-new", request_equivalence: "not-applicable" };
+    template.preserve.items = [];
+    return [payment, order].some(step => {
+      template.operation.value.path.value = step.request.path.value;
+      return matches();
+    });
+  }
+  // Stable checkout recovery distinguishes a rejected request from an unknown outcome.
+  if (item.trigger.value?.category === "rejected-input") {
+    template.trigger.value.category = "rejected-input";
+    template.action.value = { kind: "correct-and-retry", key_strategy: "new", request_equivalence: "changed" };
+    template.preserve.items = [];
+    for (const step of [payment, order]) {
+      template.operation.value.path.value = step.request.path.value;
+      if (matches()) return true;
+    }
+    // Correct cart contents, then restart validation of the same cart; no key.
+    template.operation.value.path.value = cart.request.path.value;
+    template.action.value.key_strategy = "none";
+    template.action.value.request_equivalence = "unchanged";
+    return matches();
+  }
+  if (item.trigger.value?.category === "retryable-error" || item.trigger.value?.category === "early-event") {
+    template.operation.value.path.value = order.request.path.value;
+    template.trigger.value.category = item.trigger.value.category;
+    if (item.trigger.value.category === "early-event") template.action.value.kind = "continue";
+    return matches();
+  }
+  // Stable checkout Failure and Recovery: replay the same payment request and key.
+  template.operation.value.path.value = task.private.expected_outcome.steps.items[1].request.path.value;
+  template.action.value.request_equivalence = "byte-identical";
+  const preserve = template.preserve.items[2];
+  template.preserve.items = [{
+    ...preserve, target: payment.keep.items.find(v => v.kind === "generated"),
+  }];
+  const allowed = [...template.preserve.items, ...Object.values(payment.request.body.value).map(v => ({
+    ...preserve, target: v.value,
+  }))];
+  return !Object.hasOwn(item.action.value ?? {}, "max_attempts") && match(item, template, location, copy(env), true)
+    && item.preserve.items.every(member => allowed.some(v => match(member, v, location + "/preserve/items/0", copy(env))));
+}

@@ -2,7 +2,7 @@ import { assertPlainJson } from "./strict-json.mjs";
 import { isDeepStrictEqual } from "node:util";
 import { buildModelResolutions, validateModelResolutions } from "./estimate-cost.mjs";
 import { readPlan } from "./paths.mjs";
-import { nativeProviderUsage, providerCompletion } from "./provider-adapter-utils.mjs";
+import { nativeProviderUsage, providerCompletion, nativeProviderText } from "./provider-adapter-utils.mjs";
 import { normalizeProviderUsage } from "./provider-usage.mjs";
 import { priceUsage } from "./billing.mjs";
 
@@ -66,6 +66,9 @@ export function reconstructAttemptAccounting(input) {
     }
   }
   inspectNativeFeatures(raw, issues, "root", provider);
+  try { nativeProviderText(provider, raw); } catch { issues.push("malformed native answer representation"); }
+  const completion = providerCompletion(provider, raw);
+  if ([completion.provider_status, completion.stop_reason].some(v => v !== null && typeof v !== "string")) issues.push("invalid native completion metadata");
   const usage = normalizeProviderUsage({ provider, nativeUsage: nativeProviderUsage(provider, raw) });
   if (usage.input_tokens !== null && usage.input_tokens > (target.pricing_scope.maximum_input_tokens_at_selected_rates ?? target.model_limits.input_tokens)) issues.push("native input exceeds reviewed pricing tier");
   const charge = issues.length === 0 ? priceUsage({ usage, pricing: target.pricing })
@@ -75,6 +78,10 @@ export function reconstructAttemptAccounting(input) {
 }
 
 function inspectNativeFeatures(value, issues, scope = "root", provider) {
+  if (typeof value === "number" && Number.isInteger(value) && !Number.isSafeInteger(value)) {
+    issues.push(`unsafe integer in native response: ${scope}`);
+    return;
+  }
   if (!value || typeof value !== "object") return;
   if (Array.isArray(value)) { value.forEach(v => inspectNativeFeatures(v, issues, scope, provider)); return; }
   if (provider === "openai" && scope === "content" && value.type === "output_text") {
@@ -93,7 +100,8 @@ function inspectNativeFeatures(value, issues, scope = "root", provider) {
       validateGoogleSteps(child, issues);
       continue;
     }
-    if (scope !== "root" && !NESTED_NATIVE_FIELDS.has(key)) issues.push(`unsupported nested native field: ${scope}.${key}`);
+    const googleThoughtFlag = provider === "google" && scope === "parts" && key === "thought" && typeof child === "boolean";
+    if (scope !== "root" && !NESTED_NATIVE_FIELDS.has(key) && !googleThoughtFlag) issues.push(`unsupported nested native field: ${scope}.${key}`);
     if (/^(iterations|tools?|tool_use|server_tool_use|compaction|advisor|fallback|groundingMetadata|grounding_metadata|cachedContent|serviceTier|speed|inference_geo|geography)$/.test(key)) issues.push(`unsupported charge-bearing field: ${key}`);
     if (key === "type" && scope !== "error" && !TEXT_NATIVE_TYPES.has(child)) issues.push(`unsupported native content type: ${String(child)}`);
     if (provider === "google" && key === "signature") issues.push("Google signature outside an approved thought step");
@@ -144,6 +152,7 @@ export function validateAttemptAccounting(attempt) {
   const expected = nativeAccountingForAttempt(attempt);
   if (!isDeepStrictEqual(attempt.accounting, expected)) throw new Error("retained native accounting, pricing or policy mismatch");
   if (attempt.response) {
+    if (attempt.response.content_text !== nativeProviderText(attempt.provider, attempt.response.raw_response)) throw new Error("response content_text differs from native evidence");
     if (!isDeepStrictEqual(attempt.response.usage, expected.usage)) throw new Error("response usage differs from native evidence");
     if (!isDeepStrictEqual(attempt.response.completion, providerCompletion(attempt.provider, attempt.response.raw_response))) throw new Error("completion differs from native evidence");
     if (expected.native_model !== null && attempt.response.resolved_model !== expected.native_model) throw new Error("adapter resolved model differs from native evidence");

@@ -1,0 +1,122 @@
+# Calibration 4 Independent Offline Review Findings
+
+Reviewed draft: `30fe9181e7f1bd438b8e34d88dca0e59d704f9ae`, 2026-12-22 UTC.
+The two independent reviewer scopes were benchmark methodology and provider
+accounting/retained execution. Both require corrections. The separate authority
+review remains outstanding. No production freeze or Live inference is approved.
+
+Paths beginning `C4/` below refer to
+`docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.4/`.
+Line references identify the reviewed commit, not future edits.
+
+## Methodology And Grading
+
+| ID | Severity | Review finding and reference | Proposed correction |
+| --- | --- | --- | --- |
+| M1 | High | Checkout authentication omitted or path parameter inconsistent with wire path still passes (`C4/continuity/tasks.json:2149`, `runtime/answer-values.mjs:92`). | Add source-backed authorization and request-parameter checks, including consistency with expanded paths. Map each scored fact to condition availability. |
+| M2 | High | Undocumented multipart part or invented metadata filename obligation still passes (`C4/continuity/tasks.json:1018`, `:1046`, `runtime/semantic-predicates.mjs:39`; Stable source `complete-openapi.yaml:179`). | Check closed multipart membership and contradictory validation constraints without inventing requirements. |
+| M3 | High | Correct literal payment amount/currency fail when equivalent task-input references are expected (`C4/runtime/semantic-predicates.mjs:81`, `:124`; `contract.mjs:137`). | Resolve known supplied task inputs for value comparison where reference identity itself is not measured; retain reference/dependency checks when they carry execution meaning. |
+| M4 | Medium | A documented additional ambiguous-payment recovery is rejected solely because the canonical inventory omits it (`C4/runtime/semantic-predicates.mjs:39`, Stable `valid/full/workflows/checkout.md:36`). | Accept additional source-supported policies when consistent with the answer contract and safety rules; retain rejection of contradictory or undocumented recovery. |
+| M5 | Medium | Missing available bearer-auth member is a semantic failure but lacks missed-fact diagnostics (`C4/runtime/semantic-predicates.mjs:51`, `:165`). | Distinguish omitted available required facts from unavailable facts and explicit incomplete collection knowledge. |
+| M6 | Medium | Duplicate contradictory JSON member names are silently collapsed before scoring (`C4/runtime/parser.mjs:33`). | Strictly reject duplicate object members before lossy parsing, including escaped-equivalent names; classify as an ambiguous/invalid answer representation, not a semantic pass. Document the layer treatment before Live. |
+
+The methodology reviewer reproduced the six findings using synthetic probes.
+Parity passed all six tasks, the ledger reported 89 measured and two contextual
+facts, and all 24 rendered prompts had matching system/task/output instruction
+segments across conditions. No private expected-answer leakage was identified
+in those instruction segments. These checks establish parity for existing
+predicates, not their completeness. Focused methodology tests: 250/250 passed.
+
+## Provider Accounting And Retained Execution
+
+| ID | Severity | Review finding and reference | Proposed correction |
+| --- | --- | --- | --- |
+| E1 | High | Retained graded content is not reconstructed from native response content (`C4/runtime/record.mjs:143`, `evidence-verifier.mjs:310`). | Use common provider-specific answer extraction for adapters and retained-evidence verification. Require consistency and adjust synthetic fixtures to represent their actual native content. |
+| E2 | High | Completed responses with invalid/unknown accounting can receive normal semantic scores despite a terminal stop (`C4/runtime/evidence-verifier.mjs:53`, `:310`, `runner.mjs:214`). | Apply the approved implementation/accounting outcome before semantic grading; preserve evidence and terminal stop semantics. |
+| E3 | High | Malformed successful native content can throw before charge-bearing raw response/usage is stored (`C4/runtime/openai-adapter.mjs:48`, `anthropic-adapter.mjs:49`, `runner.mjs:209`, `:369`). | Separate retention of the response from answer extraction; safely represent malformed/nonrepresentable bodies and stop conservatively when accounting cannot be established. |
+| E4 | Medium | Google modality breakdown can contradict aggregate usage without invalid accounting (`C4/runtime/provider-usage.mjs:144`). | Verify provider documentation for completeness and units of each optional supplied breakdown; reconcile supported aggregates without double counting, stop on unexplained contradictions. |
+| E5 | Medium | Per-run sorted attempts do not establish original global serial execution order or nonoverlap (`C4/runtime/evidence-verifier.mjs:458`, `:510`). | Validate the canonical schedule and actual recorded order/timestamps in normal verification and crash reconciliation without changing retry/stop policy. |
+
+The execution reviewer verified supported disjoint accounting, native model
+binding, excluded Anthropic iterations, durable stop checks and the numerical
+24-case gate thresholds, subject to the above findings. Focused usage, billing,
+adapter tests: 75/75 passed. E1-E5 are source-review findings requiring targeted
+regression reproductions before correction; the exact provider interpretation
+for E4 requires current official evidence. The approved design explicitly states
+implementation/accounting defects must stop and preserve evidence without a
+model semantic score.
+
+E4 source research (2026-12-22 UTC): the [Interactions usage schema](https://aistudio.google.com/api-reference/interactions-api)
+defines separate modality breakdowns for prompt, cache, generated responses and
+tool-use prompt totals. Its example reports matching input text breakdown and
+aggregate. The [GenerateContent usage metadata](https://aistudio.google.com/api-reference/generate-content)
+also associates the four detail arrays with those respective counters; the
+prompt aggregate includes cached content, and thought tokens are separate from
+candidate output. The sources do not promise that an omitted detail array is
+zero or explicitly guarantee completeness for every future response. Under
+the existing bounded text/no-tools policy, accept absent optional details;
+where details are supplied require their supported text counts to agree with
+the corresponding aggregate, rejecting inconsistent or ambiguous evidence
+without adding those counts to billing. This is a conservative domain policy,
+not a claim that every provider response must have a complete breakdown.
+
+## Remediation Checklist
+
+Do not change model panel, task IDs, four comparison conditions, request count
+or reliability threshold (23 automatic decisions, at most one exceptional run).
+Do not modify historical Live-used packages or Stable fixture sources to make
+the successor checks pass. The listed corrections must be performed offline.
+
+- [x] Independently review methodology/grading and provider/retained execution.
+- [x] Record findings, passing checks and limitations before any correction.
+- [x] Confirm required semantic coverage (maintainer approved Option A): include the missing source-backed
+  constraints within the already designated tasks (recommended), rather than
+  narrowing tasks to the previously incomplete predicate inventory. Update the
+  predicate ledger and validate each condition's actual evidence availability.
+- [x] M1-M2: implemented and independently accepted exact safety/request and
+  multipart boundaries, red/green source-mapped regressions and ledger coverage.
+- [x] M3, M5: fixed literal/reference value equivalence and available-fact
+  diagnostics; retained identity-bearing reference checks. Scoped review accepted.
+- [x] M4: ambiguous-payment recovery correction passed; the independent review
+  exposed a second documented rejected-payment recovery variant still rejected.
+  Added bounded documented optional recovery variants, no new required fact.
+  Focused117/117, related206/206, and independent followup accepted. The ledger
+  now has 97 measured and 10 contextual rows; all six tasks pass parity.
+- [x] M6: specified duplicate-member classification prospectively; added parser,
+  contract/grade and full retained-response regression coverage as applicable.
+  Methodology and retained-native integration independently accepted.
+- [x] E1/E3: specified native text extraction and response-bearing malformed
+  evidence handling; added provider adapter, retained record and verifier tests.
+  Closed competing representations, malformed containers, lossy numeric parsing,
+  safe malformed-wire redaction and residual nested native answer shapes.
+  Round2 author36/36, final independent focused28/28; review approved.
+- [x] E2: preserve charge-bearing evidence while separating non-score outcomes
+  from semantic results; independently accepted durable stop, gate and reporting
+  coherence, subject to E1/E3 correctly detecting unsupported native evidence.
+- [x] E4: checked current Google usage detail semantics; corrected contradictory
+  or duplicate supplied counters for both supported envelopes. Targeted red
+  0/2, covering77/77, independent review accepted. Added reviewer-recommended
+  missing aggregate/detail and invalid count cases; covering77/77 rerun passed.
+- [x] E5: added positive and negative canonical serial-order tests including
+  retained-state reconciliation and existing retry/stop cases. Scoped review accepted.
+- [x] Rerender and remeasure inputs; same 24 prompt identities, regenerated
+  private prompts/metrics and candidate USD7.202513 / 648540-token stop using
+  unchanged December rates. Cost tests12/12 and exact-budget regression1/1.
+  Recheck current pricing before freeze and preserve expiry checks.
+- [x] Run the complete successor suite, full readiness and zero-call checks;
+  independently rereview the corrected methodology and execution areas.
+  All eleven findings independently accepted in their respective scopes;
+  719/719 offline tests passed with no skips, release readiness passed under
+  the approved historical verification policy, and all five draft checks
+  passed (2026-12-24 UTC). Canonical schedule, private prompts and context
+  metrics matched regenerated bytes; dry run made zero provider calls.
+- [ ] Complete independent review of the authority/transaction boundary and
+  final complete draft. Use the separate reviewer procedure in
+  [preflight follow-up](OPENAPI-COMPARISON-V3-CALIBRATION4-PREFLIGHT-FOLLOWUP.md)
+  if an external reviewer is required.
+- [ ] Only after review acceptance, complete the actual freeze and request
+  separate Live approval.
+
+These findings are not failing Live results, and no synthetic score should be
+published as evidence of DocAI HTTP superiority. The pre-remediation 665/665
+passing test history is retained, not reinterpreted as independent acceptance.

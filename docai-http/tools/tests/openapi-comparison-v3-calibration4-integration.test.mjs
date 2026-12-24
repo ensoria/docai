@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { before, after, test } from "node:test";
 import { fixture, predecessor, watchWrites } from "./calibration4-stop-helpers.mjs";
-import { documentedNativeResponse } from "./calibration4-evidence-helpers.mjs";
+import { documentedNativeResponse, setNativeText } from "./calibration4-evidence-helpers.mjs";
 
 let f;
 before(async () => { f = await fixture(); });
@@ -146,11 +146,13 @@ for (const extra of [{ model: null }, { model: "wrong" }, { modelVersion: "wrong
   { output: [{ type: "message", content: [{ type: "output_text", text: "safe", billing_addon: null }] }] }]) {
   test(`Task5 rejects whole-response/model policy ${JSON.stringify(extra)} without losing native response`, async () => {
     let calls = 0;
-    const options = f.execution(async ({ prompt }) => { calls++; return f.response(prompt, undefined, extra); });
+    const expected = f.response(f.prompts[0], undefined, structuredClone(extra));
+    if (expected.raw_response.output) expected.raw_response.output[0].content[0].text = expected.content_text;
+    const options = f.execution(async () => { calls++; return structuredClone(expected); });
     const result = await f.runner.runApprovedCalibration(options);
     assert.equal(calls, 1);
     assert.equal(result.checkpoint.stop_reason, "accounting-unknown");
-    assert.deepEqual(options.store.listAttempts()[0].response.raw_response, { ...f.response(f.prompts[0]).raw_response, ...extra });
+    assert.deepEqual(options.store.listAttempts()[0].response.raw_response, expected.raw_response);
     assert.equal(options.store.listAttempts()[0].accounting.charge.estimated_usd, null);
     if (Object.hasOwn(extra, "model")) assert.equal(options.store.listRuns()[0].resolved_model, null);
   });
@@ -201,9 +203,9 @@ test("Task5 exact USD budget includes cache lifetimes and every HTTP charge", as
   let calls = 0;
   const options = f.execution(async ({ prompt }) => {
     calls++;
-    // 12-hour OpenAI writes reach USD 7.19266250; one Google input token
-    // adds USD 0.00000075 to reach the December candidate's exact ceiling.
-    const n = calls <= 2 ? 250000 : calls === 3 ? 75413 : calls === 9 ? 1 : 0;
+    // 12-hour OpenAI writes reach USD 7.20248750; 34 Google input tokens
+    // add USD 0.00002550 to reach the regenerated candidate's exact ceiling.
+    const n = calls <= 2 ? 249900 : calls === 3 ? 76399 : calls === 9 ? 34 : 0;
     const response = f.response(prompt, { input_tokens: n, output_tokens: 0, total_tokens: n,
       ...(prompt.target.provider === "openai" ? { input_tokens_details: { cached_tokens: 0, cache_write_tokens: n, cache_write_tokens_details: { ttl_30m_tokens: 0, ttl_12h_tokens: n } } } : {}) });
     if (calls === 2) throw new f.errors.ProviderResponseError("charged nonfatal HTTP error", { category: "rate_limit", responseBody: response.raw_response });
@@ -230,7 +232,8 @@ test("Task5 near and exact token budget uses unrounded cumulative native usage",
   let calls = 0;
   const options = f.execution(async ({ prompt }) => {
     calls++;
-    const n = calls <= 2 ? 215609 : calls === 3 ? 215608 : 1;
+    const share = f.cost.calibration.total_tokens_ceiling / 3;
+    const n = calls <= 2 ? share : calls === 3 ? share - 1 : 1;
     return f.response(prompt, { input_tokens: n, output_tokens: 0, total_tokens: n });
   });
   const result = await f.runner.runApprovedCalibration(options);
@@ -245,7 +248,7 @@ test("Task5 unknown usage preserves partial response and never parses or retries
   const options = f.execution(async ({ prompt }) => {
     calls++;
     const response = f.response(prompt, undefined, { status: "incomplete", incomplete_details: { reason: "max_output_tokens" }, usage: null });
-    response.content_text = '{"schema_version":"4",';
+    setNativeText({ provider: prompt.target.provider, response }, '{"schema_version":"4",');
     return response;
   });
   const result = await f.runner.runApprovedCalibration(options);
@@ -274,15 +277,15 @@ test("Task5 gate keeps 23/one thresholds and treats 24 semantic failures as auto
     const answer = JSON.parse(a.response.content_text);
     if (answer.request) answer.request.path.value += "/wrong";
     else answer.steps.items[0].request.path.value += "/wrong";
-    a.response.content_text = JSON.stringify(answer);
+    setNativeText(a, JSON.stringify(answer));
   }));
   const result = gate.evaluateCalibrationGate(allFail);
   assert.equal(result.passed, true); assert.equal(result.counts.semantic_fails, 24);
   assert.deepEqual(result.thresholds, { automated_decisions_required: 23, exceptional_runs_maximum: 1 });
-  const twoInvalid = evidence(l => l.attempts.slice(0, 2).forEach(a => { a.response.content_text = "{}"; }));
+  const twoInvalid = evidence(l => l.attempts.slice(0, 2).forEach(a => { setNativeText(a, "{}"); }));
   assert.equal(gate.evaluateCalibrationGate(twoInvalid).passed, false);
   assert.equal(gate.evaluateCalibrationGate(twoInvalid).counts.automated_decisions, 22);
-  const twoFenced = evidence(l => l.attempts.slice(0, 2).forEach(a => { a.response.content_text = "```json\n" + a.response.content_text + "\n```"; }));
+  const twoFenced = evidence(l => l.attempts.slice(0, 2).forEach(a => { setNativeText(a, "```json\n" + a.response.content_text + "\n```"); }));
   assert.equal(gate.evaluateCalibrationGate(twoFenced).passed, false);
   const unknown = evidence(l => {
     const a = l.attempts.at(-1); a.response.raw_response.future_billing = true;

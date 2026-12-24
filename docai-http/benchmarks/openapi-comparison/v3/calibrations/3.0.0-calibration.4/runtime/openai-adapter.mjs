@@ -45,7 +45,7 @@ export function createOpenAIAdapter(input = {}) {
       });
       const response = fetched.body;
       return {
-        content_text: extractOpenAIText(response),
+        content_text: fetched.content_text,
         completion: providerCompletion("openai", response),
         usage: normalizeProviderUsage({ provider: "openai", nativeUsage: nativeProviderUsage("openai", response) }),
         resolved_model: response.model ?? modelResolution.resolved_model,
@@ -54,14 +54,4 @@ export function createOpenAIAdapter(input = {}) {
       };
     },
   };
-}
-
-function extractOpenAIText(response) {
-  if (typeof response.output_text === "string") return response.output_text;
-  return (response.output ?? [])
-    .flatMap((item) => item.content ?? [])
-    .filter((content) => content.type === "output_text" || typeof content.text === "string")
-    .map((content) => content.text ?? "")
-    .filter(Boolean)
-    .join("\n");
 }

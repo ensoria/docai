@@ -128,13 +128,14 @@ export function buildRequiredOutputText(contractId) {
   if (!contract) throw new Error(`unknown output contract ${resolvedContractId}`);
 
   return [
-    "Return exactly one raw JSON object with no Markdown fence or surrounding prose.",
+    "Return exactly one raw JSON object with unique member names at every nesting level, with no Markdown fence or surrounding prose.",
     "The object must satisfy this public schema. Enum arrays list the only allowed generic choices:",
     "Return only answer fields; do not copy contract metadata into the answer.",
     "Known records carry typed values; unknown records carry null. Known-null is distinct from unknown.",
     "Collections declare complete, partial, or unknown membership. Unknown collections contain no items; partial collections preserve identified members without naming hidden ones.",
     "List JSON pointers for unknown values and incomplete collections in uncertainties.",
     "References name public task inputs, unavailable external inputs, generated logical scopes, or step outputs. External names and generated scopes are answer-local identities; task-input names resolve the supplied public inputs.",
+    "A supplied literal or its task-input reference may represent the same request value where reference identity is not required for retention or replay. Preserve dependency and replay identities when they matter.",
     "Resolve symbolic values before wire serialization. A header scheme, when non-null, prefixes its resolved value with one space. Unavailable external credentials and runtime payloads are symbolic inputs, not by themselves API documentation gaps.",
     "Use the expanded wire path, combining any documented server base path and operation path exactly once. Preserve case, encoding and meaningful trailing slashes.",
     "Header names are case-insensitive. Collections other than steps and explicitly ordered values are sets; duplicates are semantic conflicts. Steps use consecutive unique ordinals. Requests reference earlier step outputs; keep may name the current step's outputs.",

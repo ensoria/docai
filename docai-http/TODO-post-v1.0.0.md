@@ -359,6 +359,18 @@ Implementation plan:
   envelope using current official sources; independently review affected bytes.
   December candidate reviewed; full665/665. Recheck before publication as
   validity ends2026-12-31 UTC.
+- [x] Conduct independent offline methodology/grading and provider/retained
+  execution reviews of calibration.4 (2026-12-22 UTC). Neither scope passed
+  acceptance: six methodology and five execution findings. See the
+  [review findings and remediation checklist](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md).
+- [x] Resolve and independently rereview the eleven cross-module review findings;
+  retain their focused and full offline regression evidence. All eleven scoped
+  findings accepted, 719/719 offline tests and release readiness passed;
+  regenerated prompts and five draft checks verified with zero provider calls
+  (2026-12-24 UTC). Reliability threshold unchanged.
+- [ ] Complete the independent authority/transaction and final integration
+  review using the [external reviewer handoff](OPENAPI-COMPARISON-V3-CALIBRATION4-PREFLIGHT-FOLLOWUP.md#outstanding-authority-review-procedure).
+  An interrupted review is not acceptance; do not freeze before this gate.
 - [ ] Independently review and freeze a successor calibration; obtain new
   explicit approval for its exact Live request/token/cost envelope. Keep .3
   unchanged and primary work blocked until a verified calibration gate passes.

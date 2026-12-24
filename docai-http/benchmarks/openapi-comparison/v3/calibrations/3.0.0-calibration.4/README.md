@@ -14,7 +14,7 @@ cannot enable sends. Candidate validation is not an execution capability.
 
 Task 1's isolated baseline and Task 2's structured answer contracts, six
 continuity tasks and source ledger have passed their scoped independent
-reviews. The source ledger has 89 measured predicates and two contextual-only
+reviews. The source ledger now has 97 measured predicates and ten contextual-only
 rows. Task 3 semantic grading is independently reviewed and complete with
 207/207 covering tests. Task 4 now implements provider-specific usage ledgers
 and 16,384-token adapter settings;74/74 covering tests pass after review fixes.

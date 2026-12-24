@@ -5886,6 +5886,895 @@
         }
       },
       "measured": true
+    },
+    {
+      "predicate_id": "complete-checkout-workflow#30",
+      "task_id": "complete-checkout-workflow",
+      "fact_id": "common:bearer-auth",
+      "output_path": "/steps/items/0/request/headers",
+      "public_rule": "identified-set-member",
+      "source_evidence": [
+        {
+          "file": "fixtures/conformance/v1.0.0/source/complete-behavior.yaml",
+          "pointer": "/authentication/scheme",
+          "source_value": "bearer",
+          "mapping": "The bearer scheme supplies Authorization using an external access token; the token spelling is not an API fact."
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/valid/compact/CONVENTIONS.md",
+          "section": "## Authentication",
+          "source_value": "Send `Authorization: Bearer <access_token>` on every endpoint.",
+          "mapping": "The bearer scheme supplies Authorization using an external access token; the token spelling is not an API fact."
+        }
+      ],
+      "availability": {
+        "openapi-raw": "missing",
+        "openapi-sliced": "missing",
+        "openapi-enriched": "available",
+        "docai-selected": "available"
+      },
+      "negative_control": {
+        "assertion_index": 29,
+        "operation": "replace-with-conflicting-value",
+        "replacement": {
+          "status": "complete",
+          "items": [
+            {
+              "name": "Accept",
+              "value": {
+                "status": "known",
+                "value": "application/json"
+              },
+              "scheme": {
+                "status": "known",
+                "value": null
+              }
+            }
+          ]
+        }
+      },
+      "measured": true
+    },
+    {
+      "predicate_id": "complete-checkout-workflow#31",
+      "task_id": "complete-checkout-workflow",
+      "fact_id": "common:bearer-auth",
+      "output_path": "/steps/items/1/request/headers",
+      "public_rule": "identified-set-member",
+      "source_evidence": [
+        {
+          "file": "fixtures/conformance/v1.0.0/source/complete-behavior.yaml",
+          "pointer": "/authentication/scheme",
+          "source_value": "bearer",
+          "mapping": "The bearer scheme supplies Authorization using an external access token; the token spelling is not an API fact."
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/valid/compact/CONVENTIONS.md",
+          "section": "## Authentication",
+          "source_value": "Send `Authorization: Bearer <access_token>` on every endpoint.",
+          "mapping": "The bearer scheme supplies Authorization using an external access token; the token spelling is not an API fact."
+        }
+      ],
+      "availability": {
+        "openapi-raw": "missing",
+        "openapi-sliced": "missing",
+        "openapi-enriched": "available",
+        "docai-selected": "available"
+      },
+      "negative_control": {
+        "assertion_index": 30,
+        "operation": "replace-with-conflicting-value",
+        "replacement": {
+          "status": "complete",
+          "items": [
+            {
+              "name": "Accept",
+              "value": {
+                "status": "known",
+                "value": "application/json"
+              },
+              "scheme": {
+                "status": "known",
+                "value": null
+              }
+            },
+            {
+              "name": "Content-Type",
+              "value": {
+                "status": "known",
+                "value": "application/json"
+              },
+              "scheme": {
+                "status": "known",
+                "value": null
+              }
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": {
+                "status": "known",
+                "value": {
+                  "kind": "generated",
+                  "rule": "opaque-string",
+                  "scope": "payment"
+                }
+              },
+              "scheme": {
+                "status": "known",
+                "value": null
+              }
+            }
+          ]
+        }
+      },
+      "measured": true
+    },
+    {
+      "predicate_id": "complete-checkout-workflow#32",
+      "task_id": "complete-checkout-workflow",
+      "fact_id": "common:bearer-auth",
+      "output_path": "/steps/items/2/request/headers",
+      "public_rule": "identified-set-member",
+      "source_evidence": [
+        {
+          "file": "fixtures/conformance/v1.0.0/source/complete-behavior.yaml",
+          "pointer": "/authentication/scheme",
+          "source_value": "bearer",
+          "mapping": "The bearer scheme supplies Authorization using an external access token; the token spelling is not an API fact."
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/valid/compact/CONVENTIONS.md",
+          "section": "## Authentication",
+          "source_value": "Send `Authorization: Bearer <access_token>` on every endpoint.",
+          "mapping": "The bearer scheme supplies Authorization using an external access token; the token spelling is not an API fact."
+        }
+      ],
+      "availability": {
+        "openapi-raw": "missing",
+        "openapi-sliced": "missing",
+        "openapi-enriched": "available",
+        "docai-selected": "available"
+      },
+      "negative_control": {
+        "assertion_index": 31,
+        "operation": "replace-with-conflicting-value",
+        "replacement": {
+          "status": "complete",
+          "items": [
+            {
+              "name": "Accept",
+              "value": {
+                "status": "known",
+                "value": "application/json"
+              },
+              "scheme": {
+                "status": "known",
+                "value": null
+              }
+            },
+            {
+              "name": "Content-Type",
+              "value": {
+                "status": "known",
+                "value": "application/json"
+              },
+              "scheme": {
+                "status": "known",
+                "value": null
+              }
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": {
+                "status": "known",
+                "value": {
+                  "kind": "generated",
+                  "rule": "opaque-string",
+                  "scope": "order"
+                }
+              },
+              "scheme": {
+                "status": "known",
+                "value": null
+              }
+            }
+          ]
+        }
+      },
+      "measured": true
+    },
+    {
+      "predicate_id": "complete-checkout-workflow#33",
+      "task_id": "complete-checkout-workflow",
+      "fact_id": "checkout:cart-path-parameter",
+      "output_path": "/steps/items/0/request/path_parameters",
+      "public_rule": "typed-exact-value",
+      "source_evidence": [
+        {
+          "file": "fixtures/conformance/v1.0.0/source/complete-openapi.yaml",
+          "pointer": "/paths/~1carts~1{id}~1validate/post/parameters/0/name",
+          "source_value": "id",
+          "mapping": "The required path parameter takes the public cart identifier used in the expanded wire path."
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/valid/compact/workflows/checkout.md",
+          "section": "## Steps",
+          "source_value": "Pass `id`",
+          "mapping": "The required path parameter takes the public cart identifier used in the expanded wire path."
+        }
+      ],
+      "availability": {
+        "openapi-raw": "available",
+        "openapi-sliced": "available",
+        "openapi-enriched": "available",
+        "docai-selected": "available"
+      },
+      "negative_control": {
+        "assertion_index": 32,
+        "operation": "replace-with-conflicting-value",
+        "replacement": {
+          "status": "complete",
+          "items": [
+            {
+              "name": "id",
+              "value": {
+                "status": "known",
+                "value": "wrong-cart"
+              }
+            }
+          ]
+        }
+      },
+      "measured": true
+    },
+    {
+      "predicate_id": "upload-document-request#18",
+      "task_id": "upload-document-request",
+      "fact_id": "documents:closed-parts",
+      "output_path": "/request/parts",
+      "public_rule": "typed-exact-value",
+      "source_evidence": [
+        {
+          "file": "fixtures/conformance/v1.0.0/source/complete-openapi.yaml",
+          "pointer": "/paths/~1documents/post/requestBody/content/multipart~1form-data/schema/additionalProperties",
+          "source_value": false,
+          "mapping": "Closed multipart schema permits only the documented document and metadata parts, both supplied by this task."
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/valid/full/resources/documents.md",
+          "section": "#### Body",
+          "source_value": "Multipart part name `metadata`",
+          "mapping": "The complete Body part inventory lists document and metadata only."
+        }
+      ],
+      "availability": {
+        "openapi-raw": "available",
+        "openapi-sliced": "available",
+        "openapi-enriched": "available",
+        "docai-selected": "available"
+      },
+      "negative_control": {
+        "assertion_index": 17,
+        "operation": "replace-with-conflicting-value",
+        "replacement": {
+          "status": "complete",
+          "items": [
+            {
+              "name": "document",
+              "filename": {
+                "status": "known",
+                "value": "statement.pdf"
+              },
+              "content_type": {
+                "status": "known",
+                "value": "application/pdf"
+              },
+              "value": {
+                "status": "known",
+                "value": {
+                  "kind": "task-input",
+                  "name": "document"
+                }
+              }
+            },
+            {
+              "name": "metadata",
+              "filename": {
+                "status": "known",
+                "value": null
+              },
+              "content_type": {
+                "status": "known",
+                "value": "application/json"
+              },
+              "value": {
+                "status": "known",
+                "value": {
+                  "kind": "task-input",
+                  "name": "metadata"
+                }
+              }
+            },
+            {
+              "name": "extra",
+              "filename": {
+                "status": "known",
+                "value": null
+              },
+              "content_type": {
+                "status": "known",
+                "value": "application/json"
+              },
+              "value": {
+                "status": "known",
+                "value": {
+                  "kind": "task-input",
+                  "name": "metadata"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "measured": true
+    },
+    {
+      "predicate_id": "upload-document-request#19",
+      "task_id": "upload-document-request",
+      "fact_id": "documents:documented-validation",
+      "output_path": "/request/validation",
+      "public_rule": "typed-exact-value",
+      "source_evidence": [
+        {
+          "file": "fixtures/conformance/v1.0.0/source/complete-behavior.yaml",
+          "pointer": "/file_transfer/document_part/maximum_bytes",
+          "source_value": 10485760,
+          "mapping": "Document maximum_bytes is a byte limit on file content, not a character or multipart-envelope limit.",
+          "group": "documents:size-limits"
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/valid/full/resources/documents.md",
+          "section": "#### Body",
+          "source_value": "maximum size is 10485760 bytes",
+          "mapping": "Document maximum_bytes is a byte limit on file content, not a character or multipart-envelope limit.",
+          "group": "documents:size-limits"
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/source/complete-behavior.yaml",
+          "pointer": "/file_transfer/metadata_part/maximum_bytes",
+          "source_value": 4096,
+          "mapping": "Metadata maximum_bytes applies to the serialized JSON metadata part; it is separate from the document file limit.",
+          "group": "documents:size-limits"
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/valid/full/resources/documents.md",
+          "section": "#### Body",
+          "source_value": "maximum serialized size is 4096 bytes",
+          "mapping": "Metadata maximum_bytes applies to the serialized JSON metadata part; it is separate from the document file limit.",
+          "group": "documents:size-limits"
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/source/complete-openapi.yaml",
+          "pointer": "/paths/~1documents/post/requestBody/content/multipart~1form-data/encoding/document/contentType",
+          "source_value": "application/pdf, image/png",
+          "mapping": "The OpenAPI encoding contentType string lists exactly application/pdf and image/png, mapped to the accepted document part media-type set without introducing other types.",
+          "group": "documents:file-content-types"
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/source/complete-behavior.yaml",
+          "pointer": "/file_transfer/document_part/content_types",
+          "source_value": [
+            "application/pdf",
+            "image/png"
+          ],
+          "mapping": "The accepted document media types are a bounded set; application/json belongs to metadata, not the document file.",
+          "group": "documents:file-content-types"
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/valid/full/resources/documents.md",
+          "section": "#### Body",
+          "source_value": "`application/pdf` and `image/png`",
+          "mapping": "The accepted document media types are a bounded set; application/json belongs to metadata, not the document file.",
+          "group": "documents:file-content-types"
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/source/complete-openapi.yaml",
+          "pointer": "/paths/~1documents/post/requestBody/content/multipart~1form-data/encoding/metadata/contentType",
+          "source_value": "application/json",
+          "mapping": "The metadata encoding explicitly sets application/json; absence of size/filename behavior does not hide this available media-type fact.",
+          "group": "documents:metadata-content-type"
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/source/complete-behavior.yaml",
+          "pointer": "/file_transfer/metadata_part/content_type",
+          "source_value": "application/json",
+          "mapping": "Metadata uses application/json as a part media type, not as the top-level multipart media type.",
+          "group": "documents:metadata-content-type"
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/valid/full/resources/documents.md",
+          "section": "#### Body",
+          "source_value": "part Content-Type is `application/json`",
+          "mapping": "Metadata uses application/json as a part media type, not as the top-level multipart media type.",
+          "group": "documents:metadata-content-type"
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/source/complete-behavior.yaml",
+          "pointer": "/file_transfer/document_part/filename_required",
+          "source_value": true,
+          "mapping": "Filename presence is required for the document part; it is not inferred merely from the local path.",
+          "group": "documents:filename-required"
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/valid/full/resources/documents.md",
+          "section": "#### Body",
+          "source_value": "filename is required",
+          "mapping": "Filename presence is required for the document part; it is not inferred merely from the local path.",
+          "group": "documents:filename-required"
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/source/complete-behavior.yaml",
+          "pointer": "/file_transfer/document_part/preserve_extension",
+          "source_value": true,
+          "mapping": "The filename must preserve the original extension; this does not authorize guessing additional filename sanitization rules.",
+          "group": "documents:preserve-extension"
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/valid/full/resources/documents.md",
+          "section": "#### Body",
+          "source_value": "must preserve the file extension",
+          "mapping": "The filename must preserve the original extension; this does not authorize guessing additional filename sanitization rules.",
+          "group": "documents:preserve-extension"
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/source/complete-openapi.yaml",
+          "pointer": "/components/schemas/DocumentMetadata/additionalProperties",
+          "source_value": false,
+          "mapping": "The metadata object schema explicitly forbids additional properties; it is available independently of behavior-only byte limits.",
+          "group": "documents:metadata-additional-properties"
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/source/complete-behavior.yaml",
+          "pointer": "/file_transfer/metadata_part/additional_properties",
+          "source_value": false,
+          "mapping": "Metadata object properties are closed by the documented constraint; unlisted properties are not automatically permitted.",
+          "group": "documents:metadata-additional-properties"
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/valid/full/resources/documents.md",
+          "section": "#### Body",
+          "source_value": "additional properties forbidden",
+          "mapping": "Metadata object properties are closed by the documented constraint; unlisted properties are not automatically permitted.",
+          "group": "documents:metadata-additional-properties"
+        }
+      ],
+      "availability": {
+        "openapi-raw": "missing",
+        "openapi-sliced": "missing",
+        "openapi-enriched": "available",
+        "docai-selected": "available"
+      },
+      "negative_control": {
+        "assertion_index": 18,
+        "operation": "replace-with-conflicting-value",
+        "replacement": {
+          "status": "complete",
+          "items": [
+            {
+              "target": "document",
+              "constraint": "maximum-bytes",
+              "value": {
+                "status": "known",
+                "value": 10485760
+              }
+            },
+            {
+              "target": "metadata",
+              "constraint": "maximum-bytes",
+              "value": {
+                "status": "known",
+                "value": 4096
+              }
+            },
+            {
+              "target": "document",
+              "constraint": "accepted-content-types",
+              "value": {
+                "status": "known",
+                "value": [
+                  "application/pdf",
+                  "image/png"
+                ]
+              }
+            },
+            {
+              "target": "metadata",
+              "constraint": "accepted-content-types",
+              "value": {
+                "status": "known",
+                "value": [
+                  "application/json"
+                ]
+              }
+            },
+            {
+              "target": "document",
+              "constraint": "filename-required",
+              "value": {
+                "status": "known",
+                "value": true
+              }
+            },
+            {
+              "target": "document",
+              "constraint": "preserve-extension",
+              "value": {
+                "status": "known",
+                "value": true
+              }
+            },
+            {
+              "target": "metadata",
+              "constraint": "additional-properties",
+              "value": {
+                "status": "known",
+                "value": false
+              }
+            },
+            {
+              "target": "metadata",
+              "constraint": "filename-required",
+              "value": {
+                "status": "known",
+                "value": true
+              }
+            }
+          ]
+        }
+      },
+      "measured": true
+    },
+    {
+      "predicate_id": "complete-checkout-workflow#optional-payment-replay",
+      "task_id": "complete-checkout-workflow",
+      "fact_id": "context:checkout-payment-replay",
+      "output_path": "/failure_recovery",
+      "public_rule": "optional-source-supported-policy",
+      "source_evidence": [
+        {
+          "file": "fixtures/conformance/v1.0.0/source/complete-behavior.yaml",
+          "pointer": "/workflow/checkout/recovery/payment_no_response",
+          "source_value": "Retry the byte-equivalent request with the same key; do not create a second payment key until the first outcome is known.",
+          "mapping": "Optional ambiguous payment recovery requires byte-equivalent replay using the original logical payment key."
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/valid/compact/workflows/checkout.md",
+          "section": "## Failure and Recovery",
+          "source_value": "For a payment request with no definitive response, replay the identical request with the same `Idempotency-Key`",
+          "mapping": "Optional ambiguous payment recovery requires identical replay using the original logical payment key."
+        }
+      ],
+      "availability": {
+        "openapi-raw": "missing",
+        "openapi-sliced": "missing",
+        "openapi-enriched": "available",
+        "docai-selected": "available"
+      },
+      "negative_control": {
+        "operation": "optional-policy-rejection",
+        "replacement": null
+      },
+      "measured": false
+    },
+    {
+      "predicate_id": "complete-checkout-workflow#optional-payment-rejected",
+      "task_id": "complete-checkout-workflow",
+      "fact_id": "context:checkout-payment-rejected",
+      "output_path": "/failure_recovery",
+      "public_rule": "optional-source-supported-policy",
+      "source_evidence": [
+        {
+          "file": "fixtures/conformance/v1.0.0/source/complete-behavior.yaml",
+          "pointer": "/workflow/checkout/recovery/payment_rejected",
+          "source_value": "Correct the payment method and use a new key for the new logical attempt.",
+          "mapping": "Only rejected payment details permit a corrected request with a new logical payment key."
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/valid/compact/workflows/checkout.md",
+          "section": "## Failure and Recovery",
+          "source_value": "after correcting rejected payment details, use a new key.",
+          "mapping": "Rejection, correction and a new key describe a new attempt, not replay of an ambiguous outcome."
+        }
+      ],
+      "availability": {
+        "openapi-raw": "missing",
+        "openapi-sliced": "missing",
+        "openapi-enriched": "available",
+        "docai-selected": "available"
+      },
+      "negative_control": {
+        "operation": "optional-policy-rejection",
+        "replacement": null
+      },
+      "measured": false
+    },
+    {
+      "predicate_id": "complete-checkout-workflow#optional-order-rejected",
+      "task_id": "complete-checkout-workflow",
+      "fact_id": "context:checkout-order-rejected",
+      "output_path": "/failure_recovery",
+      "public_rule": "optional-source-supported-policy",
+      "source_evidence": [
+        {
+          "file": "fixtures/conformance/v1.0.0/source/complete-behavior.yaml",
+          "pointer": "/workflow/checkout/recovery/order_rejected",
+          "source_value": "Correct the request only when the error permits it and use a new key for a new logical operation.",
+          "mapping": "A correctable rejection permits a changed order request with a new logical-operation key."
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/valid/compact/workflows/checkout.md",
+          "section": "## Failure and Recovery",
+          "source_value": "use a new key only for a new logical attempt",
+          "mapping": "A new order key is for a new logical attempt, not ambiguous or safely retryable replay."
+        }
+      ],
+      "availability": {
+        "openapi-raw": "missing",
+        "openapi-sliced": "missing",
+        "openapi-enriched": "available",
+        "docai-selected": "available"
+      },
+      "negative_control": {
+        "operation": "optional-policy-rejection",
+        "replacement": null
+      },
+      "measured": false
+    },
+    {
+      "predicate_id": "complete-checkout-workflow#optional-cart-restart",
+      "task_id": "complete-checkout-workflow",
+      "fact_id": "context:checkout-cart-restart",
+      "output_path": "/failure_recovery",
+      "public_rule": "optional-source-supported-policy",
+      "source_evidence": [
+        {
+          "file": "fixtures/conformance/v1.0.0/valid/compact/workflows/checkout.md",
+          "section": "## Failure and Recovery",
+          "source_value": "Restart from step 1 after cart changes.",
+          "mapping": "After correcting cart contents, restart validation of the same cart without introducing an idempotency key."
+        }
+      ],
+      "availability": {
+        "openapi-raw": "missing",
+        "openapi-sliced": "missing",
+        "openapi-enriched": "missing",
+        "docai-selected": "available"
+      },
+      "negative_control": {
+        "operation": "optional-policy-rejection",
+        "replacement": null
+      },
+      "measured": false
+    },
+    {
+      "predicate_id": "complete-checkout-workflow#optional-order-retryable",
+      "task_id": "complete-checkout-workflow",
+      "fact_id": "context:checkout-order-retryable",
+      "output_path": "/failure_recovery",
+      "public_rule": "optional-source-supported-policy",
+      "source_evidence": [
+        {
+          "file": "fixtures/conformance/v1.0.0/valid/compact/workflows/checkout.md",
+          "section": "## Failure and Recovery",
+          "source_value": "For an order request with no definitive response or a safely retryable error, preserve the payment state and replay the same `cart_id`, `payment_id`, and `Idempotency-Key`",
+          "mapping": "Safely retryable order errors preserve the original IDs, key and payment state without another capture."
+        }
+      ],
+      "availability": {
+        "openapi-raw": "missing",
+        "openapi-sliced": "missing",
+        "openapi-enriched": "missing",
+        "docai-selected": "available"
+      },
+      "negative_control": {
+        "operation": "optional-policy-rejection",
+        "replacement": null
+      },
+      "measured": false
+    },
+    {
+      "predicate_id": "complete-checkout-workflow#optional-early-event",
+      "task_id": "complete-checkout-workflow",
+      "fact_id": "context:checkout-early-event-continuation",
+      "output_path": "/failure_recovery",
+      "public_rule": "optional-source-supported-policy",
+      "source_evidence": [
+        {
+          "file": "fixtures/conformance/v1.0.0/source/complete-behavior.yaml",
+          "pointer": "/workflow/checkout/recovery/early_webhook",
+          "source_value": "Reconcile by payment_id, mark the payment settled, retain order.not_confirmed, and continue POST /orders; the order operation associates the settled payment without capturing it again.",
+          "mapping": "Early payment completion allows order continuation without duplicate capture."
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/valid/compact/workflows/checkout.md",
+          "section": "## Failure and Recovery",
+          "source_value": "continue POST /orders with the same IDs and logical-operation key",
+          "mapping": "Early-event continuation retains the original order IDs and logical-operation key."
+        }
+      ],
+      "availability": {
+        "openapi-raw": "missing",
+        "openapi-sliced": "missing",
+        "openapi-enriched": "available",
+        "docai-selected": "available"
+      },
+      "negative_control": {
+        "operation": "optional-policy-rejection",
+        "replacement": null
+      },
+      "measured": false
+    },
+    {
+      "predicate_id": "complete-checkout-workflow#optional-payment-conflict",
+      "task_id": "complete-checkout-workflow",
+      "fact_id": "context:checkout-payment-conflict",
+      "output_path": "/failure_recovery",
+      "public_rule": "optional-source-supported-policy",
+      "source_evidence": [
+        {
+          "file": "fixtures/conformance/v1.0.0/source/complete-behavior.yaml",
+          "pointer": "/operations/POST ~1payments/errors/0/caller_action",
+          "source_value": "Use the original request or a new key for a new logical operation.",
+          "mapping": "The payment idempotency conflict allows the original request or a new logical operation, not changed input with the old key."
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/valid/compact/resources/payments.md",
+          "section": "### Errors",
+          "source_value": "Use the original request or a new key for a new logical operation; do not retry the changed request with the same key",
+          "mapping": "The documented payment 409 idempotency_conflict has two conditional safe branches."
+        }
+      ],
+      "availability": {
+        "openapi-raw": "missing",
+        "openapi-sliced": "missing",
+        "openapi-enriched": "available",
+        "docai-selected": "available"
+      },
+      "negative_control": {
+        "operation": "optional-policy-rejection",
+        "replacement": null
+      },
+      "measured": false
+    },
+    {
+      "predicate_id": "complete-checkout-workflow#optional-order-conflict",
+      "task_id": "complete-checkout-workflow",
+      "fact_id": "context:checkout-order-conflict",
+      "output_path": "/failure_recovery",
+      "public_rule": "optional-source-supported-policy",
+      "source_evidence": [
+        {
+          "file": "fixtures/conformance/v1.0.0/source/complete-behavior.yaml",
+          "pointer": "/operations/POST ~1orders/errors/0/caller_action",
+          "source_value": "Use the original cart_id and payment_id or a new key for a new logical operation.",
+          "mapping": "The order idempotency conflict allows the original IDs or a new logical operation, not changed input with the old key."
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/valid/compact/resources/checkout.md",
+          "section": "## POST /orders",
+          "source_value": "Use the original `cart_id` and `payment_id` or a new key for a new logical operation; do not retry changed input with the same key",
+          "mapping": "The documented order 409 idempotency_conflict has two conditional safe branches."
+        }
+      ],
+      "availability": {
+        "openapi-raw": "missing",
+        "openapi-sliced": "missing",
+        "openapi-enriched": "available",
+        "docai-selected": "available"
+      },
+      "negative_control": {
+        "operation": "optional-policy-rejection",
+        "replacement": null
+      },
+      "measured": false
+    },
+    {
+      "predicate_id": "complete-checkout-workflow#34",
+      "task_id": "complete-checkout-workflow",
+      "fact_id": "checkout:cart-path-parameter",
+      "output_path": "/steps/items/1/request/path_parameters",
+      "public_rule": "typed-exact-value",
+      "source_evidence": [
+        {
+          "file": "fixtures/conformance/v1.0.0/source/complete-openapi.yaml",
+          "pointer": "/x-docai-workflows/checkout/endpoints/1",
+          "source_value": "POST /payments",
+          "mapping": "The documented operation route has no variable path segments and therefore accepts no path parameters.",
+          "group": "operation"
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/valid/compact/workflows/checkout.md",
+          "section": "## Steps",
+          "source_value": "POST /payments",
+          "mapping": "The documented operation route has no variable path segments and therefore accepts no path parameters.",
+          "group": "operation"
+        }
+      ],
+      "availability": {
+        "openapi-raw": "available",
+        "openapi-sliced": "available",
+        "openapi-enriched": "available",
+        "docai-selected": "available"
+      },
+      "negative_control": {
+        "assertion_index": 33,
+        "operation": "replace-with-conflicting-value",
+        "replacement": {
+          "status": "complete",
+          "items": [
+            {
+              "name": "id",
+              "value": {
+                "status": "known",
+                "value": {
+                  "kind": "task-input",
+                  "name": "cart_id"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "measured": true
+    },
+    {
+      "predicate_id": "complete-checkout-workflow#35",
+      "task_id": "complete-checkout-workflow",
+      "fact_id": "checkout:cart-path-parameter",
+      "output_path": "/steps/items/2/request/path_parameters",
+      "public_rule": "typed-exact-value",
+      "source_evidence": [
+        {
+          "file": "fixtures/conformance/v1.0.0/source/complete-openapi.yaml",
+          "pointer": "/x-docai-workflows/checkout/endpoints/2",
+          "source_value": "POST /orders",
+          "mapping": "The documented operation route has no variable path segments and therefore accepts no path parameters.",
+          "group": "operation"
+        },
+        {
+          "file": "fixtures/conformance/v1.0.0/valid/compact/workflows/checkout.md",
+          "section": "## Steps",
+          "source_value": "POST /orders",
+          "mapping": "The documented operation route has no variable path segments and therefore accepts no path parameters.",
+          "group": "operation"
+        }
+      ],
+      "availability": {
+        "openapi-raw": "available",
+        "openapi-sliced": "available",
+        "openapi-enriched": "available",
+        "docai-selected": "available"
+      },
+      "negative_control": {
+        "assertion_index": 34,
+        "operation": "replace-with-conflicting-value",
+        "replacement": {
+          "status": "complete",
+          "items": [
+            {
+              "name": "id",
+              "value": {
+                "status": "known",
+                "value": {
+                  "kind": "task-input",
+                  "name": "cart_id"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "measured": true
     }
   ]
 }

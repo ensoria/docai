@@ -76,7 +76,10 @@ export async function fixture() {
       const nativeUsage = provider === "anthropic" ? { input_tokens: usage.input_tokens, output_tokens: usage.output_tokens, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 }
         : provider === "google" ? { total_input_tokens: usage.input_tokens, total_output_tokens: usage.output_tokens, total_thought_tokens: 0, total_cached_tokens: 0, total_tool_use_tokens: 0, total_tokens: usage.total_tokens } : { input_tokens_details: { cached_tokens: 0, cache_write_tokens: 0 }, ...usage };
       const raw = { model, ...(provider === "anthropic" ? { stop_reason: "end_turn" } : { status: "completed" }), usage: nativeUsage, ...extra };
-      return { content_text: JSON.stringify(tasks.find((task) => task.id === prompt.task_id).private.expected_outcome), completion: providerCompletion(provider, raw), usage: normalizeProviderUsage({ provider, nativeUsage: raw.usage }), resolved_model: model, provider_request_id: "synthetic-request", raw_response: raw };
+      const content = JSON.stringify(tasks.find((task) => task.id === prompt.task_id).private.expected_outcome);
+      if (provider === "anthropic") raw.content = [{ type: "text", text: content }];
+      else raw.output_text = content;
+      return { content_text: content, completion: providerCompletion(provider, raw), usage: normalizeProviderUsage({ provider, nativeUsage: raw.usage }), resolved_model: model, provider_request_id: "synthetic-request", raw_response: raw };
     }
     const ledger = (store) => ({ plan, prompts, tasks, attempts: store.listAttempts(), runs: store.listRuns(), checkpoint: store.readCheckpoint(), expectedRunnerRevision: revision });
     return { root, packageDir, load, runner, verifier, errors, plan, prompts, tasks, execution, response, ledger, cost, models, metrics,

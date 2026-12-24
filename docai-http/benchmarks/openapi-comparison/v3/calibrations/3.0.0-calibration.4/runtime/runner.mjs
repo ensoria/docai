@@ -201,6 +201,7 @@ export async function runApprovedCalibration(input) {
     const runAttempts = state.attempts.filter((attempt) => attempt.run_id === prompt.run_id);
     if (runAttempts.length !== 0) throw new Error(`retained nonterminal attempt for ${prompt.run_id} cannot be resent`);
     const number = runAttempts.length + 1; const startedAt = timestamp(clock);
+    if (state.attempts.length && Date.parse(startedAt) < Date.parse(state.attempts.at(-1).ended_at)) throw new Error("execution clock precedes latest retained attempt");
     // A capability is not a perpetual date exemption: check UTC eligibility at every send.
     validateModelResolutions(plan, preflight.models);
     initializeRunStore(store);
@@ -215,7 +216,7 @@ export async function runApprovedCalibration(input) {
     store.appendAttempt(terminal); state.attempts = store.listAttempts(BATCH_ID);
     const canonical = deriveCanonicalRun({ plan: evidencePlan, prompt, task: taskMap.get(prompt.task_id), attempts: state.attempts.filter((attempt) => attempt.run_id === prompt.run_id), runnerRevision });
     store.appendRun(canonical); state.runs = store.listRuns(BATCH_ID);
-    const terminalStop = canonical.implementation_defect ? "implementation-defect" : (terminal.status === "provider-error" && IMMEDIATE_PROVIDER_STOPS.has(terminal.error.category) ? terminal.error.category : null) ?? budgetStop;
+    const terminalStop = canonical.implementation_defect && (terminal.status === "implementation-defect" || terminal.accounting.charge.status === "complete") ? "implementation-defect" : (terminal.status === "provider-error" && IMMEDIATE_PROVIDER_STOPS.has(terminal.error.category) ? terminal.error.category : null) ?? budgetStop;
     const nextCheckpoint = checkpointRecord(plan, terminalStop ? "stopped" : "open", terminalStop, state.attempts.length, state.runs.map((run) => run.run_id), null, runnerRevision, terminal.ended_at);
     const postAppendVerification = verifyCalibrationEvidence({ plan: evidencePlan, prompts: selected, tasks: [...taskMap.values()], attempts: state.attempts, runs: state.runs, checkpoint: nextCheckpoint, expectedRunnerRevision: runnerRevision });
     if (postAppendVerification.failures.length > 0) throw new Error(`post-append evidence verification failed:\n- ${postAppendVerification.failures.join("\n- ")}`);

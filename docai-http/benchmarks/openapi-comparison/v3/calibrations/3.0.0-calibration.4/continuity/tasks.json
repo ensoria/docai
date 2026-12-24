@@ -1175,6 +1175,125 @@
             },
             "failure_category": "documents-metadata-additional-properties",
             "fact_id": "documents:metadata-additional-properties"
+          },
+          {
+            "path": "/request/parts",
+            "operator": "equals",
+            "value": {
+              "status": "complete",
+              "items": [
+                {
+                  "name": "document",
+                  "filename": {
+                    "status": "known",
+                    "value": "statement.pdf"
+                  },
+                  "content_type": {
+                    "status": "known",
+                    "value": "application/pdf"
+                  },
+                  "value": {
+                    "status": "known",
+                    "value": {
+                      "kind": "task-input",
+                      "name": "document"
+                    }
+                  }
+                },
+                {
+                  "name": "metadata",
+                  "filename": {
+                    "status": "known",
+                    "value": null
+                  },
+                  "content_type": {
+                    "status": "known",
+                    "value": "application/json"
+                  },
+                  "value": {
+                    "status": "known",
+                    "value": {
+                      "kind": "task-input",
+                      "name": "metadata"
+                    }
+                  }
+                }
+              ]
+            },
+            "failure_category": "documents-closed-parts",
+            "fact_id": "documents:closed-parts"
+          },
+          {
+            "path": "/request/validation",
+            "operator": "equals",
+            "value": {
+              "status": "complete",
+              "items": [
+                {
+                  "target": "document",
+                  "constraint": "maximum-bytes",
+                  "value": {
+                    "status": "known",
+                    "value": 10485760
+                  }
+                },
+                {
+                  "target": "metadata",
+                  "constraint": "maximum-bytes",
+                  "value": {
+                    "status": "known",
+                    "value": 4096
+                  }
+                },
+                {
+                  "target": "document",
+                  "constraint": "accepted-content-types",
+                  "value": {
+                    "status": "known",
+                    "value": [
+                      "application/pdf",
+                      "image/png"
+                    ]
+                  }
+                },
+                {
+                  "target": "metadata",
+                  "constraint": "accepted-content-types",
+                  "value": {
+                    "status": "known",
+                    "value": [
+                      "application/json"
+                    ]
+                  }
+                },
+                {
+                  "target": "document",
+                  "constraint": "filename-required",
+                  "value": {
+                    "status": "known",
+                    "value": true
+                  }
+                },
+                {
+                  "target": "document",
+                  "constraint": "preserve-extension",
+                  "value": {
+                    "status": "known",
+                    "value": true
+                  }
+                },
+                {
+                  "target": "metadata",
+                  "constraint": "additional-properties",
+                  "value": {
+                    "status": "known",
+                    "value": false
+                  }
+                }
+              ]
+            },
+            "failure_category": "documents-documented-validation",
+            "fact_id": "documents:documented-validation"
           }
         ],
         "fact_inventory": {
@@ -1192,7 +1311,9 @@
             "documents:metadata-content-type",
             "documents:filename-required",
             "documents:preserve-extension",
-            "documents:metadata-additional-properties"
+            "documents:metadata-additional-properties",
+            "documents:closed-parts",
+            "documents:documented-validation"
           ],
           "raw_missing": [
             "common:base-path-v1",
@@ -1202,7 +1323,8 @@
             "documents:multipart-boundary",
             "documents:size-limits",
             "documents:filename-required",
-            "documents:preserve-extension"
+            "documents:preserve-extension",
+            "documents:documented-validation"
           ],
           "sliced_missing": [
             "common:base-path-v1",
@@ -1212,7 +1334,8 @@
             "documents:multipart-boundary",
             "documents:size-limits",
             "documents:filename-required",
-            "documents:preserve-extension"
+            "documents:preserve-extension",
+            "documents:documented-validation"
           ]
         }
       }
@@ -3423,6 +3546,119 @@
             },
             "failure_category": "checkout-retained-ids",
             "fact_id": "checkout:retained-ids"
+          },
+          {
+            "path": "/steps/items/0/request/headers",
+            "operator": "contains",
+            "value": {
+              "items": [
+                {
+                  "name": "Authorization",
+                  "value": {
+                    "status": "known",
+                    "value": {
+                      "kind": "external-input",
+                      "name": "access_token"
+                    }
+                  },
+                  "scheme": {
+                    "status": "known",
+                    "value": "Bearer"
+                  }
+                }
+              ]
+            },
+            "failure_category": "common-bearer-auth",
+            "fact_id": "common:bearer-auth"
+          },
+          {
+            "path": "/steps/items/1/request/headers",
+            "operator": "contains",
+            "value": {
+              "items": [
+                {
+                  "name": "Authorization",
+                  "value": {
+                    "status": "known",
+                    "value": {
+                      "kind": "external-input",
+                      "name": "access_token"
+                    }
+                  },
+                  "scheme": {
+                    "status": "known",
+                    "value": "Bearer"
+                  }
+                }
+              ]
+            },
+            "failure_category": "common-bearer-auth",
+            "fact_id": "common:bearer-auth"
+          },
+          {
+            "path": "/steps/items/2/request/headers",
+            "operator": "contains",
+            "value": {
+              "items": [
+                {
+                  "name": "Authorization",
+                  "value": {
+                    "status": "known",
+                    "value": {
+                      "kind": "external-input",
+                      "name": "access_token"
+                    }
+                  },
+                  "scheme": {
+                    "status": "known",
+                    "value": "Bearer"
+                  }
+                }
+              ]
+            },
+            "failure_category": "common-bearer-auth",
+            "fact_id": "common:bearer-auth"
+          },
+          {
+            "path": "/steps/items/0/request/path_parameters",
+            "operator": "equals",
+            "value": {
+              "status": "complete",
+              "items": [
+                {
+                  "name": "id",
+                  "value": {
+                    "status": "known",
+                    "value": {
+                      "kind": "task-input",
+                      "name": "cart_id"
+                    }
+                  }
+                }
+              ]
+            },
+            "failure_category": "checkout-cart-path-parameter",
+            "fact_id": "checkout:cart-path-parameter"
+          },
+          {
+            "path": "/steps/items/1/request/path_parameters",
+            "operator": "equals",
+            "value": {
+              "status": "complete",
+              "items": []
+            },
+            "fact_id": "checkout:cart-path-parameter",
+            "failure_category": "checkout-cart-path-parameter"
+          },
+          {
+            "path": "/steps/items/2/request/path_parameters",
+            "operator": "equals",
+            "value": {
+              "status": "complete",
+              "items": []
+            },
+            "fact_id": "checkout:cart-path-parameter",
+            "failure_category": "checkout-cart-path-parameter"
           }
         ],
         "fact_inventory": {
@@ -3436,7 +3672,9 @@
             "checkout:early-webhook",
             "checkout:request-inputs",
             "checkout:ordered-steps",
-            "checkout:retained-ids"
+            "checkout:retained-ids",
+            "common:bearer-auth",
+            "checkout:cart-path-parameter"
           ],
           "raw_missing": [
             "checkout:expanded-paths",
@@ -3445,7 +3683,8 @@
             "checkout:order-recovery",
             "checkout:no-double-capture",
             "checkout:early-webhook",
-            "checkout:state-transitions"
+            "checkout:state-transitions",
+            "common:bearer-auth"
           ],
           "sliced_missing": [
             "checkout:expanded-paths",
@@ -3454,7 +3693,8 @@
             "checkout:order-recovery",
             "checkout:no-double-capture",
             "checkout:early-webhook",
-            "checkout:state-transitions"
+            "checkout:state-transitions",
+            "common:bearer-auth"
           ]
         }
       }
