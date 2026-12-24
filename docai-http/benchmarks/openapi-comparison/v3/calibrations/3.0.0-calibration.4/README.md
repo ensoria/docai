@@ -46,6 +46,29 @@ after6B and a fresh official catalog/rate/settings check. The existing candidate
 packet was refreshed2026-12-22 UTC; its earliest rate window ends2026-12-31.
 Outer readiness registration is actual7B-only. Separate Live approval is required.
 
+### Live Execution Ownership
+
+Runner preflight calls the anchored, private-required frozen-package validator
+itself and matches the supplied plan, manifest, prompts, cost inputs and
+runner revision to the checked-in artifacts. Callers cannot substitute a
+validator. Execution also rechecks the published package and revision before
+reading retained state.
+
+Only one runner may own a batch in the same local package at a time. The
+exclusive lock is `private/checkpoints/3.0.0-calibration.4/calibration.execution.lock`.
+Ownership is acquired before reading or reconciling retained state and is held
+through the final durable checkpoint, including all provider sends. Competing
+runners fail before transport. This is a local filesystem lock, not a distributed
+lock across independent checkouts or machines; execute the approved batch in
+one designated checkout only.
+
+After an abnormal process termination, an existing lock is not automatically
+removed. Before any recovery, an operator must verify the prior process has
+terminated, inspect the retained checkpoint and attempt/run evidence, and
+resolve any uncertain provider call without resending it. Only then may a
+confirmed abandoned lock be removed manually. Never remove a live or uncertain
+owner's lock. A lock is not Live authorization.
+
 ### Publication Outcomes
 
 The offline publisher returns `{status: "committed"}` on clean success. Failures

@@ -163,6 +163,10 @@ integration acceptance. A subsequent external review of
 accepted the basic freeze design, but found three blocking, two important
 and one minor issue. Track their corrections and re-review under
 [integration review follow-up](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md#independent-integration-review-follow-up).
+All six corrections have now been implemented and the complete successor
+suite passed 727/727, with no failures or skips. Release readiness passed
+under the approved historical policy. The independent re-review verdict
+remains outstanding.
 Do not publish or send Live requests yet.
 
 ### Independent Reviewer Handoff

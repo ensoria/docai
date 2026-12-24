@@ -45,7 +45,6 @@ async function main() {
   const runnerRevision = buildRunnerRevision();
   const preflight = validateLivePreflight({
     plan, prompts, adapters, modelResolutions, costEstimate, metricsPacket, freezeManifest, runnerRevision,
-    validateFreezeArtifacts: () => validateFrozenPackage({ privateRequired: true }),
   });
   const store = new FileRunStore({
     runsDir: path.join(PRIVATE_DIR, "runs", plan.plan_version),

@@ -297,7 +297,7 @@ test("Task5 gate keeps 23/one thresholds and treats 24 semantic failures as auto
 });
 
 test("Task5 dated offline evidence remains valid while future frozen preflight and stale capabilities reject", async () => {
-  let calls = 0, callbacks = 0;
+  let calls = 0;
   const stale = f.execution(async ({ prompt }) => { calls++; return f.response(prompt); });
   const stopped = f.execution(async ({ prompt }) => f.response(prompt, undefined, { iterations: null }));
   await f.runner.runApprovedCalibration(stopped);
@@ -309,8 +309,8 @@ test("Task5 dated offline evidence remains valid while future frozen preflight a
     const estimate = await f.load("estimate-cost");
     estimate.validateCostEstimate(f.plan, f.cost, f.models, f.metrics, { checkedOn: "2026-12-22" });
     assert.deepEqual(f.verifier.verifyCalibrationEvidence(ledger).evidence, before.evidence);
-    assert.throws(() => f.execution(async () => { calls++; }, undefined, () => { callbacks++; return true; }), /expired|valid|date|window|through/i);
-    assert.equal(callbacks, 0); assert.equal(calls, 0);
+    assert.throws(() => f.execution(async () => { calls++; }), /expired|valid|date|window|through/i);
+    assert.equal(calls, 0);
     const writes = watchWrites(stale.store);
     await assert.rejects(f.runner.runApprovedCalibration(stale), /expired|valid|date|window|through/i);
     assert.equal(writes(), 0); assert.equal(calls, 0);

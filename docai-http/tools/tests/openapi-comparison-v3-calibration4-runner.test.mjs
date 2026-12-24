@@ -3,6 +3,26 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fixture } from "./calibration4-stop-helpers.mjs";
+import { pinFixtureAuthority } from "./calibration4-freeze-helpers.mjs";
+
+test("B1 direct runner preflight requires the published authoritative package", async t => {
+  const f = await fixture(); t.after(f.cleanup);
+  const transport = async () => { assert.fail("unexpected transport"); };
+  const execution = f.execution(transport);
+  const input = { plan: f.plan, prompts: f.prompts, adapters: execution.adapters, modelResolutions: f.models,
+    costEstimate: f.cost, metricsPacket: f.metrics, freezeManifest: f.sealed.manifest, runnerRevision: execution.runnerRevision };
+  assert.throws(() => f.runner.validateLivePreflight({ ...input, validateFreezeArtifacts: () => true }), /unknown option/);
+  assert.throws(() => f.runner.validateLivePreflight({ ...input, runnerRevision: "unexpected" }), /revision/);
+  const manifestFile = path.join(f.packageDir, "freeze-manifest.json");
+  const bytes = fs.readFileSync(manifestFile);
+  fs.unlinkSync(manifestFile);
+  assert.throws(() => f.runner.validateLivePreflight(input), /manifest|ENOENT/i);
+  fs.writeFileSync(manifestFile, bytes);
+  await pinFixtureAuthority(f.packageDir, null);
+  assert.throws(() => f.runner.validateLivePreflight(input), /anchor|authority|disabled/i);
+  await pinFixtureAuthority(f.packageDir, f.sealed.manifest);
+  assert.ok(f.runner.validateLivePreflight(input));
+});
 
 test("checker returns the verified report and never exposes invalid checkpoint claims", async (t) => {
   const f = await fixture(); t.after(f.cleanup);

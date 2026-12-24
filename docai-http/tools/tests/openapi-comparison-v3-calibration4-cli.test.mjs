@@ -2,8 +2,53 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { once } from "node:events";
+import { setTimeout as delay } from "node:timers/promises";
 import { cliFixture } from "./calibration4-cli-helpers.mjs";
 import { pinFixtureAuthority } from "./calibration4-freeze-helpers.mjs";
+
+for (const crash of [false, true]) test(`I2 competing CLI refuses before sending; owner ${crash ? "crash" : "completion"}`, async t => {
+  const f = await cliFixture();
+  const owner = f.spawnAsync({ TASK5_HOLD_TRANSPORT: "yes" });
+  const exited = once(owner, "exit");
+  let stderr = "";
+  owner.stdout.resume();
+  owner.stderr.on("data", data => { stderr += data.toString(); });
+  t.after(async () => {
+    if (owner.exitCode === null && owner.signalCode === null) owner.kill("SIGKILL");
+    await exited;
+    f.cleanup();
+  });
+  for (let i = 0; f.calls() === 0 && i < 600; i++) {
+    if (owner.exitCode !== null || owner.signalCode !== null) assert.fail(stderr);
+    await delay(50);
+  }
+  assert.equal(f.calls(), 1, stderr);
+  const lock = path.join(f.packageDir, "private/checkpoints", f.plan.plan_version, "calibration.execution.lock");
+  const before = fs.readFileSync(lock);
+  const competing = f.spawn();
+  assert.notEqual(competing.status, 0);
+  assert.match(competing.stderr, /execution lock already exists/);
+  assert.equal(f.calls(), 1);
+  assert.deepEqual(fs.readFileSync(lock), before);
+  if (crash) {
+    owner.kill("SIGKILL");
+    await exited;
+    assert.deepEqual(fs.readFileSync(lock), before);
+    const retry = f.spawn();
+    assert.notEqual(retry.status, 0);
+    assert.match(retry.stderr, /execution lock already exists/);
+    assert.equal(f.calls(), 1);
+    assert.ok(f.store.readCheckpoint().in_flight_attempt);
+  } else {
+    fs.writeFileSync(path.join(f.root, "release-transport"), "");
+    assert.equal((await exited)[0], 0, stderr);
+    assert.equal(fs.existsSync(lock), false);
+    assert.equal(f.calls(), 24);
+    assert.equal(f.spawn().status, 0);
+    assert.equal(f.calls(), 24);
+  }
+});
 
 test("actual execute CLI retains all 24 canonical runs and passes genuine verification and gate", async (t) => {
   const f = await cliFixture(); t.after(f.cleanup);

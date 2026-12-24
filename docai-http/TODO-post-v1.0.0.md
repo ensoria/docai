@@ -371,7 +371,9 @@ Implementation plan:
 - [ ] Complete the independent authority/transaction and final integration
   review using the [external reviewer handoff](OPENAPI-COMPARISON-V3-CALIBRATION4-PREFLIGHT-FOLLOWUP.md#outstanding-authority-review-procedure).
   External review of 83babfefc7e5e700c8ad6485683ae524f4875399 completed with
-  six new findings. Re-review required; do not freeze before acceptance.
+  six new findings. All six corrections implemented; 727/727 successor
+  offline tests and release readiness passed. Independent re-review required;
+  do not freeze before acceptance.
   See the [integration follow-up checklist](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md#independent-integration-review-follow-up).
 - [ ] Independently review and freeze a successor calibration; obtain new
   explicit approval for its exact Live request/token/cost envelope. Keep .3

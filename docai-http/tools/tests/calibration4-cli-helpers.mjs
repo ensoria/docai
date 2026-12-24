@@ -1,34 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
-import { spawnSync } from "node:child_process";
+import { spawnSync, spawn as spawnChild } from "node:child_process";
 import { fixture } from "./calibration4-stop-helpers.mjs";
 import { documentedNativeResponse } from "./calibration4-evidence-helpers.mjs";
-import { pinFixtureAuthority } from "./calibration4-freeze-helpers.mjs";
 
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 
 export async function cliFixture() {
   const f = await fixture();
   try {
-    // Prepare exact bytes first; pin only the disposable data root afterward.
-    const committed = structuredClone(f.plan);
-    const freezeFile = path.join(f.packageDir, "runtime/freeze.mjs");
-    const freeze = await import(pathToFileURL(freezeFile).href);
-    const draft = structuredClone(f.plan);
-    draft.status = "calibration-draft"; delete draft.freeze;
-    draft.targets.forEach((target) => { target.model_id = null; });
-    for (const [name, value] of [["plan.json", draft], ["model-resolutions.json", f.models], ["cost-estimate.json", f.cost], ["private/contexts/calibration-metrics.json", f.metrics]]) fs.writeFileSync(path.join(f.packageDir, name), json(value));
-    fs.writeFileSync(path.join(f.packageDir, "README.md"), "# Disposable synthetic CLI fixture\n");
-    const testsDir = path.join(f.root, "docai-http/tools/tests");
-    fs.mkdirSync(testsDir, { recursive: true });
-    fs.copyFileSync(path.resolve(import.meta.dirname, "openapi-comparison-v3-calibration4-cli.test.mjs"), path.join(testsDir, "openapi-comparison-v3-calibration4-cli.test.mjs"));
-    for (const helper of ["calibration4-cli-helpers.mjs", "calibration4-stop-helpers.mjs", "calibration4-evidence-helpers.mjs"]) {
-      fs.copyFileSync(path.join(import.meta.dirname, helper), path.join(testsDir, helper));
-    }
-    const artifacts = freeze.collectFreezeArtifacts({ repositoryRoot: f.root, privateRequired: true });
-    const frozen = freeze.buildCalibrationFreeze({ plan: draft, modelResolutions: f.models, artifacts, rootDir: f.root, frozenAt: committed.freeze.frozen_at, planArtifactPath: path.relative(f.root, path.join(f.packageDir, "plan.json")) });
-    await pinFixtureAuthority(f.packageDir, frozen.manifest);
+    const freeze = await f.load("freeze");
+    const frozen = f.sealed;
     const candidateFile = path.join(f.root, "reviewed-freeze-candidate.json");
     fs.writeFileSync(candidateFile, json(frozen));
     fs.writeFileSync(path.join(f.packageDir, "plan.json"), json(frozen.plan));
@@ -59,6 +41,9 @@ globalThis.fetch = async (url, options) => {
   const match = mappings.find((row) => row.user === user && row.system === system && row.raw.model === body.model);
   if (!match) throw new Error("unexpected synthetic request");
   fs.appendFileSync(${JSON.stringify(transportLog)}, JSON.stringify({ url, body, run_id: match.run_id, at: new Date().toISOString() }) + "\\n");
+  if (process.env.TASK5_HOLD_TRANSPORT === "yes") {
+    while (!fs.existsSync(${JSON.stringify(path.join(f.root, "release-transport"))})) await new Promise(resolve => setTimeout(resolve, 20));
+  }
   const payload = { ...match.raw, model: body.model };
   if (process.env.TASK5_FAKE_NATIVE === "openai-billing" && url.includes("openai")) payload.output[0].content[0].billing_addon = null;
   if (process.env.TASK5_FAKE_NATIVE === "google-tool" && url.includes("googleapis")) payload.steps.push({ type: "function_call", name: "unexpected", arguments: {}, id: "synthetic-tool" });
@@ -81,8 +66,12 @@ globalThis.fetch = async (url, options) => {
       const file = fs.realpathSync(path.join(f.packageDir, "runtime", `${name}.mjs`));
       return spawnSync(process.execPath, ["--import", preload, file, ...args], { cwd: fs.realpathSync(f.root), env: { ...env, ...overrides }, encoding: "utf8", timeout: 120000 });
     }
+    function spawnAsync(overrides = {}) {
+      const file = fs.realpathSync(path.join(f.packageDir, "runtime/run-calibration.mjs"));
+      return spawnChild(process.execPath, ["--import", preload, file, "--execute"], { cwd: fs.realpathSync(f.root), env: { ...env, ...overrides }, stdio: ["ignore", "pipe", "pipe"] });
+    }
     const store = new f.runner.FileRunStore({ runsDir: path.join(f.packageDir, "private/runs", f.plan.plan_version), checkpointsDir: path.join(f.packageDir, "private/checkpoints", f.plan.plan_version) });
     const requests = () => fs.existsSync(transportLog) ? fs.readFileSync(transportLog, "utf8").trim().split("\n").filter(Boolean).map(JSON.parse) : [];
-    return { ...f, freeze, candidateFile, spawn, store, assertFrozen, requests, calls: () => requests().length };
+    return { ...f, freeze, candidateFile, spawn, spawnAsync, store, assertFrozen, requests, calls: () => requests().length };
   } catch (error) { f.cleanup(); throw error; }
 }

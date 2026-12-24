@@ -129,8 +129,10 @@ revise-and-rereview (three blocking, two important, one minor findings).
 The previous eleven scoped findings remain closed; the following six are
 tracked separately. No production publication or Live authorization.
 
-- [ ] B1 (blocking): require authoritative frozen-package verification within
-  runner preflight; do not delegate acceptance to the caller.
+- [x] B1 (blocking): require authoritative frozen-package verification within
+  runner preflight; do not delegate acceptance to the caller. The direct
+  preflight tests reject caller validators, stale revision, absent manifest
+  and null authority; execution rechecks the published package.
 - [x] B2 (blocking): reject duplicate native JSON member names, including
   decoded-equivalent names; retain redacted wire evidence and stop with
   unknown accounting. Adapter and durable-stop regressions passed.
@@ -140,11 +142,18 @@ tracked separately. No production publication or Live authorization.
 - [x] I1 (important): validate historical frozen domain inputs at the
   authenticated catalog date, keeping current-date checks for new publication
   and sends. Regression passed for post-expiry check and zero sends.
-- [ ] I2 (important): ensure exclusive batch execution ownership before
+- [x] I2 (important): ensure exclusive batch execution ownership before
   retained state is read and before any provider send; verify with concurrent
-  process regression tests.
+  process regression tests. Both competing-process tests passed: normal
+  completion permits verified resume without resending, and a killed owner
+  leaves its lock and unresolved intent intact without additional sends.
+  The documented scope is one designated local checkout.
 - [x] M1 (minor): distinguish the previous 719-test success from pending
   integration acceptance in package documentation.
-- [ ] Run the full successor suite and release readiness again after all
-  corrections; obtain independent re-review of the six findings and final
-  integration acceptance.
+- [x] Run the full successor suite and release readiness again after all
+  corrections: all 26 test files, 727/727 tests passed, no failures or skips;
+  release readiness passed under the approved historical policy.
+  Test processes had real credentials and Live authorization removed;
+  all provider responses were synthetic.
+- [ ] Obtain independent re-review of the six findings and final integration
+  acceptance. No production freeze or Live execution before acceptance.

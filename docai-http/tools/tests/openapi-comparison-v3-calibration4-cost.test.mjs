@@ -201,17 +201,14 @@ test("successful dated checks cannot authorize future draft preflight callbacks 
     assert.equal(validateCostEstimate(plan, estimate, input.modelResolutions, input.metricsPacket, offline), undefined);
     assert.throws(() => validateModelResolutions(plan, input.modelResolutions), /expired|recheck/);
     assert.throws(() => validateCostEstimate(plan, estimate, input.modelResolutions, input.metricsPacket), /expired|recheck/);
-    let callbacks = 0;
     let transports = 0;
     const preflightInput = {
       plan, prompts: [], modelResolutions: input.modelResolutions, costEstimate: estimate, metricsPacket: input.metricsPacket,
       freezeManifest: null, runnerRevision: null,
       adapters: { openai: { execute() { transports++; } } },
-      validateFreezeArtifacts() { callbacks++; return true; },
     };
     assert.throws(() => validateLivePreflight(preflightInput), /complete frozen calibration\.4 plan/);
     assert.throws(() => validateLivePreflight({ ...preflightInput, checkedOn: offline.checkedOn }), /unknown option/);
-    assert.equal(callbacks, 0);
     assert.equal(transports, 0);
   });
 });

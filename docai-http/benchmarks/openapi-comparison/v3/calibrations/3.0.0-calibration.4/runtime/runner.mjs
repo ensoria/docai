@@ -8,7 +8,7 @@ import { readTaskPacket } from "./contract.mjs";
 import { deriveCanonicalRun, reconcileCalibrationEvidence, requireReconciliation, requireVerifiedEvidence, verifyCalibrationEvidence } from "./evidence-verifier.mjs";
 import { validatePlan } from "./check-plan.mjs";
 import { validateCostEstimate, validateModelResolutions } from "./estimate-cost.mjs";
-import { collectFreezeArtifacts, collectFreezeAuthority, validateFrozenPromptPacket } from "./freeze.mjs";
+import { collectFreezeArtifacts, collectFreezeAuthority, validateFrozenPackage, validateFrozenPromptPacket } from "./freeze.mjs";
 import { buildCalibrationSchedule, PRIVATE_DIR, readPlan } from "./paths.mjs";
 import { buildCalibrationPrompts, validatePromptRecord } from "./prompt.mjs";
 import { accountingStopReason, isExceptionalRun, nativeAccountingForAttempt } from "./record.mjs";
@@ -142,8 +142,8 @@ export function selectCalibrationPrompts(input) {
 }
 
 export function validateLivePreflight(input) {
-  requirePlainOptions(input, "Live preflight input", ["plan", "prompts", "adapters", "modelResolutions", "costEstimate", "metricsPacket", "freezeManifest", "validateFreezeArtifacts", "runnerRevision"]);
-  const { plan, prompts, adapters, modelResolutions, costEstimate, metricsPacket, freezeManifest, validateFreezeArtifacts, runnerRevision } = input;
+  requirePlainOptions(input, "Live preflight input", ["plan", "prompts", "adapters", "modelResolutions", "costEstimate", "metricsPacket", "freezeManifest", "runnerRevision"]);
+  const { plan, prompts, adapters, modelResolutions, costEstimate, metricsPacket, freezeManifest, runnerRevision } = input;
   validateFrozenPlan(plan);
   assertPlainJson(modelResolutions, "model resolutions"); assertPlainJson(costEstimate, "cost estimate"); assertPlainJson(metricsPacket, "cost metrics"); assertPlainJson(freezeManifest, "freeze manifest");
   const rubyExecutable = freezeManifest?.runtime_environment?.ruby?.executable;
@@ -151,11 +151,14 @@ export function validateLivePreflight(input) {
   validateFrozenPromptPacket({ prompts });
   const selected = selectCalibrationPrompts({ plan, prompts, rubyExecutable });
   const boundAdapters = validateAdapters(plan, adapters, true); requireRevision(runnerRevision);
-  if (typeof validateFreezeArtifacts !== "function" || types.isProxy(validateFreezeArtifacts)) throw new TypeError("validateFreezeArtifacts must be a non-Proxy function");
   if (freezeManifest.benchmark_id !== plan.benchmark_id || freezeManifest.plan_version !== plan.plan_version || freezeManifest.status !== "frozen") throw new Error("freeze manifest does not match frozen calibration.4 plan");
   validateModelResolutions(plan, modelResolutions);
   validateCostEstimate(readPlan(), costEstimate, modelResolutions, metricsPacket);
-  if (validateFreezeArtifacts({ plan, prompts: selected, modelResolutions, costEstimate, metricsPacket, freezeManifest, runnerRevision }) !== true) throw new Error("freeze artifact validation failed");
+  validateFrozenPackage({ privateRequired: true });
+  for (const [file, value] of [["plan.json", plan], ["freeze-manifest.json", freezeManifest], ["model-resolutions.json", modelResolutions], ["cost-estimate.json", costEstimate], ["private/contexts/calibration-metrics.json", metricsPacket]]) {
+    if (!isDeepStrictEqual(JSON.parse(fs.readFileSync(path.join(PACKAGE_DIR, file), "utf8")), value)) throw new Error(`Live preflight input differs from frozen artifact: ${file}`);
+  }
+  if (buildRunnerRevision() !== runnerRevision) throw new Error("Live preflight runner revision differs from frozen artifacts");
   const capability = Object.freeze({ preflight_version: "1", benchmark_id: plan.benchmark_id, plan_version: plan.plan_version, runner_revision: runnerRevision });
   LIVE_PREFLIGHTS.set(capability, Object.freeze({
     plan: clonePlainJson(plan, "frozen preflight plan"),
@@ -181,8 +184,20 @@ export async function runApprovedCalibration(input) {
   if (typeof clock !== "function" || types.isProxy(clock)) throw new TypeError("clock must be a non-Proxy function");
   const evidencePlan = plan.status === "calibration-frozen" ? readPlan() : plan;
   const taskMap = taskMapFor(evidencePlan, tasks);
-  let state = retainedState({ plan: evidencePlan, prompts: selected, taskMap, store, runnerRevision });
   const preflight = requireLivePreflight(livePreflight, plan, selected, modelResolutions, runnerRevision);
+  validateModelResolutions(plan, preflight.models);
+  validateFrozenPackage({ privateRequired: true });
+  if (buildRunnerRevision() !== runnerRevision) throw new Error("validated Live preflight runner revision is stale");
+  const release = acquireExecutionOwnership();
+  try {
+    return await executeOwnedCalibration({ plan, evidencePlan, selected, taskMap, store, runnerRevision, clock, preflight });
+  } finally {
+    release();
+  }
+}
+
+async function executeOwnedCalibration({ plan, evidencePlan, selected, taskMap, store, runnerRevision, clock, preflight }) {
+  let state = retainedState({ plan: evidencePlan, prompts: selected, taskMap, store, runnerRevision });
   if (state.reconciliation !== null) {
     initializeRunStore(store);
     state = applyRetainedReconciliation({ plan: evidencePlan, prompts: selected, taskMap, store, runnerRevision, reconciliation: state.reconciliation });
@@ -309,6 +324,36 @@ function applyRetainedReconciliation({ plan, prompts, taskMap, store, runnerRevi
   return state;
 }
 function initializeRunStore(store) { if (store instanceof FileRunStore) store.initialize(); }
+// One owner per calibration package, independent of caller-selected store paths.
+// A process crash leaves the lock in place; recovery requires operator review.
+function acquireExecutionOwnership() {
+  const directory = path.join(APPROVED_PRIVATE_ROOT, "checkpoints", "3.0.0-calibration.4");
+  initializePrivateDirectory(directory);
+  const file = path.join(directory, "calibration.execution.lock");
+  let fd;
+  try {
+    fd = fs.openSync(file, fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_EXCL | noFollowFlag(), 0o600);
+  } catch (error) {
+    if (error?.code === "EEXIST") throw new Error("calibration execution lock already exists; no provider calls permitted", { cause: error });
+    throw error;
+  }
+  let identity;
+  try {
+    identity = fs.fstatSync(fd);
+    assertPrivateRegularFile(file, identity);
+    fs.writeSync(fd, JSON.stringify({ pid: process.pid, acquired_at: new Date().toISOString() }) + "\n");
+    fs.fsyncSync(fd);
+    fsyncDirectory(directory);
+  } finally {
+    fs.closeSync(fd);
+  }
+  return () => {
+    const current = lstatOrNull(file);
+    if (current === null || current.isSymbolicLink() || !sameFile(identity, current)) throw new Error("calibration execution lock ownership lost");
+    fs.unlinkSync(file);
+    fsyncDirectory(directory);
+  };
+}
 function taskMapFor(plan, tasks) { assertPlainJson(tasks, "tasks"); const canonical = canonicalTasks(plan); if (!isDeepStrictEqual(tasks, canonical)) throw new Error("tasks must match the canonical calibration task packet"); return new Map(tasks.map((task) => [task.id, task])); }
 function canonicalTasks(plan) { return readTaskPacket(plan).tasks.filter((task) => plan.calibration.task_ids.includes(task.id)); }
 function validateFrozenPlan(plan) {
