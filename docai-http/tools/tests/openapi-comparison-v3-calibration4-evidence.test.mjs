@@ -29,6 +29,27 @@ const packet = readTaskPacket(plan);
 const prompts = buildCalibrationPrompts({ plan, packet });
 const tasks = packet.tasks.filter((task) => plan.calibration.task_ids.includes(task.id));
 
+test("G1 retained success cannot override a native error for any provider", () => {
+  const ledger = syntheticLedger();
+  for (const provider of ["openai", "anthropic", "google"]) {
+    const index = ledger.attempts.findIndex(a => a.provider === provider);
+    const attempt = ledger.attempts[index];
+    const raw = attempt.response.raw_response;
+    raw.error = { code: "server_error", message: "synthetic failure" };
+    assert.throws(() => validateAttemptAccounting(attempt), /completion differs from native evidence/);
+    assert.equal(verifyCalibrationEvidence(ledger).evidence, null);
+    attempt.response.completion = providerCompletion(provider, raw);
+    assert.equal(validateAttemptAccounting(attempt).charge.status, "complete");
+    const prompt = ledger.prompts[index];
+    const run = deriveCanonicalRun({ plan, prompt, task: taskFor(prompt), attempts: [attempt], runnerRevision: RUNNER_REVISION });
+    assert.equal(run.accuracy_status, "not-evaluated");
+    assert.equal(run.content_json, null);
+    assert.deepEqual(run.raw_response, raw);
+    ledger.runs[index] = run;
+    assert.deepEqual(verifyCalibrationEvidence(ledger).failures, []);
+  }
+});
+
 for (const [provider, label, mutate] of nestedLocationCases) {
   test(`E1/E3 round2 retained ${provider} ${label} cannot score`, () => {
     const prompt = prompts.find(p => p.target.provider === provider);

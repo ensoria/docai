@@ -33,9 +33,12 @@ and the independent re-review of `8639042e6ed5e62855a56466b101a26147b38f7c`
 reproduced 727/727 offline tests. It closed B1, B2, B3 and I1, confirmed the
 concurrent-execution lock, and requested two follow-ups: fixed execution
 storage (F1) and this progress update (F2). Both follow-ups are implemented;
-the subsequent full offline suite passed 729/729. Independent acceptance is
-pending. Phase7B anchoring/publication and Live
-execution have not occurred. See
+the subsequent full offline suite passed 729/729. The
+[independent review record](../../../../../OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md#independent-re-review-follow-up)
+documents scoped acceptance of F1 and F2. The final review of `6514470`
+confirmed both but withheld whole-package acceptance over contradictory
+native error and completion signals. The correction awaits independent
+re-review. Phase7B anchoring/publication and Live execution have not occurred. See
 `TEST-MIGRATION.md` for inherited coverage and migration state.
 
 Package state is determined by `plan.json` and `freeze-manifest.json`, not this

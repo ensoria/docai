@@ -375,9 +375,13 @@ Implementation plan:
   reproduced 727/727 tests and closed four findings; I2 and M1 had residual
   issues F1 and F2. Both corrections are implemented and 729/729 successor
   offline tests passed. Independent scoped review accepted F1 and F2 at
-  `8067324de7b8d584513e52b1e63c9e9f3f0799e8`. Final integration acceptance
-  is pending; do not freeze before that gate.
-  See the [re-review follow-up checklist](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md#independent-re-review-follow-up).
+  `8067324de7b8d584513e52b1e63c9e9f3f0799e8`. The final review of
+  `6514470` confirmed both and reproduced 729/729, but found a new blocker:
+  contradictory native success and error signals. The completion fix and
+  README clarification are implemented and independently reviewed in scope.
+  All 732 offline tests passed. Final integration acceptance is pending;
+  do not freeze before that gate.
+  See the [final review follow-up](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md#final-integration-review-follow-up).
 - [ ] Independently review and freeze a successor calibration; obtain new
   explicit approval for its exact Live request/token/cost envelope. Keep .3
   unchanged and primary work blocked until a verified calibration gate passes.

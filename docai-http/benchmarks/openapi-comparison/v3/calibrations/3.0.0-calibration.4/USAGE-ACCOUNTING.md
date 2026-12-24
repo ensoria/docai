@@ -180,6 +180,11 @@ Completion is separate from accounting. OpenAI/Google `completed`, Anthropic
 absence of conflicting or unknown signals. Original status/stop values remain
 available. Other states, truncated output and unknown stops are incomplete;
 they are not repaired, replayed or retried.
+A non-null top-level `error` overrides success for all three providers, even
+on HTTP 200. An absent or null error is neutral. Retain the redacted native
+response and any independently verifiable charge. The run is incomplete,
+its answer is not scored, and the reliability gate fails even if the other
+23 runs pass. Retained verification recomputes completion from the same data.
 Every non-null supplied stop signal participates, including all candidate
 `finishReason` values. Differing simultaneous stops are conflicting even when
 each alone would be accepted. The deterministic primary `stop_reason` is the

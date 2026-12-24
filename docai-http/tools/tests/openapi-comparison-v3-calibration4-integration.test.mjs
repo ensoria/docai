@@ -262,6 +262,38 @@ test("Task5 unknown usage preserves partial response and never parses or retries
   await f.runner.runApprovedCalibration(options); assert.equal(calls, 1);
 });
 
+test("G1 one completed OpenAI response with an error blocks the 24-run gate", async () => {
+  const { createOpenAIAdapter } = await f.load("openai-adapter");
+  const error = { code: "server_error", message: "synthetic failure" };
+  let calls = 0;
+  const options = f.execution(async ({ prompt, modelResolution }) => {
+    const expected = f.response(prompt);
+    if (++calls !== 1) return expected;
+    assert.equal(prompt.target.provider, "openai");
+    const raw = { ...documentedNativeResponse("openai", expected.resolved_model, expected.content_text), error };
+    return createOpenAIAdapter({ apiKey: "synthetic-key", fetchImpl: async () => new Response(JSON.stringify(raw)) })
+      .execute({ prompt, modelResolution });
+  });
+  const result = await f.runner.runApprovedCalibration(options);
+  const ledger = f.ledger();
+  assert.equal(calls, 24);
+  assert.equal(result.report.usage.complete, true);
+  assert.equal(ledger.attempts[0].accounting.charge.status, "complete");
+  assert.ok(ledger.attempts[0].accounting.charge.estimated_usd > 0);
+  assert.deepEqual(ledger.runs[0].raw_response.error, error);
+  const verified = f.verifier.verifyCalibrationEvidence(ledger);
+  assert.deepEqual(verified.failures, []);
+  const gate = (await f.load("gate")).evaluateCalibrationGate(verified.evidence);
+  assert.equal(gate.passed, false);
+  assert.equal(gate.checks.no_incomplete_responses, false);
+  assert.equal(gate.checks.complete_accounting, true);
+  assert.equal(gate.counts.semantic_passes, 23);
+  assert.equal(ledger.runs[0].accuracy_status, "not-evaluated");
+  assert.equal(ledger.runs[0].content_json, null);
+  await f.runner.runApprovedCalibration(options);
+  assert.equal(calls, 24);
+});
+
 test("Task5 gate keeps 23/one thresholds and treats 24 semantic failures as automatic decisions", async () => {
   const options = f.execution(async ({ prompt }) => f.response(prompt));
   await f.runner.runApprovedCalibration(options);

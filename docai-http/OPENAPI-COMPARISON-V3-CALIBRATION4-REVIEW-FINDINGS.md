@@ -183,6 +183,30 @@ withheld overall acceptance pending two follow-ups:
   Both F1 tests passed independently; stopped and complete send counts
   stayed at 1 and 24 respectively. The reviewer inspected the CLI and
   documentation but did not rerun the full suite or review unrelated areas.
-- [ ] Obtain final integration acceptance for the corrected draft. The
-  scoped verdict does not replace the final verdict. No production freeze
-  or Live execution before acceptance.
+- [x] Obtain the final integration review of
+  `6514470e722165a02436bb9c1e04d26964a5987b`. The reviewer confirmed F1/F2,
+  reproduced 729/729 tests and withheld approval on a new blocking issue.
+
+## Final Integration Review Follow-up
+
+- [x] G1 (blocking): a completed HTTP 200 OpenAI response with a non-null
+  native error was scored as a pass, allowing all 24 runs through the gate.
+  The shared completion check now vetoes success for all three providers
+  when a top-level error is non-null. A null or absent error remains neutral.
+  Three focused regressions failed before the correction and passed afterward:
+  adapter completion, retained evidence verification and a 24-run synthetic
+  batch. The batch retained its verifiable charges, scored 23 passes and
+  one not-evaluated response, and failed the gate without any resend.
+- [x] G2 (minor): clarify the difference between scoped F1/F2 acceptance
+  and pending whole-package acceptance in the package README.
+- [x] Independent scoped review of the six package and test files against
+  `6514470` found no regressions and reproduced all three G1 tests.
+  The adapter and evidence tests cover all providers; the 24-run scenario
+  uses OpenAI. This verdict covers the correction, not the whole package.
+- [x] Verify the corrected draft: 732/732 tests passed across 26 files at
+  concurrency 4, with no failures, skips or cancellations. Release readiness
+  and all five draft checks passed, with zero provider calls on dry run.
+  Regenerated schedule, prompt and context metric bytes matched.
+- [ ] Obtain independent re-review and final integration acceptance before
+  production freeze. Recheck model settings and rates immediately before
+  publication; Live execution requires separate approval.

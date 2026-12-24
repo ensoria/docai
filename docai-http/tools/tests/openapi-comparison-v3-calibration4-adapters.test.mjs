@@ -248,6 +248,22 @@ const providers = [
   },
 ];
 
+test("G1 non-null native errors override success for every provider; null is neutral", async () => {
+  for (const provider of providers) {
+    const name = provider.name.toLowerCase();
+    const base = name === "openai" ? documentedNativeResponse(name, "openai-model", "{}") : provider.response;
+    for (const error of [{ code: "server_error", message: "synthetic failure" }, false, "", null]) {
+      const raw = { ...base, error };
+      const result = await provider.create({ apiKey: SECRET, fetchImpl: async () => response(raw) })
+        .execute({ prompt, modelResolution: resolution(name) });
+      assert.equal(result.completion.complete, error === null, provider.name);
+      assert.equal(result.completion.category, error === null ? "completed" : "incomplete");
+      assert.equal(result.usage.total_tokens, 3);
+      assert.deepEqual(result.raw_response, raw);
+    }
+  }
+});
+
 test("calibration.4 adapters use injected fetch and normalize complete responses", async (t) => {
   for (const provider of providers) {
     await t.test(provider.name, async () => {

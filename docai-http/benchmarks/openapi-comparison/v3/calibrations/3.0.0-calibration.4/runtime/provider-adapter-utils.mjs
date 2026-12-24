@@ -112,8 +112,12 @@ export function providerCompletion(provider, response) {
     successStatuses: provider === "anthropic" ? [] : ["completed"],
     successStopReasons: provider === "anthropic" ? ["end_turn", "stop_sequence"] : provider === "google" ? ["STOP"] : [],
   });
-  if (provider === "openai" && Array.isArray(response?.output)
-      && response.output.some(item => isNativeObject(item) && Object.hasOwn(item, "status") && item.status !== "completed")) {
+  // A native error contradicts success even on HTTP 200. Keep the original
+  // status and stop reason for evidence; accounting is evaluated separately.
+  const hasError = response?.error != null;
+  const incompleteOutput = provider === "openai" && Array.isArray(response?.output)
+    && response.output.some(item => isNativeObject(item) && Object.hasOwn(item, "status") && item.status !== "completed");
+  if (hasError || incompleteOutput) {
     return { ...result, complete: false, category: "incomplete" };
   }
   return result;

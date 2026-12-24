@@ -171,8 +171,12 @@ four findings and identified two follow-ups to complete I2 and M1.
 Both are implemented and the complete successor suite passed 729/729.
 An independent scoped review accepted F1 and F2 at
 `8067324de7b8d584513e52b1e63c9e9f3f0799e8` and reproduced both terminal-path
-tests. The final independent integration verdict remains outstanding.
-See the [re-review follow-up](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md#independent-re-review-follow-up).
+tests. The final independent integration review of `6514470` confirmed F1/F2
+and reproduced 729/729 but withheld approval over contradictory native
+success and error signals. The correction passed scoped independent review,
+732/732 offline tests, readiness and all five draft checks. It awaits final
+integration acceptance.
+See the [final review follow-up](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md#final-integration-review-follow-up).
 Do not publish or send Live requests yet.
 
 ### Independent Reviewer Handoff
