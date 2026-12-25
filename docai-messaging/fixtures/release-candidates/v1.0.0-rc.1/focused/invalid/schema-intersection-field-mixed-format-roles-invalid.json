@@ -1,0 +1,51 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "mixed-format-roles",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"allOf\":[{\"format\":\"date\"},{\"format\":\"email\"}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "string",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "format",
+                  "valueSource": "\"date\""
+                },
+                {
+                  "keyword": "format_annotation",
+                  "valueSource": "\"email\""
+                }
+              ],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "mixed-format-roles",
+        "payloadNullable": null,
+        "rows": [],
+        "reason": "exact-field-mapping-unavailable"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "references/middle-operations.md",
+      "operation": "replace",
+      "from": "Café stays decomposed.",
+      "toBase64": "Q2FmZcyBIHJlbWFpbnMgZGVjb21wb3NlZOOAgiDwn6eq"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/complete/referenceMaterials/0",
+      "equals": {
+        "path": "references/middle-operations.md",
+        "info": "markdown",
+        "delimiterLength": 5,
+        "content": "# Middle operations notes\n\nUse only synthetic identifiers when recording examples.\nA literal ```` run remains data.\nCafé remains decomposed。 🧪\n\n",
+        "consumerOperations": [
+          "m-operation"
+        ]
+      }
+    }
+  ]
+}

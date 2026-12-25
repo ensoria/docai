@@ -1,0 +1,51 @@
+{
+  "documentSet": "contexts-required-supplemental-valid",
+  "selection": {
+    "operation": "create-order",
+    "trustedTask": "create order"
+  },
+  "contract": {
+    "docaiMessagingVersion": "1.0.0",
+    "profile": "full",
+    "publicationScope": "docai-messaging-conformance",
+    "requiredStructures": [
+      { "id": "operation", "tasks": ["create order"] }
+    ],
+    "requiredRuntimeCapabilities": [],
+    "requiredSourceAdapters": []
+  },
+  "cases": [
+    {
+      "caseId": "core-required-workflow-not-ready",
+      "reader": {
+        "mode": "ordinary",
+        "docaiMessagingVersions": ["1.0.0"],
+        "profiles": ["full"],
+        "publicationScopes": ["docai-messaging-conformance"],
+        "structures": ["operation"]
+      },
+      "targetRuntimeCapabilities": [],
+      "sourceAdapters": [],
+      "projected": {
+        "ready": false,
+        "blockers": [
+          "structure:workflow:workflows/a-required.md",
+          "structure:workflow:workflows/none.md"
+        ]
+      }
+    },
+    {
+      "caseId": "workflow-capable-reader-ready",
+      "reader": {
+        "mode": "ordinary",
+        "docaiMessagingVersions": ["1.0.0"],
+        "profiles": ["full"],
+        "publicationScopes": ["docai-messaging-conformance"],
+        "structures": ["operation", "workflow"]
+      },
+      "targetRuntimeCapabilities": [],
+      "sourceAdapters": [],
+      "projected": { "ready": true, "blockers": [] }
+    }
+  ]
+}

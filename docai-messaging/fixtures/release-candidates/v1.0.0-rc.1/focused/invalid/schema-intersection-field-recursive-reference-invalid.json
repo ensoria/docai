@@ -1,0 +1,42 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "recursive-reference",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"allOf\":[{\"$ref\":\"#\"}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "yes",
+          "rows": [
+            {
+              "path": "$",
+              "type": "any",
+              "requiredness": "yes",
+              "nullable": "yes",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "recursive-reference",
+        "payloadNullable": null,
+        "rows": [],
+        "reason": "unsupported-schema-feature"
+      }
+    }
+  ]
+}

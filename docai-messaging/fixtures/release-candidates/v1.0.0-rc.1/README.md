@@ -17,4 +17,14 @@ node docai-messaging/tools/check-complete-fixtures.mjs docai-messaging/fixtures/
 node --test docai-messaging/tools/tests/first-1x.test.mjs
 ```
 
-The next review stage covers the versioned Core and Complete corpus migration, regenerated token evidence, semantic drift audit and conformance checker. Publication depends on the completed RC review and stable freeze.
+## Corpus and review
+
+The [Core corpus](core/README.md) contains 264 cases. The [complete corpus](cases.json) contains 938 cases. The [coverage inventory](COVERAGE.md) maps the applicable requirements to those cases and the 44 compatibility witnesses. The [token evidence](TOKEN-EVIDENCE.md) records the 1.0.0 measurements. The [source matrix](SOURCE-TRACEABILITY.md), [semantic drift audit](SEMANTIC-DRIFT-AUDIT.md) and [review log](REVIEW.md) document the review scope.
+
+The [conformance inventory](CONFORMANCE.json) binds the corpus files by SHA-256. Run the full check from the repository root.
+
+```sh
+node docai-messaging/tools/check-conformance-fixtures.mjs docai-messaging/fixtures/release-candidates/v1.0.0-rc.1
+```
+
+Publication depends on the completed RC review and stable freeze.

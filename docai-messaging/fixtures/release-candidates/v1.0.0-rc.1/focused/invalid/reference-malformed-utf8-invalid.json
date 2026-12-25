@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "references/middle-operations.md",
+      "operation": "replace",
+      "from": "Café stays decomposed.",
+      "toBase64": "Q2Fmwyg="
+    }
+  ],
+  "assertions": []
+}

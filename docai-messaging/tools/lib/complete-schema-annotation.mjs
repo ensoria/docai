@@ -6,7 +6,6 @@ import { objectKeys, requireValue } from "./complete-corpus-contract.mjs";
 const publicationScope = "complete-fixture-annotation-v1";
 const displayLabel = "x-docai-fixture-display-label";
 const schemaMapping = Object.freeze({
-  docaiMessagingVersion: "0.17.1",
   adapterClass: "schema",
   target: "application/vnd.docai.fixture-annotation+json;version=1.0.0",
   ruleId: "fixture-display-label",
@@ -27,7 +26,7 @@ export function resolveSchemaAnnotationRule(selection, sourceSpecification, doca
 
   const [selected] = evaluateAdapterSourceExpectations({ docaiMessagingVersion, cases: [{
     caseId: "schema-annotation", adapterClass: selection.adapterClass,
-    sourceSpecification, schemaFormat: selection.target, publicationMappings: [schemaMapping]
+    sourceSpecification, schemaFormat: selection.target, publicationMappings: ["0.17.1", "1.0.0"].map(version => ({ ...schemaMapping, docaiMessagingVersion: version }))
   }] });
   if (selected.resolution !== "publication-mapping" || selected.ruleId !== selection.ruleId
     || selected.ruleVersion !== selection.ruleVersion) return null;

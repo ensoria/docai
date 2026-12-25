@@ -1,0 +1,42 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "profile-fallback",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "short-id-ignored",
+        "entryRoot": "beta",
+        "indexes": [
+          {
+            "directory": "beta",
+            "index": "> docai-messaging: 1.0.0 | profile: future-view | perspective: storefront-service | coverage: requires-source | knowledge: requires-input | source_refs: all\n\nFull set: ../full/\n\n# Messaging Index\n\n## Sources\n\n## Operations\n\n## Workflows\n\n> docai-identity: set_id: b32:2m6felo27by4ilkoszko75d54m | projection_id: b32:dc5xvbi44dtbngcpfoyfgzsda4 | set_digest: sha256:d33c522ddaf871c42d4e9654eff47de35411f3f1b04881a4f01b1ded17deecad | projection_digest: sha256:18bb7a851ce0e616984f2bb053664307ba430e1d647c564303db6958a129cb56\n"
+          },
+          {
+            "directory": "full",
+            "index": "> docai-messaging: 1.0.0 | profile: full | perspective: storefront-service | coverage: requires-source | knowledge: requires-input | source_refs: all\n\n\n# Messaging Index\n\n## Sources\n\n## Operations\n\n## Workflows\n\n> docai-identity: set_id: b32:5kwz67dye4x3teftwfrgjuj5ly | projection_id: b32:aaaaaaaaaaaaaaaaaaaaaaaaaa | set_digest: sha256:eaad9f7c78272fb990b3b16264d13d5e84f9b9d62cf7749c3db3650ecd7ac564 | projection_digest: sha256:18bb7a851ce0e616984f2bb053664307ba430e1d647c564303db6958a129cb56\n"
+          }
+        ],
+        "supportedVersions": [
+          "1.0.0"
+        ],
+        "projected": {
+          "selectedRoot": "full",
+          "reportedProfile": null,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/profileFallbackExpectations/0",
+      "equals": {
+        "caseId": "short-id-ignored",
+        "selectedRoot": null,
+        "reportedProfile": "future-view",
+        "reason": "projection-id-mismatch"
+      }
+    }
+  ]
+}

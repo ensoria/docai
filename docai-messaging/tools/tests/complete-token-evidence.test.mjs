@@ -339,3 +339,16 @@ test("integrated evidence verifies constituent records and rejects stale evidenc
   assert.equal(result.status, 1);
   assert.match(result.stderr, /token evidence:/);
 });
+
+test("a measurement input cannot relabel another version's projection", t => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "docai-versioned-evidence-"));
+  t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+  for (const entry of ["source", "full", "compact", "evaluations"]) {
+    fs.cpSync(path.join(candidate, entry), path.join(directory, entry), { recursive: true });
+  }
+  const input = path.join(directory, "evaluations", "tasks.json");
+  fs.writeFileSync(input, JSON.stringify({ ...read(input), docaiMessaging: "1.0.0" }));
+  const result = invoke("--validate", input);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /measurement version differs from projection/);
+});

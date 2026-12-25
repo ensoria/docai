@@ -40,7 +40,7 @@ export function runCompleteFixtureCorpus(corpusDir, { requireComplete = false } 
   const corpus = runFixtureCorpus(root, (_file, entry) => {
     try {
       const result = entry.kind === "complete-source-scenario"
-        ? validateCompleteSourceFixture(root, entry, { tokenEvidenceCache }) : validateCompleteFixtureRecipe(root, entry);
+        ? validateCompleteSourceFixture(root, entry, { tokenEvidenceCache, docaiMessagingVersion: manifest.docai_messaging }) : validateCompleteFixtureRecipe(root, entry);
       modes.set(entry.id, result.mode);
       return result;
     } catch (error) {

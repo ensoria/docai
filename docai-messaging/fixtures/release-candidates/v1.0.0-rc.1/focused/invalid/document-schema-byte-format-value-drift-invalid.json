@@ -1,0 +1,48 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "CONVENTIONS.md",
+      "operation": "replace",
+      "from": "| \"date-time\" | constraint | An RFC 3339 date-time string with an explicit offset. |",
+      "to": "| \"byte\" | constraint | Standard RFC 4648 Base64 text with canonical padding and zero pad bits. |\n| \"date-time\" | constraint | An RFC 3339 date-time string with an explicit offset. |"
+    },
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "\"createdAt\": \"2026-01-02T03:05:00Z\",",
+      "to": "\"createdAt\": \"2026-01-02T03:05:00Z\",\n  \"encodedSample\": \"Zg==\","
+    },
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| createdAt | string | always | no | `format=\"date-time\"`; Order creation time. |",
+      "to": "| createdAt | string | always | no | `format=\"date-time\"`; Order creation time. |\n| encodedSample | string | optional | no | `format=\"byte\"`; `minLength=4`; `maxLength=4`; Synthetic encoded sample. |"
+    },
+    {
+      "profile": "compact",
+      "path": "CONVENTIONS.md",
+      "operation": "replace",
+      "from": "| \"date-time\" | constraint | An RFC 3339 date-time string with an explicit offset. |",
+      "to": "| \"byte\" | constraint | Standard RFC 4648 Base64 text with canonical padding and zero pad bits. |\n| \"date-time\" | constraint | An RFC 3339 date-time string with an explicit offset. |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "\"createdAt\":\"2026-01-02T03:05:00Z\",",
+      "to": "\"createdAt\":\"2026-01-02T03:05:00Z\",\"encodedSample\":\"bw==\","
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| createdAt | string | always | no | `format=\"date-time\"`; Order creation time. |",
+      "to": "| createdAt | string | always | no | `format=\"date-time\"`; Order creation time. |\n| encodedSample | string | optional | no | `format=\"byte\"`; `minLength=4`; `maxLength=4`; Synthetic encoded sample. |"
+    }
+  ],
+  "assertions": []
+}

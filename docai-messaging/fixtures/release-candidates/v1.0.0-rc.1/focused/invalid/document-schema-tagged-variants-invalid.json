@@ -1,0 +1,20 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**variant**: kind = \"created\"\n\n```json\n{\"kind\":\"created\",\"id\":\"evt_01\"}\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| kind | string | yes | no | `const=\"created\"`; Variant discriminator |\n| id | string | yes | no | Synthetic event identifier |\n\n**variant**: kind = \"rejected\"\n\n```json\n{\"kind\":\"rejected\",\"reason\":\"invalid\"}\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| kind | string | yes | no | `const=\"rejected\"`; Variant discriminator |\n| reason | string | yes | no | Rejection reason |",
+      "to": "**variant**: kind = 9007199254740992.0\n\n```json\n{\"kind\":9007199254740992,\"id\":\"evt_01\"}\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| kind | int | yes | no | `const=9007199254740992`; Variant discriminator |\n| id | string | yes | no | Synthetic event identifier |\n\n**variant**: kind = 9007199254740993\n\n```json\n{\"kind\":9007199254740993,\"reason\":\"invalid\"}\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| kind | int | yes | no | `const=9007199254740993`; Variant discriminator |\n| reason | string | yes | no | Rejection reason |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**variant**: kind = \"created\"\n\n```json\n{\"kind\":\"created\",\"id\":\"evt_01\"}\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| kind | string | yes | no | `const=\"created\"`; Variant discriminator |\n| id | string | yes | no | Synthetic event identifier |\n\n**variant**: kind = \"rejected\"\n\n```json\n{\"kind\":\"rejected\",\"reason\":\"invalid\"}\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| kind | string | yes | no | `const=\"rejected\"`; Variant discriminator |\n| reason | string | yes | no | Rejection reason |",
+      "to": "**variant**: kind = 9007199254740992.0\n\n```json\n{\"kind\":9007199254740992,\"id\":\"evt_01\"}\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| kind | int | yes | no | `const=9007199254740992`; Variant discriminator |\n| id | string | yes | no | Synthetic event identifier |\n\n**variant**: kind = 9007199254740994\n\n```json\n{\"kind\":9007199254740993,\"reason\":\"invalid\"}\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| kind | int | yes | no | `const=9007199254740993`; Variant discriminator |\n| reason | string | yes | no | Rejection reason |"
+    }
+  ],
+  "assertions": []
+}

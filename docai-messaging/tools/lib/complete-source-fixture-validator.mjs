@@ -282,7 +282,7 @@ function validateSourceScenario(cases, evaluator, file, context) {
   return { diagnostics, facts: { [evaluator.factKey]: results } };
 }
 
-export function validateCompleteSourceFixture(root, entry, { tokenEvidenceCache = new Map() } = {}) {
+export function validateCompleteSourceFixture(root, entry, { tokenEvidenceCache = new Map(), docaiMessagingVersion = "0.17.1" } = {}) {
   const recipe = readCorpusJson(containedPath(root, entry.path));
   objectKeys(recipe, ["mode", "evaluator", "scenario", "assertions"], [], "source recipe");
   requireValue(recipe.mode === "source-scenario", "invalid source mode");
@@ -292,7 +292,7 @@ export function validateCompleteSourceFixture(root, entry, { tokenEvidenceCache 
   const { scenario } = recipe;
   const groups = adapterEvaluator ? Object.keys(adapterEvaluator.groups) : ["cases"];
   objectKeys(scenario, ["docaiMessagingVersion", ...groups], [], "source scenario");
-  requireValue(scenario.docaiMessagingVersion === "0.17.1", "source scenario version differs");
+  requireValue(scenario.docaiMessagingVersion === docaiMessagingVersion, "source scenario version differs");
   requireValue(groups.every(key => Array.isArray(scenario[key])), "source cases must be arrays");
   const cases = groups.flatMap(key => scenario[key]);
   requireValue(cases.length > 0, "source cases must be nonempty");

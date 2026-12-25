@@ -1,0 +1,64 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "object-default-overrides-source",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"count\":{\"type\":\"integer\"}},\"required\":[\"count\"]}",
+        "direction": "SEND",
+        "objectOpennessDefault": "open-any",
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "count",
+              "type": "int",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "object-default-overrides-source",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "object",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": {
+              "allowed": false,
+              "valueType": null
+            },
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "count",
+            "type": "int",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    }
+  ]
+}

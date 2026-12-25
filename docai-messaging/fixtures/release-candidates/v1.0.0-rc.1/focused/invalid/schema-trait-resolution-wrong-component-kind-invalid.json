@@ -1,0 +1,46 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "wrong-component-kind",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"asyncapi\":\"3.1.0\",\"components\":{\"messages\":{\"Selected\":{\"traits\":[{\"$ref\":\"#/components/schemas/Exact\"}]}},\"messageTraits\":{},\"schemas\":{\"Exact\":{\"type\":\"integer\",\"minimum\":9007199254740993}}}}",
+        "messageComponent": "Selected",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "object",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": {
+                "allowed": false,
+                "valueType": null
+              },
+              "fragments": [],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "wrong-component-kind",
+        "payloadNullable": null,
+        "rows": [],
+        "reason": "trait-resolution-unavailable"
+      }
+    }
+  ]
+}

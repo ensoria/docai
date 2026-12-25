@@ -1,0 +1,25 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**media_type**: application/octet-stream\n\nOpaque receipt bytes are limited to 2 MiB and carry a SHA-256 integrity digest.",
+      "to": "unknown\n**unknown**: payload representation set requires an authoritative wire media type"
+    },
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "| knowledge: complete |",
+      "to": "| knowledge: requires-input |"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/core/messageDefinitions/byOperation/r-raw-operation/0/name",
+      "equals": "raw-message"
+    }
+  ]
+}

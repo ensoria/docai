@@ -97,8 +97,8 @@ def validate_input(input_path: Path, value: dict[str, Any]) -> None:
     }
     if value.get("schemaVersion") != "1.1.0":
         raise EvidenceError("schemaVersion must be 1.1.0")
-    if value.get("docaiMessaging") != "0.17.1":
-        raise EvidenceError("docaiMessaging must be 0.17.1")
+    if value.get("docaiMessaging") not in ("0.17.1", "1.0.0"):
+        raise EvidenceError("unsupported DocAI Messaging version")
     if value.get("tokenizer") != expected_tokenizer:
         raise EvidenceError("tokenizer must be tiktoken 0.13.0 with o200k_base")
     if value.get("targetModel") is not None:

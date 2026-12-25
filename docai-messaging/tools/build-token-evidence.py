@@ -77,7 +77,7 @@ def validate_input(value: dict[str, Any]) -> None:
         "readerAccounting", "formatSpecificInstructions", "tasks",
     }, "invalid task corpus fields")
     require(value["schemaVersion"] == "1.0.0" and value["scope"] in ("storefront-operation-pilot", "workflow-retrieval-pilot", "routing-retrieval-pilot")
-            and value["docaiMessaging"] == "0.17.1", "unregistered task corpus scope")
+            and value["docaiMessaging"] in ("0.17.1", "1.0.0"), "unregistered task corpus scope")
     require(value["tokenizer"] == TOKENIZER and value["targetModel"] is None, "tokenizer must be pinned o200k_base")
     require(type(value["tokenBudget"]) is int and value["tokenBudget"] > 0, "invalid token budget")
     require((TOOL_DIR / "token-evidence-requirements.txt").read_bytes() == b"tiktoken==0.13.0\n",
@@ -309,6 +309,8 @@ def summarize(tasks: list[dict]) -> tuple[dict, dict]:
 
 def build(input_path: Path, raw_input: bytes, config: dict, encoding=None, recorded=None) -> dict:
     candidate = input_path.parent.parent.resolve()
+    manifest = read_json(candidate / "source" / "projection-input-manifest.json")[1]
+    require(manifest.get("docaiMessaging") == config["docaiMessaging"], "measurement version differs from projection")
     traces = load_traces(input_path)
     require([trace["id"] for trace in traces] == [task["id"] for task in config["tasks"]], "trace task mismatch")
     if recorded is not None:
@@ -438,8 +440,9 @@ def verified_evaluation(input_path: Path, encoding, offline: bool) -> tuple[dict
     return evidence, bindings
 
 
-def verified_legacy_evaluation(offline: bool) -> tuple[dict, dict]:
-    legacy = TOOL_DIR.parent / "fixtures" / "core" / "v0.17.1" / "evaluations" / "source-shards"
+def verified_legacy_evaluation(offline: bool, candidate: Path, version: str) -> tuple[dict, dict]:
+    core = candidate / "core" if version == "1.0.0" else TOOL_DIR.parent / "fixtures" / "core" / "v0.17.1"
+    legacy = core / "evaluations" / "source-shards"
     builder = TOOL_DIR / "build-source-shard-token-evidence.py"
     if offline:
         result = subprocess.run([sys.executable, str(builder), "--validate", str(legacy / "measurement-input.json")],
@@ -500,7 +503,10 @@ def integrated_summary(input_path: Path, encoding, offline: bool) -> dict:
     evaluations, bindings = {}, {}
     for name, filename in files.items():
         evaluations[name], bindings[name] = verified_evaluation(input_path.parent / filename, encoding, offline)
-    legacy, bindings["sourceShards"] = verified_legacy_evaluation(offline)
+    version = evaluations["storefront"]["docaiMessaging"]
+    legacy, bindings["sourceShards"] = verified_legacy_evaluation(offline, input_path.parent.parent, version)
+    require(all(record["docaiMessaging"] == version for record in [*evaluations.values(), legacy]),
+            "integrated artifacts use different DocAI Messaging versions")
     require(all(item["tokenizer"] == TOKENIZER and item["targetModel"] is None for item in [*evaluations.values(), legacy]),
             "integrated artifacts use different tokenizers or target model")
     require(all(item["cacheOrBilledTokenSavings"] is False for item in evaluations.values())
@@ -608,7 +614,7 @@ def integrated_summary(input_path: Path, encoding, offline: bool) -> dict:
                  "totals": {name: run["totalTaskInputTokens"] for name, run in task["runs"].items()}}
                 for task in tasks]
     return {
-        "schemaVersion": "1.0.0", "docaiMessaging": "0.17.1", "tokenizer": TOKENIZER,
+        "schemaVersion": "1.0.0", "docaiMessaging": version, "tokenizer": TOKENIZER,
         "targetModel": None, "artifactBindings": bindings,
         "scope": "complete-candidate measured scenario corpus; source-shard controls are separate",
         "facts": facts, "tasks": per_task,
@@ -620,12 +626,15 @@ def integrated_summary(input_path: Path, encoding, offline: bool) -> dict:
 
 def render_summary(evidence: dict) -> str:
     facts = evidence["facts"]
+    release = evidence["docaiMessaging"] == "1.0.0"
+    core_path = "core" if release else "../../core/v0.17.1"
+    corpus_path = '"$CORPUS_ROOT"' if release else "docai-messaging/fixtures/complete-candidates/v0.17.1"
     lines = [
-        "# Token Measurement Evidence — 0.17.1 candidate", "",
+        f"# Token Measurement Evidence — {evidence['docaiMessaging']} candidate", "",
         "This versioned out-of-band artifact integrates 25 candidate measurement tasks and two separately scoped Core Source Shard controls. It records total task input for the measured scenarios. It does not advertise publication-wide, provider-billed or cache savings.", "",
         "Tokenizer: tiktoken 0.13.0, o200k_base; target model: unspecified. Candidate budget: 8192 raw input tokens. Core Source Shard controls use their own 4096-token budget. Every candidate task has full, compact and baseline runs. Repeated control tasks are intentionally scenario-weighted in the combined nearest-rank aggregates; baseline representations differ by scope and results do not estimate a production distribution.", "",
         "## Source and accounting boundary", "",
-        "The [storefront results](evaluations/RESULTS.md) use the selected reference-resolved AsyncAPI 3.1.0 contract and authoritative behavior; [workflow results](evaluations/WORKFLOW-RESULTS.md) use the source-compared synthetic context and reference facts; [routing results](evaluations/ROUTING-RESULTS.md) use restamped temporary validated fixture layouts and explicitly synthetic omitted-operation facts. Core [Source Shard controls](../../core/v0.17.1/evaluations/source-shards/RESULTS.md) isolate source catalog selection and transitive provenance. The linked run artifacts retain task selections, exact document bytes or digests, source/projection identities, considered and loaded routes, required/supplemental paths, fallback traces and each component count.", "",
+        f"The [storefront results](evaluations/RESULTS.md) use the selected reference-resolved AsyncAPI 3.1.0 contract and authoritative behavior; [workflow results](evaluations/WORKFLOW-RESULTS.md) use the source-compared synthetic context and reference facts; [routing results](evaluations/ROUTING-RESULTS.md) use restamped temporary validated fixture layouts and explicitly synthetic omitted-operation facts. Core [Source Shard controls]({core_path}/evaluations/source-shards/RESULTS.md) isolate source catalog selection and transitive provenance. The linked run artifacts retain task selections, exact document bytes or digests, source/projection identities, considered and loaded routes, required/supplemental paths, fallback traces and each component count.", "",
         "Executable tooling is outside the model input on every side. The shared task/code context, format-specific instructions, canonical retrieval tool result and loaded UTF-8 document units are framed and tokenized together. Preinstalled reader exclusion is accepted only for named/versioned implementations with the same boundary on every representation; instruction and tool-result context remains included. The actual measurements use included accounting. Full and compact use the same selected contract, with whole channel retrieval and explicit conventional or profile fallback when required.", "",
         "## Candidate per-task totals", "", "| Task | Full | Compact | Baseline |", "|---|---:|---:|---:|",
     ]
@@ -656,9 +665,9 @@ def render_summary(evidence: dict) -> str:
         lines.append(f"- {name}: increased tasks {len(result['tasks'])}; increased aggregate statistics {', '.join(result['aggregates']) or 'none'}. The exact task IDs and all comparison deltas are retained in the run and summary artifacts.")
     lines.extend(["", "The measured routing layouts change multiple catalog forms together. Their comparisons show the combined layout costs, and cannot establish savings for an individual feature in other tasks. Supplemental workflow fallback regresses relative to loading all conventions first; Core source-shard positive and negative controls retain their separate scoped decisions. No unqualified optimization or cache/billed-token claim is made.", "",
                   "## Reproduction", "",
-                  "Install the pinned [requirements](../../../tools/token-evidence-requirements.txt) and run from the repository root:", "",
+                  "Install the pinned [requirements](../../../tools/token-evidence-requirements.txt) and run from the repository root:" + (" Set `CORPUS_ROOT` to this corpus directory." if release else ""), "",
                   "```sh",
-                  "python3 docai-messaging/tools/build-token-evidence.py --integrate --check docai-messaging/fixtures/complete-candidates/v0.17.1/evaluations/tasks.json",
+                  f"python3 docai-messaging/tools/build-token-evidence.py --integrate --check {corpus_path}/evaluations/tasks.json",
                   "```", "",
                   "Omit `--check` to regenerate this integrated artifact after verifying the constituent measurements. `--integrate --validate` checks exact byte bindings, regenerated retrieval traces, counted-envelope hashes and recorded arithmetic without importing the tokenizer. Exact token recount is the pinned-environment check.", "",
                   "[Machine-readable integrated evidence](evaluations/evidence-summary.json) binds constituent artifact hashes and the coverage facts.", ""])

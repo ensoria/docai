@@ -49,7 +49,8 @@ function checkCoreFixtures(corpusPath) {
       .filter((entry) => entry.scope === "core")
       .map((entry) => entry.rule_id),
     manifestCases: casesManifest.cases,
-    coverageText
+    coverageText,
+    lastRequiredRow: casesManifest.docai_messaging === "1.0.0" ? 49 : 0
   });
   const publicationAudit = auditCorePublicationMetadata({
     publication,

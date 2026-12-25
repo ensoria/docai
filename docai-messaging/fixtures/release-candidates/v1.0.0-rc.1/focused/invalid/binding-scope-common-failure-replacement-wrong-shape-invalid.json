@@ -1,0 +1,48 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "CONVENTIONS.md",
+      "operation": "replace",
+      "from": "| coverage: complete |",
+      "to": "| coverage: requires-source |"
+    },
+    {
+      "profile": "full",
+      "path": "CONVENTIONS.md",
+      "operation": "replace",
+      "from": "\n\n## Request-Reply",
+      "to": "\n\n**message_shape**: audit-signal\n\n**unsupported**: replaces failure shape audit-signal: kafka binding v0.5.0 at source.json#/bindings/common-failure\n\n## Request-Reply"
+    },
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| publish rejected | broker publish error |",
+      "to": "| publish rejected | common:audit-signal |"
+    },
+    {
+      "profile": "compact",
+      "path": "CONVENTIONS.md",
+      "operation": "replace",
+      "from": "| coverage: complete |",
+      "to": "| coverage: requires-source |"
+    },
+    {
+      "profile": "compact",
+      "path": "CONVENTIONS.md",
+      "operation": "replace",
+      "from": "\n\n## Request-Reply",
+      "to": "\n\n**message_shape**: audit-signal\n\n**unsupported**: replaces failure shape other-signal: kafka binding v0.5.0 at source.json#/bindings/common-failure\n\n## Request-Reply"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| publish rejected | broker publish error |",
+      "to": "| publish rejected | common:audit-signal |"
+    }
+  ],
+  "assertions": []
+}

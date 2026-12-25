@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "compact",
+      "path": "INDEX.md",
+      "operation": "replace",
+      "from": "Full set: ../full/",
+      "to": "Full set: ../other-full/"
+    }
+  ],
+  "assertions": []
+}

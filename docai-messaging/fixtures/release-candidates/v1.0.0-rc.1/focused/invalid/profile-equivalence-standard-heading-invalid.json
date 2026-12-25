@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "compact",
+      "path": "workflows/alpha-delivery.md",
+      "operation": "replace",
+      "from": "# Alpha delivery across operation boundaries",
+      "to": "# Delivering alpha events across operation boundaries"
+    }
+  ],
+  "assertions": []
+}

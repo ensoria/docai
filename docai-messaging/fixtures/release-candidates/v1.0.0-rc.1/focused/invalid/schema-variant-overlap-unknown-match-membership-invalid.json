@@ -1,0 +1,84 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "unknown-match-membership",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"anyOf\":[{\"type\":[\"number\",\"null\"],\"format\":\"float\"},{\"type\":[\"number\",\"null\"]}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "first",
+              "exampleSource": "null"
+            },
+            {
+              "selector": "second",
+              "exampleSource": "1"
+            }
+          ],
+          "overlapRule": "all-matching"
+        },
+        "projected": {
+          "outcome": "validated-variants",
+          "reason": null,
+          "example": null,
+          "issues": [],
+          "variantMapping": {
+            "kind": "untagged",
+            "keyword": "anyOf",
+            "branches": [
+              {
+                "path": "#/anyOf/0",
+                "selector": "first",
+                "exampleSource": "null",
+                "domains": [
+                  "null",
+                  "integer",
+                  "number"
+                ],
+                "matchingSelectors": [
+                  "first",
+                  "second"
+                ]
+              },
+              {
+                "path": "#/anyOf/1",
+                "selector": "second",
+                "exampleSource": "1",
+                "domains": [
+                  "null",
+                  "integer",
+                  "number"
+                ],
+                "matchingSelectors": [
+                  "second"
+                ]
+              }
+            ],
+            "overlapRule": "all-matching"
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "unknown-match-membership",
+        "outcome": "generation-failure",
+        "reason": "example-validation-unavailable",
+        "example": null,
+        "issues": []
+      }
+    }
+  ]
+}

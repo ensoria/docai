@@ -78,8 +78,8 @@ export function readCorpusJson(file) {
 }
 export function validateCorpusManifest(manifest, ruleIds) {
   objectKeys(manifest, ["schema_version", "docai_messaging", "scope", "base_files", "requirements", "cases"], [], "manifest");
-  requireValue(manifest.schema_version === 1 && manifest.docai_messaging === "0.17.1"
-    && manifest.scope === "complete-candidate", "unsupported manifest schema/version/scope");
+  requireValue(manifest.schema_version === 1 && ((manifest.docai_messaging === "0.17.1" && manifest.scope === "complete-candidate")
+    || (manifest.docai_messaging === "1.0.0" && manifest.scope === "conformance")), "unsupported manifest schema/version/scope");
   requireValue(manifest.base_files && !Array.isArray(manifest.base_files)
     && typeof manifest.base_files === "object" && Object.keys(manifest.base_files).length > 0, "missing base files");
   for (const [name, hash] of Object.entries(manifest.base_files)) {

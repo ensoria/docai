@@ -24,7 +24,8 @@
 | Task 11: complete validators | 下記の機能は実装済み。元計画のcomplete-scope一括完了判定は未完了として保持し、整理だけでTask全体を完了へ変えない。 |
 | Task 12: complete positive candidate | 完了（現candidateの有限scope）。両profile各17 paths、11 operations、5 Workflows、1 Reference。MATRIX-001–005の有限gate / reviewとsource traceabilityを完了。汎用generator・whole-source completenessや公開readinessの認定ではない。 |
 | Task 13–14 | 0.17.1 candidateの全38適用要件の正負証跡と総task token evidenceを統合した。first-1.x / Headersの条件付きrelease項目はTask 15で扱う。 |
-| Task 15–16 | RCの文書セット、版別Headers規範とfirst-1.x互換性証跡を作成。既存corpus移行・統合review・stable freezeが残る。 |
+| Task 15 | v1.0.0-rc.1の移行・統合検証・独立reviewを完了。1,246 cases、coverage gap 0、review blocker 0。 |
+| Task 16 | stable freezeとrelease-readiness gateが残る。 |
 
 ### 最新の検証済みbaseline（2026-11-02、Source / Contract Corpus Promotion）
 
@@ -35,18 +36,11 @@
 - Candidate: source四files＋explicit manifest、projector `1.0.5`、publication policy `1.0.0`。[Workflow snapshot / SHA記録](fixtures/complete-candidates/v0.17.1/SOURCE-TRACEABILITY.md#workflow-contributor-snapshot--2026-10-29)のmetadata / retrieval実結果は2026-10-29にユーザー受入済み。受入済みの[operation-shard snapshot](fixtures/complete-candidates/v0.17.1/SOURCE-TRACEABILITY.md#operation-shard-contributor-snapshot--2026-10-27)・[projector 1.0.3 snapshot](fixtures/complete-candidates/v0.17.1/SOURCE-TRACEABILITY.md#refreshed-contributor-snapshot--2026-10-27)・[旧language/semantic snapshot](fixtures/complete-candidates/v0.17.1/SOURCE-TRACEABILITY.md#finite-language-and-semantic-review--2026-10-24)のH evidenceを自動継承しない。
 - language/semantic結果は2026-10-24にユーザーが受入（`67cb116`）。一般generator・将来snapshot・本番business / Kafka / OAuth品質、token効率・配置最適性の認定ではない。content / policy変更時は再reviewする。
 
-## 初版完成までの見通し — Task 14統合後の暫定更新
+## 初版完成までの見通し — Task 15統合後の暫定更新
 
-完成とは既存Task 11–16のexit criteriaを満たすstable `v1.0.0` conformance corpusであり、任意入力の汎用generator / converterや全将来機能の実装ではない。Core、0.17.1 candidateの適用要件38件、総task token evidenceが揃った。RC / stable corpus、conformance / release-readiness CLIと1.0.0同期義務が残る。
+初版の完成条件はstable `v1.0.0` conformance corpusの固定とrelease-readiness gateの成功。RCの証跡と検証結果は[review記録](fixtures/release-candidates/v1.0.0-rc.1/REVIEW.md)に集約した。
 
-| 残る成果物 | 暫定checkpoint数 | 主な不確実性 |
-|---|---|---|
-| Task 15 RC corpus・version移行・source / semantic / independent review | 1–2 | version境界、first-1.x二件、Headers一意性、review blocker / 追加RC |
-| Task 16 stable freeze・readiness gate・最終検証 / 公開文書 | 1 | final RCがblockerなしであること |
-
-残り合計2–3のまとまったcheckpointを仮置きする。RC reviewでmeaning-changing変更が必要な場合は追加RCを作る。実装単位の見積もりであり納期の確約ではない。
-
-**次scope:** [Task 15](#task-15-v100-rc1-corpus-を作りreview-loop-を閉じる)のRCにCore / Completeの既存corpusと計測証跡を移行し、conformance CLIで全rule・source / publication policy・互換性・coverageを統合検証する。semantic driftと独立reviewを経て公開判定へ進む。
+**次scope:** RCレビュー後、[Task 16](#task-16-stable-v100-conformance-corpus-を-freeze-する)でstable corpusのbyte一致、release-readiness checker、公開文書と最終検証を進める。公開文言の変更はfreeze承認後に行う。意味・期待結果・checker挙動の変更が必要になった場合は新しいRCで再評価する。
 
 ## 共通の実装・公開制約
 
@@ -1072,19 +1066,19 @@ pin済みtokenizerで既存4件と新規6件の `--check` を確認。独立再�
 - Create: RC `SEMANTIC-DRIFT-AUDIT.md` and `REVIEW.md`
 - Create: `docai-messaging/tools/check-conformance-fixtures.mjs`
 
-- [ ] Core と complete candidate の reviewed source、sets、focused cases、evidence を RC directory へ固定する。
+- [x] Core と complete candidate の reviewed source、sets、focused cases、evidence を RC directory へ固定する。
 - [x] RC document set の `docai-messaging` は prerelease suffix を使わず `1.0.0` とする。README と fixture README の publication label に `v1.0.0-rc.1` を記録する。
 - [x] specification version の `0.17.1` → `1.0.0`、publication scope identity、adapter mapping version、reviewed RC projection manifest を同じ RC change set で更新し、`restamp-document-set.mjs [--write] --projection-manifest docai-messaging/fixtures/release-candidates/v1.0.0-rc.1/source/projection-input-manifest.json <RC-root>` として全 document set を restamp する。RC manifest は auto-discover しない。
 - [x] 案AのHeaders Name一意性を初版1.0.0の明文規範・version-aware checker・Task 13のversioned casesと同change setで有効化し、一般Headers拒否の未実装を公開前blockerとして解消する。比較scope / normalizationは規範に明示し、旧0.17.1のexpectationを黙って上書きしない。
-- [ ] candidate との差を heading/marker/table/example/prose/source fact ごとに分類する。
-- [ ] semantic drift がある差は再評価対象、identity/provenance wording のみの差は no-resubmit 理由を記録する。
-- [ ] checker を RC path に対して実行し、Core と complete 全 rule を検証する。
-- [ ] source-aware reviewer が各 generated fact と authoritative source を再照合する。
-- [ ] independent reviewer checklist で blocker、wording issue、future backlog、open question を分離する。
-- [ ] RC review で normative meaning、fixture expectation、checker behavior が変わった場合は stable 化を止め、README §3.1 で version impact を判断し `v1.0.0-rc.2` を作る。
-- [ ] 変更が publication wording のみになるまで RC review loop を繰り返す。
-- [ ] Run: `node docai-messaging/tools/check-conformance-fixtures.mjs docai-messaging/fixtures/release-candidates/v1.0.0-rc.1`
-- [ ] Expected: 全 cases PASS、coverage gap 0、review blocker 0。
+- [x] candidate との差を heading/marker/table/example/prose/source fact ごとに分類する。
+- [x] semantic drift がある差は再評価対象、identity/provenance wording のみの差は no-resubmit 理由を記録する。
+- [x] checker を RC path に対して実行し、Core と complete 全 rule を検証する。
+- [x] source-aware reviewer が各 generated fact と authoritative source を再照合する。
+- [x] independent reviewer checklist で blocker、wording issue、future backlog、open question を分離する。
+- [x] RC review で normative meaning、fixture expectation、checker behavior が変わった場合は stable 化を止め、README §3.1 で version impact を判断し `v1.0.0-rc.2` を作る。
+- [x] 変更が publication wording のみになるまで RC review loop を繰り返す。
+- [x] Run: `node docai-messaging/tools/check-conformance-fixtures.mjs docai-messaging/fixtures/release-candidates/v1.0.0-rc.1`
+- [x] Expected: 全 cases PASS、coverage gap 0、review blocker 0。
 
 #### RC document sets and first-1.x compatibility
 
@@ -1093,6 +1087,14 @@ pin済みtokenizerで既存4件と新規6件の `--check` を確認。独立再�
 §4.1のHeaders一意性を1.0.0から有効にした。logical table内のASCII-space trim / pipe decode後の厳密比較を適用し、大文字小文字・Unicode列を保持する。合成1.1.0入力のreaderは明示した1.0.0の対応版に従い、metadata / exact-column tableのself-bounding suffixを検証する。[互換性manifest](fixtures/release-candidates/v1.0.0-rc.1/compatibility/cases.json) の44件（15 valid / 29 invalid）は39 pinsと3要件を結合した。独立reviewで確認した必須証跡の欠落を検出するため、各要件の必須case IDを固定した。metadata duplicateの負例を除去する回帰testはRED→GREEN。
 
 最終検証。RC / 既定Complete各17 paths、Core 264/264、旧版strict corpus 938/938、互換性44/44、対象回帰7/7、関連tests 833/833、全suite 2405/2405（fail / skip / cancelled 0、1281389.131375 ms）、diff check成功。次単位で既存Core / Complete corpus、計測再生成、統合CLI、source / manifest / policy gateとreviewを完了する。コミット案 `feat(messaging): prepare 1.0.0 RC profiles and reader compatibility fixtures`。
+
+#### RC corpus migration and conformance review
+
+[RC corpus](fixtures/release-candidates/v1.0.0-rc.1/README.md)にCore 264件、Complete 938件、互換性44件を固定した。[CONFORMANCE.json](fixtures/release-candidates/v1.0.0-rc.1/CONFORMANCE.json)は自身を除く1,606ファイルをSHA-256で結合する。旧版のcase定義とCompleteの38要件のfacetは一致。投影digest末尾だけを変える負例はRCのdigestから再構成し、期待したDM-PROFILE-001を確認した。計測はRC内のCore証跡と25タスクを再計算し、baselineは全25件で一致した。
+
+[差分監査](fixtures/release-candidates/v1.0.0-rc.1/SEMANTIC-DRIFT-AUDIT.md)と[独立review](fixtures/release-candidates/v1.0.0-rc.1/REVIEW.md)で主要37文書と原典6件、公開scope、版とidentityの変更を確認した。初回RCの組立中に判明した検証不足を修正し、Coreの投影manifestとINDEXの対応、Completeのpublication identity、Coreの最終coverage行を検査した。再pin済みのmanifest不一致と049欠落はRED→GREEN。公開仕様・期待診断を変える追加修正は生じず、初回RCの検証を完了した。今後の変更には新RCの判定を適用する。
+
+最終検証は `check-conformance-fixtures.mjs` 1,246/1,246、coverage gap 0、review blocker / wording issue / open question各0。対象tests 125/125、pin済みtokenizerの `--integrate --check`、主要3セットのexplicit-manifest dry-run、1,606 hashes、`git diff --check` 成功。全suiteはTask 16の最終検証で実行する。コミット案 `test(messaging): integrate the v1.0.0-rc.1 conformance corpus`。
 
 **Review gate:** RC tag 相当の corpus を後から書き換えず、修正は次の RC directory に積む。
 

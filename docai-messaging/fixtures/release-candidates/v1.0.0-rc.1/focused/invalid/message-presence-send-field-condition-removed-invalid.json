@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "#### Payload\n\n**payload_required**: yes\n\n**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\n  \"items\": [\n    {\n      \"quantity\": 2,\n      \"sku\": \"sku_demo_01\"\n    }\n  ],\n  \"orderId\": \"ord_01HXYZ\",\n  \"tenantId\": \"tenant_demo\"\n}\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| items | object[] | yes | no | `minItems=1`; Submitted order items. |\n| items[] | object | yes | no | Additional properties are forbidden. |\n| items[].quantity | int | yes | no | `minimum=1`; Item quantity. |\n| items[].sku | string | yes | no | `minLength=1`; SKU identifier. |\n| orderId | string | yes | no | `pattern=\"^ord_[A-Za-z0-9]+$\"`; Order identifier. |\n| tenantId | string | yes | no | `pattern=\"^tenant_[A-Za-z0-9]+$\"`; Storefront tenant identifier. |",
+      "to": "#### Payload\n\n**payload_required**: yes\n\n**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\n  \"kind\": \"audit\",\n  \"auditLabel\": null\n}\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| kind | string | yes | no | Event selector |\n| auditLabel | string | conditional | yes | `minLength=1` |"
+    }
+  ],
+  "assertions": []
+}

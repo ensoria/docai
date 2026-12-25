@@ -437,7 +437,7 @@ function routingRuns(candidate, tasks, sets, facts, layout) {
     let compact;
     if (task.profilePolicy === "full-fallback") {
       const decision = evaluateProfileFallbackCase({ caseId: task.id, entryRoot: "compact",
-        supportedVersions: ["0.17.1"], indexes: Object.entries(sets).map(([directory, set]) => ({
+        supportedVersions: [sets.full.files.find(file => file.path === "INDEX.md").metadata["docai-messaging"]], indexes: Object.entries(sets).map(([directory, set]) => ({
           directory, index: set.files.find(file => file.path === "INDEX.md").content
         })), projected: {} }).projected;
       requireFact(decision.selectedRoot === "full", "profile fallback could not establish the full root");

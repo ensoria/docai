@@ -1,0 +1,125 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "compact",
+      "path": "CONVENTIONS.md",
+      "operation": "replace",
+      "from": "| perspective: storefront-service |",
+      "to": "| perspective: fulfillment-service |"
+    },
+    {
+      "profile": "compact",
+      "path": "INDEX.md",
+      "operation": "replace",
+      "from": "| perspective: storefront-service |",
+      "to": "| perspective: fulfillment-service |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/alpha.md",
+      "operation": "replace",
+      "from": "| perspective: storefront-service |",
+      "to": "| perspective: fulfillment-service |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/middle.md",
+      "operation": "replace",
+      "from": "| perspective: storefront-service |",
+      "to": "| perspective: fulfillment-service |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| perspective: storefront-service |",
+      "to": "| perspective: fulfillment-service |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "| perspective: storefront-service |",
+      "to": "| perspective: fulfillment-service |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/zeta.md",
+      "operation": "replace",
+      "from": "| perspective: storefront-service |",
+      "to": "| perspective: fulfillment-service |"
+    },
+    {
+      "profile": "compact",
+      "path": "indexes/operations-broad.md",
+      "operation": "replace",
+      "from": "| perspective: storefront-service |",
+      "to": "| perspective: fulfillment-service |"
+    },
+    {
+      "profile": "compact",
+      "path": "indexes/operations-middle.md",
+      "operation": "replace",
+      "from": "| perspective: storefront-service |",
+      "to": "| perspective: fulfillment-service |"
+    },
+    {
+      "profile": "compact",
+      "path": "indexes/sources-asyncapi.md",
+      "operation": "replace",
+      "from": "| perspective: storefront-service |",
+      "to": "| perspective: fulfillment-service |"
+    },
+    {
+      "profile": "compact",
+      "path": "indexes/sources-contexts-behavior.md",
+      "operation": "replace",
+      "from": "| perspective: storefront-service |",
+      "to": "| perspective: fulfillment-service |"
+    },
+    {
+      "profile": "compact",
+      "path": "references/middle-operations.md",
+      "operation": "replace",
+      "from": "| perspective: storefront-service |",
+      "to": "| perspective: fulfillment-service |"
+    },
+    {
+      "profile": "compact",
+      "path": "workflows/alpha-delivery.md",
+      "operation": "replace",
+      "from": "| perspective: storefront-service |",
+      "to": "| perspective: fulfillment-service |"
+    },
+    {
+      "profile": "compact",
+      "path": "workflows/alpha-observability.md",
+      "operation": "replace",
+      "from": "| perspective: storefront-service |",
+      "to": "| perspective: fulfillment-service |"
+    },
+    {
+      "profile": "compact",
+      "path": "workflows/state-none.md",
+      "operation": "replace",
+      "from": "| perspective: storefront-service |",
+      "to": "| perspective: fulfillment-service |"
+    },
+    {
+      "profile": "compact",
+      "path": "workflows/state-unknown.md",
+      "operation": "replace",
+      "from": "| perspective: storefront-service |",
+      "to": "| perspective: fulfillment-service |"
+    },
+    {
+      "profile": "compact",
+      "path": "workflows/state-unsupported.md",
+      "operation": "replace",
+      "from": "| perspective: storefront-service |",
+      "to": "| perspective: fulfillment-service |"
+    }
+  ],
+  "assertions": []
+}

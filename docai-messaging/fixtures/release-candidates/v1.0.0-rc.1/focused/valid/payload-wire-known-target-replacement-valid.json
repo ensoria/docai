@@ -1,0 +1,25 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**media_type**: application/octet-stream\n\nOpaque receipt bytes are limited to 2 MiB and carry a SHA-256 integrity digest.",
+      "to": "**unsupported**: replaces payload representation raw-message 30:application/json;charset=utf-8: wire adapter required at synthetic.json#/payload"
+    },
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "| coverage: complete |",
+      "to": "| coverage: requires-source |"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/core/messageDefinitions/byOperation/r-raw-operation/0/name",
+      "equals": "raw-message"
+    }
+  ]
+}
