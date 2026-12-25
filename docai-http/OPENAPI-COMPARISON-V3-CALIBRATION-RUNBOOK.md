@@ -29,10 +29,11 @@ The maintainer chose to preserve .4 unchanged and correct the two lifecycle
 assumptions in .5. See the [successor review and publication checklist](OPENAPI-COMPARISON-V3-CALIBRATION5-PREPARATION.md).
 The .5 draft has no published manifest, active authority, retained runs or
 Live approval. A successful dry run is not permission to execute.
-The initial .5 suite found an exact-budget precision failure. The approved
-integer correction is implemented and the complete draft suite passed
-735/735. Publication and Live execution remain blocked pending independent
-whole-package review and the remaining publication gates.
+The exact-budget correction passed 735/735 before the redundant .1 check
+was removed from the .5 suite. The current expectation is **734/734 across
+26 test files**. Independent review reproduced this result in isolation and
+accepted the draft for freeze preparation at `04239a2`. General readiness
+still checks .1. Formal publication and Live execution remain unapproved.
 
 ## Calibration 4: Frozen, Execution Blocked
 

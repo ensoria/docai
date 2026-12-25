@@ -74,6 +74,43 @@ inside the local Git checkout for the existing ignore-rule check.
 All five regenerated files matched byte for byte, and the five draft checks
 passed with zero provider calls. The draft remains unpinned and unpublished.
 
+## Freeze preparation decision
+
+The independent re-review of `04239a2823d24da950f0d03e9317b16a5c616011`
+accepted the whole draft for freeze preparation. It reproduced 734/734
+tests outside the checkout using the 94 inputs and separate authority
+module, with Git's work tree directed to the temporary directory. It
+verified the inventory and runner revision, and confirmed that the .1
+check still runs in general readiness and propagates failures. No blocking
+or important findings remained. The minor runbook count was corrected.
+This is not permission to publish or execute Live.
+
+The official catalog, request settings and pricing were rechecked on
+2026-12-25 UTC against the sources in MODEL-COST-PREFLIGHT.md. The three
+model IDs, 16,384-token cap, reasoning settings and all applicable rates
+match the candidate. The rate window still ends on 2026-12-31 UTC.
+Recheck immediately before publication; do not extend the window or
+substitute rates without a new review.
+
+## Prepared offline candidate
+
+The offline candidate was prepared at `2026-12-25T05:07:19.002Z` in
+`docai-http/benchmarks/openapi-comparison/v3/private/calibration5-reviewed-freeze-candidate.json`.
+This ignored local file is not a published manifest. A separate reviewer
+verified all 94 entries, including both private inputs, the final plan,
+the artifact-set seal, the Ruby/Psych identity and the exact manifest bytes.
+The approved draft's only package changes in the proposed plan are status,
+model IDs and freeze metadata. The candidate has not been installed.
+
+- Candidate file SHA-256: `cbcb9a5909a7246c02d9ecee55d73ac195707aa78bfb10a250c89b3b9272e9fb`
+- Proposed canonical manifest SHA-256 (including final LF): `07084b07c49459651e10360ea38eb2de10f07f23bc15cf77fa947f5ddf737666`
+
+All five regenerated inputs matched, all five draft checks passed, dry-run
+provider calls were zero, and general readiness and .4 private-required
+verification passed. Only external records changed since the reviewed commit.
+Before publication, verify the exact candidate again and confirm the current
+rate window. The authority is still null and the production plan is a draft.
+
 ## Independent review handoff
 
 For the follow-up, compare the new commit with `04f9ab9` and confirm that
@@ -138,8 +175,9 @@ The review does not authorize Live use.
 - [x] Verify all successor tests on the corrected draft: 735/735 passed.
 - [x] Remove the historical dependency and verify the isolated suite:
   734/734 passed, with .1 verification retained in general readiness.
-- [ ] Obtain independent acceptance and recheck models and rates before
-  preparing and independently verifying the exact final candidate.
+- [x] Obtain independent draft acceptance and recheck models and rates.
+- [x] Prepare and independently verify the exact final candidate.
+- [ ] Obtain authorization for the one-time freeze and publication.
 - [ ] Publish once, check the private-required freeze, and run the full
   suite on the published package. Require all tests to pass.
 - [ ] Register deterministic successor checks, verify historical readiness,

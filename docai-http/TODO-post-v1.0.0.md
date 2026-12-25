@@ -401,7 +401,11 @@ Implementation plan:
   package remains unchanged.
 - [x] Remove the .1 CLI dependency from .5 tests, retain .1 in general
   readiness and verify all 734 successor tests in isolation.
-- [ ] Independently review the .5 draft and confirm current pricing.
+- [x] Independently review the .5 draft and confirm current pricing.
+  The review of `04239a2` accepted freeze preparation and reproduced
+  734/734 isolated tests. Pricing was rechecked on 2026-12-25 UTC.
+- [x] Independently verify the 94-entry offline candidate and manifest digest.
+- [ ] Obtain formal freeze approval and recheck current rates before publication.
 - [ ] Freeze .5 once after acceptance and require the complete published
   suite, private-required verification and readiness to pass.
 - [ ] Obtain separate explicit approval for the eligible successor's exact
