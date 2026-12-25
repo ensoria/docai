@@ -207,6 +207,40 @@ withheld overall acceptance pending two follow-ups:
   concurrency 4, with no failures, skips or cancellations. Release readiness
   and all five draft checks passed, with zero provider calls on dry run.
   Regenerated schedule, prompt and context metric bytes matched.
-- [ ] Obtain independent re-review and final integration acceptance before
-  production freeze. Recheck model settings and rates immediately before
-  publication; Live execution requires separate approval.
+- [x] Final independent review accepted the entire draft at
+  `9929a60ea00aaa34139e4a8c4fce7986f162f699`, with G1 and G2 closed and
+  no new findings. All 732 tests passed independently. Three disposable
+  24-run batches, one per provider with a contradictory native error,
+  each retained the responses and charges, scored 23 passes and one
+  not-evaluated run, and failed only the incomplete-response gate check.
+  Resuming added no sends or ledger writes. The verdict permits phase7B,
+  not Live execution.
+
+## Phase7B Publication And Verification
+
+The 2026-12-24 UTC catalog recheck matched the December candidate.
+Independent verification confirmed the 94-entry inventory and the exact
+manifest digest before the one-time publication at 2026-12-24T23:55:50.220Z.
+Private-required verification, plan, parity, ledger, cost and zero-call
+dry-run checks passed. The frozen package has no retained Live runs.
+
+Post-freeze verification exposed two draft-only assertions in
+`openapi-comparison-v3-calibration4-cost.test.mjs` (lines 33 and 210).
+The tests read the published plan as if it were a draft. These failures
+are not waived. Preserve the frozen files and block Live pending disposition.
+
+The complete post-freeze run (26 files, concurrency 4) passed 730/732,
+with two failures and no skips or cancellations. In a disposable checkout
+with the same runtime, test and cost inputs, the exact draft plan from
+`9929a60` passed all 12 cost tests; the published plan passed 10/12.
+Line 33 expects a draft to fail frozen validation, but the published plan
+is valid. Line 210 expects the draft rejection, but the frozen plan reaches
+the missing-manifest-input check and is rejected there. Neither failure
+demonstrates an incorrect price or an authorized send.
+
+The published plan and manifest matched the reviewed candidate byte for
+byte. The manifest SHA-256 is `fb7c68e0be9146105e9318e19b5993e1c4e431d7b6688b575d31f422bad837dd`.
+The runner revision is `sha256:cdc13df20799257dd8688412076cadefd5fb3742c2c04948a233a2e55f9dc0fd`.
+General readiness and its four shared integration tests passed. Historical
+.3 evidence verified; its gate still failed as recorded. These results
+do not replace the unsuccessful post-freeze suite.

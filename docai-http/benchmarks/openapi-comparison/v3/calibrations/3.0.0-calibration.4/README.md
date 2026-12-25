@@ -1,16 +1,14 @@
 # Calibration .4
 
 Identity: `docai-http-openapi-comparison-v3` / `3.0.0-calibration.4`.
-Task 1 establishes an isolated, offline-only draft: two tasks, three targets,
+The calibration uses two tasks, three targets,
 four conditions, one repetition, 24 scheduled requests. The gate remains
 23 automatic decisions and at most one exceptional run.
 
-This is not a frozen or execution-authorized package. Plan target model IDs
-remain null. Fresh candidate model/cost data and private prompt/context inputs
-have been prepared and reviewed; none were inherited as authorization. There
-is no enabled trust root, published manifest or retained run. Pure offline
-preparation is possible; frozen validation and publication fail closed. An execution approval variable alone
-cannot enable sends. Candidate validation is not an execution capability.
+This package does not authorize execution. Model/cost data and private
+prompt/context inputs were prepared and reviewed for this version. Neither
+candidate validation nor an execution approval variable alone enables sends.
+See the external runbook for the current release and execution status.
 
 Task 1's isolated baseline and Task 2's structured answer contracts, six
 continuity tasks and source ledger have passed their scoped independent
@@ -27,7 +25,7 @@ offline integrity versus current-UTC send eligibility. See
 `MODEL-COST-PREFLIGHT.md` for the prospective non-invoice envelope. Verified
 execution/budget handling is scoped-accepted. Phase7A implements offline freeze
 closure and transactional publication in disposable synthetic fixtures only.
-Phase6B whole-package review remains open. The six integration findings from
+The six integration findings from
 the review of `83babfefc7e5e700c8ad6485683ae524f4875399` received corrections
 and the independent re-review of `8639042e6ed5e62855a56466b101a26147b38f7c`
 reproduced 727/727 offline tests. It closed B1, B2, B3 and I1, confirmed the
@@ -37,8 +35,9 @@ the subsequent full offline suite passed 729/729. The
 [independent review record](../../../../../OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md#independent-re-review-follow-up)
 documents scoped acceptance of F1 and F2. The final review of `6514470`
 confirmed both but withheld whole-package acceptance over contradictory
-native error and completion signals. The correction awaits independent
-re-review. Phase7B anchoring/publication and Live execution have not occurred. See
+native error and completion signals. The independent review of `9929a60`
+confirmed the correction, reproduced 732/732 tests and accepted the whole
+draft for phase7B. See
 `TEST-MIGRATION.md` for inherited coverage and migration state.
 
 Package state is determined by `plan.json` and `freeze-manifest.json`, not this
@@ -48,7 +47,7 @@ requires its published manifest, reviewed trust anchor and successful hash/runti
 validation. Phase7A leaves the plan draft, all target IDs null, anchor null and
 manifest absent. No production run/checkpoint/adjudication stores are created.
 Synthetic fixture timestamps and identities are test data, not freeze evidence.
-Actual7B must use reviewed current identity, runtime and real UTC publication time
+Phase7B must use reviewed current identity, runtime and real UTC publication time
 after6B and a fresh official catalog/rate/settings check. The existing candidate
 packet was refreshed2026-12-22 UTC; its earliest rate window ends2026-12-31.
 Outer readiness registration is actual7B-only. Separate Live approval is required.
@@ -109,7 +108,7 @@ The maintainer approved strong artifact authority on2026-11-19. Its fixed,
 data-only `runtime/freeze-authority.mjs` record uses format
 `docai-calibration-freeze-authority`, version`1`, exact benchmark/plan IDs and
 `manifest_sha256`: lowercase SHA256 of the entire final manifest file's raw
-bytes, including its final LF. That digest remains null in production7A.
+bytes, including its final LF. That digest was null during phase7A.
 Frozen acceptance hashes bounded manifest bytes before parsing, then checks
 the unchanged manifest-v1 schema, complete raw payload hashes and plan seal.
 There is no normalized-plan-identity fallback or caller-selected root.
@@ -144,12 +143,12 @@ payload bytes, a replacement manifest path, or authority. Absent private inputs
 in public checks authenticate their commitments only; publication/Live still
 require those inputs. All existing separate Live authorization guards remain.
 
-A1 implementation still requires scoped independent acceptance; full7A,6B and
-actual7B are not completed by these draft changes.
+The phase7A and phase6B reviews were completed before phase7B. Publication
+and post-freeze checks are recorded outside the immutable package.
 
 The historical .3 package and its failed result remain immutable. There are no
 runtime imports into predecessor packages. Authoritative Stable fixtures are
-read-only inputs; they are not duplicated or changed by this draft.
+read-only inputs; they are not duplicated or changed by this package.
 
 Offline checks from the repository root:
 

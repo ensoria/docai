@@ -19,8 +19,8 @@ remain chronological evidence, not a claim about current phase7A bytes.
 | adapters | Task 4 token settings, completion and provider usage migration |
 | cost | Phase6A preparation accepted: exact candidate catalog, disjoint prices, reconstructed envelope, dated offline integrity/current-time send eligibility. Not Live authorization. |
 | runner, stop | Scoped-accepted Task5 native accounting/stopping; disposable fixtures bind the complete revision closure. |
-| evidence, gate, adjudication, report | Scoped-accepted Task5 evidence and terminal negatives, including unknown charges; whole-package6B remains pending. |
-| cli, freeze | Offline synthetic anchoring, complete closure and transactional rollback/directory-sync regressions; actual7B production anchor/manifest remain absent. |
+| evidence, gate, adjudication, report | Scoped-accepted Task5 evidence and terminal negatives, including unknown charges; phase6B accepted the corrected draft. |
+| cli, freeze | Offline synthetic anchoring, complete closure and transactional rollback/directory-sync regressions; phase7B uses a separate production anchor/manifest. |
 | authority | Exact manifest-byte pin under a separately trusted fixed data root; same-ID/time reseals, all payload classes, raw root revision, malformed/path/override controls and acyclic prepare/pin publication. |
 
 The copied helper can only synthesize its own disposable package. It does not

@@ -142,7 +142,7 @@ about both versions and runtime branches. Both-version negative coverage has
 been added; the matching-runtime branch still requires a genuinely matching
 host to exercise the original strict check. No historical bytes were edited.
 
-## Remaining Independent Review Gate
+## Independent Review History
 
 This historical-policy review is separate from the outstanding calibration.4
 review. Before production publication, an independent reviewer must inspect
@@ -174,12 +174,29 @@ An independent scoped review accepted F1 and F2 at
 tests. The final independent integration review of `6514470` confirmed F1/F2
 and reproduced 729/729 but withheld approval over contradictory native
 success and error signals. The correction passed scoped independent review,
-732/732 offline tests, readiness and all five draft checks. It awaits final
-integration acceptance.
+732/732 offline tests, readiness and all five draft checks. The subsequent
+independent review of `9929a60` accepted the entire draft for phase7B,
+including the authority and publication design, with no new findings.
 See the [final review follow-up](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md#final-integration-review-follow-up).
-Do not publish or send Live requests yet.
+The review does not authorize Live requests.
 
-### Independent Reviewer Handoff
+## Phase7B Catalog Recheck
+
+On 2026-12-24 UTC, the official model, pricing and request documentation
+linked in the package's MODEL-COST-PREFLIGHT.md was rechecked without
+inference. The three model IDs, 16,384-token caps, and medium/adaptive
+default-high/medium settings remain supported. Standard rates and cache
+rates match the December packet. Google promotional pricing ends
+2026-12-31 UTC; the date and candidate inputs have not been extended.
+The reviewed 24-request envelope remains 648,540 tokens and USD 7.202513
+as stopping thresholds, not invoice caps or Live authorization.
+The December 22 record remains the packet's original catalog date.
+
+The one-time freeze is complete. The post-freeze suite failed two draft-only
+cost assertions (730/732); Live remains blocked. See the
+[publication and verification record](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md#phase7b-publication-and-verification).
+
+### Independent Reviewer Handoff (Historical)
 
 Review the current `3.0.0-calibration.4` draft in the benchmark directory against
 the [approved design](OPENAPI-COMPARISON-V3-CALIBRATION4-DESIGN.md) and
@@ -236,6 +253,6 @@ evidence or run the existing tests in a local checkout with no provider keys
 or Live approval environment variables set. A review should not modify the
 reviewed draft; proposed corrections should be reported to the maintainer.
 
-The prior authority review was interrupted before returning a verdict; no
-pass has been inferred. Acceptance of other components of the package does
-not substitute for acceptance of this boundary.
+The earlier interrupted review did not supply a verdict. The subsequent
+external review accepted the authority implementation and corrected draft;
+the exact candidate was independently checked before publication.

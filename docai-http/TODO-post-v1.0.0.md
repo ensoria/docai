@@ -183,20 +183,24 @@ future version before publication.
 
 Current status: calibration.3 Live is complete and its gate failed. The
 [offline audit](OPENAPI-COMPARISON-V3-CALIBRATION3-AUDIT.md) records its findings.
-The calibration.4 design and implementation method are approved. Tasks1-3
+Current status: calibration.4 is frozen with 94 verified artifacts, but
+post-freeze test failures block Live. See the
+[runbook](OPENAPI-COMPARISON-V3-CALIBRATION-RUNBOOK.md) and
+[review record](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md).
+No additional Live call is approved.
+
+Earlier preparation: the calibration.4 design and implementation method were approved. Tasks1-3
 are complete and independently reviewed. Task4 provider accounting is complete
 and independently reviewed with74/74 covering tests for the approved bounded
 single-request policy. Unexpected Anthropic iterations must retain evidence
 and stop execution; Task5's durable enforcement is implemented and independently
 reviewed. Phase6A model/cost/prompt preparation is also independently reviewed.
 Phase7A offline freeze construction/closure/transaction tests use disposable
-synthetic fixtures only. Production remains a prepared draft with null target
+synthetic fixtures only. At that stage production was a prepared draft with null target
 IDs and anchor, no manifest or dynamic stores. The approved strong manifest
 authority is implemented: affected285/285 and fresh authority10/10 tests passed
 on2026-11-19. The independent fix2 review was interrupted by an automated tool
-restriction before a verdict and is still required, not waived. Phase7A scoped review,
-phase6B whole-package review and actual7B freeze/readiness registration remain.
-No additional Live call is approved.
+restriction before a verdict. Subsequent external reviews resolved that gate.
 
 2026-12-21 UTC follow-up: the complete calibration.4 suite initially reported
 657/665. Three successor-only test files were corrected (isolated adjudication
@@ -368,7 +372,7 @@ Implementation plan:
   findings accepted, 719/719 offline tests and release readiness passed;
   regenerated prompts and five draft checks verified with zero provider calls
   (2026-12-24 UTC). Reliability threshold unchanged.
-- [ ] Complete the independent authority/transaction and final integration
+- [x] Complete the independent authority/transaction and final integration
   review using the [external reviewer handoff](OPENAPI-COMPARISON-V3-CALIBRATION4-PREFLIGHT-FOLLOWUP.md#outstanding-authority-review-procedure).
   External review of 83babfefc7e5e700c8ad6485683ae524f4875399 completed with
   six findings. Re-review of 8639042e6ed5e62855a56466b101a26147b38f7c
@@ -379,12 +383,19 @@ Implementation plan:
   `6514470` confirmed both and reproduced 729/729, but found a new blocker:
   contradictory native success and error signals. The completion fix and
   README clarification are implemented and independently reviewed in scope.
-  All 732 offline tests passed. Final integration acceptance is pending;
-  do not freeze before that gate.
+  All 732 offline tests passed. The final independent review accepted
+  `9929a60` and closed G1 and G2 without new findings.
   See the [final review follow-up](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md#final-integration-review-follow-up).
-- [ ] Independently review and freeze a successor calibration; obtain new
-  explicit approval for its exact Live request/token/cost envelope. Keep .3
-  unchanged and primary work blocked until a verified calibration gate passes.
+- [x] Recheck the model catalog, settings and prices, independently verify
+  the exact candidate, and publish the one-time calibration.4 freeze.
+- [x] Run the post-freeze suite and readiness checks. Readiness passed;
+  730/732 successor tests passed. The two draft-only cost assertions
+  passed in the reviewed draft context but failed against the frozen plan.
+- [ ] Resolve the post-freeze test failures without modifying frozen
+  artifacts; obtain independent acceptance of the disposition.
+- [ ] Obtain separate explicit approval for the eligible successor's exact
+  Live request/token/cost envelope. Keep .3 unchanged and primary work
+  blocked until a verified calibration gate passes.
 - [ ] Execute `3.0.0-calibration.2` Live only after separate explicit approval
   for its exact frozen envelope;
   currently blocked by provider model redirection. Retain this historical item

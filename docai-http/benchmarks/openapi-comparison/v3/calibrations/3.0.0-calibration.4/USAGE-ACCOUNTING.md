@@ -1,8 +1,9 @@
 # Usage Accounting
 
 Status: Task4 policy and Task5 native-evidence enforcement are scoped-accepted;
-phase6A candidate model/pricing binding is scoped-accepted. Whole-package6B,
-actual7B freeze and separate Live approval remain pending.
+phase6A candidate model/pricing binding is scoped-accepted. The independent
+phase6B review accepted the draft for freeze; see the runbook for publication
+status. Live execution requires separate approval.
 Documentation checked 2026-11-11, public research only. No inference,
 credentials, account lookup, or model-availability claim was used.
 Anthropic version-specific follow-up checked 2026-11-13; see below. On

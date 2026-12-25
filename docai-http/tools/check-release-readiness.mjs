@@ -30,6 +30,10 @@ export const CHECKS = [
   ["check-openapi-comparison-v3-calibration3-plan", "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.3/runtime/check-plan.mjs"],
   ["check-openapi-comparison-v3-calibration3-historical-integrity", "docai-http/tools/check-openapi-comparison-v3-historical-integrity.mjs", ["3.0.0-calibration.3"]],
   ["check-openapi-comparison-v3-calibration3-parity", "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.3/runtime/check-parity.mjs"],
+  ["check-openapi-comparison-v3-calibration4-plan", "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.4/runtime/check-plan.mjs", ["--frozen"]],
+  ["check-openapi-comparison-v3-calibration4-freeze", "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.4/runtime/freeze.mjs", ["--check", "--private-required"]],
+  ["check-openapi-comparison-v3-calibration4-parity", "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.4/runtime/check-parity.mjs"],
+  ["check-openapi-comparison-v3-calibration4-evidence-ledger", "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.4/runtime/check-evidence-ledger.mjs"],
 ];
 
 export function runReleaseReadiness(checks = CHECKS) {
@@ -53,7 +57,8 @@ function main() {
   console.log(
     "\nOpenAPI comparison v3 3.0.0-calibration.1 remains blocked from Live execution. "
       + "3.0.0-calibration.2 remains blocked from Live execution. "
-      + "3.0.0-calibration.3 is frozen but requires separate, explicit Live approval after final review. "
+      + "3.0.0-calibration.3 completed Live and failed its gate; do not rerun it. "
+      + "3.0.0-calibration.4 is frozen; Live remains blocked pending post-freeze review and separate approval. "
       + "Historical artifact integrity does not establish reproduction of a different recorded runtime. "
       + "A passing general readiness check is not authorization for Live execution; "
       + "see docai-http/OPENAPI-COMPARISON-V3-CALIBRATION-RUNBOOK.md.",

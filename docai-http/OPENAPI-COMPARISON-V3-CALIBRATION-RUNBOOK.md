@@ -21,23 +21,39 @@ The maintainer selected a structured semantic answer contract for the
 successor. The [calibration.4 design](OPENAPI-COMPARISON-V3-CALIBRATION4-DESIGN.md)
 was approved on 2026-11-10. The
 [implementation plan](OPENAPI-COMPARISON-V3-CALIBRATION4-PLAN.md) and task-by-task
-independent review were approved on 2026-11-10. Offline draft implementation
-is in progress. Tasks1-4 are independently reviewed and complete. Task4 has
-74/74 covering tests for the maintainer-approved single-request domain;
-unexpected Anthropic iterations remain unknown/unpriced and must stop
-subsequent sends. Task5's retained-evidence and terminal-stop enforcement is
-implemented and independently reviewed. Phase6A candidate
-model/cost/prompt preparation is independently reviewed, not spending approval.
-Phase7A offline freeze construction/closure/transaction regressions use only
-disposable synthetic fixtures. Production remains a prepared draft: target IDs
-null, trust anchor null, no manifest or retained runs. Strong exact-manifest
-authority is implemented and tested (affected285/285; fresh authority10/10 on
-2026-11-19), but its scoped independent review was interrupted by an automated
-review-tool restriction before a verdict. That gate remains required.
-Phase7A scoped review,
-phase6B whole-package checks/review and actual7B anchoring/publication remain
-separate gates. Outer readiness registration waits for actual7B. No Live call
-is authorized; fixture dates are not an actual freeze timestamp.
+independent review were approved on 2026-11-10.
+
+## Calibration 4: Frozen, Execution Blocked
+
+calibration.4 is frozen at 2026-12-24T23:55:50.220Z. The independent
+review accepted draft `9929a60`; the exact manifest was independently
+checked before publication. All 94 artifacts passed private-required
+verification. No Live call is authorized. The post-freeze suite exposed
+two draft-only assertions in the cost tests. Do not edit frozen files,
+rebaseline the manifest, or start Live while this is unresolved. See the
+[review record](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md).
+
+The frozen envelope is 24 requests (eight per provider), using
+`gpt-5.6-sol`, `claude-sonnet-5` and `gemini-3.8-flash`. The two tasks
+and four conditions use a 16,384 generated-token limit per request.
+The input allocation is 255,324 tokens including contingency, plus
+393,216 generated tokens. Stops: 648,540 reported tokens, USD 7.202513
+and 100 attempts per work step. These are not invoice caps. No retry
+allocation is included. The gate requires at least 23 automatic decisions,
+at most one exceptional run and all 24 identities; incomplete responses
+fail the gate. The rate window ends 2026-12-31 UTC. Do not extend or
+replace rates in the frozen package. A later execution needs a separately
+reviewed successor if the window expires. No primary schedule is authorized.
+
+Offline checks only, from the repository root:
+
+```sh
+node docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.4/runtime/check-plan.mjs --frozen
+node docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.4/runtime/freeze.mjs --check --private-required
+node docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.4/runtime/check-parity.mjs
+node docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.4/runtime/check-evidence-ledger.mjs
+node docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.4/runtime/run-calibration.mjs --dry-run
+```
 
 See [preparation checklist](OPENAPI-COMPARISON-V3-CALIBRATION3-PREPARATION.md)
 for completed work and remaining gates.

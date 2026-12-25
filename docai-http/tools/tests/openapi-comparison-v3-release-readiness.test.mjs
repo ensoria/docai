@@ -31,6 +31,10 @@ test("release readiness separates historical artifact integrity from runtime rep
       ["check-openapi-comparison-v3-calibration3-plan", `${CALIBRATION_3_ROOT}/runtime/check-plan.mjs`],
       ["check-openapi-comparison-v3-calibration3-historical-integrity", "docai-http/tools/check-openapi-comparison-v3-historical-integrity.mjs", ["3.0.0-calibration.3"]],
       ["check-openapi-comparison-v3-calibration3-parity", `${CALIBRATION_3_ROOT}/runtime/check-parity.mjs`],
+      ["check-openapi-comparison-v3-calibration4-plan", `${CALIBRATION_4_ROOT}/runtime/check-plan.mjs`, ["--frozen"]],
+      ["check-openapi-comparison-v3-calibration4-freeze", `${CALIBRATION_4_ROOT}/runtime/freeze.mjs`, ["--check", "--private-required"]],
+      ["check-openapi-comparison-v3-calibration4-parity", `${CALIBRATION_4_ROOT}/runtime/check-parity.mjs`],
+      ["check-openapi-comparison-v3-calibration4-evidence-ledger", `${CALIBRATION_4_ROOT}/runtime/check-evidence-ledger.mjs`],
     ],
   );
 
@@ -63,10 +67,14 @@ test("release readiness separates historical artifact integrity from runtime rep
     result.stdout,
     /A passing general readiness check is not authorization for Live execution/,
   );
-  assert.match(result.stdout, /3\.0\.0-calibration\.3 is frozen but requires separate, explicit Live approval/);
+  assert.match(result.stdout, /3\.0\.0-calibration\.3 completed Live and failed its gate/);
+  assert.match(result.stdout, /3\.0\.0-calibration\.4 is frozen; Live remains blocked/);
+  for (const check of ["plan", "freeze", "parity", "evidence-ledger"]) {
+    assert.ok(result.stdout.includes(`== check-openapi-comparison-v3-calibration4-${check} ==`));
+  }
 });
 
-test("current calibration handoff records completed .3 and prepared unauthorized .4", () => {
+test("current calibration handoff records completed .3 and frozen unauthorized .4", () => {
   const runbook = fs.readFileSync(RUNBOOK, "utf8");
   const todo = fs.readFileSync(TODO, "utf8");
   for (const command of ["check-plan.mjs --frozen", "freeze.mjs --check", "check-parity.mjs", "run-calibration.mjs --dry-run", "run-calibration.mjs --execute", "check-runs.mjs", "check-gate.mjs", "check-adjudication.mjs --require-complete"]) {
@@ -78,22 +86,22 @@ test("current calibration handoff records completed .3 and prepared unauthorized
   assert.match(todo, /calibration\.3 Live is complete and its gate failed/);
   assert.match(todo, /- \[x\] Execute `3\.0\.0-calibration\.3` Live/);
   assert.match(todo, /- \[x\] Record the verified `3\.0\.0-calibration\.3` gate result/);
-  assert.match(runbook, /Production remains a prepared draft: target IDs\s+null, trust anchor null, no manifest/);
-  assert.match(runbook, /No Live call\s+is authorized/);
-  assert.match(todo, /Production remains a prepared draft with null target\s+IDs and anchor, no manifest/);
+  assert.match(runbook, /calibration\.4 is frozen/);
+  assert.match(runbook, /No Live call is authorized/);
+  assert.match(todo, /calibration\.4 is frozen/);
   assert.match(todo, /No additional Live call is approved/);
   const packageDir = path.join(REPOSITORY_ROOT, CALIBRATION_4_ROOT);
   const plan = JSON.parse(fs.readFileSync(path.join(packageDir, "plan.json"), "utf8"));
-  assert.equal(plan.status, "calibration-draft");
-  assert.deepEqual(plan.targets.map(target => target.model_id), [null, null, null]);
-  assert.equal(Object.hasOwn(plan, "freeze"), false);
+  assert.equal(plan.status, "calibration-frozen");
+  assert.deepEqual(plan.targets.map(target => target.model_id), ["gpt-5.6-sol", "claude-sonnet-5", "gemini-3.8-flash"]);
+  assert.equal(plan.freeze.manifest, "freeze-manifest.json");
   for (const input of ["model-resolutions.json", "cost-estimate.json", "private/prompts/calibration.jsonl", "private/contexts/calibration-metrics.json"]) {
     assert.equal(fs.existsSync(path.join(packageDir, input)), true, input);
   }
-  assert.equal(fs.existsSync(path.join(packageDir, "freeze-manifest.json")), false);
-  assert.equal(CHECKS.some(([, script]) => script.includes("calibration.4")), false);
+  assert.equal(fs.existsSync(path.join(packageDir, "freeze-manifest.json")), true);
+  assert.equal(CHECKS.filter(([, script]) => script.includes("calibration.4")).length, 4);
   // This shared current-status test is mutable, unlike versioned frozen tests.
-  for (const root of ["docai-http/benchmarks/openapi-comparison/v3", CALIBRATION_2_ROOT, CALIBRATION_3_ROOT]) {
+  for (const root of ["docai-http/benchmarks/openapi-comparison/v3", CALIBRATION_2_ROOT, CALIBRATION_3_ROOT, CALIBRATION_4_ROOT]) {
     const manifest = JSON.parse(fs.readFileSync(path.join(REPOSITORY_ROOT, root, "freeze-manifest.json"), "utf8"));
     assert.equal(manifest.artifacts.some(artifact => artifact.path === "docai-http/tools/tests/openapi-comparison-v3-release-readiness.test.mjs"), false);
   }

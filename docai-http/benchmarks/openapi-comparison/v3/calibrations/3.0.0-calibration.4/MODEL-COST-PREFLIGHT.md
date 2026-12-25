@@ -1,8 +1,9 @@
 # Candidate Model And Cost Preflight
 
 Status: preparation candidate, refreshed 2026-12-22 UTC. Not freeze, account
-availability, execution readiness or spending authorization. Plan remains draft
-with null target model IDs and a disabled trust anchor.
+availability, execution readiness or spending authorization. The candidate was
+prepared with null target model IDs and a disabled trust anchor. The plan and
+manifest determine the actual freeze state.
 
 | Target | Exact requested/resolved candidate | Reasoning | Generated cap |
 | --- | --- | --- | ---: |

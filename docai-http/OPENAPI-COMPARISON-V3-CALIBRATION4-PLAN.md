@@ -221,9 +221,9 @@ scope or spending authorization.
 - [x] Write failing tests for stale model/pricing inputs, missing cache categories, mismatched accounting policy, changed public prompts, hidden expected values and missing source-to-predicate evidence.
 - [x] Regenerate private prompts and context metrics only for .4. Count complete task/contract/documentation payloads, annotate approximate counts versus measured provider usage, and assert 24 prompt identities with identical task/contract text across conditions and providers.
 - [x] Recalculate provider-specific input contingency, 393,216 combined requested generated allocation, token stop and USD stop thresholds using reviewed pricing categories. Document cache assumptions, retries, unknown usage, rounding and non-invoice limitations; do not quote the old USD 2.4957045 envelope as the new one.
-- [ ] Run Task 6 tests and zero-call dry-run. Review all six source ledgers and rendered contexts independently; source mappings and public instructions must neither favor DocAI labels nor leak absent raw/sliced facts.
+- [x] Run Task 6 tests and zero-call dry-run. Review all six source ledgers and rendered contexts independently; source mappings and public instructions must neither favor DocAI labels nor leak absent raw/sliced facts.
 - [ ] Run the current v3 test inventory and record any historical lifecycle assumptions separately, without editing historical tests. Require the complete current successor suite, immutable historical suites against their actual pre-Live commit/input snapshots, and actual-checkout historical public/private freeze and retained-evidence checks to pass. Historical checks that require pending Live TODOs or pre-Live directory inventories must not be "fixed" by falsifying current status or deleting real records. Run `git diff --check`.
-- [ ] Complete independent whole-package review, including inherited evidence exploits, schema/semantic boundaries and accounting. Close important findings while still draft. Suggest `Verify calibration 4 context and cost preflight`.
+- [x] Complete independent whole-package review, including inherited evidence exploits, schema/semantic boundaries and accounting. Close important findings while still draft. Final acceptance at `9929a60`; see the review record.
 
 ## Task 7: Freeze Once And Prepare The Approval Handoff
 
@@ -248,7 +248,8 @@ match (66/66 and 74/74); do not mistake this for full historical verification.
 The previous model/pricing packet expired on2026-11-30. Historical policy B
 and the December pricing refresh are separate follow-ups; the candidate must
 still be current and all reviews complete at acceptance and publication.
-The independent freeze-authority and whole-package reviews remain outstanding.
+These were outstanding at that point. The subsequent independent reviews
+accepted the freeze design and the complete corrected draft at `9929a60`.
 
 The maintainer approved historical policy B on2026-12-22 UTC. Current readiness
 now separately requires full historical manifest/file/inventory agreement for
@@ -300,12 +301,15 @@ all artifact classes, final plan/manifest metadata and membership, null/malforme
 root, path/override substitution, root revision binding and retained R1/R2 cases.
 Run affected tests and independent scoped review before accepting phase7A.
 
-- [ ] Write failing freeze tests covering public/private closure, altered ledger/policy/contract, external mutable runtime import, symlink path escapes, secret patterns and transactional plan/manifest publication failures. Retain the post-rename directory-sync rollback regression.
-- [ ] Implement successor artifact registration and transactional one-time publication; exclude only designated dynamic run/checkpoint/adjudication stores, not prompt/metrics inputs. Ensure tests and accounting helpers enter both runner revision and freeze closure where applicable.
-- [ ] Run the full suite before freezing, resolve review findings, establish the trust anchor once, then publish the .4 manifest. Once Live-used, no regeneration or rebaseline is permitted. Earlier draft corrections must remain auditable; never imply approval that was not given.
-- [ ] Run .4 `check-plan.mjs --frozen`, `freeze.mjs --check --private-required`, `check-parity.mjs`, `check-evidence-ledger.mjs` and `run-calibration.mjs --dry-run`; all must succeed with zero inference calls. Verify all retained historical manifests.
-- [ ] Add only deterministic .4 plan/freeze/parity/ledger checks to the outer readiness script after the freeze exists. A failed historical .3 gate remains historical evidence, not a newly added readiness requirement to force green.
+- [x] Write failing freeze tests covering public/private closure, altered ledger/policy/contract, external mutable runtime import, symlink path escapes, secret patterns and transactional plan/manifest publication failures. Retain the post-rename directory-sync rollback regression.
+- [x] Implement successor artifact registration and transactional one-time publication; exclude only designated dynamic run/checkpoint/adjudication stores, not prompt/metrics inputs. Ensure tests and accounting helpers enter both runner revision and freeze closure where applicable.
+- [x] Run the full suite before freezing, resolve review findings, establish the trust anchor once, then publish the .4 manifest. Once Live-used, no regeneration or rebaseline is permitted. Earlier draft corrections must remain auditable; never imply approval that was not given.
+- [x] Run .4 `check-plan.mjs --frozen`, `freeze.mjs --check --private-required`, `check-parity.mjs`, `check-evidence-ledger.mjs` and `run-calibration.mjs --dry-run`; all must succeed with zero inference calls. Verify all retained historical manifests under policy B.
+- [x] Add only deterministic .4 plan/freeze/parity/ledger checks to the outer readiness script after the freeze exists. A failed historical .3 gate remains historical evidence, not a newly added readiness requirement to force green.
 - [ ] Run the complete current successor suite and the phase6B historical/current verification matrix, `node docai-http/tools/check-release-readiness.mjs`, and `git diff --check`. Independently review the frozen closure and operator command; record actual results and historical lifecycle failures rather than promising a green combined inventory.
+  Post-freeze suite: 730/732. Two draft-only cost assertions failed. Readiness
+  and the shared test passed. See the review record. Do not edit the frozen
+  package or request Live approval pending a disposition.
 - [ ] Update runbook/TODO with completion, limitations and the exact new provider/model/request/token/cost envelope. Present the 24-call exception, retry ceiling and increased token/cost allocation to the maintainer for separate Live approval. Do not execute the command in this task.
 - [ ] Suggest `Freeze verified calibration 4 and prepare live approval`.
 
