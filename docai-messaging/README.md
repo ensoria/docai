@@ -3,13 +3,13 @@
 DocAI Messaging is a documentation format for describing message-driven APIs — event streams, message queues, publish/subscribe channels, and request-reply messaging — in a way that is optimized for AI/LLM consumption.
 It is designed so that an AI can read the documentation as context and efficiently implement an application that produces and consumes messages correctly. It covers broker-based protocols(Kafka, AMQP, MQTT, NATS, JMS, cloud queues) and connection-based protocols(WebSocket) alike, wherever the interaction is asynchronous message exchange rather than synchronous request/response.
 
-> Specification version: 1.0.0 | status: Draft
+> Specification version: 1.0.0 | status: Stable
 
-> Publication label: v1.0.0-rc.1 | complete surface under review
+> Publication label: v1.0.0 | complete surface
 
 The declaration above is the single source of truth for the current DocAI Messaging version. In fenced examples throughout this specification, `<specification-version>` denotes that exact `Specification version`. It is documentation metasyntax, not a permitted `docai-messaging` value: a producer must replace the metavariable with that exact `major.minor.patch` value and must not emit the metavariable in a generated document set.
 
-The [release candidate](fixtures/release-candidates/v1.0.0-rc.1/) uses the exact document version `1.0.0`. Its publication scope is `docai-messaging-conformance` version `1.0.0`. The release label identifies the review snapshot. The earlier [Compatibility Core corpus](fixtures/core/v0.17.1/) and [complete candidate](fixtures/complete-candidates/v0.17.1/) retain their 0.17.1 contract. DocAI Messaging is versioned independently from DocAI HTTP, but deliberately reuses its compatibility model, marker vocabulary, and table grammar so that a reader or tool that knows one format can learn the other cheaply.
+The [v1.0.0 conformance corpus](fixtures/conformance/v1.0.0/) preserves the reviewed [release candidate](fixtures/release-candidates/v1.0.0-rc.1/) byte for byte. Its documents declare `1.0.0`. Its publication scope is `docai-messaging-conformance` version `1.0.0`. The earlier [Compatibility Core corpus](fixtures/core/v0.17.1/) and [complete candidate](fixtures/complete-candidates/v0.17.1/) retain their 0.17.1 contract. DocAI Messaging is versioned independently from DocAI HTTP, but deliberately reuses its compatibility model, marker vocabulary, and table grammar so that a reader or tool that knows one format can learn the other cheaply.
 
 Changes are recorded in the repository history. The sibling format for HTTP APIs is [DocAI HTTP](../docai-http/README.md); an API that exposes both an HTTP surface and a messaging surface publishes one document set per format and cross-links them through `Related`. The operation-index context columns contain only files governed by this DocAI Messaging version.
 

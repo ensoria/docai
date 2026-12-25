@@ -4,10 +4,9 @@ The [stable corpus](fixtures/conformance/v1.0.0/) is a byte-for-byte copy of the
 
 ## Freeze and verification
 
-Run from the repository root. Before approval, use the pre-freeze check with the Draft specification and RC label. After approval, update the specification's publication wording to status `Stable` and label `v1.0.0 | complete surface`, then run the release check.
+The maintainer approved the freeze of `v1.0.0-rc.1`. The specification now declares status `Stable` and label `v1.0.0 | complete surface`. Run the release checks from the repository root.
 
 ```sh
-node docai-messaging/tools/check-release-readiness.mjs --pre-freeze
 node --test docai-messaging/tools/tests/*.test.mjs
 node docai-messaging/tools/check-conformance-fixtures.mjs docai-messaging/fixtures/conformance/v1.0.0
 node docai-messaging/tools/check-release-readiness.mjs
@@ -22,9 +21,9 @@ The conformance replay verifies recorded token arithmetic and input bytes. For e
 python3 docai-messaging/tools/build-token-evidence.py --integrate --check docai-messaging/fixtures/conformance/v1.0.0/evaluations/tasks.json
 ```
 
-## Proposed specification wording
+## Approved specification wording
 
-After freeze approval, replace the two declaration lines in [README.md](README.md) with these exact lines, retaining the blank line between them.
+The [specification](README.md) uses these declarations.
 
 ```markdown
 > Specification version: 1.0.0 | status: Stable
@@ -32,7 +31,7 @@ After freeze approval, replace the two declaration lines in [README.md](README.m
 > Publication label: v1.0.0 | complete surface
 ```
 
-Replace the paragraph beginning “The [release candidate]” with the following text. The release checker compares the resulting specification with the expected SHA-256 digest.
+The publication paragraph identifies the frozen corpus and its provenance. The release checker verifies the SHA-256 digest of the entire specification.
 
 ```markdown
 The [v1.0.0 conformance corpus](fixtures/conformance/v1.0.0/) preserves the reviewed [release candidate](fixtures/release-candidates/v1.0.0-rc.1/) byte for byte. Its documents declare `1.0.0`. Its publication scope is `docai-messaging-conformance` version `1.0.0`. The earlier [Compatibility Core corpus](fixtures/core/v0.17.1/) and [complete candidate](fixtures/complete-candidates/v0.17.1/) retain their 0.17.1 contract. DocAI Messaging is versioned independently from DocAI HTTP, but deliberately reuses its compatibility model, marker vocabulary, and table grammar so that a reader or tool that knows one format can learn the other cheaply.

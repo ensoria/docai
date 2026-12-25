@@ -6,7 +6,7 @@
 
 ## 正本と作業ルール
 
-- 規範仕様は[README](README.md)、Core coverageは[Core COVERAGE](fixtures/core/v0.17.1/COVERAGE.md)、candidateのfact別根拠と認定範囲は[Complete SOURCE-TRACEABILITY](fixtures/complete-candidates/v0.17.1/SOURCE-TRACEABILITY.md)。実装・期待値と衝突したらREADMEの意味を先に確認する。
+- 規範仕様は[README](README.md)、1.0.0の要件対応は[Core COVERAGE](fixtures/conformance/v1.0.0/core/COVERAGE.md)と[Complete COVERAGE](fixtures/conformance/v1.0.0/COVERAGE.md)、原典との対応は[Complete SOURCE-TRACEABILITY](fixtures/conformance/v1.0.0/SOURCE-TRACEABILITY.md)。実装・期待値と衝突したらREADMEの意味を先に確認する。
 - [リポジトリAGENTS](../AGENTS.md)を守り、Gitは読取り専用。add / commit / stash / checkout / reset / fetch / pull / push / tag / config / worktree変更は行わない。コミットはユーザーが行う。
 - 一度に1つの完了成果物をcheckpointとして進めて停止する。2026-10-29のユーザー要望により、次回から関連する複数gate・tests・証跡・完了判定をまとめ、原則1コミット相当とする。設計・計画・実装・受入をそれぞれ必ず別コミットにする運用は要求しない。同じ責務としてreview可能な範囲を保ち、独立した不具合や異なるrelease段階は無理に混ぜない。実装はTDD（RED→GREEN）、具体的な順序・scope変更は実装前に確認。完了済みcheckpointを再実装しない。
 - 判断が必要なら各案の利点・欠点・推奨理由を示す。変更量の少なさを推奨理由にせず、仕様・設計・品質を優先する。
@@ -17,17 +17,17 @@
 
 | 項目 | 状態 / 根拠 |
 |---|---|
-| 仕様 / 公開範囲 | `1.0.0` / Draft、`v1.0.0-rc.1` のcomplete surfaceをレビュー中。0.17.1のCoreとcandidateは旧版として保持。 |
+| 仕様 / 公開範囲 | `1.0.0` / Stable、complete surface。承認済みの `v1.0.0-rc.1` を [conformance corpus](fixtures/conformance/v1.0.0/) に固定。 |
 | Task 1–7: checker foundation | 完了。parser、metadata / table / path / sentence、exact media type / JSON、identity / closed root / mixed set、Core構造、不完全情報 / adapters / trust boundary。 |
 | Task 8–9: Core source / set / focused corpus | 完了。264 cases（193 invalid / 71 valid）、one-invalidity 193/193、unused Core rules 0、coverage gaps 0。`R8-CORE-001`–`049`はcovered、Remaining Core Inventoryに適用可能な未対応clauseなし。古い埋込み計画の未チェックstepを再開しない。 |
 | Task 10: Core publication gate | 完了。[PUBLICATION.json](fixtures/core/v0.17.1/PUBLICATION.json)と[PUBLICATION-REVIEW](fixtures/core/v0.17.1/PUBLICATION-REVIEW.md)でscope / manifest / adaptersをbindingし、read-only CLIと人手reviewを公開gateにした。 |
-| Task 11: complete validators | 下記の機能は実装済み。元計画のcomplete-scope一括完了判定は未完了として保持し、整理だけでTask全体を完了へ変えない。 |
+| Task 11: complete validators | 完了。1.0.0のComplete corpusでvariantsと非JSON adapterを含む38要件の全facetを検証。 |
 | Task 12: complete positive candidate | 完了（現candidateの有限scope）。両profile各17 paths、11 operations、5 Workflows、1 Reference。MATRIX-001–005の有限gate / reviewとsource traceabilityを完了。汎用generator・whole-source completenessや公開readinessの認定ではない。 |
-| Task 13–14 | 0.17.1 candidateの全38適用要件の正負証跡と総task token evidenceを統合した。first-1.x / Headersの条件付きrelease項目はTask 15で扱う。 |
+| Task 13–14 | 0.17.1 candidateの全38適用要件の正負証跡と総task token evidenceを統合した。first-1.x / Headersの条件付きrelease項目はTask 15で検証した。 |
 | Task 15 | v1.0.0-rc.1の移行・統合検証・独立reviewを完了。1,246 cases、coverage gap 0、review blocker 0。 |
-| Task 16 | stable候補のbyte一致、release-readiness gate、公開文書を準備。freeze承認と公開文言の反映が残る。 |
+| Task 16 | freeze承認を受け、仕様とリポジトリ直下READMEのMessaging紹介を更新。公開判定はPASS。Stable移行後の全suite 2,415/2,415、conformance 1,246/1,246。 |
 
-### 最新の検証済みbaseline（2026-11-02、Source / Contract Corpus Promotion）
+### 旧版の検証記録（2026-11-02、Source / Contract Corpus Promotion）
 
 - 全suite: `node --test docai-messaging/tools/tests/*.test.mjs` → 2252 tests / 2251 pass / 1既存skip / fail 0 / cancelled 0、392381.37375 ms（2026-11-02、review三件修正後・candidate固定run）。
 - skip: `validates source-shard evidence with the declared minimum Python 3.9`、python3.9未導入。Python最小版での実行成功を認定していない。
@@ -36,11 +36,9 @@
 - Candidate: source四files＋explicit manifest、projector `1.0.5`、publication policy `1.0.0`。[Workflow snapshot / SHA記録](fixtures/complete-candidates/v0.17.1/SOURCE-TRACEABILITY.md#workflow-contributor-snapshot--2026-10-29)のmetadata / retrieval実結果は2026-10-29にユーザー受入済み。受入済みの[operation-shard snapshot](fixtures/complete-candidates/v0.17.1/SOURCE-TRACEABILITY.md#operation-shard-contributor-snapshot--2026-10-27)・[projector 1.0.3 snapshot](fixtures/complete-candidates/v0.17.1/SOURCE-TRACEABILITY.md#refreshed-contributor-snapshot--2026-10-27)・[旧language/semantic snapshot](fixtures/complete-candidates/v0.17.1/SOURCE-TRACEABILITY.md#finite-language-and-semantic-review--2026-10-24)のH evidenceを自動継承しない。
 - language/semantic結果は2026-10-24にユーザーが受入（`67cb116`）。一般generator・将来snapshot・本番business / Kafka / OAuth品質、token効率・配置最適性の認定ではない。content / policy変更時は再reviewする。
 
-## 初版完成までの見通し — Task 15統合後の暫定更新
+## 初版の公開手順
 
-初版の完成条件はstable `v1.0.0` conformance corpusの固定とrelease-readiness gateの成功。RCの証跡と検証結果は[review記録](fixtures/release-candidates/v1.0.0-rc.1/REVIEW.md)に集約した。
-
-**次scope:** [Task 16](#task-16-stable-v100-conformance-corpus-を-freeze-する)のfreeze承認後、[RELEASE.md](RELEASE.md)の公開文言をREADMEへ反映し、通常のrelease-readiness checkerを実行する。意味・期待結果・checker挙動の変更が必要になった場合は新しいRCで再評価する。
+[RELEASE.md](RELEASE.md) に承認済みの公開文言、検証手順と規範節のreview範囲を記録した。公開操作はmaintainerが担当する。タグは `docai-messaging/v1.0.0` を使う。
 
 ## 共通の実装・公開制約
 
@@ -57,7 +55,7 @@
 - token削減にはREADME §6.2のtotal-task evidenceを必須とし、`characters / 4`やprovider usageを正式countと混同しない。測定前のsavings / performance / release-readiness主張は禁止する。
 - HTTPとMessagingは独立version / tag（`docai-messaging/vX.Y.Z`）。tag / releaseはユーザーの明示操作。
 
-## Task 11: Complete Surface Validator — 実装済みと残る完了判定
+## Task 11: Complete Surface Validator — 完了
 
 実装済みの詳細はcode / testsを参照。これらを再実装しない。
 
@@ -70,8 +68,8 @@
 - [x] `same_as`のbackward same-file target / direction / paired-full equality / retrieval-unit / incomplete-target拒否。
 - [x] compact JSON / fence / value / prose / heading / marker / table / orderの等価性・不一致診断。
 - [x] read-only Complete checker CLI。candidate作成後の既定path成功も検証済み。
-- [ ] variants / non-JSON adaptersを含むcomplete-scope全体の有効化・証跡・完了判定を閉じる（Task 12–14の証拠と区別）。
-- [ ] 完了判定時に全suiteを再実行し、既存skipと未検証環境を明記する。
+- [x] variants / non-JSON adaptersを含むcomplete-scope全体の有効化・証跡・完了判定を閉じる（Task 12–14の証拠と区別）。
+- [x] 完了判定時に全suiteを再実行し、既存skipと未検証環境を明記する。
 
 既修正: source-audit fenced headings、staged restampのfenced identity誤認、compact `field_defaults` / `same_as`のLF / CRLF / CR / mixed論理行復元。元bytesとhash / stamp境界を維持する。一般extension・writer crash consistency / concurrent racesまで認定した修正ではない。
 
@@ -962,25 +960,25 @@ Schema / Generationのうち、010と011のsource機能認識・実example検証
 
 **Inventory verification / review:** 関連七test filesは134/134成功、fail / cancelled / skip0（271.226792 ms）。Core264 / invalid193 / one-invalidity193/193 / unused0 / gaps0、Complete17 paths等価。要件ID41件の一意性と38 / 2 / 1の内訳、local link targets49件、39SHA / 両roots・全156SHA行 / H review全文保持、code / Core / 公開README不変を確認。独立review一名がREADME clauses・三docs・関連code / testsをread-only照合。Criticalなし、Important一件（名前生成の拡張後衝突失敗の明示漏れ）を採用し、128→256 bit / 26→52文字と、完全digest一致とは別の拡張後一意性失敗を追記。Minor一件のmapping checkbox状態は今回の要件対応完了を反映し、公開corpus項目はopenのまま。declined-to-judgeなし。docsのみのため新tests / 全suite再実行は行わず、2194件 / 2193 pass / Python3.9 skip1は前checkpoint実測として保持。三doc filesだけを変更しGit書込みなし、この1成果物で停止。commit案: `docs(messaging): inventory complete surface publication coverage`。
 
-- [ ] Profile fallback、unknown profiles、full/compact path/routing parity。
-- [ ] Direct/sharded workflows、routing name/display title、exact/semantic/load-all selection。
-- [ ] Workflow intro sentence grammar、section states、list/table constraints、deviation placement。
-- [ ] Reference Material fence、embedded backticks、structural escape、non-UTF-8 rejection。
-- [ ] selective convention dependency closure over required workflows と supplemental/direct fallback。
-- [ ] reply-prefixed routing、whole-Reply unknown identity/message-set/channel forms。
-- [ ] stable-name override、derived names、128-bit collision expansion、remaining collision failure。
-- [ ] every binding scope、adapter tuple unique/absent/duplicate mapping、rule-version digest coverage。
-- [ ] non-JSON schema/wire/header combinations、opaque raw binary、structured-as-raw rejection。
-- [ ] tagged/untagged variants、delimiter/JSON/const equality、missing-field fallback。
-- [ ] `field_defaults` valid/invalid reconstruction と token-savings assertion boundary。
-- [ ] `same_as` valid/invalid targets、paired-full comparison、retrieval unit、failure shape prohibition。
-- [ ] exact JSON arbitrary precision を compact examples、same-as、variant、constraints で横断検証。
-- [ ] complete workflow section states と expanded list/table invalid forms。
+- [x] Profile fallback、unknown profiles、full/compact path/routing parity。
+- [x] Direct/sharded workflows、routing name/display title、exact/semantic/load-all selection。
+- [x] Workflow intro sentence grammar、section states、list/table constraints、deviation placement。
+- [x] Reference Material fence、embedded backticks、structural escape、non-UTF-8 rejection。
+- [x] selective convention dependency closure over required workflows と supplemental/direct fallback。
+- [x] reply-prefixed routing、whole-Reply unknown identity/message-set/channel forms。
+- [x] stable-name override、derived names、128-bit collision expansion、remaining collision failure。
+- [x] every binding scope、adapter tuple unique/absent/duplicate mapping、rule-version digest coverage。
+- [x] non-JSON schema/wire/header combinations、opaque raw binary、structured-as-raw rejection。
+- [x] tagged/untagged variants、delimiter/JSON/const equality、missing-field fallback。
+- [x] `field_defaults` valid/invalid reconstruction と token-savings assertion boundary。
+- [x] `same_as` valid/invalid targets、paired-full comparison、retrieval unit、failure shape prohibition。
+- [x] exact JSON arbitrary precision を compact examples、same-as、variant、constraints で横断検証。
+- [x] complete workflow section states と expanded list/table invalid forms。
 - [x] future-minor synthetic reader compatibility fixtures（metadata key、table suffix、`x-` order）。
 - [x] 初版1.0.0のHeaders Name一意性について、同一logical table内の同名同値 / 矛盾行、SEND / RECEIVE / Reply / failure-shape・compact復元、別Message同名許可とexact比較のvalid / invalid証拠を用意する。適用開始versionを明示し、現0.17.1へ新しい一般禁止を混入させない（2026-10-31案A承認、Task 15で規範 / checkerと同期して有効化）。
-- [x] `docai-messaging/README.md` §8 の complete-surface corpus 要件（現在の 1045–1049 行）を `COVERAGE.md` に一対一対応させる（要件inventoryのみ完了。各publication行・実行可能corpus / coverage gap 0は未完了）。
-- [ ] Run: `node docai-messaging/tools/check-complete-fixtures.mjs`
-- [ ] Expected: coverage gap 0、全 cases PASS。
+- [x] `docai-messaging/README.md` §8 の complete-surface corpus 要件を [COVERAGE.md](fixtures/conformance/v1.0.0/COVERAGE.md) に対応させる。38要件の全facetに正負のcaseを確認した。
+- [x] Run: `node docai-messaging/tools/check-complete-fixtures.mjs`（既定の0.17.1 pair）とTask 15 / 16のconformance checker（1.0.0全case）。
+- [x] Expected: coverage gap 0、全 cases PASS。
 
 **Review gate:** Core fixtures だけから complete surface compatibility を推論していないことを確認する。
 
@@ -1123,11 +1121,11 @@ pin済みtokenizerで既存4件と新規6件の `--check` を確認。独立再�
 - [x] Expected: 全 test PASS。
 - [x] Run: `node docai-messaging/tools/check-conformance-fixtures.mjs docai-messaging/fixtures/conformance/v1.0.0`
 - [x] Expected: 全 cases PASS。
-- [ ] Run: `node docai-messaging/tools/check-release-readiness.mjs`
-- [ ] Expected: `DocAI Messaging v1.0.0 release readiness: PASS`。
+- [x] Run: `node docai-messaging/tools/check-release-readiness.mjs`
+- [x] Expected: `DocAI Messaging v1.0.0 release readiness: PASS`。
 - [x] Run: `git diff --check`
 - [x] Expected: output なし、exit code 0。
-- [ ] final preparation 中に normative behavior、fixture、checker expectation、compatibility boundary の変更が必要になった場合は stable 化を中止し、新しい RC へ戻る。
+- [x] final preparation 中に normative behavior、fixture、checker expectation、compatibility boundary の変更が必要になった場合は stable 化を中止し、新しい RC へ戻る。
 - [ ] tag、push、release publication はユーザーが明示的に実行する。agent は指示なしに Git state を変更しない。
 
 #### Stable corpus preparation and freeze approval
@@ -1136,7 +1134,13 @@ pin済みtokenizerで既存4件と新規6件の `--check` を確認。独立再�
 
 [readiness checker](tools/check-release-readiness.mjs) はreview済みinventoryとcheckerのhash、specificationの版・label・bytes、配布文書、RC / stableの全bytesとidentity、coverage、review、統合checkerを検証する。承認前は `--pre-freeze` を付け、通常実行はStable表記を要求する。[RELEASE.md](RELEASE.md)に承認後の正確な文言、確認手順と規範節ごとのreview範囲を記載し、[CHANGELOG.md](CHANGELOG.md)を作成した。
 
-承認前の検証結果。stable corpus 1,246/1,246、coverage gap 0、pin済みtokenizer再計測、`--pre-freeze` 成功。通常実行は現Draftを拒否した。独立reviewの指摘で承認後のREADME段落をRELEASE.mdに明記し、一時コピーで通常のrelease readiness成功を確認した。focused 5/5、全suite 2415/2415（fail / skip / cancelled 0、1315397.547917 ms）、git diff --check成功。freeze承認後にREADMEを更新して実際のrelease readinessを検証する。リポジトリ直下READMEのMessaging紹介も旧0.17.1表記のため公開文言更新時に同期する。承認前のコミット案 `test(messaging): prepare the v1.0.0 corpus and freeze checks`。
+承認前の検証結果。stable corpus 1,246/1,246、coverage gap 0、pin済みtokenizer再計測、`--pre-freeze` 成功。通常実行は現Draftを拒否した。独立reviewの指摘で承認後のREADME段落をRELEASE.mdに明記し、一時コピーで通常のrelease readiness成功を確認した。focused 5/5、全suite 2415/2415（fail / skip / cancelled 0、1315397.547917 ms）、git diff --check成功。承認後の更新と検証は次の記録にまとめた。承認前のコミット案 `test(messaging): prepare the v1.0.0 corpus and freeze checks`。
+
+#### Stable release verification
+
+ユーザーがfreezeを承認。仕様READMEのstatusをStable、labelを `v1.0.0 | complete surface` に変更し、リポジトリ直下READMEのMessaging紹介を同期した。仕様のSHA-256は承認済み文言と一致。Stable移行後に回帰テスト3件がDraftを要求して失敗したため、通常の公開判定を使うようテスト呼び出しを変更した。規範・checkerの判定・fixture期待値・compatibility boundaryは維持した。
+
+実際の公開判定はPASS。RC / Stableの1,607ファイルと両profileのidentityは一致し、conformance 1,246/1,246、coverage gap 0、pin済みtokenizer再計測も成功。修正後の公開判定testsは5/5、全suiteは2,415/2,415（fail / skip / cancelled 各0、1,331,093.414458 ms）。Node.js 22.18.0、Python 3.13.2で検証し、Python 3.9のSource Shard検証も通過した。最終差分の `git diff --check` は成功。
 
 **Exit criteria:** stable README、versioned conformance corpus、checker、source traceability、coverage、token evidence、review record が同じ contract boundary を示し、再現可能な全検証が PASS する。
 
@@ -1146,16 +1150,18 @@ pin済みtokenizerで既存4件と新規6件の `--check` を確認。独立再�
 
 ## Final Review Checklist
 
-- [ ] `docai-messaging/README.md` の各 normative section が rules.json の rule または明示的な non-machine-checkable review item に対応している。
-- [ ] Core と complete surface の coverage を混同していない。
-- [ ] valid fixture は README に対する新しい normative requirement を暗黙に追加していない。
-- [ ] invalid fixture は primary rule を一つに絞り、expected rule ID が安定している。
-- [ ] checker の parser、validator、corpus expectation が分離されている。
-- [ ] source-aware validation と ordinary reader validation が分離されている。
-- [ ] full/compact comparison が README §3.4 で許可された差だけを除外している。
+- [x] `docai-messaging/README.md` の各 normative section が rules.json の rule または明示的な non-machine-checkable review item に対応している。
+- [x] Core と complete surface の coverage を混同していない。
+- [x] valid fixture は README に対する新しい normative requirement を暗黙に追加していない。
+- [x] invalid fixture は primary rule を一つに絞り、expected rule ID が安定している。
+- [x] checker の parser、validator、corpus expectation が分離されている。
+- [x] source-aware validation と ordinary reader validation が分離されている。
+- [x] full/compact comparison が README §3.4 で許可された差だけを除外している。
 - [x] token evidence が README §6.2 の total-task accounting を満たす。
-- [ ] RC 以降の corpus が immutable で、meaning-changing change は新しい version/RC に分離される。
-- [ ] stable release gate が README、fixture、checker、evidence の同時 freeze を要求する。
+- [x] RC 以降の corpus が immutable で、meaning-changing change は新しい version/RC に分離される。
+- [x] stable release gate が README、fixture、checker、evidence の同時 freeze を要求する。
+
+[公開手順](RELEASE.md)の規範節別review、[coverage](fixtures/conformance/v1.0.0/COVERAGE.md)、[独立review記録](fixtures/conformance/v1.0.0/REVIEW.md)を照合した。Core 49、Complete 38、初版互換性3要件を確認した。負例はCore 193、Complete 713、互換性29件で、各caseの一次診断を照合した。§3.4の比較ではprofile固有情報と拡張の除外、既定値と再利用の復元、例の正規化を確認した。freeze後の変更は公開文言、回帰テストの起動方法と記録に限る。
 
 ## 再開手順と記録方針
 

@@ -21,8 +21,8 @@ function copyRelease(t) {
   return root;
 }
 
-function check(root, ...args) {
-  return spawnSync(process.execPath, [path.join(root, "tools/check-release-readiness.mjs"), ...args], {
+function check(root) {
+  return spawnSync(process.execPath, [path.join(root, "tools/check-release-readiness.mjs")], {
     encoding: "utf8"
   });
 }
@@ -31,7 +31,7 @@ test("a release cannot pass with an unrecognized publication label", t => {
   const root = copyRelease(t);
   const file = path.join(root, "README.md");
   fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace(/^> Publication label: .*$/m, "> Publication label: other"));
-  const result = check(root, "--pre-freeze");
+  const result = check(root);
   assert.equal(result.status, 1);
   assert.match(result.stderr, /publication label/);
 });
@@ -51,18 +51,18 @@ test("the freeze check rejects a change to either copy and a shared inventory ed
   const root = copyRelease(t);
   const file = path.join(root, stable, "REVIEW.md");
   fs.appendFileSync(file, " ");
-  assert.match(check(root, "--pre-freeze").stderr, /REVIEW.md/);
+  assert.match(check(root).stderr, /REVIEW.md/);
   fs.copyFileSync(path.join(root, rc, "REVIEW.md"), file);
   for (const directory of [rc, stable]) {
     fs.appendFileSync(path.join(root, directory, "CONFORMANCE.json"), " ");
   }
-  assert.match(check(root, "--pre-freeze").stderr, /reviewed inventory/);
+  assert.match(check(root).stderr, /reviewed inventory/);
 });
 
 test("the freeze check detects a change to the conformance checker", t => {
   const root = copyRelease(t);
   fs.appendFileSync(path.join(root, "tools/check-conformance-fixtures.mjs"), " ");
-  assert.match(check(root, "--pre-freeze").stderr, /checker snapshot/);
+  assert.match(check(root).stderr, /checker snapshot/);
 });
 
 test("the documented stable wording and complete frozen corpus pass the release gate", t => {
