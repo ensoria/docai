@@ -1,0 +1,87 @@
+{
+  "estimate_version": "2",
+  "benchmark_id": "docai-http-openapi-comparison-v3",
+  "plan_version": "3.0.0-calibration.5",
+  "status": "candidate-not-spending-authorization",
+  "estimated_at": "2026-12-25T00:00:00Z",
+  "valid_through": "2026-12-31",
+  "model_resolutions_sha256": "8bedcd5c41d6db486096f296d6e5a78bce903e83c1c26079cd0c463e00715a5a",
+  "metrics_sha256": "14238018463843ed75cc7437b78c2cee1fa01a315b1522b345500b5fc5fd1a06",
+  "methodology": {
+    "input": "Per complete prompt ceil(Unicode code points / 4), then ceil(tokens * 110 / 100); approximate, not provider measured usage.",
+    "charge": "Maximum priceUsage projection over every supported disjoint input category; inclusive generated output charged once.",
+    "retries": "No extra spending allocation; unknown potentially billed attempts require safe stop, not zero charge.",
+    "rounding": "Exact integer nanodollars for projections and stops; display rounding is non-authoritative."
+  },
+  "calibration": {
+    "requests": 24,
+    "input_tokens_estimate": 232101,
+    "input_tokens_ceiling": 255324,
+    "output_tokens_ceiling": 393216,
+    "total_tokens_ceiling": 648540,
+    "cost_ceiling_usd": 7.202513,
+    "targets": [
+      {
+        "target_id": "openai-frontier",
+        "provider": "openai",
+        "requested_model": "gpt-5.6-sol",
+        "resolved_model": "gpt-5.6-sol",
+        "model_resolution_id": "calibration5-openai-39dfbd5dda3528a01e83879b9f4171160222c7f8ddd5218e8175404fcaf9d836",
+        "policy_id": "calibration5-openai-responses-default30m-v2",
+        "requests": 8,
+        "input_contingency_percent": 10,
+        "input_tokens_estimate": 77367,
+        "input_tokens_ceiling": 85108,
+        "output_tokens_ceiling": 131072,
+        "total_tokens_ceiling": 216180,
+        "category_cost_ceilings_usd": {
+          "input_uncached": 4.3577,
+          "input_cache_read": 3.974714,
+          "input_cache_write_1800s": 4.464085,
+          "input_cache_write_43200s": 4.99601
+        },
+        "cost_ceiling_usd": 4.99601
+      },
+      {
+        "target_id": "anthropic-balanced",
+        "provider": "anthropic",
+        "requested_model": "claude-sonnet-5",
+        "resolved_model": "claude-sonnet-5",
+        "model_resolution_id": "calibration5-anthropic-98882152e103f3ac3bc89b94b2189f6d9a965628b970222903944c3e3ceb137b",
+        "policy_id": "calibration5-anthropic-messages-2023-06-01-default5m-v2",
+        "requests": 8,
+        "input_contingency_percent": 10,
+        "input_tokens_estimate": 77367,
+        "input_tokens_ceiling": 85108,
+        "output_tokens_ceiling": 131072,
+        "total_tokens_ceiling": 216180,
+        "category_cost_ceilings_usd": {
+          "input_uncached": 1.480936,
+          "input_cache_read": 1.3277416,
+          "input_cache_write_300s": 1.52349,
+          "input_cache_write_3600s": 1.651152
+        },
+        "cost_ceiling_usd": 1.651152
+      },
+      {
+        "target_id": "google-stable-agentic",
+        "provider": "google",
+        "requested_model": "gemini-3.8-flash",
+        "resolved_model": "gemini-3.8-flash",
+        "model_resolution_id": "calibration5-google-f03a6035dc0111722a08accb06d185b734520fd4e058d4eb709bf7c3e04a2f85",
+        "policy_id": "calibration5-google-text-no-tools-v2",
+        "requests": 8,
+        "input_contingency_percent": 10,
+        "input_tokens_estimate": 77367,
+        "input_tokens_ceiling": 85108,
+        "output_tokens_ceiling": 131072,
+        "total_tokens_ceiling": 216180,
+        "category_cost_ceilings_usd": {
+          "input_uncached": 0.555351,
+          "input_cache_read": 0.4979031
+        },
+        "cost_ceiling_usd": 0.555351
+      }
+    ]
+  }
+}

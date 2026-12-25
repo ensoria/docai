@@ -23,6 +23,17 @@ was approved on 2026-11-10. The
 [implementation plan](OPENAPI-COMPARISON-V3-CALIBRATION4-PLAN.md) and task-by-task
 independent review were approved on 2026-11-10.
 
+## Calibration 5: Prepared Draft
+
+The maintainer chose to preserve .4 unchanged and correct the two lifecycle
+assumptions in .5. See the [successor review and publication checklist](OPENAPI-COMPARISON-V3-CALIBRATION5-PREPARATION.md).
+The .5 draft has no published manifest, active authority, retained runs or
+Live approval. A successful dry run is not permission to execute.
+The initial .5 suite found an exact-budget precision failure. The approved
+integer correction is implemented and the complete draft suite passed
+735/735. Publication and Live execution remain blocked pending independent
+whole-package review and the remaining publication gates.
+
 ## Calibration 4: Frozen, Execution Blocked
 
 calibration.4 is frozen at 2026-12-24T23:55:50.220Z. The independent

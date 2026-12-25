@@ -184,7 +184,9 @@ future version before publication.
 Current status: calibration.3 Live is complete and its gate failed. The
 [offline audit](OPENAPI-COMPARISON-V3-CALIBRATION3-AUDIT.md) records its findings.
 Current status: calibration.4 is frozen with 94 verified artifacts, but
-post-freeze test failures block Live. See the
+post-freeze test failures block Live. The maintainer selected Option A:
+preserve .4 and correct the lifecycle tests in a new calibration.5 draft.
+See the [successor checklist](OPENAPI-COMPARISON-V3-CALIBRATION5-PREPARATION.md),
 [runbook](OPENAPI-COMPARISON-V3-CALIBRATION-RUNBOOK.md) and
 [review record](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md).
 No additional Live call is approved.
@@ -391,8 +393,15 @@ Implementation plan:
 - [x] Run the post-freeze suite and readiness checks. Readiness passed;
   730/732 successor tests passed. The two draft-only cost assertions
   passed in the reviewed draft context but failed against the frozen plan.
-- [ ] Resolve the post-freeze test failures without modifying frozen
-  artifacts; obtain independent acceptance of the disposition.
+- [x] Preserve the .4 freeze and prepare calibration.5 with isolated
+  draft-only cost assertions and a disposable sealed cost-suite regression.
+- [x] Resolve the .5 exact-budget boundary failure (732/733 initial suite).
+  The synthetic batch now stops at nine attempts with integer nanodollar
+  accounting. All 735 corrected draft tests passed. The published .4
+  package remains unchanged.
+- [ ] Independently review the .5 draft and confirm current pricing.
+- [ ] Freeze .5 once after acceptance and require the complete published
+  suite, private-required verification and readiness to pass.
 - [ ] Obtain separate explicit approval for the eligible successor's exact
   Live request/token/cost envelope. Keep .3 unchanged and primary work
   blocked until a verified calibration gate passes.
