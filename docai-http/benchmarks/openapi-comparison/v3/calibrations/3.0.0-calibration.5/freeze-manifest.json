@@ -1,0 +1,582 @@
+{
+  "manifest_version": "1",
+  "benchmark_id": "docai-http-openapi-comparison-v3",
+  "plan_version": "3.0.0-calibration.5",
+  "status": "frozen",
+  "frozen_at": "2026-12-25T05:07:19.002Z",
+  "hash_algorithm": "sha256",
+  "artifact_count": 94,
+  "runtime_environment": {
+    "ruby": {
+      "executable": "/System/Library/Frameworks/Ruby.framework/Versions/2.6/usr/bin/ruby",
+      "ruby_description": "ruby 2.6.10p210 (2022-04-12 revision 67958) [universal.arm64e-darwin26]",
+      "psych_version": "3.1.0"
+    }
+  },
+  "artifacts": [
+    {
+      "class": "authoritative-stable-projections",
+      "path": "docai-http/fixtures/conformance/v1.0.0/valid/compact/CONVENTIONS.md",
+      "visibility": "public",
+      "sha256": "ae0dd3398f0b547b5fe854e8ac070d42558afbc5902714db00bf10523aa4db9b"
+    },
+    {
+      "class": "authoritative-stable-projections",
+      "path": "docai-http/fixtures/conformance/v1.0.0/valid/compact/INDEX.md",
+      "visibility": "public",
+      "sha256": "4f911dc0dd8ef4be3b0a867bfb68a813cdcbb6af419c2a1b030f559eae9a1d12"
+    },
+    {
+      "class": "authoritative-stable-projections",
+      "path": "docai-http/fixtures/conformance/v1.0.0/valid/compact/resources/checkout.md",
+      "visibility": "public",
+      "sha256": "5e3153bc13e88b1c0203d3da1e684fbddd7845e2747fdd1ceb14dc21a2c28e1c"
+    },
+    {
+      "class": "authoritative-stable-projections",
+      "path": "docai-http/fixtures/conformance/v1.0.0/valid/compact/resources/documents.md",
+      "visibility": "public",
+      "sha256": "2585eeb7cc174a93cb2a8217ed8b688b242c21f4df6945e9549a3d1e63ad150e"
+    },
+    {
+      "class": "authoritative-stable-projections",
+      "path": "docai-http/fixtures/conformance/v1.0.0/valid/compact/resources/payments.md",
+      "visibility": "public",
+      "sha256": "2afaca0e7fe7ee96591c60d54db7e33d1c7b6348015fd9f6dbbfe184fac63382"
+    },
+    {
+      "class": "authoritative-stable-projections",
+      "path": "docai-http/fixtures/conformance/v1.0.0/valid/compact/resources/users.md",
+      "visibility": "public",
+      "sha256": "9283035a4998127095506d21b53a9b59862c38c5a35fa78c12deb6d92875dbe1"
+    },
+    {
+      "class": "authoritative-stable-projections",
+      "path": "docai-http/fixtures/conformance/v1.0.0/valid/compact/webhooks/payment-completed.md",
+      "visibility": "public",
+      "sha256": "f909233f2ba440268f42efcb1c9014278f9952e305878c9ec25b0193dc1a207a"
+    },
+    {
+      "class": "authoritative-stable-projections",
+      "path": "docai-http/fixtures/conformance/v1.0.0/valid/compact/workflows/checkout.md",
+      "visibility": "public",
+      "sha256": "35f20cef6e30430725ff800f51ad3b181d5ebc7d6c5fc2db3bf82ae43bc9c00a"
+    },
+    {
+      "class": "authoritative-stable-projections",
+      "path": "docai-http/fixtures/conformance/v1.0.0/valid/full/CONVENTIONS.md",
+      "visibility": "public",
+      "sha256": "a42874cabfb108c47c8e78b9070e81cb80f7708ddc623de85e2ab7c62787b781"
+    },
+    {
+      "class": "authoritative-stable-projections",
+      "path": "docai-http/fixtures/conformance/v1.0.0/valid/full/INDEX.md",
+      "visibility": "public",
+      "sha256": "ddb09bb9c9fa9942cbbae0530f8d6988868014257a9521107f43eddb06eae7ad"
+    },
+    {
+      "class": "authoritative-stable-projections",
+      "path": "docai-http/fixtures/conformance/v1.0.0/valid/full/resources/checkout.md",
+      "visibility": "public",
+      "sha256": "e29a9fa92daf2e79fdf0f24150f0756439b2b0654c7ce945e207e19baf02695a"
+    },
+    {
+      "class": "authoritative-stable-projections",
+      "path": "docai-http/fixtures/conformance/v1.0.0/valid/full/resources/documents.md",
+      "visibility": "public",
+      "sha256": "aecf79fc041b630230d1cb5bbfc75c36fb01ef56e67e099d4be78169240910f4"
+    },
+    {
+      "class": "authoritative-stable-projections",
+      "path": "docai-http/fixtures/conformance/v1.0.0/valid/full/resources/payments.md",
+      "visibility": "public",
+      "sha256": "f9de70a5e19d8b9e09a820683299bb9efc8ef2b8998ea68202e03f875111ab14"
+    },
+    {
+      "class": "authoritative-stable-projections",
+      "path": "docai-http/fixtures/conformance/v1.0.0/valid/full/resources/users.md",
+      "visibility": "public",
+      "sha256": "8994d564d1fef00b3108115a3d1da47a493b68d95f4b9a924c5d0360692a7ceb"
+    },
+    {
+      "class": "authoritative-stable-projections",
+      "path": "docai-http/fixtures/conformance/v1.0.0/valid/full/webhooks/payment-completed.md",
+      "visibility": "public",
+      "sha256": "9157b2727b51c6403d4bf4a565b0c22504e051d286a091039000f546e74a5c1c"
+    },
+    {
+      "class": "authoritative-stable-projections",
+      "path": "docai-http/fixtures/conformance/v1.0.0/valid/full/workflows/checkout.md",
+      "visibility": "public",
+      "sha256": "f9ad1a454ff5977fb053d780b8cbf4fb7b83bacac340c0de77dfc87991d97081"
+    },
+    {
+      "class": "authoritative-stable-sources",
+      "path": "docai-http/fixtures/conformance/v1.0.0/source/complete-behavior.yaml",
+      "visibility": "public",
+      "sha256": "6719df971d99b6e18db37976f0ce2602290c29d4e2919ea8940058f677d56431"
+    },
+    {
+      "class": "authoritative-stable-sources",
+      "path": "docai-http/fixtures/conformance/v1.0.0/source/complete-input-set.yaml",
+      "visibility": "public",
+      "sha256": "4da7f22b010b268cc71c0516617d6c4c9e340ec04f527cf8034b826ded972a06"
+    },
+    {
+      "class": "authoritative-stable-sources",
+      "path": "docai-http/fixtures/conformance/v1.0.0/source/complete-openapi.yaml",
+      "visibility": "public",
+      "sha256": "3bb3ef56052bde989815fbe81cc7e1b6219f0cacf78df316bf95a66dea217583"
+    },
+    {
+      "class": "calibration-inputs",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/.gitignore",
+      "visibility": "public",
+      "sha256": "bbb6a6ccace00e95bdb51407f01cd2f364beed01776f13097e4e7b203d484660"
+    },
+    {
+      "class": "calibration-inputs",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/calibration-schedule.jsonl",
+      "visibility": "public",
+      "sha256": "f13c72de12847fedab0420c60a7a375e2daae736b465c827c44faa96cfb39ba5"
+    },
+    {
+      "class": "calibration-inputs",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/continuity/evidence-ledger.json",
+      "visibility": "public",
+      "sha256": "707d37ef39187e84ce790a61966196bda5f68b46cdbd0dceaebdd67ef05acea7"
+    },
+    {
+      "class": "calibration-inputs",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/continuity/tasks.json",
+      "visibility": "public",
+      "sha256": "db2cee22ca0f6cabff72d4e3f7d8696ec9b2ea964fe2bae9b5800e276a4a6db3"
+    },
+    {
+      "class": "calibration-inputs",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/contracts.json",
+      "visibility": "public",
+      "sha256": "b5eece0acfe4c9d18a8f9e6a10d1d9c96c28e5459ec48cb1fb961a5e7ae335ad"
+    },
+    {
+      "class": "calibration-inputs",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/plan.json",
+      "visibility": "public",
+      "sha256": "a039a00f76dc4d4b685c994c5e1157cdcc0a5c1624da211cfe2ca306d1466063"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/calibration5-cli-helpers.mjs",
+      "visibility": "public",
+      "sha256": "5c12246aae4d01ad0b1eab74169ac885698bb469267da5b7b7c89622bdb83e71"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/calibration5-evidence-helpers.mjs",
+      "visibility": "public",
+      "sha256": "6d8d0c71528df6aff708af51a4c406d88fef86ead3c24be344454e3369e01e7e"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/calibration5-freeze-helpers.mjs",
+      "visibility": "public",
+      "sha256": "898425ccd3868c1b4d4be87bce32df392006266db2c9f37256f934d677126d8e"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/calibration5-stop-helpers.mjs",
+      "visibility": "public",
+      "sha256": "d45d35e9ae6884de3c993113655b0f1f8563a294492310386b5b83a695ca958e"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-adapters.test.mjs",
+      "visibility": "public",
+      "sha256": "dbdc7d114598e61228852befbbdc7f02c4d83ccc3f38a02f8b969bd5b1225777"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-adjudication.test.mjs",
+      "visibility": "public",
+      "sha256": "3f7d5ba7c612a2de8011c3d45cd0fe764682a80678a875566bde1432710e8344"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-authority.test.mjs",
+      "visibility": "public",
+      "sha256": "a12f81fe64941e2b8ff7ca834b9544f4af8554e028b26049ba6b3eeeb3bc7e14"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-billing.test.mjs",
+      "visibility": "public",
+      "sha256": "43f811b122f65206b8cba77000db3e84680741e56a9579e313680ab5db0e0fb9"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-cli.test.mjs",
+      "visibility": "public",
+      "sha256": "2d798b7430748b92b192302304c8cc9a137d5977e11d62e49425bc3c1f32b0f1"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-contract.test.mjs",
+      "visibility": "public",
+      "sha256": "3e10fc2ce92b8b781e6ac0e76ef0bdb3fbc93be8daf6791a5680899aeb158c1d"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-cost.test.mjs",
+      "visibility": "public",
+      "sha256": "a9561cb6187646bde80511b4ba24c9098833b8393e9a0f0276b8350f64d835fe"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-evidence.test.mjs",
+      "visibility": "public",
+      "sha256": "ad73a748da5100a57968e6179aa6367ea358dea997427b823dfda8f1de7e0b5f"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-freeze.test.mjs",
+      "visibility": "public",
+      "sha256": "6f00bbb1d9625dde0d12b61f824c06e4979084ba6f5f44abd8e9e2133d7e2b08"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-gate.test.mjs",
+      "visibility": "public",
+      "sha256": "53dacb251b27efc1f738e1f594584ae81f49e509a2fe89c29176167add5cd03a"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-grader.test.mjs",
+      "visibility": "public",
+      "sha256": "04fdf7a53c3f0bf7b157a631a0750d0349e33da2bd6c3b80deb41dfcb9481ddf"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-identity.test.mjs",
+      "visibility": "public",
+      "sha256": "94ab4a1f30329bee46ddb4b82b759224bd199eb16e0f3282a6394b3bcafd7e07"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-inherited-identity.test.mjs",
+      "visibility": "public",
+      "sha256": "df44a4d2c0b14e2870771bbf8dfee0898a04fb81089e9f6f89993d0ce5914882"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-inherited-plan.test.mjs",
+      "visibility": "public",
+      "sha256": "59fa5f72d02a7610a350d29dad273ff7a74e350d75bbe3766ec92d8eac7d30f5"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-integration.test.mjs",
+      "visibility": "public",
+      "sha256": "e47a4d6333241a8f946cac9df32007da5198d8fba2244e0761697fde5261419a"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-ledger.test.mjs",
+      "visibility": "public",
+      "sha256": "738c9d69e2fee0c5f516fbd9a0502bae0d2e257a2c4e1f4fd8430d352ab2c5e3"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-parity.test.mjs",
+      "visibility": "public",
+      "sha256": "c70d71c8cb0cb4f0855c7e1f7ba322c9a6dc200999167a32d72bb00e2f6a7459"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-parser.test.mjs",
+      "visibility": "public",
+      "sha256": "2e7d9da0dbdaeee593f1261dcc93e619cf15767db4744916ef56cc9d42c4cd93"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-plan.test.mjs",
+      "visibility": "public",
+      "sha256": "2aad29804a497864ded43108bf37a1329c84af0367f625c60c440c9dd0a6d592"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-prompt.test.mjs",
+      "visibility": "public",
+      "sha256": "88cb7922725e015f34bbf062763438822585cc048b61b13929e90a3e9aa88f91"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-report.test.mjs",
+      "visibility": "public",
+      "sha256": "d690d1564305fb98be36049723a7a78aad471dcc39e0a6b8580c4fb176a64812"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-runner.test.mjs",
+      "visibility": "public",
+      "sha256": "84553af1119f189e9e82deaf6b6ec9a025e9e9bbb7455ee4c011cd16afebb986"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-stop.test.mjs",
+      "visibility": "public",
+      "sha256": "20581aab839e77dcd32afc4e447628ce21012d53f57d3ea8cbeda8db513f7ce2"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-uncertainty.test.mjs",
+      "visibility": "public",
+      "sha256": "3b082ea1300996ad88e31e6eae56f2aeafe007c84885ddf0c054200ee8a13e52"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-usage.test.mjs",
+      "visibility": "public",
+      "sha256": "7de4b343ee13cabe4f8938d8a2eafe005d1dfb461162b3c9fef84987e74150f0"
+    },
+    {
+      "class": "calibration-tests",
+      "path": "docai-http/tools/tests/openapi-comparison-v3-calibration5-values.test.mjs",
+      "visibility": "public",
+      "sha256": "18da814fcca0b309452c7ec94e011985c8ade35e4e25cd952d6fc74495a97f8e"
+    },
+    {
+      "class": "cost-estimate",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/MODEL-COST-PREFLIGHT.md",
+      "visibility": "public",
+      "sha256": "2f0554c7732b4b28aff54611e659f542343f84f4acc0bb9f47f43a00d29f6ee6"
+    },
+    {
+      "class": "cost-estimate",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/cost-estimate.json",
+      "visibility": "public",
+      "sha256": "b4c255c78d23de0d0274807d85946f6c1a34b520ab058e0e276511ff051b9cd1"
+    },
+    {
+      "class": "cost-estimate",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/estimate-cost.mjs",
+      "visibility": "public",
+      "sha256": "4ddbd7981e849f9b1af2a5c52c86a91b86282f86d2e9e42e64af1a19482212fc"
+    },
+    {
+      "class": "model-resolutions",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/model-resolutions.json",
+      "visibility": "public",
+      "sha256": "bbb0176fa58d67bf7597f61f615e7f5b18e853ccf0c02b3282a67a5651b54c6a"
+    },
+    {
+      "class": "package-documentation",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/README.md",
+      "visibility": "public",
+      "sha256": "c14eb736fec42db33aaba6881fde0b1f9f6ebc0dbdc1b9f497f07352a863378f"
+    },
+    {
+      "class": "package-documentation",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/TEST-MIGRATION.md",
+      "visibility": "public",
+      "sha256": "df66df4720ad79a0317e2a5c8602f5e00d8482741a7ac1082288eb27a490fc68"
+    },
+    {
+      "class": "package-documentation",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/USAGE-ACCOUNTING.md",
+      "visibility": "public",
+      "sha256": "4fe35efd0c730a26ceb9b7e505e83fabb523f9cd792553b6c7b4b6251312f3eb"
+    },
+    {
+      "class": "private-calibration-inputs",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/private/contexts/calibration-metrics.json",
+      "visibility": "private",
+      "sha256": "ec3630b3eee45e52559fe3e049ab8e60fa3f2475a76c790fabbec27a7e850e43"
+    },
+    {
+      "class": "private-calibration-inputs",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/private/prompts/calibration.jsonl",
+      "visibility": "private",
+      "sha256": "74ffb89ea42f785a7df73ea606f58d2ef4a5f5718d08d5b7c4e3be23c8a7a9c3"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/adjudication.mjs",
+      "visibility": "public",
+      "sha256": "7c9cecbce42832e4bf95bcb587ab2c6b2614b9d74c2f7364c15643d03713b9e1"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/answer-values.mjs",
+      "visibility": "public",
+      "sha256": "fcbf8e99ce3b282f49e344bb9ed303cb34093f7b5a2c4b2caaa9552693459b1e"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/anthropic-adapter.mjs",
+      "visibility": "public",
+      "sha256": "628b9d1efc6fbb0c0e799a9bf834e953f4fd09909dc8ac1b4782c72af68cf1ce"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/billing.mjs",
+      "visibility": "public",
+      "sha256": "3d3ec9723f21c3af0c5f8b217c452dcbff89e226b951c233299c5f783026a217"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/build-prompts.mjs",
+      "visibility": "public",
+      "sha256": "d41c66e016cec772d9c067754e55bc78544e2b7ddfd7531bdf6070b34b4f3278"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/check-adjudication.mjs",
+      "visibility": "public",
+      "sha256": "7141d33873cfef887d2f4e2b9c189f641d0584fcf2f2e9b3d00cccc51cbaf9d4"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/check-evidence-ledger.mjs",
+      "visibility": "public",
+      "sha256": "f680cf2bea28fa72848bc11110c0862984c8792c0d8616cd6da6a8407532efe4"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/check-gate.mjs",
+      "visibility": "public",
+      "sha256": "df2883ce1e81945839750a0c44aeeaaf0402fb6e026766f16c3b33de0f58c3a0"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/check-parity.mjs",
+      "visibility": "public",
+      "sha256": "22ce2b069c80af927ffe17cbd8c104d516214550b0116743fe33f6726b59ccba"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/check-plan.mjs",
+      "visibility": "public",
+      "sha256": "088ed0eacd2e0601127d0cd7270f0a068ccbf110bac56f8fa469a4cc2de44f15"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/check-runs.mjs",
+      "visibility": "public",
+      "sha256": "e55e9c96195c8423c54f7aac8c41adc6e45038f9e95fd8fd33727ce6daca4e46"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/context.mjs",
+      "visibility": "public",
+      "sha256": "b04cf8c0d9ebf00f85aef0bb3c8238c46d54a9c69eddf12193f232020f31cf64"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/contract.mjs",
+      "visibility": "public",
+      "sha256": "013aa6ef42a58aa9091c147367b29223096c37437b3e3b512391b554f5e968a7"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/evidence-verifier.mjs",
+      "visibility": "public",
+      "sha256": "9a78f778986cfea11a3a0105299f2493549f8e210415e8b2483f0c763ac09976"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/freeze.mjs",
+      "visibility": "public",
+      "sha256": "71075c99572bc74ee8a5afafb3aa8ed30018ddb2ded9405f1f3ad57dbdba5968"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/gate.mjs",
+      "visibility": "public",
+      "sha256": "8757935da7c9b21d6ae3beba9779aa525532a034df4c5de9556f58ddda7ff56c"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/google-adapter.mjs",
+      "visibility": "public",
+      "sha256": "37c76fc9d6de3721a12c6cd735604c2f9d06a9b3d7c9c115312541c0f71da03f"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/grader.mjs",
+      "visibility": "public",
+      "sha256": "674f8e895dea012285799813eda4d8da4dd7d7cb610f8aba52ef1d58afe4656a"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/openai-adapter.mjs",
+      "visibility": "public",
+      "sha256": "d8d3c2d65d11a8d1f81d60d863e1847071472f71039af1672bdec1e905b28c01"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/parser.mjs",
+      "visibility": "public",
+      "sha256": "ed34154d9b3d48241555cbd106540e4ea6a5e70ad03b0bb70c718c1ebcd95e32"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/paths.mjs",
+      "visibility": "public",
+      "sha256": "8f27aa3afff651e4af668579161bc9ebb9dd7a0bf20b1b947e72fbc1814477f2"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/prompt.mjs",
+      "visibility": "public",
+      "sha256": "9cfd265099ac34b43391623135658c79b0df56cdf67d2f8ba1e93cc9e2e7f8ad"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/provider-adapter-utils.mjs",
+      "visibility": "public",
+      "sha256": "058dcba4883ed1560141dfdc95aef17673253310483308444bc97fd6eeaf62be"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/provider-errors.mjs",
+      "visibility": "public",
+      "sha256": "4685ada6f7926e50c953e6f8a34c0afee60068525bfc345b69f045b2c57c5655"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/provider-usage.mjs",
+      "visibility": "public",
+      "sha256": "440da06491e00ae045420e124f53d7bc30b43c854d1727794a786f2b6396faa9"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/record.mjs",
+      "visibility": "public",
+      "sha256": "50a0a0833594f3116df5e87ff006f09cf55fbae89b18fdd5253ac1a618b206b5"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/run-calibration.mjs",
+      "visibility": "public",
+      "sha256": "bce42df1b78440d34fbc80ac661b4a7fc550ab936750a8753054b2c9b79cec68"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/runner.mjs",
+      "visibility": "public",
+      "sha256": "5fe72a98997cc5e379cc0a48386c1e8fa7e45a8cc3ebf9138aec97a4b37dfbc1"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/semantic-predicates.mjs",
+      "visibility": "public",
+      "sha256": "16b1704cb6aee1057806c64a29ab7b6b2a162e7dea3f97db502249c978587cf8"
+    },
+    {
+      "class": "runtime",
+      "path": "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/strict-json.mjs",
+      "visibility": "public",
+      "sha256": "8d4ec2ea42659ba9df0f845a52a21359f1876c109a57050dfc107a24d95c0ae0"
+    }
+  ]
+}

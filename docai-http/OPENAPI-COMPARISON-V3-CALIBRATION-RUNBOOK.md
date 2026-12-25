@@ -23,17 +23,47 @@ was approved on 2026-11-10. The
 [implementation plan](OPENAPI-COMPARISON-V3-CALIBRATION4-PLAN.md) and task-by-task
 independent review were approved on 2026-11-10.
 
-## Calibration 5: Prepared Draft
+## Calibration 5: Frozen, Not Authorized for Live
 
 The maintainer chose to preserve .4 unchanged and correct the two lifecycle
 assumptions in .5. See the [successor review and publication checklist](OPENAPI-COMPARISON-V3-CALIBRATION5-PREPARATION.md).
-The .5 draft has no published manifest, active authority, retained runs or
-Live approval. A successful dry run is not permission to execute.
+calibration.5 is frozen with 94 artifacts. The maintainer approved the exact
+candidate for publication, not Live execution. No Live call is authorized.
+There are no retained .5 runs. A successful dry run is not permission to execute.
 The exact-budget correction passed 735/735 before the redundant .1 check
 was removed from the .5 suite. The current expectation is **734/734 across
 26 test files**. Independent review reproduced this result in isolation and
 accepted the draft for freeze preparation at `04239a2`. General readiness
-still checks .1. Formal publication and Live execution remain unapproved.
+still checks .1 and includes the .5 frozen plan, private-required freeze,
+parity and evidence ledger. The .4 package remains blocked.
+The post-freeze suite passed 734/734, and general release readiness and
+all four shared registration tests passed. The dry run made zero calls.
+
+The approved freeze covers 24 requests, eight per provider, using
+`gpt-5.6-sol`, `claude-sonnet-5` and `gemini-3.8-flash` with a
+16,384-token output limit per request. The two tasks and four conditions
+are unchanged. Input allocation is 255,324 tokens including contingency;
+generated allocation is 393,216 tokens. The stops are 648,540 reported
+tokens, USD 7.202513 and 100 attempts per work step. These are stopping
+thresholds, not invoice guarantees. There is no additional retry allocation.
+Unknown charges stop execution. The reliability gate requires all 24 runs,
+at least 23 automatic decisions and at most one exceptional run. Incomplete
+responses fail the gate. The pricing window ends 2026-12-31 UTC; never
+extend it on a frozen identity. Use only one designated local checkout.
+
+Offline verification from the repository root:
+
+```sh
+node docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/check-plan.mjs --frozen
+node docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/freeze.mjs --check --private-required
+node docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/check-parity.mjs
+node docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/check-evidence-ledger.mjs
+node docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/run-calibration.mjs --dry-run
+```
+
+Before any Live run, obtain separate approval for the exact frozen envelope
+and verify the eligibility window and provider availability. Keep all real
+credentials out of offline testing. No primary work is authorized.
 
 ## Calibration 4: Frozen, Execution Blocked
 

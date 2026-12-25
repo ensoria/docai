@@ -185,7 +185,8 @@ Current status: calibration.3 Live is complete and its gate failed. The
 [offline audit](OPENAPI-COMPARISON-V3-CALIBRATION3-AUDIT.md) records its findings.
 Current status: calibration.4 is frozen with 94 verified artifacts, but
 post-freeze test failures block Live. The maintainer selected Option A:
-preserve .4 and correct the lifecycle tests in a new calibration.5 draft.
+preserve .4 and correct the lifecycle tests in a new successor.
+Current status: calibration.5 is frozen, with no Live authorization.
 See the [successor checklist](OPENAPI-COMPARISON-V3-CALIBRATION5-PREPARATION.md),
 [runbook](OPENAPI-COMPARISON-V3-CALIBRATION-RUNBOOK.md) and
 [review record](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md).
@@ -405,9 +406,13 @@ Implementation plan:
   The review of `04239a2` accepted freeze preparation and reproduced
   734/734 isolated tests. Pricing was rechecked on 2026-12-25 UTC.
 - [x] Independently verify the 94-entry offline candidate and manifest digest.
-- [ ] Obtain formal freeze approval and recheck current rates before publication.
-- [ ] Freeze .5 once after acceptance and require the complete published
-  suite, private-required verification and readiness to pass.
+- [x] Obtain formal freeze approval and recheck current rates before publication.
+- [x] Publish the reviewed .5 candidate once and verify all 94 artifacts
+  with private inputs required.
+- [x] Verify the complete published suite and readiness: 734/734 tests on
+  the frozen package, four shared registration tests and all deterministic
+  readiness checks passed. Independent publication review confirmed the
+  exact candidate bytes and runner revision.
 - [ ] Obtain separate explicit approval for the eligible successor's exact
   Live request/token/cost envelope. Keep .3 unchanged and primary work
   blocked until a verified calibration gate passes.
