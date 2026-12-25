@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/state-unknown.md",
+      "operation": "replace",
+      "from": "| knowledge: requires-input |",
+      "to": "| knowledge: complete |"
+    }
+  ],
+  "assertions": []
+}

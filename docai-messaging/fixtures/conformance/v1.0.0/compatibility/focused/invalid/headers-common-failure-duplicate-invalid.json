@@ -1,0 +1,25 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| reply timeout | no correlated reply within 5 seconds | The command publish may have succeeded but no acceptance reply arrived. | Resend with the same message-id when retrying so consumers deduplicate; escalate after five attempts. |",
+      "to": "| reply timeout | common:rejected | The command publish may have succeeded but no acceptance reply arrived. | Resend with the same message-id when retrying so consumers deduplicate; escalate after five attempts. |"
+    },
+    {
+      "profile": "full",
+      "path": "CONVENTIONS.md",
+      "operation": "replace",
+      "from": "## Request-Reply",
+      "to": "**message_shape**: rejected\n\n#### Headers\n\n| Name | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| error | string | always | no | Failure code. |\n| error | string | always | no | Failure reason. |\n\n#### Bindings\n\nnone\n\n#### Payload\n\nnone\n\n## Request-Reply"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/fileCount",
+      "equals": 17
+    }
+  ]
+}

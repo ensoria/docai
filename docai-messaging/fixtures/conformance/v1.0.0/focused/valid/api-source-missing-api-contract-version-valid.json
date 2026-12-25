@@ -1,0 +1,59 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "indexes/sources-asyncapi.md",
+      "operation": "replace",
+      "from": "AsyncAPI 3.1.0 | urn:example:storefront-order-messaging | 1.0.0 | storefront.asyncapi.json | 1.0.0 |",
+      "to": "AsyncAPI 3.1.0 | urn:example:storefront-order-messaging | unknown | storefront.asyncapi.json | 1.0.0 |\n**unknown**: API contract version for source storefront-asyncapi-3.1.0 requires authoritative API contract version input"
+    },
+    {
+      "profile": "full",
+      "path": "indexes/sources-asyncapi.md",
+      "operation": "replace",
+      "from": "| coverage: complete | knowledge: complete |",
+      "to": "| coverage: complete | knowledge: requires-input |"
+    },
+    {
+      "profile": "full",
+      "path": "CONVENTIONS.md",
+      "operation": "replace",
+      "from": "| coverage: complete | knowledge: complete |",
+      "to": "| coverage: complete | knowledge: requires-input |"
+    },
+    {
+      "profile": "full",
+      "path": "CONVENTIONS.md",
+      "operation": "replace",
+      "from": "Additive optional fields are backward compatible. Removing or changing a required field requires a new contract version. The logical API is `urn:example:storefront-order-messaging`, and this corpus projects contract version `1.0.0`.",
+      "to": "Additive optional fields are backward compatible. Removing or changing a required field requires a new contract version. The logical API is `urn:example:storefront-order-messaging`.\n\n**unknown**: API contract version for source storefront-asyncapi-3.1.0 requires authoritative API contract version input"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/core/sources/form",
+      "equals": "sharded"
+    },
+    {
+      "pointer": "/core/sources/rows/2/id",
+      "equals": "storefront-asyncapi-3.1.0"
+    },
+    {
+      "pointer": "/core/sources/rows/2/specification",
+      "equals": "AsyncAPI 3.1.0"
+    },
+    {
+      "pointer": "/core/sources/rows/2/api",
+      "equals": "urn:example:storefront-order-messaging"
+    },
+    {
+      "pointer": "/core/sources/rows/2/contractVersion",
+      "equals": "unknown"
+    },
+    {
+      "pointer": "/core/sources/rows/2/revision",
+      "equals": "1.0.0"
+    }
+  ]
+}

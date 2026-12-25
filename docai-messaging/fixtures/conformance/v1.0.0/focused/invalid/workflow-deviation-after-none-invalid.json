@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/state-none.md",
+      "operation": "replace",
+      "from": "## Steps\n\nnone",
+      "to": "## Steps\n\nnone\n\n**deviation**: Ordering adds no workflow-specific coordination for a single alpha event"
+    }
+  ],
+  "assertions": []
+}

@@ -1,0 +1,301 @@
+{
+  "sourceId": "complete-representations",
+  "kind": "behavior-configuration",
+  "revision": "fixture-1",
+  "representations": [
+    {
+      "operation": "r-csv-operation",
+      "task": "representation task",
+      "summary": "Sends one adapter-defined CSV record",
+      "action": "SEND",
+      "channel": "representations.csv",
+      "message": "csv-message",
+      "form": "adapter-defined-structured",
+      "mediaType": "text/csv;charset=utf-8",
+      "payloadRequired": "yes",
+      "payloadNullable": "no",
+      "schemaFormat": "application/vnd.aai.asyncapi+json;version=3.1.0",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_id",
+          "status"
+        ],
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "description": "Synthetic event identifier"
+          },
+          "status": {
+            "type": "string",
+            "description": "Lifecycle status"
+          }
+        }
+      },
+      "wireAdapter": {
+        "ruleVersion": "complete-fixture-csv-1.0.0",
+        "fenceInfo": "csv",
+        "decodedValueModel": "one object from one unique header row and one data row"
+      },
+      "example": {
+        "event_id": "evt_03",
+        "status": "created"
+      }
+    },
+    {
+      "operation": "r-json-original-operation",
+      "task": "representation task",
+      "summary": "Sends the canonical reusable JSON record",
+      "action": "SEND",
+      "channel": "representations.json-original",
+      "message": "json-original-message",
+      "form": "structured-json",
+      "mediaType": "application/json",
+      "payloadRequired": "yes",
+      "payloadNullable": "no",
+      "schemaFormat": "application/vnd.aai.asyncapi+json;version=3.1.0",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_id",
+          "status"
+        ],
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "description": "Synthetic event identifier"
+          },
+          "status": {
+            "type": "string",
+            "description": "Lifecycle status"
+          }
+        }
+      },
+      "example": {
+        "event_id": "evt_04",
+        "status": "created"
+      }
+    },
+    {
+      "operation": "r-json-reuse-operation",
+      "task": "representation task",
+      "summary": "Sends the reused JSON record",
+      "action": "SEND",
+      "channel": "representations.json-reuse",
+      "message": "json-reuse-message",
+      "form": "structured-json",
+      "mediaType": "application/json",
+      "payloadRequired": "yes",
+      "payloadNullable": "no",
+      "schemaFormat": "application/vnd.aai.asyncapi+json;version=3.1.0",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_id",
+          "status"
+        ],
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "description": "Synthetic event identifier"
+          },
+          "status": {
+            "type": "string",
+            "description": "Lifecycle status"
+          }
+        }
+      },
+      "example": {
+        "event_id": "evt_04",
+        "status": "created"
+      }
+    },
+    {
+      "operation": "r-raw-operation",
+      "task": "representation task",
+      "summary": "Sends an opaque raw receipt",
+      "action": "SEND",
+      "channel": "representations.raw",
+      "message": "raw-message",
+      "form": "opaque-raw",
+      "mediaType": "application/octet-stream",
+      "payloadRequired": "yes",
+      "description": "Opaque receipt bytes are limited to 2 MiB and carry a SHA-256 integrity digest."
+    },
+    {
+      "operation": "r-tagged-operation",
+      "task": "representation task",
+      "summary": "Sends a tagged lifecycle event",
+      "action": "SEND",
+      "channel": "representations.tagged",
+      "message": "tagged-message",
+      "form": "tagged-variants",
+      "mediaType": "application/json",
+      "payloadRequired": "yes",
+      "payloadNullable": "no",
+      "discriminator": "kind",
+      "variants": [
+        {
+          "value": "created",
+          "example": {
+            "kind": "created",
+            "id": "evt_01"
+          },
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "id"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "created",
+                "description": "Variant discriminator"
+              },
+              "id": {
+                "type": "string",
+                "description": "Synthetic event identifier"
+              }
+            }
+          }
+        },
+        {
+          "value": "rejected",
+          "example": {
+            "kind": "rejected",
+            "reason": "invalid"
+          },
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "reason"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "rejected",
+                "description": "Variant discriminator"
+              },
+              "reason": {
+                "type": "string",
+                "description": "Rejection reason"
+              }
+            }
+          }
+        }
+      ],
+      "schemaFormat": "application/vnd.aai.asyncapi+json;version=3.1.0"
+    },
+    {
+      "operation": "r-untagged-operation",
+      "task": "representation task",
+      "summary": "Receives an untagged lifecycle event",
+      "action": "RECEIVE",
+      "channel": "representations.untagged",
+      "message": "untagged-message",
+      "form": "untagged-variants",
+      "mediaType": "application/json",
+      "payloadPresence": "always",
+      "payloadNullable": "no",
+      "selectionRule": "The receiver identifies the applicable lifecycle shape from the complete decoded value.",
+      "variants": [
+        {
+          "label": "archived",
+          "example": {
+            "reason": "expired"
+          },
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "reason"
+            ],
+            "properties": {
+              "reason": {
+                "type": "string",
+                "description": "Archival reason"
+              }
+            }
+          }
+        },
+        {
+          "label": "restored",
+          "example": {
+            "id": "evt_02"
+          },
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Synthetic event identifier"
+              }
+            }
+          }
+        }
+      ],
+      "schemaFormat": "application/vnd.aai.asyncapi+json;version=3.1.0"
+    }
+  ],
+  "scenarioPolicy": "These are synthetic fixture operations, not production storefront operations. operationDefaults explicitly establishes known absence only for operations declared in this source. Missing facts outside this enumerated policy remain unknown. conventionDependencies explicitly declares scoped direct convention needs; an empty array establishes no direct addition, null means unknown, and absent section edges remain unproven. Workflow dependencies additionally include every operation used by its steps and their required workflows. Workflow coordination is caller-local: identifiers, trace records, and state labels are not message headers or payload fields. Local orchestration timeouts do not imply a messaging reply.",
+  "conventionDependencies": {
+    "operations": {
+      "r-csv-operation": ["Data Representation"],
+      "r-json-original-operation": ["Data Representation"],
+      "r-json-reuse-operation": ["Data Representation"],
+      "r-raw-operation": ["Data Representation"],
+      "r-tagged-operation": ["Data Representation"],
+      "r-untagged-operation": ["Data Representation"]
+    },
+    "workflows": {},
+    "sections": { "Data Representation": [] }
+  },
+  "operationDefaults": {
+    "behavior": {
+      "side_effects": "none",
+      "idempotency": "none",
+      "preconditions": "none",
+      "authorization": "none",
+      "delivery": "none",
+      "ordering": "none"
+    },
+    "operationBindings": "none",
+    "channelParameters": "none",
+    "channelBindings": "none",
+    "headers": "none",
+    "messageBindings": "none",
+    "reply": "none",
+    "failureHandling": "none"
+  },
+  "operationContracts": {
+    "r-csv-operation": {
+      "purpose": "Sends one lifecycle record through the publication-scoped CSV wire adapter."
+    },
+    "r-json-original-operation": {
+      "purpose": "Publishes the canonical lifecycle record used by the compact reuse example."
+    },
+    "r-json-reuse-operation": {
+      "purpose": "Publishes the same lifecycle record through a second operation."
+    },
+    "r-raw-operation": {
+      "purpose": "Sends an authoritatively opaque receipt payload."
+    },
+    "r-tagged-operation": {
+      "purpose": "Sends a lifecycle event selected by its complete discriminator mapping."
+    },
+    "r-untagged-operation": {
+      "purpose": "Receives a lifecycle event selected without a discriminator field."
+    }
+  }
+}

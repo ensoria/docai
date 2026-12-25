@@ -1,0 +1,26 @@
+{
+  "readerVersion": "1.0.0",
+  "documentVersion": "1.1.0",
+  "table": "failure",
+  "lines": [
+    "| Failure | Signal | Condition | Action | Details | x-note |",
+    "| --- | --- | --- | --- | --- | --- |",
+    "| timeout | signal | condition | retry | ignored | ignored |"
+  ],
+  "equals": {
+    "header": [
+      "Failure",
+      "Signal",
+      "Condition",
+      "Action"
+    ],
+    "rows": [
+      [
+        "timeout",
+        "signal",
+        "condition",
+        "retry"
+      ]
+    ]
+  }
+}

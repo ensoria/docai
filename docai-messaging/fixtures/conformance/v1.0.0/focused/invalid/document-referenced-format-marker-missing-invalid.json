@@ -1,0 +1,48 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| coverage: complete | knowledge: complete | source_refs: storefront-asyncapi-3.1.0, storefront-behavior",
+      "to": "| coverage: requires-source | knowledge: complete | source_refs: storefront-asyncapi-3.1.0, storefront-behavior"
+    },
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| createdAt | string | always | no | `format=\"date-time\"`; Order creation time. |",
+      "to": "| createdAt | string | always | no | Order creation time. |"
+    },
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| status | string | always | no | `const=\"created\"`; Created state. |",
+      "to": "| status | string | always | no | `const=\"created\"`; Created state. |\n| updatedAt | string | optional | no | Order update time when available. |\n\n**unsupported**: localized: custom format custom-order-clock omitted from createdAt at source.json#/definitions/clock/format\n**unsupported**: localized: custom format custom-order-clock omitted from updatedAt at source.json#/definitions/clock/format"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| coverage: complete | knowledge: complete | source_refs: storefront-asyncapi-3.1.0, storefront-behavior",
+      "to": "| coverage: requires-source | knowledge: complete | source_refs: storefront-asyncapi-3.1.0, storefront-behavior"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| createdAt | string | always | no | `format=\"date-time\"`; Order creation time. |",
+      "to": "| createdAt | string | always | no | Order creation time. |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| status | string | always | no | `const=\"created\"`; Created state. |",
+      "to": "| status | string | always | no | `const=\"created\"`; Created state. |\n| updatedAt | string | optional | no | Order update time when available. |\n\n**unsupported**: localized: custom format custom-order-clock omitted from createdAt at source.json#/definitions/clock/format"
+    }
+  ],
+  "assertions": []
+}

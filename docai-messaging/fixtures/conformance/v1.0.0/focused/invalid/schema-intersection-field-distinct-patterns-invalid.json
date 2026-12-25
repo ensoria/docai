@@ -1,0 +1,42 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "distinct-patterns",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"allOf\":[{\"pattern\":\"a\"},{\"pattern\":\"b\"}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "yes",
+          "rows": [
+            {
+              "path": "$",
+              "type": "any",
+              "requiredness": "yes",
+              "nullable": "yes",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "distinct-patterns",
+        "payloadNullable": null,
+        "rows": [],
+        "reason": "exact-field-mapping-unavailable"
+      }
+    }
+  ]
+}

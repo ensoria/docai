@@ -1,0 +1,52 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "nullable-lost",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"allOf\":[{\"type\":[\"integer\",\"null\"]},{\"type\":[\"number\",\"null\"]}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "int",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "nullable-lost",
+        "payloadNullable": "yes",
+        "rows": [
+          {
+            "path": "$",
+            "type": "int",
+            "requiredness": "yes",
+            "nullable": "yes",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    }
+  ]
+}

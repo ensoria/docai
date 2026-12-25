@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/state-unknown.md",
+      "operation": "replace",
+      "from": "## State Transitions\n\nunknown\n**unknown**: workflow State Transitions require the authoritative transition model",
+      "to": "## State Transitions\n\nunknown\n\n**unknown**: workflow State Transitions require the authoritative transition model"
+    }
+  ],
+  "assertions": []
+}

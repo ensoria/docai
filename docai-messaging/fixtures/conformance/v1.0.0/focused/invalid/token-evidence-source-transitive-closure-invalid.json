@@ -1,0 +1,62 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "token-evidence",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "source-transitive-closure",
+        "fact": "sourceTransitiveClosure",
+        "projected": {
+          "value": {
+            "paths": [
+              "indexes/sources-z.md"
+            ],
+            "fixedPoint": {
+              "requestedIds": [
+                "b"
+              ],
+              "resolvedIds": [
+                "b"
+              ],
+              "loadedPaths": [
+                "indexes/sources-a-c.md",
+                "indexes/sources-b.md",
+                "indexes/sources-z.md"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/tokenEvidenceExpectations/0",
+      "equals": {
+        "caseId": "source-transitive-closure",
+        "value": {
+          "paths": [
+            "indexes/sources-z.md"
+          ],
+          "fixedPoint": {
+            "requestedIds": [
+              "b"
+            ],
+            "resolvedIds": [
+              "a",
+              "b",
+              "c",
+              "z"
+            ],
+            "loadedPaths": [
+              "indexes/sources-a-c.md",
+              "indexes/sources-b.md",
+              "indexes/sources-z.md"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

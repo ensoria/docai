@@ -1,0 +1,77 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "open-any-dynamic-row-omitted",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"additionalProperties\":true,\"minProperties\":1}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "object",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": {
+                "allowed": true,
+                "valueType": "any"
+              },
+              "fragments": [
+                {
+                  "keyword": "minProperties",
+                  "valueSource": "1"
+                }
+              ],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "open-any-dynamic-row-omitted",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "object",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": {
+              "allowed": true,
+              "valueType": "any"
+            },
+            "fragments": [
+              {
+                "keyword": "minProperties",
+                "valueSource": "1"
+              }
+            ],
+            "defaultBehavior": null
+          },
+          {
+            "path": "{key}",
+            "type": "any",
+            "requiredness": "yes",
+            "nullable": "yes",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    }
+  ]
+}

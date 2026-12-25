@@ -1,0 +1,122 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "root-map-value-path-lost",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"additionalProperties\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"amount\":{\"type\":\"number\",\"minimum\":0}},\"required\":[\"amount\"],\"additionalProperties\":false}}}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "map<string, object[]>",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "{key}",
+              "type": "object[]",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "$.{key}[]",
+              "type": "object",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": {
+                "allowed": false,
+                "valueType": null
+              },
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "$.{key}[].amount",
+              "type": "number",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minimum",
+                  "valueSource": "0"
+                }
+              ],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "root-map-value-path-lost",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "map<string, object[]>",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "$.{key}",
+            "type": "object[]",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "$.{key}[]",
+            "type": "object",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": {
+              "allowed": false,
+              "valueType": null
+            },
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "$.{key}[].amount",
+            "type": "number",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minimum",
+                "valueSource": "0"
+              }
+            ],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    }
+  ]
+}

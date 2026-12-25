@@ -1,0 +1,27 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**media_type**: text/csv;charset=utf-8\n\n**payload_nullable**: no\n\n```csv\nevent_id,status\n\"evt_03\",\"created\"\n```",
+      "to": "**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\n  \"event_id\": \"evt_03\",\n  \"status\": \"created\"\n}\n```"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**media_type**: text/csv;charset=utf-8\n\n**payload_nullable**: no\n\n```csv\nevent_id,status\nevt_03,created\n```",
+      "to": "**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\"event_id\":\"evt_03\",\"status\":\"created\"}\n```"
+    },
+    {
+      "profile": "compact",
+      "path": "INDEX.md",
+      "operation": "replace",
+      "from": "sha256:18bb7a851ce0e616984f2bb053664307ba430e1d647c564303db6958a129cb56",
+      "to": "sha256:18bb7a851ce0e616984f2bb053664307ba430e1d647c564303db6958a129cb50"
+    }
+  ],
+  "assertions": []
+}

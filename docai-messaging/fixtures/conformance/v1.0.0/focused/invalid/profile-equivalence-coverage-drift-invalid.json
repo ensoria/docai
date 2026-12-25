@@ -1,0 +1,20 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "compact",
+      "path": "workflows/state-none.md",
+      "operation": "replace",
+      "from": "| coverage: complete |",
+      "to": "| coverage: requires-source |"
+    },
+    {
+      "profile": "compact",
+      "path": "workflows/state-none.md",
+      "operation": "replace",
+      "from": "## Preconditions\n\nnone",
+      "to": "## Preconditions\n\n**unsupported**: replaces workflow Preconditions: conditional prerequisite graph at complete-contexts.json#/workflows/state-none"
+    }
+  ],
+  "assertions": []
+}

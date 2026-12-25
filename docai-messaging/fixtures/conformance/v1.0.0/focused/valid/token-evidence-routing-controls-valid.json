@@ -1,0 +1,81 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "token-evidence",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "routing-controls",
+        "fact": "routingControls",
+        "projected": {
+          "value": {
+            "operation-layout": {
+              "firstLayout": "direct",
+              "secondLayout": "sharded",
+              "secondMinusFirst": {
+                "full": 747,
+                "compact": 724,
+                "baseline": 0
+              }
+            },
+            "unprojected-layout": {
+              "firstLayout": "unprojected-direct",
+              "secondLayout": "sharded",
+              "secondMinusFirst": {
+                "full": 194,
+                "compact": 153,
+                "baseline": 0
+              }
+            },
+            "workflow-layout": {
+              "firstLayout": "direct",
+              "secondLayout": "sharded",
+              "secondMinusFirst": {
+                "full": 1298,
+                "compact": 1283,
+                "baseline": 0
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/tokenEvidenceExpectations/0",
+      "equals": {
+        "caseId": "routing-controls",
+        "value": {
+          "operation-layout": {
+            "firstLayout": "direct",
+            "secondLayout": "sharded",
+            "secondMinusFirst": {
+              "full": 747,
+              "compact": 724,
+              "baseline": 0
+            }
+          },
+          "unprojected-layout": {
+            "firstLayout": "unprojected-direct",
+            "secondLayout": "sharded",
+            "secondMinusFirst": {
+              "full": 194,
+              "compact": 153,
+              "baseline": 0
+            }
+          },
+          "workflow-layout": {
+            "firstLayout": "direct",
+            "secondLayout": "sharded",
+            "secondMinusFirst": {
+              "full": 1298,
+              "compact": 1283,
+              "baseline": 0
+            }
+          }
+        }
+      }
+    }
+  ]
+}

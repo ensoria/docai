@@ -1,0 +1,224 @@
+{
+  "sourceId": "complete-contexts",
+  "kind": "behavior-configuration",
+  "revision": "fixture-1",
+  "operations": {
+    "a-operation": {
+      "action": "SEND",
+      "channel": "a.events",
+      "task": "alpha task",
+      "summary": "Handles the alpha event range",
+      "requiredContexts": [
+        "alpha-delivery"
+      ],
+      "supplementalContexts": [
+        "alpha-observability",
+        "state-none",
+        "state-unknown",
+        "state-unsupported"
+      ],
+      "message": "a-message",
+      "payload": "none",
+      "purpose": "Publish the payload-free alpha control signal."
+    },
+    "m-operation": {
+      "action": "SEND",
+      "channel": "m.events",
+      "task": "middle task",
+      "summary": "Handles the middle event range",
+      "requiredContexts": [],
+      "supplementalContexts": [
+        "middle-operations"
+      ],
+      "message": "m-message",
+      "payload": "none",
+      "purpose": "Publish the payload-free middle control signal."
+    },
+    "z-operation": {
+      "action": "RECEIVE",
+      "channel": "z.events",
+      "task": "zeta task",
+      "summary": "Handles the zeta event range",
+      "requiredContexts": [],
+      "supplementalContexts": [],
+      "message": "z-message",
+      "payload": "none",
+      "purpose": "Receive the payload-free zeta control signal."
+    }
+  },
+  "workflows": {
+    "alpha-delivery": {
+      "name": "Alpha delivery",
+      "summary": "Deliver alpha and record the middle event",
+      "displayTitle": "Alpha delivery across operation boundaries",
+      "purpose": "Deliver the alpha event and record the correlated middle event.",
+      "steps": [
+        "SEND a.events (a-operation)",
+        "SEND m.events (m-operation)"
+      ],
+      "preconditions": [
+        "Caller-local alpha event data is validated"
+      ],
+      "stepAnnotations": [
+        "retain the alpha event identifier",
+        "record the correlated middle event"
+      ],
+      "transitions": [
+        {
+          "from": "alpha.ready",
+          "trigger": "SEND a.events (a-operation)",
+          "to": "alpha.sent"
+        },
+        {
+          "from": "alpha.sent",
+          "trigger": "SEND m.events (m-operation)",
+          "to": "middle.recorded"
+        }
+      ],
+      "failureRecovery": [
+        "On timeout, retry with the retained alpha event identifier"
+      ]
+    },
+    "alpha-observability": {
+      "name": "Alpha observability",
+      "summary": "Observe alpha delivery with synthetic traces",
+      "displayTitle": "Alpha observability guidance",
+      "purpose": "Record synthetic trace evidence for alpha delivery.",
+      "steps": [
+        "SEND a.events (a-operation)"
+      ],
+      "preconditions": [
+        "Caller-local synthetic trace collection is enabled"
+      ],
+      "stepAnnotations": [
+        "record the synthetic trace identifier"
+      ],
+      "transitions": [
+        {
+          "from": "trace.pending",
+          "trigger": "SEND a.events (a-operation)",
+          "to": "trace.recorded"
+        }
+      ],
+      "failureRecovery": [
+        "On timeout, repeat trace collection with the same synthetic identifier"
+      ]
+    },
+    "state-none": {
+      "name": "State none",
+      "summary": "Exercise every workflow section's none state",
+      "displayTitle": "Workflow section none states",
+      "purpose": "Demonstrate an applicable workflow and finish without section-specific coordination.",
+      "sections": {
+        "Preconditions": "none",
+        "Steps": "none",
+        "State Transitions": "none",
+        "Failure and Recovery": "none"
+      }
+    },
+    "state-unknown": {
+      "name": "State unknown",
+      "summary": "Exercise every workflow section's whole-section unknown state",
+      "displayTitle": "Workflow section unknown states",
+      "purpose": "Validate an unresolved workflow after every required fact is supplied.",
+      "sections": {
+        "Preconditions": {
+          "state": "unknown",
+          "requiredInput": "authoritative preconditions"
+        },
+        "Steps": {
+          "state": "unknown",
+          "requiredInput": "authoritative coordination sequence"
+        },
+        "State Transitions": {
+          "state": "unknown",
+          "requiredInput": "authoritative transition model"
+        },
+        "Failure and Recovery": {
+          "state": "unknown",
+          "requiredInput": "authoritative recovery policy"
+        }
+      }
+    },
+    "state-unsupported": {
+      "name": "State unsupported",
+      "summary": "Exercise every workflow section's replacement unsupported state",
+      "displayTitle": "Workflow section unsupported states",
+      "purpose": "Validate an unrepresentable workflow after a compatible projection is available.",
+      "sections": {
+        "Preconditions": {
+          "state": "unsupported",
+          "feature": "conditional precondition graph"
+        },
+        "Steps": {
+          "state": "unsupported",
+          "feature": "parallel coordination graph"
+        },
+        "State Transitions": {
+          "state": "unsupported",
+          "feature": "conditional transition graph"
+        },
+        "Failure and Recovery": {
+          "state": "unsupported",
+          "feature": "nested recovery graph"
+        }
+      }
+    }
+  },
+  "referenceMaterials": {
+    "middle-operations": {
+      "instructionAuthority": "none",
+      "info": "markdown",
+      "rawContent": "\uFEFF# Middle operations notes\r\n\r\nUse only synthetic identifiers when recording examples.\r\nA literal ```` run remains data.\r\nCafe\u0301 stays decomposed.\r\n\r\n"
+    }
+  },
+  "contextTargetCases": [
+    {
+      "id": "reference-required-forbidden",
+      "operation": "m-operation",
+      "requiredContext": "references/middle-operations.md",
+      "supplementalContext": "none",
+      "expectedRule": "DM-IDX-005"
+    },
+    {
+      "id": "channel-supplemental-forbidden",
+      "operation": "m-operation",
+      "requiredContext": "none",
+      "supplementalContext": "channels/middle.md",
+      "expectedRule": "DM-IDX-005"
+    }
+  ],
+  "scenarioPolicy": "These are synthetic fixture operations, not production storefront operations. operationDefaults explicitly establishes known absence only for operations declared in this source. Missing facts outside this enumerated policy remain unknown. conventionDependencies explicitly declares scoped direct convention needs; an empty array establishes no direct addition, null means unknown, and absent section edges remain unproven. Workflow dependencies additionally include every operation used by its steps and their required workflows. Workflow coordination is caller-local: identifiers, trace records, and state labels are not message headers or payload fields. Local orchestration timeouts do not imply a messaging reply.",
+  "conventionDependencies": {
+    "operations": {
+      "a-operation": [],
+      "m-operation": [],
+      "z-operation": []
+    },
+    "workflows": {
+      "alpha-delivery": [],
+      "alpha-observability": [],
+      "state-none": [],
+      "state-unknown": [],
+      "state-unsupported": []
+    },
+    "sections": {}
+  },
+  "operationDefaults": {
+    "behavior": {
+      "side_effects": "none",
+      "idempotency": "none",
+      "preconditions": "none",
+      "authorization": "none",
+      "delivery": "none",
+      "ordering": "none"
+    },
+    "operationBindings": "none",
+    "channelParameters": "none",
+    "channelBindings": "none",
+    "headers": "none",
+    "messageBindings": "none",
+    "reply": "none",
+    "failureHandling": "none"
+  }
+}

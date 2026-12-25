@@ -25,7 +25,7 @@
 | Task 12: complete positive candidate | 完了（現candidateの有限scope）。両profile各17 paths、11 operations、5 Workflows、1 Reference。MATRIX-001–005の有限gate / reviewとsource traceabilityを完了。汎用generator・whole-source completenessや公開readinessの認定ではない。 |
 | Task 13–14 | 0.17.1 candidateの全38適用要件の正負証跡と総task token evidenceを統合した。first-1.x / Headersの条件付きrelease項目はTask 15で扱う。 |
 | Task 15 | v1.0.0-rc.1の移行・統合検証・独立reviewを完了。1,246 cases、coverage gap 0、review blocker 0。 |
-| Task 16 | stable freezeとrelease-readiness gateが残る。 |
+| Task 16 | stable候補のbyte一致、release-readiness gate、公開文書を準備。freeze承認と公開文言の反映が残る。 |
 
 ### 最新の検証済みbaseline（2026-11-02、Source / Contract Corpus Promotion）
 
@@ -40,7 +40,7 @@
 
 初版の完成条件はstable `v1.0.0` conformance corpusの固定とrelease-readiness gateの成功。RCの証跡と検証結果は[review記録](fixtures/release-candidates/v1.0.0-rc.1/REVIEW.md)に集約した。
 
-**次scope:** RCレビュー後、[Task 16](#task-16-stable-v100-conformance-corpus-を-freeze-する)でstable corpusのbyte一致、release-readiness checker、公開文書と最終検証を進める。公開文言の変更はfreeze承認後に行う。意味・期待結果・checker挙動の変更が必要になった場合は新しいRCで再評価する。
+**次scope:** [Task 16](#task-16-stable-v100-conformance-corpus-を-freeze-する)のfreeze承認後、[RELEASE.md](RELEASE.md)の公開文言をREADMEへ反映し、通常のrelease-readiness checkerを実行する。意味・期待結果・checker挙動の変更が必要になった場合は新しいRCで再評価する。
 
 ## 共通の実装・公開制約
 
@@ -1112,23 +1112,31 @@ pin済みtokenizerで既存4件と新規6件の `--check` を確認。独立再�
 - Create: `docai-messaging/CHANGELOG.md`
 - Create: `docai-messaging/RELEASE.md`
 
-- [ ] reviewed final RC の source、valid sets、focused fixtures、checker expectations、evidence を byte-for-byte stable corpus へ固定する。
-- [ ] docs-root-relative path が変わらないため full/compact set digests が final RC と一致することを確認する。
-- [ ] stable files は restamp しない。final RC を byte-for-byte copy した後、stable root の `projection_digest` / `projection_id` / `set_digest` / `set_id` が final RC と一致する digest parity を read-only に検証する。
-- [ ] stable `COVERAGE.md` が README §8 の Core/complete/future-minor requirements をすべて指すことを確認する。
-- [ ] stable `SOURCE-TRACEABILITY.md` が全 source fact domain を覆うことを確認する。
-- [ ] stable `REVIEW.md` の blocker、wording issue、open question が 0 であることを確認する。
-- [ ] `check-release-readiness.mjs` に spec version、publication label、required files、checker pass、coverage gap、RC/stable digest parity を実装する。
-- [ ] Run: `node --test docai-messaging/tools/tests/*.test.mjs`
-- [ ] Expected: 全 test PASS。
-- [ ] Run: `node docai-messaging/tools/check-conformance-fixtures.mjs docai-messaging/fixtures/conformance/v1.0.0`
-- [ ] Expected: 全 cases PASS。
+- [x] reviewed final RC の source、valid sets、focused fixtures、checker expectations、evidence を byte-for-byte stable corpus へ固定する。
+- [x] docs-root-relative path が変わらないため full/compact set digests が final RC と一致することを確認する。
+- [x] stable files は restamp しない。final RC を byte-for-byte copy した後、stable root の `projection_digest` / `projection_id` / `set_digest` / `set_id` が final RC と一致する digest parity を read-only に検証する。
+- [x] stable `COVERAGE.md` が README §8 の Core/complete/future-minor requirements をすべて指すことを確認する。
+- [x] stable `SOURCE-TRACEABILITY.md` が全 source fact domain を覆うことを確認する。
+- [x] stable `REVIEW.md` の blocker、wording issue、open question が 0 であることを確認する。
+- [x] `check-release-readiness.mjs` に spec version、publication label、required files、checker pass、coverage gap、RC/stable digest parity を実装する。
+- [x] Run: `node --test docai-messaging/tools/tests/*.test.mjs`
+- [x] Expected: 全 test PASS。
+- [x] Run: `node docai-messaging/tools/check-conformance-fixtures.mjs docai-messaging/fixtures/conformance/v1.0.0`
+- [x] Expected: 全 cases PASS。
 - [ ] Run: `node docai-messaging/tools/check-release-readiness.mjs`
 - [ ] Expected: `DocAI Messaging v1.0.0 release readiness: PASS`。
-- [ ] Run: `git diff --check`
-- [ ] Expected: output なし、exit code 0。
+- [x] Run: `git diff --check`
+- [x] Expected: output なし、exit code 0。
 - [ ] final preparation 中に normative behavior、fixture、checker expectation、compatibility boundary の変更が必要になった場合は stable 化を中止し、新しい RC へ戻る。
 - [ ] tag、push、release publication はユーザーが明示的に実行する。agent は指示なしに Git state を変更しない。
+
+#### Stable corpus preparation and freeze approval
+
+`bb63c8d` のreview済みRCを [stable候補](fixtures/conformance/v1.0.0/) にbyte-for-byte copyした。1,607 files（inventory自身を含む）を照合。両profileの各17 paths、projection / setのdigestとIDをread-onlyで再計算し一致を確認した。manifest内のRC labelはprovenanceとして保持する。Core 49 / Complete 38 / first-release 3項目、sourceのCore 7 / Complete 13 domains、reviewの未解決3分類各0を照合した。
+
+[readiness checker](tools/check-release-readiness.mjs) はreview済みinventoryとcheckerのhash、specificationの版・label・bytes、配布文書、RC / stableの全bytesとidentity、coverage、review、統合checkerを検証する。承認前は `--pre-freeze` を付け、通常実行はStable表記を要求する。[RELEASE.md](RELEASE.md)に承認後の正確な文言、確認手順と規範節ごとのreview範囲を記載し、[CHANGELOG.md](CHANGELOG.md)を作成した。
+
+承認前の検証結果。stable corpus 1,246/1,246、coverage gap 0、pin済みtokenizer再計測、`--pre-freeze` 成功。通常実行は現Draftを拒否した。独立reviewの指摘で承認後のREADME段落をRELEASE.mdに明記し、一時コピーで通常のrelease readiness成功を確認した。focused 5/5、全suite 2415/2415（fail / skip / cancelled 0、1315397.547917 ms）、git diff --check成功。freeze承認後にREADMEを更新して実際のrelease readinessを検証する。リポジトリ直下READMEのMessaging紹介も旧0.17.1表記のため公開文言更新時に同期する。承認前のコミット案 `test(messaging): prepare the v1.0.0 corpus and freeze checks`。
 
 **Exit criteria:** stable README、versioned conformance corpus、checker、source traceability、coverage、token evidence、review record が同じ contract boundary を示し、再現可能な全検証が PASS する。
 

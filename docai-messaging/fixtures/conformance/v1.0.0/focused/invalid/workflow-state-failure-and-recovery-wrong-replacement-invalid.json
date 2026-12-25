@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/state-unsupported.md",
+      "operation": "replace",
+      "from": "## Failure and Recovery\n\n**unsupported**: replaces workflow Failure and Recovery: nested recovery graph at complete-contexts.json#/workflows/state-unsupported/sections/Failure%20and%20Recovery",
+      "to": "## Failure and Recovery\n\n**unsupported**: replaces workflow Preconditions: nested recovery graph at complete-contexts.json#/workflows/state-unsupported/sections/Failure%20and%20Recovery"
+    }
+  ],
+  "assertions": []
+}

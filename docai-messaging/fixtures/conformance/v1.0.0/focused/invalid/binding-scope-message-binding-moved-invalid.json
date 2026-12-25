@@ -1,0 +1,79 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "binding-scope",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "message-binding-moved",
+        "slot": "message",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the message role."
+        },
+        "sourceLocation": "source.json#/bindings/message",
+        "publicationMappings": [
+          {
+            "sourceId": "fixture-binding-catalog",
+            "docaiMessagingVersion": "1.0.0",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "message",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "message-binding-rule",
+            "ruleVersion": "1.0.0"
+          }
+        ],
+        "owner": "order-created",
+        "projected": {
+          "slot": "operation",
+          "owner": null,
+          "state": "expanded",
+          "coverage": "complete",
+          "knowledge": "complete",
+          "contract": {
+            "protocol": "kafka",
+            "property": "client-role",
+            "valueRule": "Use the message role."
+          },
+          "marker": null,
+          "adapter": {
+            "sourceId": "fixture-binding-catalog",
+            "ruleId": "message-binding-rule",
+            "ruleVersion": "1.0.0"
+          },
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/bindingScopeExpectations/0",
+      "equals": {
+        "caseId": "message-binding-moved",
+        "slot": "message",
+        "owner": "order-created",
+        "state": "expanded",
+        "coverage": "complete",
+        "knowledge": "complete",
+        "contract": {
+          "protocol": "kafka",
+          "property": "client-role",
+          "valueRule": "Use the message role."
+        },
+        "marker": null,
+        "adapter": {
+          "sourceId": "fixture-binding-catalog",
+          "ruleId": "message-binding-rule",
+          "ruleVersion": "1.0.0"
+        },
+        "reason": null
+      }
+    }
+  ]
+}

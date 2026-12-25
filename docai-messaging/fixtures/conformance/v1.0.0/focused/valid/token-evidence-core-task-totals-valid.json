@@ -1,0 +1,55 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "token-evidence",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "core-task-totals",
+        "fact": "sourceShardTasks",
+        "projected": {
+          "value": [
+            {
+              "id": "resolve-source-b-provenance",
+              "totals": {
+                "sharded": 1669,
+                "direct": 1805
+              }
+            },
+            {
+              "id": "resolve-all-source-provenance",
+              "totals": {
+                "sharded": 2602,
+                "direct": 1651
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/tokenEvidenceExpectations/0",
+      "equals": {
+        "caseId": "core-task-totals",
+        "value": [
+          {
+            "id": "resolve-source-b-provenance",
+            "totals": {
+              "sharded": 1669,
+              "direct": 1805
+            }
+          },
+          {
+            "id": "resolve-all-source-provenance",
+            "totals": {
+              "sharded": 2602,
+              "direct": 1651
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

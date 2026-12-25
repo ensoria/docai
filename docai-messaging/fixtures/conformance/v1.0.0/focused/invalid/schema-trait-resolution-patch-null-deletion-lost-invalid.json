@@ -1,0 +1,194 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "patch-null-deletion-lost",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"asyncapi\":\"3.1.0\",\"components\":{\"messages\":{\"Selected\":{\"headers\":{\"required\":[\"trace\"],\"properties\":{\"trace\":{\"minLength\":3},\"extra\":{\"type\":[\"string\",\"null\"],\"default\":null}}},\"traits\":[{\"$ref\":\"#/components/messageTraits/Alias\"},{\"headers\":{\"required\":[\"sequence\"],\"properties\":{\"trace\":{\"minLength\":2},\"mode\":{\"default\":null},\"flag\":{\"default\":true}}}}]}},\"messageTraits\":{\"Common\":{\"headers\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"trace\"],\"properties\":{\"trace\":{\"type\":\"string\",\"minLength\":1},\"sequence\":{\"$ref\":\"#/components/schemas/Exact\"},\"mode\":{\"type\":\"string\",\"default\":\"old\"},\"flag\":{\"type\":\"boolean\"}}}},\"Alias\":{\"$ref\":\"#/components/messageTraits/Common\"}},\"schemas\":{\"Exact\":{\"type\":\"integer\",\"minimum\":9007199254740993}}}}",
+        "messageComponent": "Selected",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "object",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": {
+                "allowed": false,
+                "valueType": null
+              },
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "trace",
+              "type": "string",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minLength",
+                  "valueSource": "3"
+                }
+              ],
+              "defaultBehavior": null
+            },
+            {
+              "path": "sequence",
+              "type": "int",
+              "requiredness": "no",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minimum",
+                  "valueSource": "9007199254740993"
+                }
+              ],
+              "defaultBehavior": null
+            },
+            {
+              "path": "mode",
+              "type": "string",
+              "requiredness": "no",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "default",
+                  "valueSource": "\"old\""
+                }
+              ],
+              "defaultBehavior": "send-effective-value-when-omitted"
+            },
+            {
+              "path": "flag",
+              "type": "bool",
+              "requiredness": "no",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "default",
+                  "valueSource": "true"
+                }
+              ],
+              "defaultBehavior": "send-effective-value-when-omitted"
+            },
+            {
+              "path": "extra",
+              "type": "string",
+              "requiredness": "no",
+              "nullable": "yes",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "default",
+                  "valueSource": "null"
+                }
+              ],
+              "defaultBehavior": "send-effective-value-when-omitted"
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "patch-null-deletion-lost",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "object",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": {
+              "allowed": false,
+              "valueType": null
+            },
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "trace",
+            "type": "string",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minLength",
+                "valueSource": "3"
+              }
+            ],
+            "defaultBehavior": null
+          },
+          {
+            "path": "sequence",
+            "type": "int",
+            "requiredness": "no",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minimum",
+                "valueSource": "9007199254740993"
+              }
+            ],
+            "defaultBehavior": null
+          },
+          {
+            "path": "mode",
+            "type": "string",
+            "requiredness": "no",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "flag",
+            "type": "bool",
+            "requiredness": "no",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "default",
+                "valueSource": "true"
+              }
+            ],
+            "defaultBehavior": "send-effective-value-when-omitted"
+          },
+          {
+            "path": "extra",
+            "type": "string",
+            "requiredness": "no",
+            "nullable": "yes",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "default",
+                "valueSource": "null"
+              }
+            ],
+            "defaultBehavior": "send-effective-value-when-omitted"
+          }
+        ],
+        "reason": null
+      }
+    }
+  ]
+}

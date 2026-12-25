@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/state-none.md",
+      "operation": "replace",
+      "from": "## State Transitions\n\nnone",
+      "to": "## State Transitions\n\nnone\n| From | Trigger | To |\n|---|---|---|\n| alpha.ready | SEND a.events (a-operation) | alpha.sent |\n| alpha.sent | SEND m.events (m-operation) | middle.recorded |"
+    }
+  ],
+  "assertions": []
+}

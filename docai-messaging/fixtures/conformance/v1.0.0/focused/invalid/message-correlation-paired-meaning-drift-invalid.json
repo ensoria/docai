@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "Message identifier retained across redelivery.",
+      "to": "Message identifier retained across redelivery and used as the correlation identifier for deduplication."
+    }
+  ],
+  "assertions": []
+}

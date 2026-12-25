@@ -1,0 +1,25 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/alpha.md",
+      "operation": "replace",
+      "from": "#### Payload\n\nnone",
+      "to": "#### Payload\n\n**payload_required**: yes\n\n**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\"x\":1}\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | `minProperties=1`; Additional properties are allowed with any values. |\n| {key} | any | yes | yes | Dynamic values. |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/alpha.md",
+      "operation": "replace",
+      "from": "#### Payload\n\nnone",
+      "to": "#### Payload\n\n**payload_required**: yes\n\n**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\"x\":1}\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | `minProperties=1`; Additional properties are allowed with any values. |\n| {key} | any | yes | yes | Dynamic values. |"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/completeProfilePair/projection/docaiMessaging",
+      "equals": "1.0.0"
+    }
+  ]
+}

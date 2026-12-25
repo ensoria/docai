@@ -1,0 +1,90 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "INDEX.md",
+      "operation": "replace",
+      "from": "| a.events | z.events |",
+      "to": "| a.events | z.events.{region} |"
+    },
+    {
+      "profile": "full",
+      "path": "indexes/operations-broad.md",
+      "operation": "replace",
+      "from": "| RECEIVE | z.events | z-operation |",
+      "to": "| SEND | z.events.{region} | z-operation |"
+    },
+    {
+      "profile": "full",
+      "path": "channels/zeta.md",
+      "operation": "replace",
+      "from": "## RECEIVE z.events (z-operation)\n\nReceive the payload-free zeta control signal.",
+      "to": "## SEND z.events.{region} (z-operation)\n\nSend the payload-free zeta control signal."
+    },
+    {
+      "profile": "full",
+      "path": "channels/zeta.md",
+      "operation": "replace",
+      "from": "- Parameters: none\n- Bindings: none",
+      "to": "#### Parameters\n\n| Name | Type | Constraints / Meaning |\n|---|---|---|\n| region | string | If the caller omits the region, substitute east in the address and send to z.events.east. |\n\n#### Bindings\n\nnone"
+    },
+    {
+      "profile": "full",
+      "path": "CONVENTIONS.md",
+      "operation": "replace",
+      "from": "Use the `production` server at `broker.example.invalid:9092` for this corpus scenario.",
+      "to": "Use the `production` server at `{node}.example.invalid:9092` for this scenario. If the caller supplies no node, substitute broker and connect to broker.example.invalid:9092."
+    },
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| status | string | always | no | `const=\"created\"`; Created state. |",
+      "to": "| status | string | always | no | `const=\"created\"`; Created state. |\n| region | string | optional | no | `default=\"east\"`; The application treats the absent field as having that effective value. |"
+    },
+    {
+      "profile": "compact",
+      "path": "INDEX.md",
+      "operation": "replace",
+      "from": "| a.events | z.events |",
+      "to": "| a.events | z.events.{region} |"
+    },
+    {
+      "profile": "compact",
+      "path": "indexes/operations-broad.md",
+      "operation": "replace",
+      "from": "| RECEIVE | z.events | z-operation |",
+      "to": "| SEND | z.events.{region} | z-operation |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/zeta.md",
+      "operation": "replace",
+      "from": "## RECEIVE z.events (z-operation)\n\nReceive the payload-free zeta control signal.",
+      "to": "## SEND z.events.{region} (z-operation)\n\nSend the payload-free zeta control signal."
+    },
+    {
+      "profile": "compact",
+      "path": "channels/zeta.md",
+      "operation": "replace",
+      "from": "- Parameters: none\n- Bindings: none",
+      "to": "#### Parameters\n\n| Name | Type | Constraints / Meaning |\n|---|---|---|\n| region | string | Obtain the region from the caller. |\n\n#### Bindings\n\nnone"
+    },
+    {
+      "profile": "compact",
+      "path": "CONVENTIONS.md",
+      "operation": "replace",
+      "from": "Use the `production` server at `broker.example.invalid:9092` for this corpus scenario.",
+      "to": "Use the `production` server at `{node}.example.invalid:9092` for this scenario. If the caller supplies no node, substitute broker and connect to broker.example.invalid:9092."
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| status | string | always | no | `const=\"created\"`; Created state. |",
+      "to": "| status | string | always | no | `const=\"created\"`; Created state. |\n| region | string | optional | no | `default=\"east\"`; The application treats the absent field as having that effective value. |"
+    }
+  ],
+  "assertions": []
+}

@@ -1,0 +1,11 @@
+{
+  "readerVersion": "1.0.0",
+  "documentVersion": "1.1.0",
+  "table": "headers",
+  "lines": [
+    "| Future | Name | Type | Presence | Nullable | Meaning |",
+    "| --- | --- | --- | --- | --- | --- |",
+    "| ignored | trace | string | always | no | Identifier |"
+  ],
+  "equals": null
+}

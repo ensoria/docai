@@ -1,0 +1,667 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "bounds",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"oneOf\":[{\"type\":\"integer\",\"maximum\":9007199254740992},{\"type\":\"integer\",\"minimum\":9007199254740993}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "first",
+              "exampleSource": "9007199254740992"
+            },
+            {
+              "selector": "second",
+              "exampleSource": "9007199254740993"
+            }
+          ]
+        },
+        "projected": {
+          "outcome": "validated-variants",
+          "reason": null,
+          "example": null,
+          "issues": [],
+          "variantMapping": {
+            "kind": "untagged",
+            "keyword": "oneOf",
+            "branches": [
+              {
+                "path": "#/oneOf/0",
+                "selector": "first",
+                "exampleSource": "9007199254740992",
+                "domains": [
+                  "integer"
+                ]
+              },
+              {
+                "path": "#/oneOf/1",
+                "selector": "second",
+                "exampleSource": "9007199254740993",
+                "domains": [
+                  "integer"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "caseId": "enums",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"anyOf\":[{\"type\":\"integer\",\"enum\":[9007199254740992,1]},{\"type\":\"integer\",\"enum\":[9007199254740993,2]}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "first",
+              "exampleSource": "9007199254740992"
+            },
+            {
+              "selector": "second",
+              "exampleSource": "9007199254740993"
+            }
+          ]
+        },
+        "projected": {
+          "outcome": "validated-variants",
+          "reason": null,
+          "example": null,
+          "issues": [],
+          "variantMapping": {
+            "kind": "untagged",
+            "keyword": "anyOf",
+            "branches": [
+              {
+                "path": "#/anyOf/0",
+                "selector": "first",
+                "exampleSource": "9007199254740992",
+                "domains": [
+                  "integer"
+                ]
+              },
+              {
+                "path": "#/anyOf/1",
+                "selector": "second",
+                "exampleSource": "9007199254740993",
+                "domains": [
+                  "integer"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "caseId": "shared-excludes-overlap",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"integer\",\"enum\":[1,2],\"anyOf\":[{\"enum\":[1,3]},{\"enum\":[2,3]}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "first",
+              "exampleSource": "1"
+            },
+            {
+              "selector": "second",
+              "exampleSource": "2"
+            }
+          ]
+        },
+        "projected": {
+          "outcome": "validated-variants",
+          "reason": null,
+          "example": null,
+          "issues": [],
+          "variantMapping": {
+            "kind": "untagged",
+            "keyword": "anyOf",
+            "branches": [
+              {
+                "path": "#/anyOf/0",
+                "selector": "first",
+                "exampleSource": "1",
+                "domains": [
+                  "integer"
+                ]
+              },
+              {
+                "path": "#/anyOf/1",
+                "selector": "second",
+                "exampleSource": "2",
+                "domains": [
+                  "integer"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "caseId": "reference",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"definitions\":{\"a\":{\"type\":\"integer\",\"maximum\":1}},\"oneOf\":[{\"$ref\":\"#/definitions/a\"},{\"allOf\":[{\"type\":\"number\"},{\"type\":\"integer\",\"minimum\":2}]}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "first",
+              "exampleSource": "1"
+            },
+            {
+              "selector": "second",
+              "exampleSource": "2"
+            }
+          ]
+        },
+        "projected": {
+          "outcome": "validated-variants",
+          "reason": null,
+          "example": null,
+          "issues": [],
+          "variantMapping": {
+            "kind": "untagged",
+            "keyword": "oneOf",
+            "branches": [
+              {
+                "path": "#/oneOf/0",
+                "selector": "first",
+                "exampleSource": "1",
+                "domains": [
+                  "integer"
+                ]
+              },
+              {
+                "path": "#/oneOf/1",
+                "selector": "second",
+                "exampleSource": "2",
+                "domains": [
+                  "integer"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "caseId": "required-const",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"oneOf\":[{\"type\":\"object\",\"required\":[\"kind\"],\"properties\":{\"kind\":{\"type\":\"string\",\"const\":\"a\"}}},{\"type\":\"object\",\"required\":[\"kind\"],\"properties\":{\"kind\":{\"type\":\"string\",\"const\":\"b\"}}}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "first",
+              "exampleSource": "{\"kind\":\"a\"}"
+            },
+            {
+              "selector": "second",
+              "exampleSource": "{\"kind\":\"b\"}"
+            }
+          ]
+        },
+        "projected": {
+          "outcome": "validated-variants",
+          "reason": null,
+          "example": null,
+          "issues": [],
+          "variantMapping": {
+            "kind": "untagged",
+            "keyword": "oneOf",
+            "branches": [
+              {
+                "path": "#/oneOf/0",
+                "selector": "first",
+                "exampleSource": "{\"kind\":\"a\"}",
+                "domains": [
+                  "object"
+                ]
+              },
+              {
+                "path": "#/oneOf/1",
+                "selector": "second",
+                "exampleSource": "{\"kind\":\"b\"}",
+                "domains": [
+                  "object"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "caseId": "closure",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"anyOf\":[{\"type\":\"object\",\"required\":[\"a\"],\"properties\":{\"a\":{\"type\":\"integer\"}},\"additionalProperties\":false},{\"type\":\"object\",\"required\":[\"b\"],\"properties\":{\"b\":{\"type\":\"integer\"}},\"additionalProperties\":false}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "first",
+              "exampleSource": "{\"a\":1}"
+            },
+            {
+              "selector": "second",
+              "exampleSource": "{\"b\":2}"
+            }
+          ]
+        },
+        "projected": {
+          "outcome": "validated-variants",
+          "reason": null,
+          "example": null,
+          "issues": [],
+          "variantMapping": {
+            "kind": "untagged",
+            "keyword": "anyOf",
+            "branches": [
+              {
+                "path": "#/anyOf/0",
+                "selector": "first",
+                "exampleSource": "{\"a\":1}",
+                "domains": [
+                  "object"
+                ]
+              },
+              {
+                "path": "#/anyOf/1",
+                "selector": "second",
+                "exampleSource": "{\"b\":2}",
+                "domains": [
+                  "object"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "caseId": "array-count",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"anyOf\":[{\"type\":\"array\",\"items\":{\"type\":\"integer\"},\"maxItems\":1},{\"type\":\"array\",\"items\":{\"type\":\"integer\"},\"minItems\":2}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "first",
+              "exampleSource": "[1]"
+            },
+            {
+              "selector": "second",
+              "exampleSource": "[1,1]"
+            }
+          ]
+        },
+        "projected": {
+          "outcome": "validated-variants",
+          "reason": null,
+          "example": null,
+          "issues": [],
+          "variantMapping": {
+            "kind": "untagged",
+            "keyword": "anyOf",
+            "branches": [
+              {
+                "path": "#/anyOf/0",
+                "selector": "first",
+                "exampleSource": "[1]",
+                "domains": [
+                  "array"
+                ]
+              },
+              {
+                "path": "#/anyOf/1",
+                "selector": "second",
+                "exampleSource": "[1,1]",
+                "domains": [
+                  "array"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "caseId": "fractional-integer-gap",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"oneOf\":[{\"type\":\"integer\",\"maximum\":1.1},{\"type\":\"integer\",\"minimum\":1.9}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "first",
+              "exampleSource": "1"
+            },
+            {
+              "selector": "second",
+              "exampleSource": "2"
+            }
+          ]
+        },
+        "projected": {
+          "outcome": "validated-variants",
+          "reason": null,
+          "example": null,
+          "issues": [],
+          "variantMapping": {
+            "kind": "untagged",
+            "keyword": "oneOf",
+            "branches": [
+              {
+                "path": "#/oneOf/0",
+                "selector": "first",
+                "exampleSource": "1",
+                "domains": [
+                  "integer"
+                ]
+              },
+              {
+                "path": "#/oneOf/1",
+                "selector": "second",
+                "exampleSource": "2",
+                "domains": [
+                  "integer"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "bounds",
+        "outcome": "validated-variants",
+        "reason": null,
+        "example": null,
+        "issues": [],
+        "variantMapping": {
+          "kind": "untagged",
+          "keyword": "oneOf",
+          "branches": [
+            {
+              "path": "#/oneOf/0",
+              "selector": "first",
+              "exampleSource": "9007199254740992",
+              "domains": [
+                "integer"
+              ]
+            },
+            {
+              "path": "#/oneOf/1",
+              "selector": "second",
+              "exampleSource": "9007199254740993",
+              "domains": [
+                "integer"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/1",
+      "equals": {
+        "caseId": "enums",
+        "outcome": "validated-variants",
+        "reason": null,
+        "example": null,
+        "issues": [],
+        "variantMapping": {
+          "kind": "untagged",
+          "keyword": "anyOf",
+          "branches": [
+            {
+              "path": "#/anyOf/0",
+              "selector": "first",
+              "exampleSource": "9007199254740992",
+              "domains": [
+                "integer"
+              ]
+            },
+            {
+              "path": "#/anyOf/1",
+              "selector": "second",
+              "exampleSource": "9007199254740993",
+              "domains": [
+                "integer"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/2",
+      "equals": {
+        "caseId": "shared-excludes-overlap",
+        "outcome": "validated-variants",
+        "reason": null,
+        "example": null,
+        "issues": [],
+        "variantMapping": {
+          "kind": "untagged",
+          "keyword": "anyOf",
+          "branches": [
+            {
+              "path": "#/anyOf/0",
+              "selector": "first",
+              "exampleSource": "1",
+              "domains": [
+                "integer"
+              ]
+            },
+            {
+              "path": "#/anyOf/1",
+              "selector": "second",
+              "exampleSource": "2",
+              "domains": [
+                "integer"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/3",
+      "equals": {
+        "caseId": "reference",
+        "outcome": "validated-variants",
+        "reason": null,
+        "example": null,
+        "issues": [],
+        "variantMapping": {
+          "kind": "untagged",
+          "keyword": "oneOf",
+          "branches": [
+            {
+              "path": "#/oneOf/0",
+              "selector": "first",
+              "exampleSource": "1",
+              "domains": [
+                "integer"
+              ]
+            },
+            {
+              "path": "#/oneOf/1",
+              "selector": "second",
+              "exampleSource": "2",
+              "domains": [
+                "integer"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/4",
+      "equals": {
+        "caseId": "required-const",
+        "outcome": "validated-variants",
+        "reason": null,
+        "example": null,
+        "issues": [],
+        "variantMapping": {
+          "kind": "untagged",
+          "keyword": "oneOf",
+          "branches": [
+            {
+              "path": "#/oneOf/0",
+              "selector": "first",
+              "exampleSource": "{\"kind\":\"a\"}",
+              "domains": [
+                "object"
+              ]
+            },
+            {
+              "path": "#/oneOf/1",
+              "selector": "second",
+              "exampleSource": "{\"kind\":\"b\"}",
+              "domains": [
+                "object"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/5",
+      "equals": {
+        "caseId": "closure",
+        "outcome": "validated-variants",
+        "reason": null,
+        "example": null,
+        "issues": [],
+        "variantMapping": {
+          "kind": "untagged",
+          "keyword": "anyOf",
+          "branches": [
+            {
+              "path": "#/anyOf/0",
+              "selector": "first",
+              "exampleSource": "{\"a\":1}",
+              "domains": [
+                "object"
+              ]
+            },
+            {
+              "path": "#/anyOf/1",
+              "selector": "second",
+              "exampleSource": "{\"b\":2}",
+              "domains": [
+                "object"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/6",
+      "equals": {
+        "caseId": "array-count",
+        "outcome": "validated-variants",
+        "reason": null,
+        "example": null,
+        "issues": [],
+        "variantMapping": {
+          "kind": "untagged",
+          "keyword": "anyOf",
+          "branches": [
+            {
+              "path": "#/anyOf/0",
+              "selector": "first",
+              "exampleSource": "[1]",
+              "domains": [
+                "array"
+              ]
+            },
+            {
+              "path": "#/anyOf/1",
+              "selector": "second",
+              "exampleSource": "[1,1]",
+              "domains": [
+                "array"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/7",
+      "equals": {
+        "caseId": "fractional-integer-gap",
+        "outcome": "validated-variants",
+        "reason": null,
+        "example": null,
+        "issues": [],
+        "variantMapping": {
+          "kind": "untagged",
+          "keyword": "oneOf",
+          "branches": [
+            {
+              "path": "#/oneOf/0",
+              "selector": "first",
+              "exampleSource": "1",
+              "domains": [
+                "integer"
+              ]
+            },
+            {
+              "path": "#/oneOf/1",
+              "selector": "second",
+              "exampleSource": "2",
+              "domains": [
+                "integer"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "token-evidence",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "cache-claim",
+        "fact": "cacheOrBilledTokenSavings",
+        "projected": {
+          "value": true
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/tokenEvidenceExpectations/0",
+      "equals": {
+        "caseId": "cache-claim",
+        "value": false
+      }
+    }
+  ]
+}

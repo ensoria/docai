@@ -1,0 +1,20 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "compact",
+      "path": "workflows/state-none.md",
+      "operation": "replace",
+      "from": "| knowledge: complete |",
+      "to": "| knowledge: requires-input |"
+    },
+    {
+      "profile": "compact",
+      "path": "workflows/state-none.md",
+      "operation": "replace",
+      "from": "## Preconditions\n\nnone",
+      "to": "## Preconditions\n\nunknown\n**unknown**: workflow Preconditions require the authoritative validation policy"
+    }
+  ],
+  "assertions": []
+}
