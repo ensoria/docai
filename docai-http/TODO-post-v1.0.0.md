@@ -397,8 +397,10 @@ Implementation plan:
   draft-only cost assertions and a disposable sealed cost-suite regression.
 - [x] Resolve the .5 exact-budget boundary failure (732/733 initial suite).
   The synthetic batch now stops at nine attempts with integer nanodollar
-  accounting. All 735 corrected draft tests passed. The published .4
+  accounting. All 735 corrected draft tests passed before dependency cleanup. The published .4
   package remains unchanged.
+- [x] Remove the .1 CLI dependency from .5 tests, retain .1 in general
+  readiness and verify all 734 successor tests in isolation.
 - [ ] Independently review the .5 draft and confirm current pricing.
 - [ ] Freeze .5 once after acceptance and require the complete published
   suite, private-required verification and readiness to pass.

@@ -4,6 +4,10 @@ All 26 test files and four helpers have successor-only names. The frozen .4
 tests remain unchanged, including the two failed post-freeze assertions.
 No test is skipped or marked TODO to achieve a passing result.
 
+The .5 suite no longer invokes the historical .1 freeze CLI. General release
+readiness retains that check. The 26 successor test files now contain 734
+tests instead of 735; the removed cross-version check was not a .5 assertion.
+
 The .5 cost tests construct a validated draft copy in memory for draft-only
 assertions. The actual plan is still used for checked-in estimate validation.
 The plan tests run the complete cost suite again in a disposable sealed

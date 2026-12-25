@@ -56,9 +56,29 @@ at concurrency 4, with no failures, skips or cancellations. The five draft
 checks, byte comparisons, release readiness and .4 private-required freeze
 check also passed. The dry run made zero provider calls.
 
+## Historical dependency follow-up
+
+Independent review of `04f9ab938aba66c7c28bfe3e8fccd852e5353f31`
+reproduced all 735 tests and confirmed the exact budget correction. It
+withheld approval because the .5 inherited plan suite invoked the .1 freeze
+CLI, which reads historical inputs outside the successor inventory.
+The cross-version test was removed from the .5 suite. General release
+readiness still invokes `freeze-openapi-comparison-v3.mjs --check` and
+passed, including its four registration tests. No historical files changed.
+
+The isolated .5 suite passed 734/734 across 26 files at concurrency 4,
+without failures, skips or cancellations. A disposable directory contained
+only the 94 inventoried files plus the separate authority module. No
+historical package, v2 inputs or .1 CLI were present. The directory was
+inside the local Git checkout for the existing ignore-rule check.
+All five regenerated files matched byte for byte, and the five draft checks
+passed with zero provider calls. The draft remains unpinned and unpublished.
+
 ## Independent review handoff
 
-Check the successor commit against `3d75e2d`. The package and all
+For the follow-up, compare the new commit with `04f9ab9` and confirm that
+the .5 suite needs no historical package, while general readiness still
+verifies .1. For the full migration, compare against `3d75e2d`. The package and all
 `openapi-comparison-v3-calibration5-*.test.mjs` and
 `calibration5-*-helpers.mjs` files are new. Compare them to .4 after
 accounting for versioned identifiers, dates, regenerated data, lifecycle
@@ -116,6 +136,8 @@ The review does not authorize Live use.
 - [x] Run the initial full draft suite: 732/733, one exact-budget failure.
 - [x] Implement the exact budget correction and rerun the focused regressions.
 - [x] Verify all successor tests on the corrected draft: 735/735 passed.
+- [x] Remove the historical dependency and verify the isolated suite:
+  734/734 passed, with .1 verification retained in general readiness.
 - [ ] Obtain independent acceptance and recheck models and rates before
   preparing and independently verifying the exact final candidate.
 - [ ] Publish once, check the private-required freeze, and run the full

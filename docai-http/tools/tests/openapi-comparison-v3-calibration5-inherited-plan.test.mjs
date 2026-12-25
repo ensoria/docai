@@ -221,14 +221,3 @@ test("rejects reordered calibration dimensions", () => {
     assert.throws(() => validatePlan(plan), new RegExp(`${dimension}.*must match the approved order`));
   });
 });
-
-test("does not disturb the frozen calibration.1 package", () => {
-  const result = spawnSync(
-    process.execPath,
-    ["docai-http/tools/freeze-openapi-comparison-v3.mjs", "--check"],
-    { cwd: REPOSITORY_ROOT, encoding: "utf8" },
-  );
-
-  assert.equal(result.status, 0, result.stderr);
-  assert.equal(fs.existsSync(path.join(PACKAGE_DIR, "plan.json")), true);
-});
