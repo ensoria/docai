@@ -1,0 +1,43 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "explicit-unknown-dialect",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"string\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "explicit-unknown-dialect",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "$schema",
+            "reason": "unsupported-schema-dialect",
+            "placement": "replacement"
+          }
+        ]
+      }
+    }
+  ]
+}

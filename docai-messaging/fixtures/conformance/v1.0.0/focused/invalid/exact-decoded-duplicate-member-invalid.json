@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "#### Payload\n\n**payload_required**: yes\n\n**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\n  \"event_id\": \"evt_04\",\n  \"status\": \"created\"\n}\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| event_id | string | yes | no | Synthetic event identifier |\n| status | string | yes | no | Lifecycle status |\n\n",
+      "to": "#### Payload\n\n**payload_required**: yes\n\n**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\n  \"n\":9007199254740993,\n  \"a\":[1,2],\n  \"s\":\"é\",\n  \"m\":{\"é\":1,\"\\u00e9\":2}\n}\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| n | number | yes | no | Record dimension |\n| s | string | yes | no | Exact display label |\n| a | int[] | yes | no | Sequence numbers |\n| a[] | int | yes | no | Sequence position |\n| m | map<string, int> | yes | no | Counts by the exact source label |\n| m.{key} | int | yes | no | Count for a label |\n\n"
+    }
+  ],
+  "assertions": []
+}

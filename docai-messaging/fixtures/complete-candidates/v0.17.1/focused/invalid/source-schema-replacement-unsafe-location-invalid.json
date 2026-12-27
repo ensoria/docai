@@ -1,0 +1,55 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "no-publication-safe-location",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"array\",\"items\":[{\"type\":\"string\"}]}",
+        "replacementContext": {
+          "messageName": "tagged-message",
+          "mediaType": "application/json",
+          "sourceLocation": null
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "publication-safe-source-location-unavailable",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "items",
+              "reason": "tuple-array",
+              "placement": "replacement"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "no-publication-safe-location",
+        "outcome": "generation-failure",
+        "reason": "publication-safe-source-location-unavailable",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "items",
+            "reason": "tuple-array",
+            "placement": "replacement"
+          }
+        ]
+      }
+    }
+  ]
+}

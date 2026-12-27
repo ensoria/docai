@@ -1,0 +1,21 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/alpha-delivery.md",
+      "operation": "replace",
+      "from": "- On timeout, retry with the retained alpha event identifier",
+      "to": "- On timeout, retry with the retained alpha event identifier\n- Escalate after the retry limit"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/complete/workflowDefinitions/0/sections/Failure and Recovery/items",
+      "equals": [
+        "On timeout, retry with the retained alpha event identifier",
+        "Escalate after the retry limit"
+      ]
+    }
+  ]
+}

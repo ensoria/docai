@@ -1,0 +1,21 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/alpha-delivery.md",
+      "operation": "replace",
+      "from": "Deliver the alpha event and record the correlated middle event.",
+      "to": "Deliver the alpha event and record the correlated middle event.\n\n**deviation**: ［Authentication］ uses the workflow-scoped service token\n**deviation**: 📦 Delivery Semantics retains the original event identifier"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/complete/workflowDefinitions/0/deviations",
+      "equals": [
+        "［Authentication］ uses the workflow-scoped service token",
+        "📦 Delivery Semantics retains the original event identifier"
+      ]
+    }
+  ]
+}

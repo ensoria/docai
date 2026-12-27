@@ -1,0 +1,777 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "publication-example",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "authorized-source-preferred",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"pattern\":\"^evt_[a-z]+$\"}",
+        "capabilities": {
+          "produceExample": false,
+          "validateExample": true
+        },
+        "distributionPolicy": {
+          "authorizedExampleScopes": [
+            "public-example"
+          ]
+        },
+        "sourceExample": {
+          "valueSource": "  \"evt_source\"  ",
+          "scope": "public-example",
+          "classification": "non-secret"
+        },
+        "syntheticExample": {
+          "valueSource": "\"evt_synthetic\"",
+          "scope": "public-example",
+          "classification": "non-secret"
+        },
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "  \"evt_source\"  "
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "denied-scope-uses-synthetic",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"pattern\":\"^evt_[a-z]+$\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "distributionPolicy": {
+          "authorizedExampleScopes": [
+            "public-example"
+          ]
+        },
+        "sourceExample": {
+          "valueSource": "\"evt_source\"",
+          "scope": "internal-example",
+          "classification": "non-secret"
+        },
+        "syntheticExample": {
+          "valueSource": "\"evt_synthetic\"",
+          "scope": "public-example",
+          "classification": "non-secret"
+        },
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "synthetic",
+            "valueSource": "\"evt_synthetic\""
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "policy-default-deny",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"pattern\":\"^evt_[a-z]+$\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "distributionPolicy": {
+          "authorizedExampleScopes": []
+        },
+        "sourceExample": {
+          "valueSource": "\"evt_source\"",
+          "scope": "public-example",
+          "classification": "non-secret"
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "credential-uses-synthetic",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"pattern\":\"^evt_[a-z]+$\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "distributionPolicy": {
+          "authorizedExampleScopes": [
+            "public-example"
+          ]
+        },
+        "sourceExample": {
+          "valueSource": "\"evt_withheld\"",
+          "scope": "public-example",
+          "classification": "credential"
+        },
+        "syntheticExample": {
+          "valueSource": "\"evt_synthetic\"",
+          "scope": "public-example",
+          "classification": "non-secret"
+        },
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "synthetic",
+            "valueSource": "\"evt_synthetic\""
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "personal-data-uses-synthetic",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"pattern\":\"^evt_[a-z]+$\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "distributionPolicy": {
+          "authorizedExampleScopes": [
+            "public-example"
+          ]
+        },
+        "sourceExample": {
+          "valueSource": "\"evt_withheld\"",
+          "scope": "public-example",
+          "classification": "personal-data"
+        },
+        "syntheticExample": {
+          "valueSource": "\"evt_synthetic\"",
+          "scope": "public-example",
+          "classification": "non-secret"
+        },
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "synthetic",
+            "valueSource": "\"evt_synthetic\""
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "regulated-data-uses-synthetic",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"pattern\":\"^evt_[a-z]+$\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "distributionPolicy": {
+          "authorizedExampleScopes": [
+            "public-example"
+          ]
+        },
+        "sourceExample": {
+          "valueSource": "\"evt_withheld\"",
+          "scope": "public-example",
+          "classification": "regulated-data"
+        },
+        "syntheticExample": {
+          "valueSource": "\"evt_synthetic\"",
+          "scope": "public-example",
+          "classification": "non-secret"
+        },
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "synthetic",
+            "valueSource": "\"evt_synthetic\""
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "confidential-production-uses-synthetic",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"pattern\":\"^evt_[a-z]+$\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "distributionPolicy": {
+          "authorizedExampleScopes": [
+            "public-example"
+          ]
+        },
+        "sourceExample": {
+          "valueSource": "\"evt_withheld\"",
+          "scope": "public-example",
+          "classification": "confidential-production"
+        },
+        "syntheticExample": {
+          "valueSource": "\"evt_synthetic\"",
+          "scope": "public-example",
+          "classification": "non-secret"
+        },
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "synthetic",
+            "valueSource": "\"evt_synthetic\""
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "constraint-invalid-source-uses-synthetic",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"pattern\":\"^evt_[a-z]+$\"},\"attempt\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":3}},\"required\":[\"id\",\"attempt\"],\"additionalProperties\":false}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "distributionPolicy": {
+          "authorizedExampleScopes": [
+            "public-example"
+          ]
+        },
+        "sourceExample": {
+          "valueSource": "{\"id\":\"evt_source\",\"attempt\":4}",
+          "scope": "public-example",
+          "classification": "non-secret"
+        },
+        "syntheticExample": {
+          "valueSource": "{\"id\":\"evt_synthetic\",\"attempt\":3}",
+          "scope": "public-example",
+          "classification": "non-secret"
+        },
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "synthetic",
+            "valueSource": "{\"id\":\"evt_synthetic\",\"attempt\":3}"
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "invalid-synthetic-stops",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"pattern\":\"^evt_[a-z]+$\"},\"attempt\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":3}},\"required\":[\"id\",\"attempt\"],\"additionalProperties\":false}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "distributionPolicy": {
+          "authorizedExampleScopes": [
+            "public-example"
+          ]
+        },
+        "sourceExample": {
+          "valueSource": "{\"id\":\"evt_withheld\",\"attempt\":2}",
+          "scope": "public-example",
+          "classification": "confidential-production"
+        },
+        "syntheticExample": {
+          "valueSource": "{\"id\":\"evt_synthetic\",\"attempt\":0}",
+          "scope": "public-example",
+          "classification": "non-secret"
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "synthetic-candidate-policy-denied",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"pattern\":\"^evt_[a-z]+$\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "distributionPolicy": {
+          "authorizedExampleScopes": [
+            "public-example"
+          ]
+        },
+        "sourceExample": {
+          "valueSource": "\"evt_source\"",
+          "scope": "internal-example",
+          "classification": "non-secret"
+        },
+        "syntheticExample": {
+          "valueSource": "\"evt_synthetic\"",
+          "scope": "internal-example",
+          "classification": "non-secret"
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "synthetic-candidate-prohibited",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"pattern\":\"^evt_[a-z]+$\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "distributionPolicy": {
+          "authorizedExampleScopes": [
+            "public-example"
+          ]
+        },
+        "syntheticExample": {
+          "valueSource": "\"evt_synthetic\"",
+          "scope": "public-example",
+          "classification": "personal-data"
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "protected-value-reformatted-not-synthetic",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"pattern\":\"^evt_[a-z]+$\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "distributionPolicy": {
+          "authorizedExampleScopes": [
+            "public-example"
+          ]
+        },
+        "sourceExample": {
+          "valueSource": "\"evt_withheld\"",
+          "scope": "public-example",
+          "classification": "credential"
+        },
+        "syntheticExample": {
+          "valueSource": " \"evt_withh\\u0065ld\" ",
+          "scope": "public-example",
+          "classification": "non-secret"
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "nested-protected-value-copied",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"pattern\":\"^evt_[a-z]+$\"},\"attempt\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":3}},\"required\":[\"id\",\"attempt\"],\"additionalProperties\":false}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "distributionPolicy": {
+          "authorizedExampleScopes": [
+            "public-example"
+          ],
+          "protectedStrings": [
+            "evt_withheld"
+          ]
+        },
+        "sourceExample": {
+          "valueSource": "{\"id\":\"evt_withheld\",\"attempt\":2}",
+          "scope": "public-example",
+          "classification": "credential"
+        },
+        "syntheticExample": {
+          "valueSource": "{\"id\":\"evt_withh\\u0065ld\",\"attempt\":3}",
+          "scope": "public-example",
+          "classification": "non-secret"
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "protected-value-overrides-scope",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"pattern\":\"^evt_[a-z]+$\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "distributionPolicy": {
+          "authorizedExampleScopes": [
+            "public-example"
+          ],
+          "protectedStrings": [
+            "evt_withheld"
+          ]
+        },
+        "sourceExample": {
+          "valueSource": "\"evt_withheld\"",
+          "scope": "public-example",
+          "classification": "non-secret"
+        },
+        "syntheticExample": {
+          "valueSource": "\"evt_synthetic\"",
+          "scope": "public-example",
+          "classification": "non-secret"
+        },
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "synthetic",
+            "valueSource": "\"evt_synthetic\""
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "no-publication-safe-candidate",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"pattern\":\"^evt_[a-z]+$\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "distributionPolicy": {
+          "authorizedExampleScopes": [
+            "public-example"
+          ]
+        },
+        "sourceExample": {
+          "valueSource": "\"evt_withheld\"",
+          "scope": "public-example",
+          "classification": "regulated-data"
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "no-validation-capability",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"pattern\":\"^evt_[a-z]+$\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": false
+        },
+        "distributionPolicy": {
+          "authorizedExampleScopes": [
+            "public-example"
+          ]
+        },
+        "sourceExample": {
+          "valueSource": "\"evt_source\"",
+          "scope": "public-example",
+          "classification": "non-secret"
+        },
+        "syntheticExample": {
+          "valueSource": "\"evt_synthetic\"",
+          "scope": "public-example",
+          "classification": "non-secret"
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "example-validation-unavailable",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "no-production-capability",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"pattern\":\"^evt_[a-z]+$\"}",
+        "capabilities": {
+          "produceExample": false,
+          "validateExample": true
+        },
+        "distributionPolicy": {
+          "authorizedExampleScopes": [
+            "public-example"
+          ]
+        },
+        "sourceExample": {
+          "valueSource": "\"evt_withheld\"",
+          "scope": "public-example",
+          "classification": "credential"
+        },
+        "syntheticExample": {
+          "valueSource": "\"evt_synthetic\"",
+          "scope": "public-example",
+          "classification": "non-secret"
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "example-production-unavailable",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "safe-illustrative-example",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"pattern\":\"^evt_[a-z]+$\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "distributionPolicy": {
+          "authorizedExampleScopes": [
+            "public-example"
+          ]
+        },
+        "sourceExample": {
+          "valueSource": "\"evt_withheld\"",
+          "scope": "public-example",
+          "classification": "credential"
+        },
+        "syntheticExample": {
+          "valueSource": "\"evt_synthetic\"",
+          "scope": "public-example",
+          "classification": "non-secret"
+        },
+        "missingBusinessInput": "the public lifecycle identifier catalog",
+        "projected": {
+          "outcome": "illustrative-example",
+          "reason": "missing-business-values",
+          "example": {
+            "origin": "synthetic",
+            "valueSource": "\"evt_synthetic\""
+          },
+          "issues": [],
+          "unknown": "**unknown**: valid example values require the public lifecycle identifier catalog"
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/publicationExampleExpectations/0",
+      "equals": {
+        "caseId": "authorized-source-preferred",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "  \"evt_source\"  "
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/publicationExampleExpectations/1",
+      "equals": {
+        "caseId": "denied-scope-uses-synthetic",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "synthetic",
+          "valueSource": "\"evt_synthetic\""
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/publicationExampleExpectations/2",
+      "equals": {
+        "caseId": "policy-default-deny",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/publicationExampleExpectations/3",
+      "equals": {
+        "caseId": "credential-uses-synthetic",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "synthetic",
+          "valueSource": "\"evt_synthetic\""
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/publicationExampleExpectations/4",
+      "equals": {
+        "caseId": "personal-data-uses-synthetic",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "synthetic",
+          "valueSource": "\"evt_synthetic\""
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/publicationExampleExpectations/5",
+      "equals": {
+        "caseId": "regulated-data-uses-synthetic",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "synthetic",
+          "valueSource": "\"evt_synthetic\""
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/publicationExampleExpectations/6",
+      "equals": {
+        "caseId": "confidential-production-uses-synthetic",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "synthetic",
+          "valueSource": "\"evt_synthetic\""
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/publicationExampleExpectations/7",
+      "equals": {
+        "caseId": "constraint-invalid-source-uses-synthetic",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "synthetic",
+          "valueSource": "{\"id\":\"evt_synthetic\",\"attempt\":3}"
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/publicationExampleExpectations/8",
+      "equals": {
+        "caseId": "invalid-synthetic-stops",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/publicationExampleExpectations/9",
+      "equals": {
+        "caseId": "synthetic-candidate-policy-denied",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/publicationExampleExpectations/10",
+      "equals": {
+        "caseId": "synthetic-candidate-prohibited",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/publicationExampleExpectations/11",
+      "equals": {
+        "caseId": "protected-value-reformatted-not-synthetic",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/publicationExampleExpectations/12",
+      "equals": {
+        "caseId": "nested-protected-value-copied",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/publicationExampleExpectations/13",
+      "equals": {
+        "caseId": "protected-value-overrides-scope",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "synthetic",
+          "valueSource": "\"evt_synthetic\""
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/publicationExampleExpectations/14",
+      "equals": {
+        "caseId": "no-publication-safe-candidate",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/publicationExampleExpectations/15",
+      "equals": {
+        "caseId": "no-validation-capability",
+        "outcome": "generation-failure",
+        "reason": "example-validation-unavailable",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/publicationExampleExpectations/16",
+      "equals": {
+        "caseId": "no-production-capability",
+        "outcome": "generation-failure",
+        "reason": "example-production-unavailable",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/publicationExampleExpectations/17",
+      "equals": {
+        "caseId": "safe-illustrative-example",
+        "outcome": "illustrative-example",
+        "reason": "missing-business-values",
+        "example": {
+          "origin": "synthetic",
+          "valueSource": "\"evt_synthetic\""
+        },
+        "issues": [],
+        "unknown": "**unknown**: valid example values require the public lifecycle identifier catalog"
+      }
+    }
+  ]
+}

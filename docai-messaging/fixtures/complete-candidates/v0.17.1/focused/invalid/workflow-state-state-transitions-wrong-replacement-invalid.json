@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/state-unsupported.md",
+      "operation": "replace",
+      "from": "## State Transitions\n\n**unsupported**: replaces workflow State Transitions: conditional transition graph at complete-contexts.json#/workflows/state-unsupported/sections/State%20Transitions",
+      "to": "## State Transitions\n\n**unsupported**: replaces workflow Failure and Recovery: conditional transition graph at complete-contexts.json#/workflows/state-unsupported/sections/State%20Transitions"
+    }
+  ],
+  "assertions": []
+}

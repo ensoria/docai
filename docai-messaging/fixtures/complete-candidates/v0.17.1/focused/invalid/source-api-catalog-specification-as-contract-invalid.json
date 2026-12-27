@@ -1,0 +1,41 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "asyncapi-source-catalog",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "distinct-version-and-specification",
+        "sourceId": "storefront-asyncapi-3.1.0",
+        "source": {
+          "asyncapi": "3.0.0",
+          "id": "urn:example:storefront-order-messaging",
+          "info": {
+            "title": "DocAI storefront",
+            "version": "7.2.5"
+          }
+        },
+        "projected": {
+          "specification": "AsyncAPI 3.0.0",
+          "api": "urn:example:storefront-order-messaging",
+          "contractVersion": "3.0.0",
+          "markers": [],
+          "knowledge": "complete"
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/sourceCatalogExpectations/0",
+      "equals": {
+        "caseId": "distinct-version-and-specification",
+        "specification": "AsyncAPI 3.0.0",
+        "api": "urn:example:storefront-order-messaging",
+        "contractVersion": "7.2.5",
+        "markers": [],
+        "knowledge": "complete"
+      }
+    }
+  ]
+}

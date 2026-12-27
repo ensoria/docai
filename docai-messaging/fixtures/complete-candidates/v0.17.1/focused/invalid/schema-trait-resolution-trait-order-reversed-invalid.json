@@ -1,0 +1,87 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "trait-order-reversed",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"asyncapi\":\"3.1.0\",\"components\":{\"messages\":{\"Selected\":{\"traits\":[{\"headers\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"x\":{\"type\":\"integer\",\"minimum\":1}},\"required\":[\"x\"]}},{\"headers\":{\"properties\":{\"x\":{\"minimum\":2}},\"required\":[]}}]}},\"messageTraits\":{},\"schemas\":{}}}",
+        "messageComponent": "Selected",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "object",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": {
+                "allowed": false,
+                "valueType": null
+              },
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "x",
+              "type": "int",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minimum",
+                  "valueSource": "1"
+                }
+              ],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "trait-order-reversed",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "object",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": {
+              "allowed": false,
+              "valueType": null
+            },
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "x",
+            "type": "int",
+            "requiredness": "no",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minimum",
+                "valueSource": "2"
+              }
+            ],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    }
+  ]
+}

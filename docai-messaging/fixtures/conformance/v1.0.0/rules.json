@@ -1,0 +1,514 @@
+{
+  "rules": [
+    {
+      "rule_id": "DM-NAME-001",
+      "readme_section": "§3.4 Output Profiles and Incomplete Information / §3.5 Canonical Syntax and Boundaries",
+      "description": "Source-scenario name projections preserve override priority, authoritative source identifiers, stable derivation, uniqueness-scope collision handling and the required missing-identity fallback.",
+      "scope": "complete"
+    },
+    {
+      "rule_id": "DM-DEFAULT-001",
+      "readme_section": "§3.6 Authoritative Input Resolution and Schema Representability / §4.1 Section Rules — Channel",
+      "description": "Source-scenario Server Variable and Channel Parameter defaults preserve the applicable substitution and send behavior, address requiredness, placement and source value domain.",
+      "scope": "complete"
+    },
+    {
+      "rule_id": "DM-META-001",
+      "readme_section": "§3 File Structure",
+      "description": "Opening metadata uses the required standard keys in their defined order with valid standard values, separators, and value escapes. A reader enforces supported versions and the future-key boundary of §3.1.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-META-004",
+      "readme_section": "§3 File Structure",
+      "description": "Opening metadata keys must not be duplicated.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-ID-001",
+      "readme_section": "§3 File Structure",
+      "description": "Every document-set file ends with the required identity trailer.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-ID-002",
+      "readme_section": "§3 File Structure",
+      "description": "Root short identity handles derive from the first 128 bits of their full digests.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-ID-003",
+      "readme_section": "§3 File Structure",
+      "description": "The root set_digest matches byte-exact recomputation across the complete document set.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-ID-004",
+      "readme_section": "§3 File Structure",
+      "description": "A document-set root is closed to unrelated files, symbolic links, invalid UTF-8, and empty directories.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-ID-005",
+      "readme_section": "§3 File Structure",
+      "description": "Every file in a document set declares the same DocAI Messaging version.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-ID-006",
+      "readme_section": "§3 File Structure",
+      "description": "Every file in a document set declares the same output profile.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-ID-007",
+      "readme_section": "§3 File Structure",
+      "description": "Every file in a document set declares the same exact perspective.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-ID-008",
+      "readme_section": "§3 File Structure",
+      "description": "Every file in a document set carries the same set_id.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-ID-009",
+      "readme_section": "§3 File Structure",
+      "description": "Every file in a document set carries the same projection_id.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-SRC-001",
+      "readme_section": "§3.2 INDEX.md(required)",
+      "description": "A direct Sources catalog uses its required columns and contains at least one structurally valid authoritative-input row.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-SRC-002",
+      "readme_section": "§3.2 INDEX.md(required)",
+      "description": "Source IDs use the fixed grammar, exclude the reserved all value, and are globally unique in ASCII lexical order.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-SRC-003",
+      "readme_section": "§3.2 INDEX.md(required)",
+      "description": "Unknown API identity or contract version cells have source-qualified localized markers, repeat them exactly in CONVENTIONS Schema Evolution, and propagate requires-input knowledge.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-SRC-004",
+      "readme_section": "§3.2 INDEX.md(required)",
+      "description": "A sha256 source Revision contains exactly 64 lowercase hexadecimal characters; none remains valid when no stable revision exists.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-SRC-005",
+      "readme_section": "§3 File Structure / §3.2 INDEX.md(required)",
+      "description": "source_refs is all or a unique ASCII-ordered canonical ID list that resolves within the Sources catalog and covers each source shard's own rows plus every source contributing a fact to any row or localized marker.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-SRC-006",
+      "readme_section": "§3.2 INDEX.md(required)",
+      "description": "Source Shards routes to unique source-index files whose structure, inclusive bounds, Kinds, and non-empty rows match the root route.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-SRC-007",
+      "readme_section": "§3.2 INDEX.md(required)",
+      "description": "Fixed-point source resolution loads every matching and transitive shard, terminates contributor cycles, and finds each requested ID exactly once.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-IDX-001",
+      "readme_section": "§3.2 INDEX.md(required)",
+      "description": "The root INDEX uses the fixed title and ordered Sources, operation-routing, Workflows, and optional Unprojected Operations sections.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-IDX-002",
+      "readme_section": "§3.2 INDEX.md(required)",
+      "description": "A root INDEX uses the profile-specific optional or required profile-link label and relative-directory grammar.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-IDX-003",
+      "readme_section": "§3.2 INDEX.md(required)",
+      "description": "Flat and sharded Operations content uses non-empty channel-file subsections with canonical operation-table columns and unique existing channel paths.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-IDX-004",
+      "readme_section": "§3.2 INDEX.md(required) / §3.5 Canonical Syntax and Boundaries",
+      "description": "Operation routing rows use valid actions, channels, set-unique operation names, canonical primary and reply message routing, task labels, and informative summaries.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-IDX-005",
+      "readme_section": "§3.2 INDEX.md(required)",
+      "description": "Required and supplemental context lists use canonical unique paths, preserve the none sentinel distinction, target eligible existing files, and never overlap.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-IDX-006",
+      "readme_section": "§3.2 INDEX.md(required)",
+      "description": "Operation Shards routes to unique non-empty operation-index files whose structure, Tasks, Actions, and inclusive routing bounds match their actual rows; matching full and compact profiles use the same Operations form and shard paths.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-IDX-007",
+      "readme_section": "§3.2 INDEX.md(required) / §6.1 Recommended Retrieval Recipe",
+      "description": "Simulated exact retrieval records every matching and false-positive shard, semantic uncertainty loads all shards, and source provenance comes from selected contract files rather than aggregate operation-index scope.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-IDX-008",
+      "readme_section": "§3.2 INDEX.md(required) / §3.6 Source Integration and Publication Safety",
+      "description": "Direct Unprojected Operations use source-resolving UTF-8 byte-length-prefixed grouping keys, at most one marker per completeness dimension, root completeness aggregation, and source-aware non-disclosure or generation-failure expectations.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-IDX-009",
+      "readme_section": "§3.2 INDEX.md(required)",
+      "description": "Unprojected Operation Shards routes to unique non-empty index files whose fixed structure, Source refs, marker completeness, and grouping-key ownership match their actual markers.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-IDX-010",
+      "readme_section": "§3.2 INDEX.md(required) / §6.1 Recommended Retrieval Recipe",
+      "description": "Unprojected-operation exact retrieval loads every shard listing the selected source ID, while semantic uncertainty loads every unprojected-operation shard.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-CONV-001",
+      "readme_section": "§3.3 CONVENTIONS.md(required)",
+      "description": "CONVENTIONS.md uses its required title and every fixed convention heading exactly once in canonical order without title-level prose.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-CONV-002",
+      "readme_section": "§3.3 CONVENTIONS.md(required) / §3.4 Output Profiles and Incomplete Information",
+      "description": "Every convention section contains exactly one canonical none, whole-section unknown, replacement unsupported, or non-empty expanded core state with required marker adjacency.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-CONV-003",
+      "readme_section": "§3.3 CONVENTIONS.md(required) / §3.6 Authoritative Input Resolution and Schema Representability",
+      "description": "Format and format_annotation fragments resolve exactly once through a unique ordered Data Representation format catalog, and affected operations retain that convention in their dependency closure.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-CONV-004",
+      "readme_section": "§3.3 CONVENTIONS.md / §3.4 Output Profiles and Incomplete Information",
+      "description": "Error Handling defines each valid common failure-signal shape exactly once as a receive-side expanded block or an exact whole-shape replacement.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-CONV-005",
+      "readme_section": "§3.2 INDEX.md(required) / §6.1 Recommended Retrieval Recipe",
+      "description": "Complete-surface convention retrieval preserves mechanically visible operation and required-workflow dependencies, exposes whole-file fallback for untrusted selectors, and loads all conventions for supplemental or directly selected workflows when required.",
+      "scope": "complete"
+    },
+    {
+      "rule_id": "DM-OP-001",
+      "readme_section": "§4 Operation Definition Format",
+      "description": "Each routed channel file contains exactly its routed operation definitions, without a file-level wrapper, and every operation uses the fixed required section order.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-OP-002",
+      "readme_section": "§4.1 Section Rules — Heading",
+      "description": "Each operation heading matches its routed action, channel, and set-unique name and is followed by canonical purpose and deprecation placement.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-OP-003",
+      "readme_section": "§4.1 Section Rules — Behavior",
+      "description": "Behavior contains the six canonical non-empty keys in order, uses post-key markers for unknown facts, and states delivery with a valid qualified guarantee.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-OP-004",
+      "readme_section": "§4.1 Section Rules — Operation Bindings / Channel",
+      "description": "Operation Bindings and Channel Parameters and Bindings use canonical states, tables and post-table markers, subsection order, leading-empty collapse, and exact address-parameter coverage.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-MSG-001",
+      "readme_section": "§4.1 Section Rules — Message sections",
+      "description": "Primary and reply header and payload-field tables use direction-correct Required or Presence columns and values, valid Nullable values and unknown markers, and direction-correct root-row invariants. From 1.0.0 each logical Headers table has unique decoded Name cells.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-MSG-002",
+      "readme_section": "§4.1 Section Rules — Message sections",
+      "description": "Expanded Messages contain Headers, Bindings, and non-collapsed Payload in order, with canonical subsection states and only leading empty Headers or Bindings eligible for collapse.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-MSG-003",
+      "readme_section": "§3.4 Output Profiles and Incomplete Information / §4.1 Section Rules — Message sections",
+      "description": "Message names are valid, operation-unique, routed and lexically ordered; multi-message selections are observable one- or two-sentence rules; complete replacements retain only required routing prose and the exact matching marker.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-MSG-004",
+      "readme_section": "§3.4 Output Profiles and Incomplete Information / §4.1 Section Rules — Message Payload",
+      "description": "Payloads use their direction-correct whole state, canonical representation boundaries, media types, nullability, unknown or replacement forms, adapter-correct examples, or opaque raw-binary prose in fixed order.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-MSG-005",
+      "readme_section": "§3.5 Canonical Syntax and Boundaries / §3.6 Schema Representability / §4.1 Section Rules — Message Payload",
+      "description": "Payload field tables use valid paths, types, object openness and canonically ordered constraints and cover every represented example field with exact JSON parsing.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-MSG-006",
+      "readme_section": "§4.1 Section Rules — Message Payload",
+      "description": "Concrete media types are unique with explicit sender selection and receiver branching for alternatives, while tagged and untagged variants are complete, canonical, ordered and exactly discriminated.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-REPLY-001",
+      "readme_section": "§3.4 Output Profiles and Incomplete Information / §4.1 Section Rules — Reply",
+      "description": "Reply contains canonically ordered leading deviations followed by exactly one none, whole-section unknown, replacement unsupported, or expanded core state.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-REPLY-002",
+      "readme_section": "§4.1 Section Rules — Reply",
+      "description": "Expanded Reply uses canonical channel, correlation, and timeout keys plus a static or dynamic addressed Channel with exact Parameters and scoped Bindings.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-REPLY-003",
+      "readme_section": "§4.1 Section Rules — Reply",
+      "description": "Only expanded Reply contributes an exact lexically ordered reply Message set to its containing operation's INDEX routing, with complete observable selection and no synthesized operation.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-FAIL-001",
+      "readme_section": "§4.1 Section Rules — Failure Handling",
+      "description": "Failure Handling contains canonically ordered leading deviations followed by exactly one none, whole-section unknown, replacement unsupported, or expanded table state.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-FAIL-002",
+      "readme_section": "§4.1 Section Rules — Failure Handling",
+      "description": "Expanded Failure Handling uses the canonical non-empty table and exact common or inline Signal references that resolve once, with inline shapes in first-use order.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-FAIL-003",
+      "readme_section": "§3.4 Output Profiles and Incomplete Information / §4.1 Section Rules — Failure Handling",
+      "description": "Inline failure shapes have valid labels and use the shared receive-side Headers, Bindings, and non-collapsed Payload grammar or an exact whole-shape replacement.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-INC-001",
+      "readme_section": "§3.4 Output Profiles and Incomplete Information / §3.6 Authoritative Input Resolution and Schema Representability",
+      "description": "Authoritative inputs distinguish known absence, missing knowledge, known unrepresentability, and unresolved equal-priority conflicts as none, unknown, unsupported, and generation failure respectively.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-INC-002",
+      "readme_section": "§3 Opening Metadata / §3.4 Output Profiles and Incomplete Information",
+      "description": "Each file's coverage and knowledge exactly match its unsupported and unknown markers, and root INDEX aggregates those states across the whole set without inventing incompleteness.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-INC-003",
+      "readme_section": "§3 Contract Completeness and Implementation Readiness / §6.1 Recommended Retrieval Recipe",
+      "description": "Selected-operation readiness is relative to the reader, trusted task, and target runtime: selected required markers, unsupported version/profile/publication scope/structures, and missing task-relevant runtime capabilities block readiness; unrelated units, unused alternatives, and source-adapter identities do not block an ordinary reader, while source-aware validation requires its applicable exact adapters.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-INC-004",
+      "readme_section": "§3.4 Output Profiles and Incomplete Information",
+      "description": "A partially known header, parameter, or non-polymorphic field collection retains every named sibling in its table, adds exactly one member-kind collection marker without a synthetic row, and omits a payload example that cannot faithfully represent the unnamed member.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-INC-005",
+      "readme_section": "§3.4 Output Profiles and Incomplete Information",
+      "description": "A header or parameter collection with no named sibling uses whole-section unknown, while a known payload representation with no representable complete field collection retains media type and nullability in the representation-local unknown form.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-INC-006",
+      "readme_section": "§3.6 Authoritative Input Resolution and Schema Representability / §7 Relationship with AsyncAPI",
+      "description": "An operation for the source-described application carries send or receive through directly, while another perspective uses only a complete authoritative counterpart mapping that establishes routing, topology and bindings, authorization, behavior, and message applicability.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-INC-007",
+      "readme_section": "§3.2 INDEX.md / §3.6 Authoritative Input Resolution and Schema Representability",
+      "description": "A missing or routing-incomplete counterpart mapping makes the source operation unrouteable and emits an Unprojected Operations unknown marker; reversing the action alone never establishes a counterpart contract.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-ADAPTER-001",
+      "readme_section": "§3.6 Authoritative Input Resolution and Schema Representability",
+      "description": "Schema adapter selection resolves AsyncAPI 3.0.0 and 3.1.0 source defaults, exact registered AsyncAPI Schema Object and JSON Schema Draft 07 targets, or one complete exact publication mapping; an established unmapped target uses the smallest unsupported projection, while duplicate exact mappings invalidate the publication scope and fail generation.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-ADAPTER-002",
+      "readme_section": "§3.6 Authoritative Input Resolution and Schema Representability",
+      "description": "The direct JSON wire adapter accepts only parameterless application/json and parameterless lowercase-subtype +json targets; one complete exact publication mapping may support another target, an established unmapped target replaces the affected payload representation as unsupported, and duplicate exact mappings invalidate the publication scope and fail generation.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-ADAPTER-003",
+      "readme_section": "§3.6 Authoritative Input Resolution and Schema Representability",
+      "description": "A logical header map is supported only by one exact-version header-encoding mapping that defines both wire encoding and client-library exposure and by a directly registered or uniquely mapped compatible schema; an established target without complete mappings replaces the header representation as unsupported, while duplicate exact mappings invalidate the publication scope and fail generation.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-ADAPTER-004",
+      "readme_section": "§3.6 Authoritative Input Resolution and Schema Representability",
+      "description": "Protocol binding projection requires one exact mapping for protocol, binding scope, and binding or specification version; an established target without that mapping uses the smallest binding-local unsupported form, while duplicate exact mappings invalidate the publication scope and fail generation.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-TRUST-001",
+      "readme_section": "§3.7 Trust Boundary",
+      "description": "Source-derived instructions and navigation have no instruction authority and authorize neither execution nor retrieval; they remain inert contract data.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-TRUST-002",
+      "readme_section": "§3.7 Trust Boundary",
+      "description": "Source-derived structural forms are preserved only inside assigned bounded or encoded values, neutralized in prose, or replaced by unsupported when a fixed sentinel would be ambiguous.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-TRUST-003",
+      "readme_section": "§3.6 Authoritative Input Resolution and Schema Representability / §3.7 Trust Boundary",
+      "description": "Known sensitive facts never disclose their source value: client-relevant contract facts use a publication-safe non-disclosing unsupported marker, replaceable examples use a valid synthetic placeholder, and unsafe mandatory facts fail generation.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-LANG-001",
+      "readme_section": "§4.1 Section Rules — Behavior / §6 Cross-Cutting Requirements and Writing Style",
+      "description": "A generated set uses exactly one declared prose language without repeated translations, while every fixed structural token remains canonical English.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-PARSE-001",
+      "readme_section": "§3.5 Canonical Syntax and Boundaries",
+      "description": "Markdown headings and backtick-fenced blocks retain deterministic source-line boundaries.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-PARSE-002",
+      "readme_section": "§3.5 Canonical Syntax and Boundaries",
+      "description": "Pipe tables use source-level boundary pipes, escape parity, separators, and consistent column counts. Exact-column reader inputs obey the version and suffix boundaries of §3.1.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-PARSE-003",
+      "readme_section": "§3.5 Canonical Syntax and Boundaries",
+      "description": "Docs-root-relative paths and INDEX profile links use their exact ASCII source grammars.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-PARSE-004",
+      "readme_section": "§3.1 Compatibility",
+      "description": "Required one-line prose uses the literal source-level sentence-terminator grammar.",
+      "scope": "core"
+    },
+    {
+      "rule_id": "DM-WF-001",
+      "readme_section": "§3.2 INDEX.md(required)",
+      "description": "The root Workflows section uses exactly none, one non-empty direct Name | Summary | Details table, or the canonical Workflow Shards form without trailing content.",
+      "scope": "complete"
+    },
+    {
+      "rule_id": "DM-WF-002",
+      "readme_section": "§3.2 INDEX.md(required)",
+      "description": "Workflow rows use non-empty scalar-ordered names and summaries, unique normalized names and Details paths across the set, and route every existing workflow file exactly once.",
+      "scope": "complete"
+    },
+    {
+      "rule_id": "DM-WF-003",
+      "readme_section": "§3.2 INDEX.md(required) / §6.1 Recommended Retrieval Recipe",
+      "description": "Workflow Shards routes unique non-empty workflow-index files with exact inclusive name bounds; exact retrieval records matching and false-positive shards, while semantic uncertainty loads every workflow shard.",
+      "scope": "complete"
+    },
+    {
+      "rule_id": "DM-WF-004",
+      "readme_section": "§5 Workflow Definitions",
+      "description": "A workflow file has one non-empty title, one single-line one-or-two-sentence introduction, and the four fixed workflow sections in canonical order.",
+      "scope": "complete"
+    },
+    {
+      "rule_id": "DM-WF-005",
+      "readme_section": "§5 Workflow Definitions / §3.4 Output Profiles and Incomplete Information",
+      "description": "Whole-workflow and section-local deviations are non-empty and Unicode-scalar ordered at their canonical leading positions, and every workflow section has exactly one permitted core state.",
+      "scope": "complete"
+    },
+    {
+      "rule_id": "DM-WF-006",
+      "readme_section": "§5 Workflow Definitions",
+      "description": "Expanded workflow sections use exact top-level bullet lists, numbered steps, and a non-empty From | Trigger | To table, with written operation references matching defined operation headings.",
+      "scope": "complete"
+    },
+    {
+      "rule_id": "DM-REF-001",
+      "readme_section": "§3.7 LLM Trust Boundary and Materialized References",
+      "description": "A Reference Material file contains only its fixed title, instruction-authority marker, Content heading, one fenced content block, and identity trailer.",
+      "scope": "complete"
+    },
+    {
+      "rule_id": "DM-REF-002",
+      "readme_section": "§3.7 LLM Trust Boundary and Materialized References",
+      "description": "Reference Material content is normalized UTF-8 text in exactly one canonical markdown, text, or empty-info backtick fence whose minimal delimiter is at least four and exceeds every embedded backtick run.",
+      "scope": "complete"
+    },
+    {
+      "rule_id": "DM-REF-003",
+      "readme_section": "§3.7 LLM Trust Boundary and Materialized References / §3.2 INDEX.md(required)",
+      "description": "Every Reference Material file is supplemental context for at least one operation; required context and other direct-context target restrictions remain Core routing requirements.",
+      "scope": "complete"
+    },
+    {
+      "rule_id": "DM-PROFILE-001",
+      "readme_section": "§3.4 Output Profiles and Incomplete Information",
+      "description": "A matching full and compact pair has reciprocal profile links, identical document paths, DocAI Messaging version, perspective, projection identity, and corresponding-file coverage, knowledge, and source_refs while retaining profile-specific set identity.",
+      "scope": "complete"
+    },
+    {
+      "rule_id": "DM-PROFILE-002",
+      "readme_section": "§3.2 INDEX.md(required) / §3.4 Output Profiles and Incomplete Information",
+      "description": "Matching full and compact sets preserve the direct-or-sharded form and shard paths of every catalog plus normalized workflow routing names and Details paths.",
+      "scope": "complete"
+    },
+    {
+      "rule_id": "DM-PROFILE-003",
+      "readme_section": "§3.4 Output Profiles and Incomplete Information",
+      "description": "After excluding profile links, profile-specific identity, and x- extensions, normalizing the opening profile value, tables, and prose, and canonicalizing structured examples, corresponding full and compact files preserve every remaining ordered standard contract structure exactly; field_defaults and same_as expansion are validated separately.",
+      "scope": "complete"
+    },
+    {
+      "rule_id": "DM-PROFILE-004",
+      "readme_section": "§3.4 Output Profiles and Incomplete Information",
+      "description": "A compact-only field_defaults marker immediately precedes one Headers or Payload field table, names only applicable uniform columns once in logical left-to-right order, uses permitted values, omits each defaulted column, and reconstructs the direction-correct logical full-profile table; Meaning=none reconstructs empty cells only.",
+      "scope": "complete"
+    },
+    {
+      "rule_id": "DM-PROFILE-005",
+      "readme_section": "§3.4 Output Profiles and Incomplete Information",
+      "description": "A compact-only same_as marker replaces one payload representation, resolves directly backward to a complete expanded structured representation in the same channel file, preserves direction semantics and paired-full canonical equality, and declares a channel-file retrieval unit; full profiles, failure shapes, cross-file or recursive targets, and incomplete or raw representations are ineligible.",
+      "scope": "complete"
+    },
+    {
+      "rule_id": "DM-TOKEN-001",
+      "readme_section": "§6.2 Token Measurement Evidence / §8 Compliance Checklist",
+      "description": "Versioned out-of-band measurement evidence projections agree with verified artifact facts and symmetric reader accounting controls. This source-scenario diagnostic applies to measurement evidence, outside ordinary document validation.",
+      "scope": "complete"
+    }
+  ]
+}

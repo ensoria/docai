@@ -1,0 +1,42 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "asyncapi-payload-adapters",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "parameterized-json-unmapped",
+        "source": {
+          "asyncapi": "3.1.0",
+          "message": {
+            "payload": {},
+            "contentType": "application/json;charset=utf-8"
+          },
+          "defaultContentType": "application/json"
+        },
+        "projected": {
+          "outcome": "emit-unknown",
+          "wireSource": "message",
+          "wireTarget": "application/json;charset=utf-8",
+          "schemaTarget": "application/vnd.aai.asyncapi+json;version=3.1.0",
+          "schemaResolution": "source-default",
+          "emittedMediaType": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/payloadAdapterExpectations/0",
+      "equals": {
+        "caseId": "parameterized-json-unmapped",
+        "outcome": "emit-unsupported",
+        "wireSource": "message",
+        "wireTarget": "application/json;charset=utf-8",
+        "schemaTarget": "application/vnd.aai.asyncapi+json;version=3.1.0",
+        "schemaResolution": "source-default",
+        "emittedMediaType": null
+      }
+    }
+  ]
+}

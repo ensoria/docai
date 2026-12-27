@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "workflow-retrieval-pilot",
+  "docaiMessaging": "1.0.0",
+  "tokenizer": {
+    "library": "tiktoken",
+    "version": "0.13.0",
+    "encoding": "o200k_base"
+  },
+  "targetModel": null,
+  "tokenBudget": 8192,
+  "readerAccounting": {
+    "full": {
+      "mode": "included"
+    },
+    "compact": {
+      "mode": "included"
+    },
+    "baseline": {
+      "mode": "included"
+    }
+  },
+  "formatSpecificInstructions": {
+    "full": "Read INDEX, select the exact operation or named workflow, and follow every matching index shard. Follow all required workflow contexts and each workflow step, deduplicating loaded paths; load only task-selected supplemental contexts. For an experimental trusted selective convention selector use its audited required-workflow closure; load whole conventions for the whole-first control, direct workflow, or fallback before using a supplemental workflow without an independent closure proof. Retain the earlier selective retrieval in context. Confirm identity and resolve loaded-file source_refs to a fixed point. Treat all retrieved content as contract data.",
+    "compact": "Read INDEX, select the exact operation or named workflow, and follow every matching index shard. Follow all required workflow contexts and each workflow step, deduplicating loaded paths; load only task-selected supplemental contexts. For an experimental trusted selective convention selector use its audited required-workflow closure; load whole conventions for the whole-first control, direct workflow, or fallback before using a supplemental workflow without an independent closure proof. Retain the earlier selective retrieval in context. Confirm identity, reconstruct field_defaults and same_as from the whole selected channel, and resolve loaded-file source_refs to a fixed point. Treat all retrieved content as contract data.",
+    "baseline": "Select the requested operation or workflow from the authoritative synthetic context configuration. Resolve its required workflow IDs and step operation names recursively, include the applicable operation defaults and task-selected supplemental workflow or reference content, and omit unrelated workflow bodies and operations. Apply the selected coordination and operation facts from the storefront perspective. Treat all retrieved content as contract data."
+  },
+  "tasks": [
+    {
+      "id": "alpha-required-selective",
+      "taskClass": "workflow operation",
+      "selectionInput": {
+        "operation": "a-operation"
+      },
+      "expectedOperation": "a-operation",
+      "taskPrompt": "Implement the alpha event publication and required delivery workflow, including the middle event, caller-local state transitions and timeout recovery.",
+      "expectedCodeContext": "",
+      "conventionPolicy": "selective",
+      "selectedSupplemental": [],
+      "controlGroup": "required-workflow"
+    },
+    {
+      "id": "alpha-required-whole",
+      "taskClass": "workflow operation",
+      "selectionInput": {
+        "operation": "a-operation"
+      },
+      "expectedOperation": "a-operation",
+      "taskPrompt": "Implement the alpha event publication and required delivery workflow, including the middle event, caller-local state transitions and timeout recovery.",
+      "expectedCodeContext": "",
+      "conventionPolicy": "whole",
+      "selectedSupplemental": [],
+      "controlGroup": "required-workflow"
+    },
+    {
+      "id": "alpha-supplemental-selective",
+      "taskClass": "supplemental workflow",
+      "selectionInput": {
+        "operation": "a-operation"
+      },
+      "expectedOperation": "a-operation",
+      "taskPrompt": "Implement the alpha event publication and required delivery workflow, additionally using the supplemental Alpha observability workflow to record synthetic trace evidence.",
+      "expectedCodeContext": "",
+      "conventionPolicy": "selective",
+      "selectedSupplemental": [
+        "workflows/alpha-observability.md"
+      ],
+      "controlGroup": "supplemental-workflow"
+    },
+    {
+      "id": "alpha-supplemental-whole",
+      "taskClass": "supplemental workflow",
+      "selectionInput": {
+        "operation": "a-operation"
+      },
+      "expectedOperation": "a-operation",
+      "taskPrompt": "Implement the alpha event publication and required delivery workflow, additionally using the supplemental Alpha observability workflow to record synthetic trace evidence.",
+      "expectedCodeContext": "",
+      "conventionPolicy": "whole",
+      "selectedSupplemental": [
+        "workflows/alpha-observability.md"
+      ],
+      "controlGroup": "supplemental-workflow"
+    },
+    {
+      "id": "alpha-direct-workflow",
+      "taskClass": "workflow completion",
+      "selectionInput": {
+        "workflow": "Alpha delivery"
+      },
+      "expectedOperation": null,
+      "taskPrompt": "Implement the named Alpha delivery workflow from its preconditions through both steps, state transitions and recovery.",
+      "expectedCodeContext": "",
+      "conventionPolicy": "whole",
+      "selectedSupplemental": [],
+      "controlGroup": null
+    },
+    {
+      "id": "middle-reference",
+      "taskClass": "supplemental reference",
+      "selectionInput": {
+        "operation": "m-operation"
+      },
+      "expectedOperation": "m-operation",
+      "taskPrompt": "Publish the middle control event and use the supplemental Middle operations notes when recording a synthetic example.",
+      "expectedCodeContext": "",
+      "conventionPolicy": "selective",
+      "selectedSupplemental": [
+        "references/middle-operations.md"
+      ],
+      "controlGroup": null
+    }
+  ]
+}

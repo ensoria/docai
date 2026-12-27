@@ -1,0 +1,601 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "no-rule",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"anyOf\":[{\"type\":\"integer\",\"maximum\":5},{\"type\":\"integer\",\"minimum\":3}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "low",
+              "exampleSource": "2"
+            },
+            {
+              "selector": "high",
+              "exampleSource": "7"
+            }
+          ]
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "exact-variant-mapping-unavailable",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "anyOf",
+              "reason": "exact-variant-mapping-unavailable",
+              "placement": "unresolved"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "one-wrong-rule",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"oneOf\":[{\"type\":\"integer\",\"maximum\":5},{\"type\":\"integer\",\"minimum\":3}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "low",
+              "exampleSource": "2"
+            },
+            {
+              "selector": "high",
+              "exampleSource": "7"
+            }
+          ],
+          "overlapRule": "all-matching"
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "exact-variant-mapping-unavailable",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "oneOf",
+              "reason": "exact-variant-mapping-unavailable",
+              "placement": "unresolved"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "any-wrong-rule",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"anyOf\":[{\"type\":\"integer\",\"maximum\":5},{\"type\":\"integer\",\"minimum\":3}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "low",
+              "exampleSource": "2"
+            },
+            {
+              "selector": "high",
+              "exampleSource": "7"
+            }
+          ],
+          "overlapRule": "exactly-one"
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "exact-variant-mapping-unavailable",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "anyOf",
+              "reason": "exact-variant-mapping-unavailable",
+              "placement": "unresolved"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "exactly-one-rejects-overlap",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"oneOf\":[{\"type\":\"integer\",\"maximum\":5},{\"type\":\"integer\",\"minimum\":3}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "low",
+              "exampleSource": "4"
+            },
+            {
+              "selector": "high",
+              "exampleSource": "7"
+            }
+          ],
+          "overlapRule": "exactly-one"
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-variant-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "repeat-overlap-without-rule",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"anyOf\":[{\"type\":\"array\",\"minItems\":2,\"items\":{\"type\":\"integer\",\"const\":1},\"uniqueItems\":false},{\"type\":\"array\",\"minItems\":2,\"items\":{\"type\":\"integer\",\"const\":1}}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "first",
+              "exampleSource": "[1,1]"
+            },
+            {
+              "selector": "second",
+              "exampleSource": "[1,1,1]"
+            }
+          ]
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "exact-variant-mapping-unavailable",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "anyOf",
+              "reason": "exact-variant-mapping-unavailable",
+              "placement": "unresolved"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "nullable-overlap",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"anyOf\":[{\"type\":[\"integer\",\"null\"],\"maximum\":1},{\"type\":[\"integer\",\"null\"],\"minimum\":2}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "first",
+              "exampleSource": "1"
+            },
+            {
+              "selector": "second",
+              "exampleSource": "2"
+            }
+          ]
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "exact-variant-mapping-unavailable",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "anyOf",
+              "reason": "exact-variant-mapping-unavailable",
+              "placement": "unresolved"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "unrepresentable-branch",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"anyOf\":[{\"type\":\"string\",\"allOf\":[{\"pattern\":\"a\"},{\"pattern\":\"b\"}]},{\"type\":\"string\"}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "first",
+              "exampleSource": "\"ab\""
+            },
+            {
+              "selector": "second",
+              "exampleSource": "\"c\""
+            }
+          ],
+          "overlapRule": "all-matching"
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "exact-variant-mapping-unavailable",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "anyOf",
+              "reason": "exact-variant-mapping-unavailable",
+              "placement": "unresolved"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "unknown-match-membership",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"anyOf\":[{\"type\":[\"number\",\"null\"],\"format\":\"float\"},{\"type\":[\"number\",\"null\"]}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "first",
+              "exampleSource": "null"
+            },
+            {
+              "selector": "second",
+              "exampleSource": "1"
+            }
+          ],
+          "overlapRule": "all-matching"
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "example-validation-unavailable",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "exclusive-branch-has-no-example",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"oneOf\":[{\"type\":\"integer\"},{\"type\":\"integer\",\"enum\":[1]}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "first",
+              "exampleSource": "2"
+            },
+            {
+              "selector": "second",
+              "exampleSource": "1"
+            }
+          ],
+          "overlapRule": "exactly-one"
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-variant-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "disjoint-unrepresentable-branch",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"anyOf\":[{\"type\":\"string\",\"allOf\":[{\"pattern\":\"a\"},{\"pattern\":\"b\"}]},{\"type\":\"integer\"}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "first",
+              "exampleSource": "\"ab\""
+            },
+            {
+              "selector": "second",
+              "exampleSource": "1"
+            }
+          ]
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "exact-variant-mapping-unavailable",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "anyOf",
+              "reason": "exact-variant-mapping-unavailable",
+              "placement": "unresolved"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "tagged-unrepresentable-branch",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"oneOf\":[{\"type\":\"object\",\"required\":[\"tag\",\"value\"],\"properties\":{\"tag\":{\"const\":\"a\"},\"value\":{\"type\":\"string\",\"allOf\":[{\"pattern\":\"a\"},{\"pattern\":\"b\"}]}}},{\"type\":\"object\",\"required\":[\"tag\"],\"properties\":{\"tag\":{\"const\":\"b\"}}}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "tagged",
+          "field": "tag",
+          "branches": [
+            {
+              "selector": "\"a\"",
+              "exampleSource": "{\"tag\":\"a\",\"value\":\"ab\"}"
+            },
+            {
+              "selector": "\"b\"",
+              "exampleSource": "{\"tag\":\"b\"}"
+            }
+          ]
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "exact-variant-mapping-unavailable",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "oneOf",
+              "reason": "exact-variant-mapping-unavailable",
+              "placement": "unresolved"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "nullable-root-layout-conflict",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"anyOf\":[{\"type\":[\"integer\",\"null\"],\"maximum\":5},{\"type\":\"integer\",\"minimum\":3}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "first",
+              "exampleSource": "null"
+            },
+            {
+              "selector": "second",
+              "exampleSource": "7"
+            }
+          ],
+          "overlapRule": "all-matching"
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "exact-variant-mapping-unavailable",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "anyOf",
+              "reason": "exact-variant-mapping-unavailable",
+              "placement": "unresolved"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "no-rule",
+        "outcome": "generation-failure",
+        "reason": "exact-variant-mapping-unavailable",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "anyOf",
+            "reason": "exact-variant-mapping-unavailable",
+            "placement": "unresolved"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/1",
+      "equals": {
+        "caseId": "one-wrong-rule",
+        "outcome": "generation-failure",
+        "reason": "exact-variant-mapping-unavailable",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "oneOf",
+            "reason": "exact-variant-mapping-unavailable",
+            "placement": "unresolved"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/2",
+      "equals": {
+        "caseId": "any-wrong-rule",
+        "outcome": "generation-failure",
+        "reason": "exact-variant-mapping-unavailable",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "anyOf",
+            "reason": "exact-variant-mapping-unavailable",
+            "placement": "unresolved"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/3",
+      "equals": {
+        "caseId": "exactly-one-rejects-overlap",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-variant-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/4",
+      "equals": {
+        "caseId": "repeat-overlap-without-rule",
+        "outcome": "generation-failure",
+        "reason": "exact-variant-mapping-unavailable",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "anyOf",
+            "reason": "exact-variant-mapping-unavailable",
+            "placement": "unresolved"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/5",
+      "equals": {
+        "caseId": "nullable-overlap",
+        "outcome": "generation-failure",
+        "reason": "exact-variant-mapping-unavailable",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "anyOf",
+            "reason": "exact-variant-mapping-unavailable",
+            "placement": "unresolved"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/6",
+      "equals": {
+        "caseId": "unrepresentable-branch",
+        "outcome": "generation-failure",
+        "reason": "exact-variant-mapping-unavailable",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "anyOf",
+            "reason": "exact-variant-mapping-unavailable",
+            "placement": "unresolved"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/7",
+      "equals": {
+        "caseId": "unknown-match-membership",
+        "outcome": "generation-failure",
+        "reason": "example-validation-unavailable",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/8",
+      "equals": {
+        "caseId": "exclusive-branch-has-no-example",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-variant-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/9",
+      "equals": {
+        "caseId": "disjoint-unrepresentable-branch",
+        "outcome": "generation-failure",
+        "reason": "exact-variant-mapping-unavailable",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "anyOf",
+            "reason": "exact-variant-mapping-unavailable",
+            "placement": "unresolved"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/10",
+      "equals": {
+        "caseId": "tagged-unrepresentable-branch",
+        "outcome": "generation-failure",
+        "reason": "exact-variant-mapping-unavailable",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "oneOf",
+            "reason": "exact-variant-mapping-unavailable",
+            "placement": "unresolved"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/11",
+      "equals": {
+        "caseId": "nullable-root-layout-conflict",
+        "outcome": "generation-failure",
+        "reason": "exact-variant-mapping-unavailable",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "anyOf",
+            "reason": "exact-variant-mapping-unavailable",
+            "placement": "unresolved"
+          }
+        ]
+      }
+    }
+  ]
+}

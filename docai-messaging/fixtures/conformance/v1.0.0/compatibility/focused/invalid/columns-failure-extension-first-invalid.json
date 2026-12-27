@@ -1,0 +1,11 @@
+{
+  "readerVersion": "1.0.0",
+  "documentVersion": "1.1.0",
+  "table": "failure",
+  "lines": [
+    "| Failure | Signal | Condition | Action | x-note | Future |",
+    "| --- | --- | --- | --- | --- | --- |",
+    "| timeout | signal | condition | retry | ignored | ignored |"
+  ],
+  "equals": null
+}

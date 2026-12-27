@@ -1,0 +1,69 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "input-precedence",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "equal-object-and-exact-number",
+        "factDomain": "operation",
+        "precedence": {
+          "operation": [
+            [
+              "source",
+              "annotations"
+            ],
+            [
+              "defaults"
+            ]
+          ],
+          "delivery": [
+            [
+              "defaults"
+            ],
+            [
+              "source",
+              "annotations"
+            ]
+          ]
+        },
+        "inputs": [
+          {
+            "sourceId": "zz-annotations",
+            "inputClass": "annotations",
+            "valueSource": "{\"array\":[1,2],\"n\":9007199254740993.0}"
+          },
+          {
+            "sourceId": "aa-source",
+            "inputClass": "source",
+            "valueSource": "{\"n\":9007199254740993,\"array\":[1.0,2e0]}"
+          }
+        ],
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": null,
+          "sourceIds": [
+            "aa-source",
+            "zz-annotations"
+          ],
+          "valueSource": "{\"n\":9007199254740993,\"array\":[1.0,2e0]}"
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/inputPrecedenceExpectations/0",
+      "equals": {
+        "caseId": "equal-object-and-exact-number",
+        "outcome": "resolved",
+        "reason": null,
+        "sourceIds": [
+          "aa-source",
+          "zz-annotations"
+        ],
+        "valueSource": "{\"n\":9007199254740993,\"array\":[1.0,2e0]}"
+      }
+    }
+  ]
+}

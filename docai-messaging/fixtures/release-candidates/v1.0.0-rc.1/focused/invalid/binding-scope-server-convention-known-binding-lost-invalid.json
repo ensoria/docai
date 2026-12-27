@@ -1,0 +1,49 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "binding-scope",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "server-convention-known-binding-lost",
+        "slot": "server-convention",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the server-convention role."
+        },
+        "sourceLocation": "source.json#/bindings/server-convention",
+        "publicationMappings": [],
+        "projected": {
+          "slot": "server-convention",
+          "owner": null,
+          "state": "unknown",
+          "coverage": "complete",
+          "knowledge": "requires-input",
+          "contract": null,
+          "marker": "**unknown**: binding version requires input",
+          "adapter": null,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/bindingScopeExpectations/0",
+      "equals": {
+        "caseId": "server-convention-known-binding-lost",
+        "slot": "server-convention",
+        "owner": null,
+        "state": "unsupported",
+        "coverage": "requires-source",
+        "knowledge": "complete",
+        "contract": null,
+        "marker": "**unsupported**: replaces CONVENTIONS Protocols and Bindings: kafka binding v0.5.0 at source.json#/bindings/server-convention",
+        "adapter": null,
+        "reason": null
+      }
+    }
+  ]
+}

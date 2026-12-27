@@ -1,0 +1,79 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/state-unknown.md",
+      "operation": "replace",
+      "from": "## Preconditions\n\nunknown\n**unknown**: workflow Preconditions require the authoritative preconditions",
+      "to": "## Preconditions\n\n**deviation**: Authentication requires an already issued service token for the prerequisite check\n\nunknown\n**unknown**: workflow Preconditions require the authoritative preconditions"
+    },
+    {
+      "profile": "full",
+      "path": "workflows/state-unknown.md",
+      "operation": "replace",
+      "from": "## Steps\n\nunknown\n**unknown**: workflow Steps require the authoritative coordination sequence",
+      "to": "## Steps\n\n**deviation**: Ordering requires the correlated event to be recorded before the next alpha delivery\n\nunknown\n**unknown**: workflow Steps require the authoritative coordination sequence"
+    },
+    {
+      "profile": "full",
+      "path": "workflows/state-unknown.md",
+      "operation": "replace",
+      "from": "## State Transitions\n\nunknown\n**unknown**: workflow State Transitions require the authoritative transition model",
+      "to": "## State Transitions\n\n**deviation**: Delivery Semantics marks the event acknowledged only in the middle recorded state\n\nunknown\n**unknown**: workflow State Transitions require the authoritative transition model"
+    },
+    {
+      "profile": "full",
+      "path": "workflows/state-unknown.md",
+      "operation": "replace",
+      "from": "## Failure and Recovery\n\nunknown\n**unknown**: workflow Failure and Recovery require the authoritative recovery policy",
+      "to": "## Failure and Recovery\n\n**deviation**: Error Handling retries a timeout using the retained alpha event identifier\n\nunknown\n**unknown**: workflow Failure and Recovery require the authoritative recovery policy"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/complete/workflowDefinitions/3/path",
+      "equals": "workflows/state-unknown.md"
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/3/sections/Preconditions/state",
+      "equals": "unknown"
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/3/sections/Preconditions/deviations",
+      "equals": [
+        "Authentication requires an already issued service token for the prerequisite check"
+      ]
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/3/sections/Steps/state",
+      "equals": "unknown"
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/3/sections/Steps/deviations",
+      "equals": [
+        "Ordering requires the correlated event to be recorded before the next alpha delivery"
+      ]
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/3/sections/State Transitions/state",
+      "equals": "unknown"
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/3/sections/State Transitions/deviations",
+      "equals": [
+        "Delivery Semantics marks the event acknowledged only in the middle recorded state"
+      ]
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/3/sections/Failure and Recovery/state",
+      "equals": "unknown"
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/3/sections/Failure and Recovery/deviations",
+      "equals": [
+        "Error Handling retries a timeout using the retained alpha event identifier"
+      ]
+    }
+  ]
+}

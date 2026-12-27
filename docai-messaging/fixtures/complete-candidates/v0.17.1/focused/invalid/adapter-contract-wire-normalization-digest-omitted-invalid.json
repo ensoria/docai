@@ -1,0 +1,127 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "adapter-publication",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "selectionCases": [],
+    "publicationCases": [
+      {
+        "caseId": "wire-normalization-digest-omitted",
+        "adapterClass": "payload-wire",
+        "previous": {
+          "docaiMessagingVersion": "0.17.1",
+          "publicationScopeIdentity": "core",
+          "publicationScopeVersion": "2",
+          "adapterClass": "payload-wire",
+          "target": "application/json;charset=utf-8",
+          "ruleId": "json-normalizing-wire",
+          "ruleVersion": "1.0.0"
+        },
+        "current": {
+          "docaiMessagingVersion": "0.18.0",
+          "publicationScopeIdentity": "core",
+          "publicationScopeVersion": "3",
+          "adapterClass": "payload-wire",
+          "target": "application/json;charset=utf-8",
+          "ruleId": "json-normalizing-wire",
+          "ruleVersion": "2.0.0",
+          "emittedMediaTypeNormalization": {
+            "sourceMediaType": "application/json;charset=utf-8",
+            "emittedMediaType": "application/json"
+          }
+        },
+        "canonicalBehaviorChanged": true,
+        "projectionDigestInputs": [
+          {
+            "kind": "adapter-identity",
+            "value": {
+              "docaiMessagingVersion": "0.18.0",
+              "adapterClass": "payload-wire",
+              "target": "application/json;charset=utf-8"
+            }
+          },
+          {
+            "kind": "rule-version",
+            "value": "2.0.0"
+          }
+        ],
+        "projectedPublication": {
+          "caseId": "wire-normalization-digest-omitted",
+          "publicationScopeAvailability": "available",
+          "mappingOrRuleChanged": true,
+          "publicationScopeVersionChangeRequired": true,
+          "docaiMessagingVersionChangeRequired": true,
+          "versioningOutcome": "compliant",
+          "requiredProjectionDigestInputs": [
+            {
+              "kind": "adapter-identity",
+              "value": {
+                "docaiMessagingVersion": "0.18.0",
+                "adapterClass": "payload-wire",
+                "target": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "kind": "rule-version",
+              "value": "2.0.0"
+            },
+            {
+              "kind": "emitted-media-type-normalization",
+              "value": {
+                "sourceMediaType": "application/json;charset=utf-8",
+                "emittedMediaType": "application/json"
+              }
+            }
+          ],
+          "missingProjectionDigestInputs": [],
+          "projectionDigestCoverage": "complete"
+        }
+      }
+    ],
+    "actorCases": []
+  },
+  "assertions": [
+    {
+      "pointer": "/adapterPublicationExpectations/0",
+      "equals": {
+        "caseId": "wire-normalization-digest-omitted",
+        "publicationScopeAvailability": "available",
+        "mappingOrRuleChanged": true,
+        "publicationScopeVersionChangeRequired": true,
+        "docaiMessagingVersionChangeRequired": true,
+        "versioningOutcome": "compliant",
+        "requiredProjectionDigestInputs": [
+          {
+            "kind": "adapter-identity",
+            "value": {
+              "docaiMessagingVersion": "0.18.0",
+              "adapterClass": "payload-wire",
+              "target": "application/json;charset=utf-8"
+            }
+          },
+          {
+            "kind": "rule-version",
+            "value": "2.0.0"
+          },
+          {
+            "kind": "emitted-media-type-normalization",
+            "value": {
+              "sourceMediaType": "application/json;charset=utf-8",
+              "emittedMediaType": "application/json"
+            }
+          }
+        ],
+        "missingProjectionDigestInputs": [
+          {
+            "kind": "emitted-media-type-normalization",
+            "value": {
+              "sourceMediaType": "application/json;charset=utf-8",
+              "emittedMediaType": "application/json"
+            }
+          }
+        ],
+        "projectionDigestCoverage": "incomplete"
+      }
+    }
+  ]
+}

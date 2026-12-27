@@ -1,0 +1,21 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/alpha-delivery.md",
+      "operation": "replace",
+      "from": "## Preconditions\n\n- Caller-local alpha event data is validated",
+      "to": "## Preconditions\n\n**deviation**: Authentication uses a workflow-scoped service token\n**deviation**: Delivery Semantics retains the event identifier across this workflow\n\n- Caller-local alpha event data is validated"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/complete/workflowDefinitions/0/sections/Preconditions/deviations",
+      "equals": [
+        "Authentication uses a workflow-scoped service token",
+        "Delivery Semantics retains the event identifier across this workflow"
+      ]
+    }
+  ]
+}

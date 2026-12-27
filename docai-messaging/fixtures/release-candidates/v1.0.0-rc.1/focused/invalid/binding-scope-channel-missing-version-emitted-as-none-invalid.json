@@ -1,0 +1,49 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "binding-scope",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "channel-missing-version-emitted-as-none",
+        "slot": "channel",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": null,
+          "property": "client-role",
+          "valueRule": "Use the channel role."
+        },
+        "sourceLocation": "source.json#/bindings/channel",
+        "publicationMappings": [],
+        "projected": {
+          "slot": "channel",
+          "owner": null,
+          "state": "none",
+          "coverage": "complete",
+          "knowledge": "complete",
+          "contract": null,
+          "marker": null,
+          "adapter": null,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/bindingScopeExpectations/0",
+      "equals": {
+        "caseId": "channel-missing-version-emitted-as-none",
+        "slot": "channel",
+        "owner": null,
+        "state": "unknown",
+        "coverage": "complete",
+        "knowledge": "requires-input",
+        "contract": null,
+        "marker": "**unknown**: channel binding version requires source.json#/bindings/channel",
+        "adapter": null,
+        "reason": null
+      }
+    }
+  ]
+}

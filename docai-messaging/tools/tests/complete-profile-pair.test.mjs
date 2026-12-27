@@ -338,6 +338,25 @@ test("DM-PROFILE-002 rejects different operation routing forms or shard paths", 
   assert.equal(result.facts.completeProfilePair, null);
 });
 
+test("DM-PROFILE-002 makes a shard-only path mismatch a consequence", () => {
+  const result = validatePair(invalidPathPairPath);
+  assert.deepEqual(result.diagnostics.map(({ ruleId, cascade }) => [ruleId, cascade]), [
+    ["DM-PROFILE-001", true],
+    ["DM-PROFILE-002", false]
+  ]);
+});
+
+test("DM-PROFILE-001 remains primary for an independent bad link alongside catalog drift", () => {
+  const pair = loadPair(invalidPathPairPath);
+  const root = pair.compact.files.find(file => file.path === "INDEX.md");
+  root.content = root.content.replace("Full set: ../full/", "Full set: ../other/");
+  const result = validateDocumentSets(pair.full, pair.compact);
+  assert.deepEqual(result.diagnostics.map(({ ruleId, cascade }) => [ruleId, cascade]), [
+    ["DM-PROFILE-001", false],
+    ["DM-PROFILE-002", false]
+  ]);
+});
+
 test("DM-PROFILE-002 rejects catalog parity drift outside Operations", async (t) => {
   const cases = [
     {

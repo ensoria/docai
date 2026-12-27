@@ -1,0 +1,301 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "binding-scope",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "server-convention-expanded",
+        "slot": "server-convention",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the server-convention role."
+        },
+        "sourceLocation": "source.json#/bindings/server-convention",
+        "publicationMappings": [
+          {
+            "sourceId": "fixture-binding-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "server",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "server-binding-rule",
+            "ruleVersion": "1.0.0"
+          }
+        ],
+        "projected": {
+          "slot": "server-convention",
+          "owner": null,
+          "state": "expanded",
+          "coverage": "complete",
+          "knowledge": "complete",
+          "contract": {
+            "protocol": "kafka",
+            "property": "client-role",
+            "valueRule": "Use the server-convention role."
+          },
+          "marker": null,
+          "adapter": {
+            "sourceId": "fixture-binding-catalog",
+            "ruleId": "server-binding-rule",
+            "ruleVersion": "1.0.0"
+          },
+          "reason": null
+        }
+      },
+      {
+        "caseId": "server-convention-none",
+        "slot": "server-convention",
+        "binding": null,
+        "sourceLocation": "source.json#/bindings/server-convention",
+        "publicationMappings": [],
+        "projected": {
+          "slot": "server-convention",
+          "owner": null,
+          "state": "none",
+          "coverage": "complete",
+          "knowledge": "complete",
+          "contract": null,
+          "marker": null,
+          "adapter": null,
+          "reason": null
+        }
+      },
+      {
+        "caseId": "server-convention-unknown",
+        "slot": "server-convention",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": null,
+          "property": "client-role",
+          "valueRule": "Use the server-convention role."
+        },
+        "sourceLocation": "source.json#/bindings/server-convention",
+        "publicationMappings": [],
+        "projected": {
+          "slot": "server-convention",
+          "owner": null,
+          "state": "unknown",
+          "coverage": "complete",
+          "knowledge": "requires-input",
+          "contract": null,
+          "marker": "**unknown**: server-convention binding version requires source.json#/bindings/server-convention",
+          "adapter": null,
+          "reason": null
+        }
+      },
+      {
+        "caseId": "server-convention-unsupported",
+        "slot": "server-convention",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the server-convention role."
+        },
+        "sourceLocation": "source.json#/bindings/server-convention",
+        "publicationMappings": [],
+        "projected": {
+          "slot": "server-convention",
+          "owner": null,
+          "state": "unsupported",
+          "coverage": "requires-source",
+          "knowledge": "complete",
+          "contract": null,
+          "marker": "**unsupported**: replaces CONVENTIONS Protocols and Bindings: kafka binding v0.5.0 at source.json#/bindings/server-convention",
+          "adapter": null,
+          "reason": null
+        }
+      },
+      {
+        "caseId": "server-convention-generation-failure",
+        "slot": "server-convention",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the server-convention role."
+        },
+        "sourceLocation": "source.json#/bindings/server-convention",
+        "publicationMappings": [
+          {
+            "sourceId": "fixture-binding-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "server",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "server-binding-rule",
+            "ruleVersion": "1.0.0"
+          },
+          {
+            "sourceId": "fixture-binding-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "server",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "duplicate-rule",
+            "ruleVersion": "1.0.0"
+          }
+        ],
+        "projected": {
+          "slot": "server-convention",
+          "owner": null,
+          "state": "generation-failure",
+          "coverage": null,
+          "knowledge": null,
+          "contract": null,
+          "marker": null,
+          "adapter": null,
+          "reason": "duplicate-publication-mapping"
+        }
+      },
+      {
+        "caseId": "server-convention-incompatible-version",
+        "slot": "server-convention",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the server-convention role."
+        },
+        "sourceLocation": "source.json#/bindings/server-convention",
+        "publicationMappings": [
+          {
+            "sourceId": "fixture-binding-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "server",
+              "bindingVersion": "0.4.0"
+            },
+            "ruleId": "server-binding-rule",
+            "ruleVersion": "1.0.0"
+          }
+        ],
+        "projected": {
+          "slot": "server-convention",
+          "owner": null,
+          "state": "unsupported",
+          "coverage": "requires-source",
+          "knowledge": "complete",
+          "contract": null,
+          "marker": "**unsupported**: replaces CONVENTIONS Protocols and Bindings: kafka binding v0.5.0 at source.json#/bindings/server-convention",
+          "adapter": null,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/bindingScopeExpectations/0",
+      "equals": {
+        "caseId": "server-convention-expanded",
+        "slot": "server-convention",
+        "owner": null,
+        "state": "expanded",
+        "coverage": "complete",
+        "knowledge": "complete",
+        "contract": {
+          "protocol": "kafka",
+          "property": "client-role",
+          "valueRule": "Use the server-convention role."
+        },
+        "marker": null,
+        "adapter": {
+          "sourceId": "fixture-binding-catalog",
+          "ruleId": "server-binding-rule",
+          "ruleVersion": "1.0.0"
+        },
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/bindingScopeExpectations/1",
+      "equals": {
+        "caseId": "server-convention-none",
+        "slot": "server-convention",
+        "owner": null,
+        "state": "none",
+        "coverage": "complete",
+        "knowledge": "complete",
+        "contract": null,
+        "marker": null,
+        "adapter": null,
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/bindingScopeExpectations/2",
+      "equals": {
+        "caseId": "server-convention-unknown",
+        "slot": "server-convention",
+        "owner": null,
+        "state": "unknown",
+        "coverage": "complete",
+        "knowledge": "requires-input",
+        "contract": null,
+        "marker": "**unknown**: server-convention binding version requires source.json#/bindings/server-convention",
+        "adapter": null,
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/bindingScopeExpectations/3",
+      "equals": {
+        "caseId": "server-convention-unsupported",
+        "slot": "server-convention",
+        "owner": null,
+        "state": "unsupported",
+        "coverage": "requires-source",
+        "knowledge": "complete",
+        "contract": null,
+        "marker": "**unsupported**: replaces CONVENTIONS Protocols and Bindings: kafka binding v0.5.0 at source.json#/bindings/server-convention",
+        "adapter": null,
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/bindingScopeExpectations/4",
+      "equals": {
+        "caseId": "server-convention-generation-failure",
+        "slot": "server-convention",
+        "owner": null,
+        "state": "generation-failure",
+        "coverage": null,
+        "knowledge": null,
+        "contract": null,
+        "marker": null,
+        "adapter": null,
+        "reason": "duplicate-publication-mapping"
+      }
+    },
+    {
+      "pointer": "/bindingScopeExpectations/5",
+      "equals": {
+        "caseId": "server-convention-incompatible-version",
+        "slot": "server-convention",
+        "owner": null,
+        "state": "unsupported",
+        "coverage": "requires-source",
+        "knowledge": "complete",
+        "contract": null,
+        "marker": "**unsupported**: replaces CONVENTIONS Protocols and Bindings: kafka binding v0.5.0 at source.json#/bindings/server-convention",
+        "adapter": null,
+        "reason": null
+      }
+    }
+  ]
+}

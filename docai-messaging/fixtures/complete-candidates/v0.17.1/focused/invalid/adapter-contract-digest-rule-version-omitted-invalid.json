@@ -1,0 +1,121 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "adapter-publication",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "selectionCases": [],
+    "publicationCases": [
+      {
+        "caseId": "digest-rule-version-omitted",
+        "adapterClass": "header-encoding",
+        "previous": {
+          "docaiMessagingVersion": "0.17.1",
+          "adapterClass": "header-encoding",
+          "target": {
+            "protocol": "kafka",
+            "encoding": "record-headers",
+            "specificationVersion": "asyncapi-kafka-binding-0.5.0"
+          },
+          "ruleId": "header-rule",
+          "ruleVersion": "1.0.0",
+          "publicationScopeIdentity": "adapter-contract",
+          "publicationScopeVersion": "2"
+        },
+        "current": {
+          "docaiMessagingVersion": "0.17.1",
+          "adapterClass": "header-encoding",
+          "target": {
+            "protocol": "kafka",
+            "encoding": "record-headers",
+            "specificationVersion": "asyncapi-kafka-binding-0.5.0"
+          },
+          "ruleId": "header-rule",
+          "ruleVersion": "1.1.0",
+          "publicationScopeIdentity": "adapter-contract",
+          "publicationScopeVersion": "3"
+        },
+        "projectionDigestInputs": [
+          {
+            "kind": "adapter-identity",
+            "value": {
+              "docaiMessagingVersion": "0.17.1",
+              "adapterClass": "header-encoding",
+              "target": {
+                "protocol": "kafka",
+                "encoding": "record-headers",
+                "specificationVersion": "asyncapi-kafka-binding-0.5.0"
+              }
+            }
+          }
+        ],
+        "projectedPublication": {
+          "caseId": "digest-rule-version-omitted",
+          "publicationScopeAvailability": "available",
+          "mappingOrRuleChanged": true,
+          "publicationScopeVersionChangeRequired": true,
+          "docaiMessagingVersionChangeRequired": false,
+          "versioningOutcome": "compliant",
+          "requiredProjectionDigestInputs": [
+            {
+              "kind": "adapter-identity",
+              "value": {
+                "docaiMessagingVersion": "0.17.1",
+                "adapterClass": "header-encoding",
+                "target": {
+                  "protocol": "kafka",
+                  "encoding": "record-headers",
+                  "specificationVersion": "asyncapi-kafka-binding-0.5.0"
+                }
+              }
+            },
+            {
+              "kind": "rule-version",
+              "value": "1.1.0"
+            }
+          ],
+          "missingProjectionDigestInputs": [],
+          "projectionDigestCoverage": "complete"
+        }
+      }
+    ],
+    "actorCases": []
+  },
+  "assertions": [
+    {
+      "pointer": "/adapterPublicationExpectations/0",
+      "equals": {
+        "caseId": "digest-rule-version-omitted",
+        "publicationScopeAvailability": "available",
+        "mappingOrRuleChanged": true,
+        "publicationScopeVersionChangeRequired": true,
+        "docaiMessagingVersionChangeRequired": false,
+        "versioningOutcome": "compliant",
+        "requiredProjectionDigestInputs": [
+          {
+            "kind": "adapter-identity",
+            "value": {
+              "docaiMessagingVersion": "0.17.1",
+              "adapterClass": "header-encoding",
+              "target": {
+                "protocol": "kafka",
+                "encoding": "record-headers",
+                "specificationVersion": "asyncapi-kafka-binding-0.5.0"
+              }
+            }
+          },
+          {
+            "kind": "rule-version",
+            "value": "1.1.0"
+          }
+        ],
+        "missingProjectionDigestInputs": [
+          {
+            "kind": "rule-version",
+            "value": "1.1.0"
+          }
+        ],
+        "projectionDigestCoverage": "incomplete"
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "one-wrong-rule",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"oneOf\":[{\"type\":\"integer\",\"maximum\":5},{\"type\":\"integer\",\"minimum\":3}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "low",
+              "exampleSource": "2"
+            },
+            {
+              "selector": "high",
+              "exampleSource": "7"
+            }
+          ],
+          "overlapRule": "all-matching"
+        },
+        "projected": {
+          "outcome": "validated-variants",
+          "reason": null,
+          "example": null,
+          "issues": [],
+          "variantMapping": {
+            "kind": "untagged",
+            "keyword": "oneOf",
+            "branches": [
+              {
+                "path": "#/oneOf/0",
+                "selector": "low",
+                "exampleSource": "2",
+                "domains": [
+                  "integer"
+                ],
+                "matchingSelectors": [
+                  "low"
+                ]
+              },
+              {
+                "path": "#/oneOf/1",
+                "selector": "high",
+                "exampleSource": "7",
+                "domains": [
+                  "integer"
+                ],
+                "matchingSelectors": [
+                  "high"
+                ]
+              }
+            ],
+            "overlapRule": "all-matching"
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "one-wrong-rule",
+        "outcome": "generation-failure",
+        "reason": "exact-variant-mapping-unavailable",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "oneOf",
+            "reason": "exact-variant-mapping-unavailable",
+            "placement": "unresolved"
+          }
+        ]
+      }
+    }
+  ]
+}

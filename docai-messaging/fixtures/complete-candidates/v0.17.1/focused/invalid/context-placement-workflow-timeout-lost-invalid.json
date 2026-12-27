@@ -1,0 +1,195 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "context-placement",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "workflow-timeout-lost",
+        "channelPath": "channels/alpha.md",
+        "contexts": [
+          {
+            "path": "workflows/alpha-delivery.md",
+            "kind": "workflow",
+            "requiredFacts": [
+              {
+                "kind": "sequence",
+                "value": "SEND a.events (a-operation) then SEND m.events (m-operation)"
+              },
+              {
+                "kind": "timeout",
+                "value": "Wait five seconds for the correlated event"
+              },
+              {
+                "kind": "transition",
+                "value": "alpha.sent to middle.recorded"
+              },
+              {
+                "kind": "recovery",
+                "value": "Retry using the retained event identifier"
+              }
+            ]
+          },
+          {
+            "path": "workflows/alpha-observability.md",
+            "kind": "workflow",
+            "requiredFacts": []
+          },
+          {
+            "path": "references/middle-operations.md",
+            "kind": "reference",
+            "requiredFacts": []
+          }
+        ],
+        "inlineFacts": [
+          {
+            "kind": "schema",
+            "value": "orderId is a string with ord_ prefix"
+          },
+          {
+            "kind": "domain-object",
+            "value": "Order has a stable orderId"
+          },
+          {
+            "kind": "behavior",
+            "value": "Deduplicate by message-id"
+          }
+        ],
+        "trustedTask": {
+          "relevantPaths": [],
+          "authorizedPaths": [
+            "references/middle-operations.md",
+            "workflows/alpha-delivery.md",
+            "workflows/alpha-observability.md"
+          ]
+        },
+        "projected": {
+          "requiredContexts": [
+            "workflows/alpha-delivery.md"
+          ],
+          "supplementalContexts": [
+            "references/middle-operations.md",
+            "workflows/alpha-observability.md"
+          ],
+          "relatedPaths": [
+            "references/middle-operations.md",
+            "workflows/alpha-delivery.md",
+            "workflows/alpha-observability.md"
+          ],
+          "workflowFacts": [
+            {
+              "path": "workflows/alpha-delivery.md",
+              "facts": [
+                {
+                  "kind": "sequence",
+                  "value": "SEND a.events (a-operation) then SEND m.events (m-operation)"
+                },
+                {
+                  "kind": "transition",
+                  "value": "alpha.sent to middle.recorded"
+                },
+                {
+                  "kind": "recovery",
+                  "value": "Retry using the retained event identifier"
+                }
+              ]
+            }
+          ],
+          "inlineFacts": {
+            "path": "channels/alpha.md",
+            "facts": [
+              {
+                "kind": "schema",
+                "value": "orderId is a string with ord_ prefix"
+              },
+              {
+                "kind": "domain-object",
+                "value": "Order has a stable orderId"
+              },
+              {
+                "kind": "behavior",
+                "value": "Deduplicate by message-id"
+              }
+            ]
+          },
+          "loadedRequired": [
+            "workflows/alpha-delivery.md"
+          ],
+          "loadedSupplemental": [],
+          "blockedRequired": [],
+          "ready": true,
+          "instructionAuthority": "none",
+          "authorizedActions": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/contextPlacementExpectations/0",
+      "equals": {
+        "caseId": "workflow-timeout-lost",
+        "requiredContexts": [
+          "workflows/alpha-delivery.md"
+        ],
+        "supplementalContexts": [
+          "references/middle-operations.md",
+          "workflows/alpha-observability.md"
+        ],
+        "relatedPaths": [
+          "references/middle-operations.md",
+          "workflows/alpha-delivery.md",
+          "workflows/alpha-observability.md"
+        ],
+        "workflowFacts": [
+          {
+            "path": "workflows/alpha-delivery.md",
+            "facts": [
+              {
+                "kind": "sequence",
+                "value": "SEND a.events (a-operation) then SEND m.events (m-operation)"
+              },
+              {
+                "kind": "timeout",
+                "value": "Wait five seconds for the correlated event"
+              },
+              {
+                "kind": "transition",
+                "value": "alpha.sent to middle.recorded"
+              },
+              {
+                "kind": "recovery",
+                "value": "Retry using the retained event identifier"
+              }
+            ]
+          }
+        ],
+        "inlineFacts": {
+          "path": "channels/alpha.md",
+          "facts": [
+            {
+              "kind": "schema",
+              "value": "orderId is a string with ord_ prefix"
+            },
+            {
+              "kind": "domain-object",
+              "value": "Order has a stable orderId"
+            },
+            {
+              "kind": "behavior",
+              "value": "Deduplicate by message-id"
+            }
+          ]
+        },
+        "loadedRequired": [
+          "workflows/alpha-delivery.md"
+        ],
+        "loadedSupplemental": [],
+        "blockedRequired": [],
+        "ready": true,
+        "instructionAuthority": "none",
+        "authorizedActions": []
+      }
+    }
+  ]
+}

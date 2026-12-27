@@ -1,0 +1,81 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "token-evidence",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "false-positive-shards",
+        "fact": "falsePositiveShards",
+        "projected": {
+          "value": {
+            "Operations": {
+              "task": "workflow/middle-reference",
+              "profile": "full",
+              "paths": [
+                "indexes/operations-broad.md"
+              ]
+            },
+            "Sources": {
+              "task": "routing/unprojected-direct",
+              "profile": "full",
+              "paths": [
+                "indexes/sources-contexts-behavior.md"
+              ]
+            },
+            "Workflows": {
+              "task": "routing/workflow-false-positive",
+              "profile": "full",
+              "paths": []
+            },
+            "Unprojected Operations": {
+              "task": "routing/unprojected-false-positive",
+              "profile": "full",
+              "paths": [
+                "indexes/unprojected-context.md"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/tokenEvidenceExpectations/0",
+      "equals": {
+        "caseId": "false-positive-shards",
+        "value": {
+          "Operations": {
+            "task": "workflow/middle-reference",
+            "profile": "full",
+            "paths": [
+              "indexes/operations-broad.md"
+            ]
+          },
+          "Sources": {
+            "task": "routing/unprojected-direct",
+            "profile": "full",
+            "paths": [
+              "indexes/sources-contexts-behavior.md"
+            ]
+          },
+          "Workflows": {
+            "task": "routing/workflow-false-positive",
+            "profile": "full",
+            "paths": [
+              "indexes/workflows-outer.md"
+            ]
+          },
+          "Unprojected Operations": {
+            "task": "routing/unprojected-false-positive",
+            "profile": "full",
+            "paths": [
+              "indexes/unprojected-context.md"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

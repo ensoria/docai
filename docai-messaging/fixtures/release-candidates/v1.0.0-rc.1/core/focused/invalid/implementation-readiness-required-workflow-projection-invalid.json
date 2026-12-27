@@ -1,0 +1,32 @@
+{
+  "documentSet": "../valid/contexts-required-supplemental-valid",
+  "selection": {
+    "operation": "create-order",
+    "trustedTask": "create order"
+  },
+  "contract": {
+    "docaiMessagingVersion": "1.0.0",
+    "profile": "full",
+    "publicationScope": "docai-messaging-conformance",
+    "requiredStructures": [
+      { "id": "operation", "tasks": ["create order"] }
+    ],
+    "requiredRuntimeCapabilities": [],
+    "requiredSourceAdapters": []
+  },
+  "cases": [
+    {
+      "caseId": "required-workflow-incorrectly-declared-ready",
+      "reader": {
+        "mode": "ordinary",
+        "docaiMessagingVersions": ["1.0.0"],
+        "profiles": ["full"],
+        "publicationScopes": ["docai-messaging-conformance"],
+        "structures": ["operation"]
+      },
+      "targetRuntimeCapabilities": [],
+      "sourceAdapters": [],
+      "projected": { "ready": true, "blockers": [] }
+    }
+  ]
+}

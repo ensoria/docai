@@ -1,0 +1,57 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "tuple-array-multibyte-media",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"array\",\"items\":[{\"type\":\"string\"},{\"type\":\"integer\"}]}",
+        "replacementContext": {
+          "messageName": "tagged-message",
+          "mediaType": "application/json;title=\"雪: UTF-8\"",
+          "sourceLocation": "source.json#/payload/tuple/items"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "items",
+              "reason": "tuple-array",
+              "placement": "replacement"
+            }
+          ],
+          "replacement": "**unsupported**: replaces message Payload tagged-message: tuple array at source.json#/payload/tuple/items"
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "tuple-array-multibyte-media",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "items",
+            "reason": "tuple-array",
+            "placement": "replacement"
+          }
+        ],
+        "replacement": "**unsupported**: replaces payload representation tagged-message 35:application/json;title=\"雪: UTF-8\": tuple array at source.json#/payload/tuple/items"
+      }
+    }
+  ]
+}

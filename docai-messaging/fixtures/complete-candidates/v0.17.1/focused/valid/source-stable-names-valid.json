@@ -1,0 +1,889 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "stable-names",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "ordinary-operation-names",
+        "scope": "operations",
+        "members": [
+          {
+            "id": "a",
+            "sourceKind": "asyncapi-3.1",
+            "sourceDocument": "source/注文.json",
+            "sourceLocation": "/operations/受信",
+            "sourceId": "invalid name"
+          },
+          {
+            "id": "b",
+            "sourceId": "source-op"
+          }
+        ],
+        "projected": {
+          "outcome": "resolved",
+          "reason": null,
+          "assignments": [
+            {
+              "id": "a",
+              "name": "op-br3pw6nk5gi5uwzrmp4ibtyb7y",
+              "method": "derived"
+            },
+            {
+              "id": "b",
+              "name": "source-op",
+              "method": "source-id"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "duplicate-source-identifiers",
+        "scope": "operations",
+        "members": [
+          {
+            "id": "a",
+            "sourceKind": "asyncapi-3.1",
+            "sourceDocument": "source/注文.json",
+            "sourceLocation": "/operations/受信",
+            "sourceId": "shared"
+          },
+          {
+            "id": "b",
+            "sourceKind": "asyncapi-3.1",
+            "sourceDocument": "source/注文.json",
+            "sourceLocation": "/operations/a",
+            "sourceId": "shared"
+          }
+        ],
+        "projected": {
+          "outcome": "resolved",
+          "reason": null,
+          "assignments": [
+            {
+              "id": "a",
+              "name": "op-br3pw6nk5gi5uwzrmp4ibtyb7y",
+              "method": "derived"
+            },
+            {
+              "id": "b",
+              "name": "op-cewrjyf4ggvbosn2d7j5blweg4",
+              "method": "derived"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "override-before-refactor",
+        "scope": "operations",
+        "members": [
+          {
+            "id": "a",
+            "sourceKind": "asyncapi-3.1",
+            "sourceDocument": "source/注文.json",
+            "sourceLocation": "/operations/受信",
+            "sourceId": "old-name",
+            "override": "stable-op"
+          }
+        ],
+        "projected": {
+          "outcome": "resolved",
+          "reason": null,
+          "assignments": [
+            {
+              "id": "a",
+              "name": "stable-op",
+              "method": "override"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "override-after-refactor",
+        "scope": "operations",
+        "members": [
+          {
+            "id": "a",
+            "sourceKind": "asyncapi-3.1",
+            "sourceDocument": "source/注文.json",
+            "sourceLocation": "/operations/a",
+            "sourceId": "new-name",
+            "override": "stable-op"
+          }
+        ],
+        "projected": {
+          "outcome": "resolved",
+          "reason": null,
+          "assignments": [
+            {
+              "id": "a",
+              "name": "stable-op",
+              "method": "override"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "same-output-without-override",
+        "scope": "operations",
+        "members": [
+          {
+            "id": "a",
+            "sourceId": "stable-op"
+          }
+        ],
+        "projected": {
+          "outcome": "resolved",
+          "reason": null,
+          "assignments": [
+            {
+              "id": "a",
+              "name": "stable-op",
+              "method": "source-id"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "invalid-override",
+        "scope": "operations",
+        "members": [
+          {
+            "id": "a",
+            "sourceKind": "asyncapi-3.1",
+            "sourceDocument": "source/注文.json",
+            "sourceLocation": "/operations/受信",
+            "sourceId": "usable",
+            "override": "bad name"
+          }
+        ],
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "invalid-override",
+          "assignments": []
+        }
+      },
+      {
+        "caseId": "duplicate-overrides",
+        "scope": "operations",
+        "members": [
+          {
+            "id": "a",
+            "override": "shared"
+          },
+          {
+            "id": "b",
+            "override": "shared"
+          }
+        ],
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "duplicate-override",
+          "assignments": []
+        }
+      },
+      {
+        "caseId": "primary-and-reply-local-kind",
+        "scope": "messages",
+        "members": [
+          {
+            "id": "a",
+            "sourceKind": "asyncapi-3.1",
+            "sourceDocument": "source/注文.json",
+            "sourceLocation": "/messages/a",
+            "role": "primary"
+          },
+          {
+            "id": "b",
+            "sourceKind": "asyncapi-3.1",
+            "sourceDocument": "source/注文.json",
+            "sourceLocation": "/messages/a",
+            "role": "reply"
+          }
+        ],
+        "projected": {
+          "outcome": "resolved",
+          "reason": null,
+          "assignments": [
+            {
+              "id": "a",
+              "name": "msg-6wn4ve2mmnyh6wrpnmfg72cro4",
+              "method": "derived"
+            },
+            {
+              "id": "b",
+              "name": "msg-6c5ee6i6q7kcshy3wh2dz6hioe",
+              "method": "derived"
+            }
+          ]
+        },
+        "operationLocation": "/operations/a"
+      },
+      {
+        "caseId": "primary-and-reply-share-scope",
+        "scope": "messages",
+        "members": [
+          {
+            "id": "a",
+            "role": "primary",
+            "sourceId": "shared"
+          },
+          {
+            "id": "b",
+            "role": "reply",
+            "override": "shared"
+          }
+        ],
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "remaining-name-collision",
+          "assignments": []
+        },
+        "operationLocation": "/operations/a"
+      },
+      {
+        "caseId": "first-operation-message-scope",
+        "scope": "messages",
+        "members": [
+          {
+            "id": "a",
+            "role": "reply",
+            "sourceId": "shared"
+          }
+        ],
+        "projected": {
+          "outcome": "resolved",
+          "reason": null,
+          "assignments": [
+            {
+              "id": "a",
+              "name": "shared",
+              "method": "source-id"
+            }
+          ]
+        },
+        "operationLocation": "/operations/a"
+      },
+      {
+        "caseId": "same-message-name-different-operation",
+        "scope": "messages",
+        "members": [
+          {
+            "id": "a",
+            "role": "primary",
+            "sourceId": "shared"
+          }
+        ],
+        "projected": {
+          "outcome": "resolved",
+          "reason": null,
+          "assignments": [
+            {
+              "id": "a",
+              "name": "shared",
+              "method": "source-id"
+            }
+          ]
+        },
+        "operationLocation": "/operations/b"
+      },
+      {
+        "caseId": "derived-vs-source",
+        "scope": "operations",
+        "members": [
+          {
+            "id": "a",
+            "sourceKind": "asyncapi-3.1",
+            "sourceDocument": "source/注文.json",
+            "sourceLocation": "/operations/受信"
+          },
+          {
+            "id": "b",
+            "sourceId": "op-br3pw6nk5gi5uwzrmp4ibtyb7y"
+          }
+        ],
+        "projected": {
+          "outcome": "resolved",
+          "reason": null,
+          "assignments": [
+            {
+              "id": "a",
+              "name": "op-br3pw6nk5gi5uwzrmp4ibtyb72lzutdvvfi4bzk6i3u3ofnkgpaq",
+              "method": "expanded"
+            },
+            {
+              "id": "b",
+              "name": "op-br3pw6nk5gi5uwzrmp4ibtyb7y",
+              "method": "source-id"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "derived-vs-override",
+        "scope": "operations",
+        "members": [
+          {
+            "id": "a",
+            "sourceKind": "asyncapi-3.1",
+            "sourceDocument": "source/注文.json",
+            "sourceLocation": "/operations/受信"
+          },
+          {
+            "id": "b",
+            "override": "op-br3pw6nk5gi5uwzrmp4ibtyb7y"
+          }
+        ],
+        "projected": {
+          "outcome": "resolved",
+          "reason": null,
+          "assignments": [
+            {
+              "id": "a",
+              "name": "op-br3pw6nk5gi5uwzrmp4ibtyb72lzutdvvfi4bzk6i3u3ofnkgpaq",
+              "method": "expanded"
+            },
+            {
+              "id": "b",
+              "name": "op-br3pw6nk5gi5uwzrmp4ibtyb7y",
+              "method": "override"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "expanded-vs-source",
+        "scope": "operations",
+        "members": [
+          {
+            "id": "a",
+            "sourceKind": "asyncapi-3.1",
+            "sourceDocument": "source/注文.json",
+            "sourceLocation": "/operations/受信"
+          },
+          {
+            "id": "b",
+            "override": "op-br3pw6nk5gi5uwzrmp4ibtyb7y"
+          },
+          {
+            "id": "c",
+            "sourceId": "op-br3pw6nk5gi5uwzrmp4ibtyb72lzutdvvfi4bzk6i3u3ofnkgpaq"
+          }
+        ],
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "remaining-name-collision",
+          "assignments": []
+        }
+      },
+      {
+        "caseId": "expanded-vs-override",
+        "scope": "operations",
+        "members": [
+          {
+            "id": "a",
+            "sourceKind": "asyncapi-3.1",
+            "sourceDocument": "source/注文.json",
+            "sourceLocation": "/operations/受信"
+          },
+          {
+            "id": "b",
+            "sourceId": "op-br3pw6nk5gi5uwzrmp4ibtyb7y"
+          },
+          {
+            "id": "c",
+            "override": "op-br3pw6nk5gi5uwzrmp4ibtyb72lzutdvvfi4bzk6i3u3ofnkgpaq"
+          }
+        ],
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "remaining-name-collision",
+          "assignments": []
+        }
+      },
+      {
+        "caseId": "override-vs-source",
+        "scope": "operations",
+        "members": [
+          {
+            "id": "a",
+            "override": "shared"
+          },
+          {
+            "id": "b",
+            "sourceId": "shared"
+          }
+        ],
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "remaining-name-collision",
+          "assignments": []
+        }
+      },
+      {
+        "caseId": "derived-vs-derived",
+        "scope": "operations",
+        "members": [
+          {
+            "id": "a",
+            "sourceKind": "asyncapi-3.1",
+            "sourceDocument": "source/注文.json",
+            "sourceLocation": "/operations/受信"
+          },
+          {
+            "id": "b",
+            "sourceKind": "asyncapi-3.1",
+            "sourceDocument": "source/注文.json",
+            "sourceLocation": "/operations/a"
+          }
+        ],
+        "projected": {
+          "outcome": "resolved",
+          "reason": null,
+          "assignments": [
+            {
+              "id": "a",
+              "name": "op-aaaaaaaaaaaaaaaaaaaaaaaaaaaqcaibaeaqcaibaeaqcaibaeaq",
+              "method": "expanded"
+            },
+            {
+              "id": "b",
+              "name": "op-aaaaaaaaaaaaaaaaaaaaaaaaaabaeaqcaibaeaqcaibaeaqcaiba",
+              "method": "expanded"
+            }
+          ]
+        },
+        "collisionVectors": [
+          {
+            "id": "a",
+            "hex": "0000000000000000000000000000000001010101010101010101010101010101"
+          },
+          {
+            "id": "b",
+            "hex": "0000000000000000000000000000000002020202020202020202020202020202"
+          }
+        ]
+      },
+      {
+        "caseId": "complete-digest-collision",
+        "scope": "operations",
+        "members": [
+          {
+            "id": "a",
+            "sourceKind": "asyncapi-3.1",
+            "sourceDocument": "source/注文.json",
+            "sourceLocation": "/operations/受信"
+          },
+          {
+            "id": "b",
+            "sourceKind": "asyncapi-3.1",
+            "sourceDocument": "source/注文.json",
+            "sourceLocation": "/operations/a"
+          }
+        ],
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "remaining-name-collision",
+          "assignments": []
+        },
+        "collisionVectors": [
+          {
+            "id": "a",
+            "hex": "0000000000000000000000000000000001010101010101010101010101010101"
+          },
+          {
+            "id": "b",
+            "hex": "0000000000000000000000000000000001010101010101010101010101010101"
+          }
+        ]
+      },
+      {
+        "caseId": "missing-primary-and-reply-identities",
+        "scope": "messages",
+        "members": [
+          {
+            "id": "a",
+            "role": "primary",
+            "sourceKind": "asyncapi-3.1",
+            "sourceDocument": "source/orders.json"
+          },
+          {
+            "id": "b",
+            "role": "reply"
+          }
+        ],
+        "projected": {
+          "outcome": "fallback",
+          "reason": "missing-stable-source-identity",
+          "assignments": [],
+          "missing": [
+            {
+              "id": "a",
+              "fallback": "unprojected-operation"
+            },
+            {
+              "id": "b",
+              "fallback": "whole-reply-unknown"
+            }
+          ]
+        },
+        "operationLocation": "/operations/a"
+      },
+      {
+        "caseId": "missing-operation-identity",
+        "scope": "operations",
+        "members": [
+          {
+            "id": "a",
+            "sourceLocation": "/operations/a"
+          }
+        ],
+        "projected": {
+          "outcome": "fallback",
+          "reason": "missing-stable-source-identity",
+          "assignments": [],
+          "missing": [
+            {
+              "id": "a",
+              "fallback": "unprojected-operation"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/stableNameExpectations/0",
+      "equals": {
+        "caseId": "ordinary-operation-names",
+        "outcome": "resolved",
+        "reason": null,
+        "assignments": [
+          {
+            "id": "a",
+            "name": "op-br3pw6nk5gi5uwzrmp4ibtyb7y",
+            "method": "derived"
+          },
+          {
+            "id": "b",
+            "name": "source-op",
+            "method": "source-id"
+          }
+        ],
+        "overrideProjectionId": "b32:npr33ybdq6667gpvyy2gjhs5ji",
+        "digestMode": "sha256"
+      }
+    },
+    {
+      "pointer": "/stableNameExpectations/1",
+      "equals": {
+        "caseId": "duplicate-source-identifiers",
+        "outcome": "resolved",
+        "reason": null,
+        "assignments": [
+          {
+            "id": "a",
+            "name": "op-br3pw6nk5gi5uwzrmp4ibtyb7y",
+            "method": "derived"
+          },
+          {
+            "id": "b",
+            "name": "op-cewrjyf4ggvbosn2d7j5blweg4",
+            "method": "derived"
+          }
+        ],
+        "overrideProjectionId": "b32:npr33ybdq6667gpvyy2gjhs5ji",
+        "digestMode": "sha256"
+      }
+    },
+    {
+      "pointer": "/stableNameExpectations/2",
+      "equals": {
+        "caseId": "override-before-refactor",
+        "outcome": "resolved",
+        "reason": null,
+        "assignments": [
+          {
+            "id": "a",
+            "name": "stable-op",
+            "method": "override"
+          }
+        ],
+        "overrideProjectionId": "b32:wdwbnzzsrl6kybjfrrbp3lp7qa",
+        "digestMode": "sha256"
+      }
+    },
+    {
+      "pointer": "/stableNameExpectations/3",
+      "equals": {
+        "caseId": "override-after-refactor",
+        "outcome": "resolved",
+        "reason": null,
+        "assignments": [
+          {
+            "id": "a",
+            "name": "stable-op",
+            "method": "override"
+          }
+        ],
+        "overrideProjectionId": "b32:wdwbnzzsrl6kybjfrrbp3lp7qa",
+        "digestMode": "sha256"
+      }
+    },
+    {
+      "pointer": "/stableNameExpectations/4",
+      "equals": {
+        "caseId": "same-output-without-override",
+        "outcome": "resolved",
+        "reason": null,
+        "assignments": [
+          {
+            "id": "a",
+            "name": "stable-op",
+            "method": "source-id"
+          }
+        ],
+        "overrideProjectionId": "b32:npr33ybdq6667gpvyy2gjhs5ji",
+        "digestMode": "sha256"
+      }
+    },
+    {
+      "pointer": "/stableNameExpectations/5",
+      "equals": {
+        "caseId": "invalid-override",
+        "outcome": "generation-failure",
+        "reason": "invalid-override",
+        "assignments": [],
+        "overrideProjectionId": "b32:pirbpk6xy3squglhkw5sagibu4",
+        "digestMode": "sha256"
+      }
+    },
+    {
+      "pointer": "/stableNameExpectations/6",
+      "equals": {
+        "caseId": "duplicate-overrides",
+        "outcome": "generation-failure",
+        "reason": "duplicate-override",
+        "assignments": [],
+        "overrideProjectionId": "b32:qfxccip7kbogr4vzsqrpivzzeq",
+        "digestMode": "sha256"
+      }
+    },
+    {
+      "pointer": "/stableNameExpectations/7",
+      "equals": {
+        "caseId": "primary-and-reply-local-kind",
+        "outcome": "resolved",
+        "reason": null,
+        "assignments": [
+          {
+            "id": "a",
+            "name": "msg-6wn4ve2mmnyh6wrpnmfg72cro4",
+            "method": "derived"
+          },
+          {
+            "id": "b",
+            "name": "msg-6c5ee6i6q7kcshy3wh2dz6hioe",
+            "method": "derived"
+          }
+        ],
+        "overrideProjectionId": "b32:npr33ybdq6667gpvyy2gjhs5ji",
+        "digestMode": "sha256"
+      }
+    },
+    {
+      "pointer": "/stableNameExpectations/8",
+      "equals": {
+        "caseId": "primary-and-reply-share-scope",
+        "outcome": "generation-failure",
+        "reason": "remaining-name-collision",
+        "assignments": [],
+        "overrideProjectionId": "b32:k3jnxo4sjon37k2aveuoucavbu",
+        "digestMode": "sha256"
+      }
+    },
+    {
+      "pointer": "/stableNameExpectations/9",
+      "equals": {
+        "caseId": "first-operation-message-scope",
+        "outcome": "resolved",
+        "reason": null,
+        "assignments": [
+          {
+            "id": "a",
+            "name": "shared",
+            "method": "source-id"
+          }
+        ],
+        "overrideProjectionId": "b32:npr33ybdq6667gpvyy2gjhs5ji",
+        "digestMode": "sha256"
+      }
+    },
+    {
+      "pointer": "/stableNameExpectations/10",
+      "equals": {
+        "caseId": "same-message-name-different-operation",
+        "outcome": "resolved",
+        "reason": null,
+        "assignments": [
+          {
+            "id": "a",
+            "name": "shared",
+            "method": "source-id"
+          }
+        ],
+        "overrideProjectionId": "b32:npr33ybdq6667gpvyy2gjhs5ji",
+        "digestMode": "sha256"
+      }
+    },
+    {
+      "pointer": "/stableNameExpectations/11",
+      "equals": {
+        "caseId": "derived-vs-source",
+        "outcome": "resolved",
+        "reason": null,
+        "assignments": [
+          {
+            "id": "a",
+            "name": "op-br3pw6nk5gi5uwzrmp4ibtyb72lzutdvvfi4bzk6i3u3ofnkgpaq",
+            "method": "expanded"
+          },
+          {
+            "id": "b",
+            "name": "op-br3pw6nk5gi5uwzrmp4ibtyb7y",
+            "method": "source-id"
+          }
+        ],
+        "overrideProjectionId": "b32:npr33ybdq6667gpvyy2gjhs5ji",
+        "digestMode": "sha256"
+      }
+    },
+    {
+      "pointer": "/stableNameExpectations/12",
+      "equals": {
+        "caseId": "derived-vs-override",
+        "outcome": "resolved",
+        "reason": null,
+        "assignments": [
+          {
+            "id": "a",
+            "name": "op-br3pw6nk5gi5uwzrmp4ibtyb72lzutdvvfi4bzk6i3u3ofnkgpaq",
+            "method": "expanded"
+          },
+          {
+            "id": "b",
+            "name": "op-br3pw6nk5gi5uwzrmp4ibtyb7y",
+            "method": "override"
+          }
+        ],
+        "overrideProjectionId": "b32:tvisujsdogcbnsxae7syz3rq44",
+        "digestMode": "sha256"
+      }
+    },
+    {
+      "pointer": "/stableNameExpectations/13",
+      "equals": {
+        "caseId": "expanded-vs-source",
+        "outcome": "generation-failure",
+        "reason": "remaining-name-collision",
+        "assignments": [],
+        "overrideProjectionId": "b32:tvisujsdogcbnsxae7syz3rq44",
+        "digestMode": "sha256"
+      }
+    },
+    {
+      "pointer": "/stableNameExpectations/14",
+      "equals": {
+        "caseId": "expanded-vs-override",
+        "outcome": "generation-failure",
+        "reason": "remaining-name-collision",
+        "assignments": [],
+        "overrideProjectionId": "b32:gi4gxmr43mk76ndvztrybnjax4",
+        "digestMode": "sha256"
+      }
+    },
+    {
+      "pointer": "/stableNameExpectations/15",
+      "equals": {
+        "caseId": "override-vs-source",
+        "outcome": "generation-failure",
+        "reason": "remaining-name-collision",
+        "assignments": [],
+        "overrideProjectionId": "b32:54u7q2ydjnzdn4js4hi7ty7mpy",
+        "digestMode": "sha256"
+      }
+    },
+    {
+      "pointer": "/stableNameExpectations/16",
+      "equals": {
+        "caseId": "derived-vs-derived",
+        "outcome": "resolved",
+        "reason": null,
+        "assignments": [
+          {
+            "id": "a",
+            "name": "op-aaaaaaaaaaaaaaaaaaaaaaaaaaaqcaibaeaqcaibaeaqcaibaeaq",
+            "method": "expanded"
+          },
+          {
+            "id": "b",
+            "name": "op-aaaaaaaaaaaaaaaaaaaaaaaaaabaeaqcaibaeaqcaibaeaqcaiba",
+            "method": "expanded"
+          }
+        ],
+        "overrideProjectionId": "b32:npr33ybdq6667gpvyy2gjhs5ji",
+        "digestMode": "fixture-vectors"
+      }
+    },
+    {
+      "pointer": "/stableNameExpectations/17",
+      "equals": {
+        "caseId": "complete-digest-collision",
+        "outcome": "generation-failure",
+        "reason": "remaining-name-collision",
+        "assignments": [],
+        "overrideProjectionId": "b32:npr33ybdq6667gpvyy2gjhs5ji",
+        "digestMode": "fixture-vectors"
+      }
+    },
+    {
+      "pointer": "/stableNameExpectations/18",
+      "equals": {
+        "caseId": "missing-primary-and-reply-identities",
+        "outcome": "fallback",
+        "reason": "missing-stable-source-identity",
+        "assignments": [],
+        "missing": [
+          {
+            "id": "a",
+            "fallback": "unprojected-operation"
+          },
+          {
+            "id": "b",
+            "fallback": "whole-reply-unknown"
+          }
+        ],
+        "overrideProjectionId": "b32:npr33ybdq6667gpvyy2gjhs5ji",
+        "digestMode": "sha256"
+      }
+    },
+    {
+      "pointer": "/stableNameExpectations/19",
+      "equals": {
+        "caseId": "missing-operation-identity",
+        "outcome": "fallback",
+        "reason": "missing-stable-source-identity",
+        "assignments": [],
+        "missing": [
+          {
+            "id": "a",
+            "fallback": "unprojected-operation"
+          }
+        ],
+        "overrideProjectionId": "b32:npr33ybdq6667gpvyy2gjhs5ji",
+        "digestMode": "sha256"
+      }
+    }
+  ]
+}

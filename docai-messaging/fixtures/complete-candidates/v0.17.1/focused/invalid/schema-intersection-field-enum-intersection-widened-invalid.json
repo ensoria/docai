@@ -1,0 +1,62 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "enum-intersection-widened",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"integer\",\"allOf\":[{\"enum\":[9007199254740992,9007199254740993]},{\"enum\":[9007199254740993,9007199254740994]}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "int",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "enum",
+                  "valueSource": "[9007199254740992,9007199254740993]"
+                }
+              ],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "enum-intersection-widened",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "int",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "enum",
+                "valueSource": "[9007199254740993]"
+              }
+            ],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    }
+  ]
+}

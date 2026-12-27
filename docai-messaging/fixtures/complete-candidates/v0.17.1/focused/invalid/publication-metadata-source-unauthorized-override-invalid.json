@@ -1,0 +1,45 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "publication-metadata",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "source-unauthorized-override",
+        "factRole": "mandatory-catalog-cell",
+        "featureClass": "credential",
+        "source": {
+          "value": "FIXTURE-PRIVATE-CONTRACT-VALUE",
+          "scope": "partner-contract",
+          "classification": "credential"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "emit-safe-override",
+          "emittedValue": "FIXTURE-PRIVATE-OVERRIDE",
+          "coverage": "complete",
+          "knowledge": "complete"
+        },
+        "safeOverride": {
+          "value": "FIXTURE-PRIVATE-OVERRIDE",
+          "scope": "partner-contract",
+          "sourceAuthorized": false
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/publicationMetadataExpectations/0",
+      "equals": {
+        "caseId": "source-unauthorized-override",
+        "outcome": "generation-failure",
+        "reason": "publication-safe-value-unavailable"
+      }
+    }
+  ]
+}

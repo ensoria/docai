@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "compact",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**payload_required**: yes\n\n**same_as**: Operation r-json-original-operation Message json-original-message Payload application/json",
+      "to": "**payload_required**: no\n\n**same_as**: Operation r-json-original-operation Message json-original-message Payload application/json"
+    }
+  ],
+  "assertions": []
+}

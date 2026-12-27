@@ -1,0 +1,59 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "same-recursive-definition-in-two-fields",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"definitions\":{\"node\":{\"type\":\"object\",\"properties\":{\"next\":{\"$ref\":\"#/definitions/node\"}}}},\"type\":\"object\",\"properties\":{\"right\":{\"$ref\":\"#/definitions/node\"},\"left\":{\"$ref\":\"#/definitions/node\"}}}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#/definitions/node/properties/next",
+              "useSite": "#/properties/left/properties/next",
+              "keyword": "$ref",
+              "reason": "recursive-schema",
+              "placement": "replacement"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "same-recursive-definition-in-two-fields",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#/definitions/node/properties/next",
+            "useSite": "#/properties/left/properties/next",
+            "keyword": "$ref",
+            "reason": "recursive-schema",
+            "placement": "replacement"
+          },
+          {
+            "path": "#/definitions/node/properties/next",
+            "useSite": "#/properties/right/properties/next",
+            "keyword": "$ref",
+            "reason": "recursive-schema",
+            "placement": "replacement"
+          }
+        ]
+      }
+    }
+  ]
+}

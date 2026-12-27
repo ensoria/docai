@@ -1,0 +1,41 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "indexes/sources-asyncapi.md",
+      "operation": "replace",
+      "from": "AsyncAPI 3.1.0 | urn:example:storefront-order-messaging | 1.0.0 | storefront.asyncapi.json | 1.0.0",
+      "to": "AsyncAPI 3.1.0 | urn:example:storefront-order-messaging | 7.2.5 | storefront.asyncapi.json | source-revision-r11"
+    },
+    {
+      "profile": "full",
+      "path": "CONVENTIONS.md",
+      "operation": "replace",
+      "from": "Additive optional fields are backward compatible. Removing or changing a required field requires a new contract version. The logical API is `urn:example:storefront-order-messaging`, and this corpus projects contract version `1.0.0`.",
+      "to": "Additive optional fields are backward compatible. Removing or changing a required field requires a new contract version. The logical API is `urn:example:storefront-order-messaging`, and this corpus projects contract version `7.2.5`."
+    },
+    {
+      "profile": "compact",
+      "path": "indexes/sources-asyncapi.md",
+      "operation": "replace",
+      "from": "AsyncAPI 3.1.0 | urn:example:storefront-order-messaging | 1.0.0 | storefront.asyncapi.json | 1.0.0",
+      "to": "AsyncAPI 3.1.0 | urn:example:storefront-order-messaging | 7.2.5 | storefront.asyncapi.json | source-revision-r11"
+    },
+    {
+      "profile": "compact",
+      "path": "CONVENTIONS.md",
+      "operation": "replace",
+      "from": "Additive optional fields are backward compatible. Removing or changing a required field requires a new contract version. The logical API is `urn:example:storefront-order-messaging`, and this corpus projects contract version `1.0.0`.",
+      "to": "Additive optional fields are backward compatible. Removing or changing a required field requires a new contract version. The logical API is `urn:example:storefront-order-messaging`, and this corpus projects contract version `7.2.5`."
+    },
+    {
+      "profile": "compact",
+      "path": "indexes/sources-asyncapi.md",
+      "operation": "replace",
+      "from": "AsyncAPI 3.1.0 | urn:example:storefront-order-messaging | 7.2.5 | storefront.asyncapi.json | source-revision-r11",
+      "to": "AsyncAPI 3.1.0 | urn:example:storefront-order-messaging | 3.1.0 | storefront.asyncapi.json | source-revision-r11"
+    }
+  ],
+  "assertions": []
+}

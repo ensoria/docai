@@ -1,0 +1,18 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "INDEX.md",
+      "operation": "replace",
+      "from": "\nCompact set: ../compact/\n",
+      "to": ""
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/core/profileLink",
+      "equals": null
+    }
+  ]
+}

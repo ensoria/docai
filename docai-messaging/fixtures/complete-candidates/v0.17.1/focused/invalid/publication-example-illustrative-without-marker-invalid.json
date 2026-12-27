@@ -1,0 +1,59 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "publication-example",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "safe-illustrative-example",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"pattern\":\"^evt_[a-z]+$\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "distributionPolicy": {
+          "authorizedExampleScopes": [
+            "public-example"
+          ]
+        },
+        "sourceExample": {
+          "valueSource": "\"evt_withheld\"",
+          "scope": "public-example",
+          "classification": "credential"
+        },
+        "syntheticExample": {
+          "valueSource": "\"evt_synthetic\"",
+          "scope": "public-example",
+          "classification": "non-secret"
+        },
+        "missingBusinessInput": "the public lifecycle identifier catalog",
+        "projected": {
+          "outcome": "illustrative-example",
+          "reason": "missing-business-values",
+          "example": {
+            "origin": "synthetic",
+            "valueSource": "\"evt_synthetic\""
+          },
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/publicationExampleExpectations/0",
+      "equals": {
+        "caseId": "safe-illustrative-example",
+        "outcome": "illustrative-example",
+        "reason": "missing-business-values",
+        "example": {
+          "origin": "synthetic",
+          "valueSource": "\"evt_synthetic\""
+        },
+        "issues": [],
+        "unknown": "**unknown**: valid example values require the public lifecycle identifier catalog"
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "token-evidence",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "workflow-fallbacks",
+        "fact": "workflowFallbacks",
+        "projected": {
+          "value": {
+            "requiredOperations": [
+              "a-operation",
+              "m-operation"
+            ],
+            "requiredPaths": [
+              "workflows/alpha-delivery.md"
+            ],
+            "supplementalPaths": [
+              "workflows/alpha-observability.md"
+            ],
+            "supplementalUnits": [
+              "whole-fallback"
+            ],
+            "directWholeFile": true,
+            "referenceWholeFile": false
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/tokenEvidenceExpectations/0",
+      "equals": {
+        "caseId": "workflow-fallbacks",
+        "value": {
+          "requiredOperations": [
+            "a-operation",
+            "m-operation"
+          ],
+          "requiredPaths": [
+            "workflows/alpha-delivery.md"
+          ],
+          "supplementalPaths": [
+            "workflows/alpha-observability.md"
+          ],
+          "supplementalUnits": [
+            "selected-sections",
+            "whole-fallback"
+          ],
+          "directWholeFile": true,
+          "referenceWholeFile": false
+        }
+      }
+    }
+  ]
+}

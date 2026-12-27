@@ -1,0 +1,25 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**payload_nullable**: no\n\nThe receiver identifies the applicable lifecycle shape from the complete decoded value.\n\n**variant**: archived\n\n```json\n{\"reason\":\"expired\"}\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | object | always | no | Additional properties are forbidden. |\n| reason | string | always | no | Archival reason |\n\n**variant**: restored\n\n```json\n{\"id\":\"evt_02\"}\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | object | always | no | Additional properties are forbidden. |\n| id | string | always | no | Synthetic event identifier |",
+      "to": "**payload_nullable**: yes\n\nThe receiver selects the integer variant for integer values and the null variant for the JSON null value.\n\n**variant**: integer\n\n```json\n7\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | int | always | yes | Quantity. |\n\n**variant**: null\n\n```json\nnull\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | null | always | yes | `const=null`; Exact null value. |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**payload_nullable**: no\n\nThe receiver identifies the applicable lifecycle shape from the complete decoded value.\n\n**variant**: archived\n\n```json\n{\"reason\":\"expired\"}\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | object | always | no | Additional properties are forbidden. |\n| reason | string | always | no | Archival reason |\n\n**variant**: restored\n\n```json\n{\"id\":\"evt_02\"}\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | object | always | no | Additional properties are forbidden. |\n| id | string | always | no | Synthetic event identifier |",
+      "to": "**payload_nullable**: yes\n\nThe receiver selects the integer variant for integer values and the null variant for the JSON null value.\n\n**variant**: integer\n\n```json\n7\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | int | always | yes | Quantity. |\n\n**variant**: null\n\n```json\nnull\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | null | always | yes | `const=null`; Exact null value. |"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/completeProfilePair/projection/docaiMessaging",
+      "equals": "1.0.0"
+    }
+  ]
+}

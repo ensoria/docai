@@ -1,0 +1,36 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "int64-empty-intersection",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"number\",\"allOf\":[{\"format\":\"int64\"},{\"exclusiveMaximum\":-9223372036854775808}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "provably-empty-supported-schema",
+          "example": null,
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "int64-empty-intersection",
+        "outcome": "replacement-unsupported",
+        "reason": "provably-empty-supported-schema",
+        "example": null,
+        "issues": []
+      }
+    }
+  ]
+}

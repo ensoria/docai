@@ -1,0 +1,44 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "publication-metadata",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "no-safe-location",
+        "factRole": "client-relevant-contract",
+        "featureClass": "credential",
+        "source": {
+          "value": "FIXTURE-PRIVATE-CONTRACT-VALUE",
+          "scope": "partner-contract",
+          "classification": "credential"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "emit-unsupported",
+          "markerReason": "sensitive credential withheld at FIXTURE-PRIVATE-LOCATION",
+          "coverage": "requires-source",
+          "knowledge": "complete"
+        },
+        "sourceLocation": {
+          "value": "FIXTURE-PRIVATE-LOCATION",
+          "scope": "internal-contract"
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/publicationMetadataExpectations/0",
+      "equals": {
+        "caseId": "no-safe-location",
+        "outcome": "generation-failure",
+        "reason": "publication-safe-value-unavailable"
+      }
+    }
+  ]
+}

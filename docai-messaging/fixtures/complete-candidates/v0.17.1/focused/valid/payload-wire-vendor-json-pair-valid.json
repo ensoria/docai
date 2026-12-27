@@ -1,0 +1,25 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**media_type**: application/json\n\n**payload_nullable**: no\n\n**variant**: kind = \"created\"",
+      "to": "**media_type**: application/vnd.example.order+json\n\n**payload_nullable**: no\n\n**variant**: kind = \"created\""
+    },
+    {
+      "profile": "compact",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**media_type**: application/json\n\n**payload_nullable**: no\n\n**variant**: kind = \"created\"",
+      "to": "**media_type**: application/vnd.example.order+json\n\n**payload_nullable**: no\n\n**variant**: kind = \"created\""
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/completeProfilePair/projection/docaiMessaging",
+      "equals": "0.17.1"
+    }
+  ]
+}

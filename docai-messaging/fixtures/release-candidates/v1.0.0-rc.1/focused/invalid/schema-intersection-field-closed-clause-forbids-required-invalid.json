@@ -1,0 +1,42 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "closed-clause-forbids-required",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"allOf\":[{\"properties\":{\"a\":{\"type\":\"string\"}},\"additionalProperties\":false},{\"required\":[\"b\"],\"properties\":{\"b\":{\"type\":\"string\"}}}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "yes",
+          "rows": [
+            {
+              "path": "$",
+              "type": "any",
+              "requiredness": "yes",
+              "nullable": "yes",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "closed-clause-forbids-required",
+        "payloadNullable": null,
+        "rows": [],
+        "reason": "provably-empty-supported-schema"
+      }
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "token-evidence",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "component-accounting",
+        "fact": "accounting",
+        "projected": {
+          "value": {
+            "runCount": 75,
+            "sampleTask": "construct-create-order",
+            "sample": {
+              "full": {
+                "envelopeBytes": 18698,
+                "envelopeSha256": "sha256:ebbb91fdba1cb8944177b4e7e2e2dd2e0a38bace28a3911fa59a913fd3aba81b",
+                "sharedContextTokens": 68,
+                "formatSpecificInstructionTokens": 86,
+                "toolResultContextTokens": 503,
+                "documentTokens": 4161,
+                "componentTokenSum": 4818,
+                "boundaryTokenDelta": 0,
+                "totalTaskInputTokens": 4818
+              },
+              "compact": {
+                "envelopeBytes": 18755,
+                "envelopeSha256": "sha256:371576251985691624627acb60fb4fea016ef98638cf0b071052a988bf88f91c",
+                "sharedContextTokens": 68,
+                "formatSpecificInstructionTokens": 99,
+                "toolResultContextTokens": 497,
+                "documentTokens": 4108,
+                "componentTokenSum": 4772,
+                "boundaryTokenDelta": 0,
+                "totalTaskInputTokens": 4772
+              },
+              "baseline": {
+                "envelopeBytes": 9835,
+                "envelopeSha256": "sha256:b0f21fb549a326f7038e505d426f747a4a26a930ca19780dcf22e376c7366aac",
+                "sharedContextTokens": 68,
+                "formatSpecificInstructionTokens": 115,
+                "toolResultContextTokens": 201,
+                "documentTokens": 1770,
+                "componentTokenSum": 2154,
+                "boundaryTokenDelta": 0,
+                "totalTaskInputTokens": 2154
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/tokenEvidenceExpectations/0",
+      "equals": {
+        "caseId": "component-accounting",
+        "value": {
+          "runCount": 75,
+          "sampleTask": "construct-create-order",
+          "sample": {
+            "full": {
+              "envelopeBytes": 18698,
+              "envelopeSha256": "sha256:ebbb91fdba1cb8944177b4e7e2e2dd2e0a38bace28a3911fa59a913fd3aba81b",
+              "sharedContextTokens": 68,
+              "formatSpecificInstructionTokens": 86,
+              "toolResultContextTokens": 503,
+              "documentTokens": 4161,
+              "componentTokenSum": 4818,
+              "boundaryTokenDelta": 0,
+              "totalTaskInputTokens": 4818
+            },
+            "compact": {
+              "envelopeBytes": 18755,
+              "envelopeSha256": "sha256:371576251985691624627acb60fb4fea016ef98638cf0b071052a988bf88f91c",
+              "sharedContextTokens": 68,
+              "formatSpecificInstructionTokens": 99,
+              "toolResultContextTokens": 497,
+              "documentTokens": 4108,
+              "componentTokenSum": 4772,
+              "boundaryTokenDelta": 0,
+              "totalTaskInputTokens": 4772
+            },
+            "baseline": {
+              "envelopeBytes": 9835,
+              "envelopeSha256": "sha256:b0f21fb549a326f7038e505d426f747a4a26a930ca19780dcf22e376c7366aac",
+              "sharedContextTokens": 68,
+              "formatSpecificInstructionTokens": 115,
+              "toolResultContextTokens": 201,
+              "documentTokens": 1770,
+              "componentTokenSum": 2154,
+              "boundaryTokenDelta": 0,
+              "totalTaskInputTokens": 2154
+            }
+          }
+        }
+      }
+    }
+  ]
+}

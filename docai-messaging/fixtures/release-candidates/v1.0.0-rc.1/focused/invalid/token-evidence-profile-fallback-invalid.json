@@ -1,0 +1,53 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "token-evidence",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "profile-fallback",
+        "fact": "profileFallback",
+        "projected": {
+          "value": {
+            "entryPath": "compact/INDEX.md",
+            "selectedRoot": "full",
+            "targetPaths": [
+              "full/INDEX.md",
+              "full/indexes/operations-broad.md",
+              "full/CONVENTIONS.md",
+              "full/channels/orders.md",
+              "full/indexes/sources-asyncapi.md",
+              "full/indexes/sources-contexts-behavior.md"
+            ],
+            "fullTokens": 4819,
+            "fallbackTokens": 4817,
+            "delta": 767
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/tokenEvidenceExpectations/0",
+      "equals": {
+        "caseId": "profile-fallback",
+        "value": {
+          "entryPath": "compact/INDEX.md",
+          "selectedRoot": "full",
+          "targetPaths": [
+            "full/INDEX.md",
+            "full/indexes/operations-broad.md",
+            "full/CONVENTIONS.md",
+            "full/channels/orders.md",
+            "full/indexes/sources-asyncapi.md",
+            "full/indexes/sources-contexts-behavior.md"
+          ],
+          "fullTokens": 4819,
+          "fallbackTokens": 5586,
+          "delta": 767
+        }
+      }
+    }
+  ]
+}

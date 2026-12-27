@@ -1,0 +1,70 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "exact-bound-weakened",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"allOf\":[{\"type\":[\"number\",\"null\"],\"minimum\":9007199254740992},{\"type\":\"integer\",\"minimum\":9007199254740993,\"exclusiveMaximum\":9007199254740995}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "int",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minimum",
+                  "valueSource": "9007199254740992"
+                },
+                {
+                  "keyword": "exclusiveMaximum",
+                  "valueSource": "9007199254740995"
+                }
+              ],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "exact-bound-weakened",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "int",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minimum",
+                "valueSource": "9007199254740993"
+              },
+              {
+                "keyword": "exclusiveMaximum",
+                "valueSource": "9007199254740995"
+              }
+            ],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    }
+  ]
+}

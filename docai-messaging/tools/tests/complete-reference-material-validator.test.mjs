@@ -366,6 +366,23 @@ test("DM-REF-003 defers ownership when Core operation routing is invalid", () =>
   assert.equal(result.diagnostics.some((entry) => entry.ruleId === "DM-REF-003"), false);
 });
 
+nodeTest("DM-IDX-005 stays primary for an independently ineligible context path", () => {
+  for (const [target, required] of [["references/invalid.md", true], ["references/invalid.txt", false]]) {
+    const documentSet = cloneDocumentSet();
+    routeSupplementalReference(documentSet, target);
+    if (required) {
+      const root = documentSet.files.find(file => file.path === "INDEX.md");
+      root.content = root.content.replace(`| none | ${target} |`, `| ${target} | none |`);
+      root.bytes = Buffer.from(root.content, "utf8");
+    }
+    documentSet.diagnostics.push({ ruleId: "DM-ID-004", file: target, line: 1,
+      message: "Document-set file could not be loaded.", severity: "error", cascade: false });
+    const result = validateCompleteDocumentSet(documentSet, { wholeSet: false });
+    assert.deepEqual(result.diagnostics.filter(entry => entry.ruleId === "DM-IDX-005")
+      .map(entry => entry.cascade), [false], target);
+  }
+});
+
 test("DM-REF-001 through DM-REF-003 maintain complete-scope rule correspondence", () => {
   const catalog = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
   const referenceMaterialRules = catalog.rules.filter((entry) => (

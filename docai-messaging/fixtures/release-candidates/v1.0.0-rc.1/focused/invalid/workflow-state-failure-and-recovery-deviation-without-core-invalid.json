@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/alpha-delivery.md",
+      "operation": "replace",
+      "from": "## Failure and Recovery\n\n- On timeout, retry with the retained alpha event identifier",
+      "to": "## Failure and Recovery\n\n**deviation**: Error Handling retries a timeout using the retained alpha event identifier"
+    }
+  ],
+  "assertions": []
+}

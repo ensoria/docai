@@ -1,0 +1,51 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "draft07-does-not-register-byte",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"byte\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"Zg==\"",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": "unrecognized-format",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "format",
+              "reason": "unrecognized-format",
+              "placement": "localized"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "draft07-does-not-register-byte",
+        "outcome": "localized-unsupported",
+        "reason": "unrecognized-format",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "format",
+            "reason": "unrecognized-format",
+            "placement": "localized"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "publicationScope": {
+    "identity": "docai-messaging-conformance",
+    "version": "1.0.0",
+    "compatibilityScope": "compatibility-core",
+    "docaiMessagingVersion": "1.0.0",
+    "profiles": [
+      "full"
+    ]
+  },
+  "projectionManifest": {
+    "path": "source/projection-input-manifest.json",
+    "sha256": "sha256:fedf98c543b22ce90aa1253ba964bb0d431c92ee5149b2c773ac6e3b20d91613"
+  },
+  "adapterMappings": [
+    {
+      "class": "behavior-source",
+      "target": "behavior-configuration@fixture-1",
+      "ruleVersion": "1.0.0"
+    },
+    {
+      "class": "header-encoding",
+      "target": "kafka-record-headers;value-encoding=utf-8",
+      "ruleVersion": "1.0.0"
+    },
+    {
+      "class": "payload-wire",
+      "target": "application/json",
+      "ruleVersion": "docai-messaging-1.0.0"
+    },
+    {
+      "class": "schema",
+      "target": "application/vnd.aai.asyncapi+json;version=3.1.0",
+      "ruleVersion": "docai-messaging-1.0.0"
+    },
+    {
+      "class": "source",
+      "target": "AsyncAPI 3.1.0",
+      "ruleVersion": "1.0.0"
+    }
+  ]
+}

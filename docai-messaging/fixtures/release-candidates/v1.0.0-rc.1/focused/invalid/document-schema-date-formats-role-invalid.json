@@ -1,0 +1,48 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "CONVENTIONS.md",
+      "operation": "replace",
+      "from": "| \"date-time\" | constraint | An RFC 3339 date-time string with an explicit offset. |",
+      "to": "| \"date\" | constraint | An RFC 3339 full-date string with a Gregorian calendar day. |\n| \"date-time\" | constraint | An RFC 3339 date-time string with an explicit offset. |"
+    },
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "\"createdAt\": \"2026-01-02T03:05:00Z\",",
+      "to": "\"createdAt\": \"2026-01-02T03:05:00Z\",\n  \"businessDate\": \"2024-02-29\","
+    },
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| createdAt | string | always | no | `format=\"date-time\"`; Order creation time. |",
+      "to": "| createdAt | string | always | no | `format=\"date-time\"`; Order creation time. |\n| businessDate | string | optional | no | `format=\"date\"`; Calendar day for the order. |"
+    },
+    {
+      "profile": "compact",
+      "path": "CONVENTIONS.md",
+      "operation": "replace",
+      "from": "| \"date-time\" | constraint | An RFC 3339 date-time string with an explicit offset. |",
+      "to": "| \"date\" | constraint | An RFC 3339 full-date string with a Gregorian calendar day. |\n| \"date-time\" | constraint | An RFC 3339 date-time string with an explicit offset. |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "\"createdAt\":\"2026-01-02T03:05:00Z\",",
+      "to": "\"createdAt\":\"2026-01-02T03:05:00Z\",\"businessDate\":\"2024-02-29\","
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| createdAt | string | always | no | `format=\"date-time\"`; Order creation time. |",
+      "to": "| createdAt | string | always | no | `format=\"date-time\"`; Order creation time. |\n| businessDate | string | optional | no | `format_annotation=\"date\"`; Calendar day for the order. |"
+    }
+  ],
+  "assertions": []
+}

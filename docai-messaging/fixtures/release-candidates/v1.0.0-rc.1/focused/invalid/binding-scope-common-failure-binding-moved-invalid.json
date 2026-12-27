@@ -1,0 +1,79 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "binding-scope",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "common-failure-binding-moved",
+        "slot": "common-failure",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the common-failure role."
+        },
+        "sourceLocation": "source.json#/bindings/common-failure",
+        "publicationMappings": [
+          {
+            "sourceId": "fixture-binding-catalog",
+            "docaiMessagingVersion": "1.0.0",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "message",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "message-binding-rule",
+            "ruleVersion": "1.0.0"
+          }
+        ],
+        "owner": "broker-fault",
+        "projected": {
+          "slot": "operation",
+          "owner": null,
+          "state": "expanded",
+          "coverage": "complete",
+          "knowledge": "complete",
+          "contract": {
+            "protocol": "kafka",
+            "property": "client-role",
+            "valueRule": "Use the common-failure role."
+          },
+          "marker": null,
+          "adapter": {
+            "sourceId": "fixture-binding-catalog",
+            "ruleId": "message-binding-rule",
+            "ruleVersion": "1.0.0"
+          },
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/bindingScopeExpectations/0",
+      "equals": {
+        "caseId": "common-failure-binding-moved",
+        "slot": "common-failure",
+        "owner": "broker-fault",
+        "state": "expanded",
+        "coverage": "complete",
+        "knowledge": "complete",
+        "contract": {
+          "protocol": "kafka",
+          "property": "client-role",
+          "valueRule": "Use the common-failure role."
+        },
+        "marker": null,
+        "adapter": {
+          "sourceId": "fixture-binding-catalog",
+          "ruleId": "message-binding-rule",
+          "ruleVersion": "1.0.0"
+        },
+        "reason": null
+      }
+    }
+  ]
+}

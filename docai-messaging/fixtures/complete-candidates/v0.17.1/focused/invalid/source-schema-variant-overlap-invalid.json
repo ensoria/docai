@@ -1,0 +1,63 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "integer-subset-of-number",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"anyOf\":[{\"type\":\"integer\"},{\"type\":\"number\"}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "quantity",
+              "exampleSource": "2"
+            },
+            {
+              "selector": "state",
+              "exampleSource": "\"ready\""
+            }
+          ]
+        },
+        "projected": {
+          "outcome": "validated-variants",
+          "reason": "exact-variant-mapping-unavailable",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "anyOf",
+              "reason": "exact-variant-mapping-unavailable",
+              "placement": "unresolved"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "integer-subset-of-number",
+        "outcome": "generation-failure",
+        "reason": "exact-variant-mapping-unavailable",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "anyOf",
+            "reason": "exact-variant-mapping-unavailable",
+            "placement": "unresolved"
+          }
+        ]
+      }
+    }
+  ]
+}

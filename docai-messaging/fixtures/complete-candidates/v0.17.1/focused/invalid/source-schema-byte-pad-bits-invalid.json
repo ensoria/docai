@@ -1,0 +1,44 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "canonical-synthetic-fallback",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"byte\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"Zh==\"",
+        "syntheticExample": "\"Zg==\"",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "\"Zh==\""
+          },
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "canonical-synthetic-fallback",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "synthetic",
+          "valueSource": "\"Zg==\""
+        },
+        "issues": []
+      }
+    }
+  ]
+}

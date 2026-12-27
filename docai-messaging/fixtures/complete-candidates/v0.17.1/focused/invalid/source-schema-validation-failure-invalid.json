@@ -1,0 +1,37 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "validation-capability-failure",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": false
+        },
+        "sourceExample": "\"uncertified\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "example-production-unavailable",
+          "example": null,
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "validation-capability-failure",
+        "outcome": "generation-failure",
+        "reason": "example-validation-unavailable",
+        "example": null,
+        "issues": []
+      }
+    }
+  ]
+}

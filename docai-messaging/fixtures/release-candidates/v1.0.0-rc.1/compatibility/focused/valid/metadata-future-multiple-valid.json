@@ -1,0 +1,12 @@
+{
+  "readerVersion": "1.0.0",
+  "stamp": "> docai-messaging: 1.1.0 | profile: full | perspective: app | coverage: complete | knowledge: complete | source_refs: all | z: 1 | a.b_2: 2",
+  "equals": {
+    "docai-messaging": "1.1.0",
+    "profile": "full",
+    "perspective": "app",
+    "coverage": "complete",
+    "knowledge": "complete",
+    "source_refs": "all"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "opaque-wire-contract",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "unestablished-integrity-rule",
+        "source": {
+          "mediaType": "application/octet-stream",
+          "decodedValueModel": "opaque-bytes",
+          "description": "Opaque receipt bytes",
+          "sizeLimit": "4 MiB",
+          "integrity": null
+        },
+        "projected": {
+          "mediaType": "application/octet-stream",
+          "raw": {
+            "description": "Opaque receipt bytes",
+            "sizeLimit": "4 MiB",
+            "integrity": "none"
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/opaqueWireExpectations/0",
+      "equals": {
+        "caseId": "unestablished-integrity-rule",
+        "mediaType": "application/octet-stream",
+        "raw": null
+      }
+    }
+  ]
+}

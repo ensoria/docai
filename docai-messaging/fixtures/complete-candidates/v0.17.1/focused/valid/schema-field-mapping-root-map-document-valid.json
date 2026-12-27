@@ -1,0 +1,25 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/alpha.md",
+      "operation": "replace",
+      "from": "#### Payload\n\nnone",
+      "to": "#### Payload\n\n**payload_required**: yes\n\n**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\"acct\":[{\"amount\":0}]}\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | map<string, object[]> | yes | no | Account records. |\n| $.{key} | object[] | yes | no | Records for the account. |\n| $.{key}[] | object | yes | no | Additional properties are forbidden. |\n| $.{key}[].amount | number | yes | no | `minimum=0`; Record amount. |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/alpha.md",
+      "operation": "replace",
+      "from": "#### Payload\n\nnone",
+      "to": "#### Payload\n\n**payload_required**: yes\n\n**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\"acct\":[{\"amount\":0}]}\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | map<string, object[]> | yes | no | Account records. |\n| $.{key} | object[] | yes | no | Records for the account. |\n| $.{key}[] | object | yes | no | Additional properties are forbidden. |\n| $.{key}[].amount | number | yes | no | `minimum=0`; Record amount. |"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/completeProfilePair/projection/docaiMessaging",
+      "equals": "0.17.1"
+    }
+  ]
+}

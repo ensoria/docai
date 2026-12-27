@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | object | always | no | Additional properties are forbidden. |\n| createdAt | string | always | no | `format=\"date-time\"`; Order creation time. |\n| orderId | string | always | no | `pattern=\"^ord_[A-Za-z0-9]+$\"`; Order identifier. |\n| status | string | always | no | `const=\"created\"`; Created state. |",
+      "to": "**field_defaults**: Required=yes\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | object | always | no | Additional properties are forbidden. |\n| createdAt | string | always | no | `format=\"date-time\"`; Order creation time. |\n| orderId | string | always | no | `pattern=\"^ord_[A-Za-z0-9]+$\"`; Order identifier. |\n| status | string | always | no | `const=\"created\"`; Created state. |"
+    }
+  ],
+  "assertions": []
+}

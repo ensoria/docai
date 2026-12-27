@@ -1,0 +1,70 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "typed-enum-unfiltered",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"allOf\":[{\"type\":\"number\",\"enum\":[1,1.5,2]},{\"type\":\"integer\",\"minimum\":2}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "int",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "enum",
+                  "valueSource": "[1,1.5,2]"
+                },
+                {
+                  "keyword": "minimum",
+                  "valueSource": "2"
+                }
+              ],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "typed-enum-unfiltered",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "int",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "enum",
+                "valueSource": "[2]"
+              },
+              {
+                "keyword": "minimum",
+                "valueSource": "2"
+              }
+            ],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    }
+  ]
+}

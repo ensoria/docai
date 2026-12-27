@@ -1,0 +1,50 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "binding-scope",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "message-missing-version-emitted-as-none",
+        "slot": "message",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": null,
+          "property": "client-role",
+          "valueRule": "Use the message role."
+        },
+        "sourceLocation": "source.json#/bindings/message",
+        "publicationMappings": [],
+        "owner": "order-created",
+        "projected": {
+          "slot": "message",
+          "owner": "order-created",
+          "state": "none",
+          "coverage": "complete",
+          "knowledge": "complete",
+          "contract": null,
+          "marker": null,
+          "adapter": null,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/bindingScopeExpectations/0",
+      "equals": {
+        "caseId": "message-missing-version-emitted-as-none",
+        "slot": "message",
+        "owner": "order-created",
+        "state": "unknown",
+        "coverage": "complete",
+        "knowledge": "requires-input",
+        "contract": null,
+        "marker": "**unknown**: message binding version requires source.json#/bindings/message",
+        "adapter": null,
+        "reason": null
+      }
+    }
+  ]
+}

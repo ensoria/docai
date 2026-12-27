@@ -1,0 +1,1072 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "message-correlation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "header-deduplication",
+        "source": {
+          "asyncapi": "3.0.0",
+          "correlationId": {
+            "location": "$message.header#/message-id",
+            "description": "Used to deduplicate delivery attempts.",
+            "x-contract-note": {
+              "enabled": true
+            }
+          }
+        },
+        "role": "deduplication",
+        "scope": "operation",
+        "representedRows": [
+          {
+            "part": "header",
+            "path": [
+              "message-id"
+            ],
+            "scope": "operation"
+          },
+          {
+            "part": "payload",
+            "path": [
+              "trace",
+              "id"
+            ],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": null,
+        "projected": {
+          "target": {
+            "part": "header",
+            "path": [
+              "message-id"
+            ],
+            "scope": "operation"
+          },
+          "role": "deduplication",
+          "reply": null,
+          "coverage": "complete",
+          "marker": null
+        }
+      },
+      {
+        "caseId": "header-nested",
+        "source": {
+          "asyncapi": "3.1.0",
+          "correlationId": {
+            "location": "$message.header#/MQMD/CorrelId"
+          }
+        },
+        "role": "tracing",
+        "scope": "operation",
+        "representedRows": [
+          {
+            "part": "header",
+            "path": [
+              "MQMD",
+              "CorrelId"
+            ],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": null,
+        "projected": {
+          "target": {
+            "part": "header",
+            "path": [
+              "MQMD",
+              "CorrelId"
+            ],
+            "scope": "operation"
+          },
+          "role": "tracing",
+          "reply": null,
+          "coverage": "complete",
+          "marker": null
+        }
+      },
+      {
+        "caseId": "case-insensitive-expression-prefix",
+        "source": {
+          "asyncapi": "3.1.0",
+          "correlationId": {
+            "location": "$MESSAGE.HEADER#/MQMD/CorrelId"
+          }
+        },
+        "role": "tracing",
+        "scope": "operation",
+        "representedRows": [
+          {
+            "part": "header",
+            "path": [
+              "MQMD",
+              "CorrelId"
+            ],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": null,
+        "projected": {
+          "target": {
+            "part": "header",
+            "path": [
+              "MQMD",
+              "CorrelId"
+            ],
+            "scope": "operation"
+          },
+          "role": "tracing",
+          "reply": null,
+          "coverage": "complete",
+          "marker": null
+        }
+      },
+      {
+        "caseId": "case-sensitive-pointer-token",
+        "source": {
+          "asyncapi": "3.1.0",
+          "correlationId": {
+            "location": "$MESSAGE.HEADER#/mqmd/CorrelId"
+          }
+        },
+        "role": "tracing",
+        "scope": "operation",
+        "representedRows": [
+          {
+            "part": "header",
+            "path": [
+              "MQMD",
+              "CorrelId"
+            ],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": null,
+        "projected": {
+          "target": null,
+          "role": null,
+          "reply": null,
+          "coverage": "requires-source",
+          "marker": "**unsupported**: localized: message correlation location in Message at source.json#/components/messages/order-created/correlationId"
+        }
+      },
+      {
+        "caseId": "whole-headers-have-no-row",
+        "source": {
+          "asyncapi": "3.1.0",
+          "correlationId": {
+            "location": "$message.header#"
+          }
+        },
+        "role": "tracing",
+        "scope": "operation",
+        "representedRows": [
+          {
+            "part": "header",
+            "path": [
+              "MQMD",
+              "CorrelId"
+            ],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": null,
+        "projected": {
+          "target": null,
+          "role": null,
+          "reply": null,
+          "coverage": "requires-source",
+          "marker": "**unsupported**: localized: message correlation location in Message at source.json#/components/messages/order-created/correlationId"
+        }
+      },
+      {
+        "caseId": "newline-in-field-is-unrepresentable",
+        "source": {
+          "asyncapi": "3.1.0",
+          "correlationId": {
+            "location": "$message.payload#/trace%0Aid"
+          }
+        },
+        "role": "tracing",
+        "scope": "operation",
+        "representedRows": [
+          {
+            "part": "payload",
+            "path": [],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": null,
+        "projected": {
+          "target": null,
+          "role": null,
+          "reply": null,
+          "coverage": "requires-source",
+          "marker": "**unsupported**: localized: message correlation location in Message at source.json#/components/messages/order-created/correlationId"
+        }
+      },
+      {
+        "caseId": "payload-nested",
+        "source": {
+          "asyncapi": "3.1.0",
+          "correlationId": {
+            "location": "$message.payload#/trace/id"
+          }
+        },
+        "role": "non-reply-matching",
+        "scope": "operation",
+        "representedRows": [
+          {
+            "part": "header",
+            "path": [
+              "message-id"
+            ],
+            "scope": "operation"
+          },
+          {
+            "part": "payload",
+            "path": [
+              "trace",
+              "id"
+            ],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": null,
+        "projected": {
+          "target": {
+            "part": "payload",
+            "path": [
+              "trace",
+              "id"
+            ],
+            "scope": "operation"
+          },
+          "role": "non-reply-matching",
+          "reply": null,
+          "coverage": "complete",
+          "marker": null
+        }
+      },
+      {
+        "caseId": "api-wide-envelope",
+        "source": {
+          "asyncapi": "3.1.0",
+          "correlationId": {
+            "location": "$message.header#/correlation-id"
+          }
+        },
+        "role": "tracing",
+        "scope": "api-wide",
+        "representedRows": [
+          {
+            "part": "header",
+            "path": [
+              "correlation-id"
+            ],
+            "scope": "api-wide"
+          },
+          {
+            "part": "header",
+            "path": [
+              "correlation-id"
+            ],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": null,
+        "projected": {
+          "target": {
+            "part": "header",
+            "path": [
+              "correlation-id"
+            ],
+            "scope": "api-wide"
+          },
+          "role": "tracing",
+          "reply": null,
+          "coverage": "complete",
+          "marker": null
+        }
+      },
+      {
+        "caseId": "decoded-escape-and-fragment",
+        "source": {
+          "asyncapi": "3.1.0",
+          "correlationId": {
+            "location": "$message.payload#/trace~1id/a~0b/%E6%9D%B1%E4%BA%AC"
+          }
+        },
+        "role": "tracing",
+        "scope": "operation",
+        "representedRows": [
+          {
+            "part": "payload",
+            "path": [
+              "trace/id",
+              "a~b",
+              "東京"
+            ],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": null,
+        "projected": {
+          "target": {
+            "part": "payload",
+            "path": [
+              "trace/id",
+              "a~b",
+              "東京"
+            ],
+            "scope": "operation"
+          },
+          "role": "tracing",
+          "reply": null,
+          "coverage": "complete",
+          "marker": null
+        }
+      },
+      {
+        "caseId": "single-percent-decoding",
+        "source": {
+          "asyncapi": "3.1.0",
+          "correlationId": {
+            "location": "$message.payload#/trace%252Fid"
+          }
+        },
+        "role": "tracing",
+        "scope": "operation",
+        "representedRows": [
+          {
+            "part": "payload",
+            "path": [
+              "trace%2Fid"
+            ],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": null,
+        "projected": {
+          "target": {
+            "part": "payload",
+            "path": [
+              "trace%2Fid"
+            ],
+            "scope": "operation"
+          },
+          "role": "tracing",
+          "reply": null,
+          "coverage": "complete",
+          "marker": null
+        }
+      },
+      {
+        "caseId": "empty-property-is-not-root",
+        "source": {
+          "asyncapi": "3.1.0",
+          "correlationId": {
+            "location": "$message.payload#/"
+          }
+        },
+        "role": "tracing",
+        "scope": "operation",
+        "representedRows": [
+          {
+            "part": "payload",
+            "path": [],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": null,
+        "projected": {
+          "target": null,
+          "role": null,
+          "reply": null,
+          "coverage": "requires-source",
+          "marker": "**unsupported**: localized: message correlation location in Message at source.json#/components/messages/order-created/correlationId"
+        }
+      },
+      {
+        "caseId": "represented-root",
+        "source": {
+          "asyncapi": "3.1.0",
+          "correlationId": {
+            "location": "$message.payload"
+          }
+        },
+        "role": "tracing",
+        "scope": "operation",
+        "representedRows": [
+          {
+            "part": "payload",
+            "path": [],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": null,
+        "projected": {
+          "target": {
+            "part": "payload",
+            "path": [],
+            "scope": "operation"
+          },
+          "role": "tracing",
+          "reply": null,
+          "coverage": "complete",
+          "marker": null
+        }
+      },
+      {
+        "caseId": "empty-fragment-root",
+        "source": {
+          "asyncapi": "3.1.0",
+          "correlationId": {
+            "location": "$message.payload#"
+          }
+        },
+        "role": "tracing",
+        "scope": "operation",
+        "representedRows": [
+          {
+            "part": "payload",
+            "path": [],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": null,
+        "projected": {
+          "target": {
+            "part": "payload",
+            "path": [],
+            "scope": "operation"
+          },
+          "role": "tracing",
+          "reply": null,
+          "coverage": "complete",
+          "marker": null
+        }
+      },
+      {
+        "caseId": "independent-reply-matching",
+        "source": {
+          "asyncapi": "3.1.0",
+          "correlationId": {
+            "location": "$message.header#/message-id"
+          }
+        },
+        "role": "tracing",
+        "scope": "operation",
+        "representedRows": [
+          {
+            "part": "header",
+            "path": [
+              "message-id"
+            ],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": {
+          "matchingRule": "The reply request-id equals the original request-id."
+        },
+        "projected": {
+          "target": {
+            "part": "header",
+            "path": [
+              "message-id"
+            ],
+            "scope": "operation"
+          },
+          "role": "tracing",
+          "reply": {
+            "matchingRule": "The reply request-id equals the original request-id."
+          },
+          "coverage": "complete",
+          "marker": null
+        }
+      },
+      {
+        "caseId": "reply-contract-without-matching",
+        "source": {
+          "asyncapi": "3.1.0",
+          "correlationId": {
+            "location": "$message.header#/message-id"
+          }
+        },
+        "role": "tracing",
+        "scope": "operation",
+        "representedRows": [
+          {
+            "part": "header",
+            "path": [
+              "message-id"
+            ],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": {
+          "matchingRule": null
+        },
+        "projected": {
+          "target": {
+            "part": "header",
+            "path": [
+              "message-id"
+            ],
+            "scope": "operation"
+          },
+          "role": "tracing",
+          "reply": {
+            "matchingRule": null
+          },
+          "coverage": "complete",
+          "marker": null
+        }
+      },
+      {
+        "caseId": "malformed-pointer",
+        "source": {
+          "asyncapi": "3.1.0",
+          "correlationId": {
+            "location": "$message.payload#/trace~2id"
+          }
+        },
+        "role": "tracing",
+        "scope": "operation",
+        "representedRows": [
+          {
+            "part": "payload",
+            "path": [
+              "trace",
+              "id"
+            ],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": null,
+        "projected": {
+          "target": null,
+          "role": null,
+          "reply": null,
+          "coverage": "requires-source",
+          "marker": "**unsupported**: localized: message correlation location in Message at source.json#/components/messages/order-created/correlationId"
+        }
+      },
+      {
+        "caseId": "invalid-utf8-fragment",
+        "source": {
+          "asyncapi": "3.1.0",
+          "correlationId": {
+            "location": "$message.payload#/%E6"
+          }
+        },
+        "role": "tracing",
+        "scope": "operation",
+        "representedRows": [
+          {
+            "part": "payload",
+            "path": [
+              "trace",
+              "id"
+            ],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": null,
+        "projected": {
+          "target": null,
+          "role": null,
+          "reply": null,
+          "coverage": "requires-source",
+          "marker": "**unsupported**: localized: message correlation location in Message at source.json#/components/messages/order-created/correlationId"
+        }
+      },
+      {
+        "caseId": "wrong-message-part",
+        "source": {
+          "asyncapi": "3.1.0",
+          "correlationId": {
+            "location": "$message.binding#/message-id"
+          }
+        },
+        "role": "tracing",
+        "scope": "operation",
+        "representedRows": [
+          {
+            "part": "header",
+            "path": [
+              "message-id"
+            ],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": null,
+        "projected": {
+          "target": null,
+          "role": null,
+          "reply": null,
+          "coverage": "requires-source",
+          "marker": "**unsupported**: localized: message correlation location in Message at source.json#/components/messages/order-created/correlationId"
+        }
+      },
+      {
+        "caseId": "header-case-sensitive",
+        "source": {
+          "asyncapi": "3.1.0",
+          "correlationId": {
+            "location": "$message.header#/Message-Id"
+          }
+        },
+        "role": "tracing",
+        "scope": "operation",
+        "representedRows": [
+          {
+            "part": "header",
+            "path": [
+              "message-id"
+            ],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": null,
+        "projected": {
+          "target": null,
+          "role": null,
+          "reply": null,
+          "coverage": "requires-source",
+          "marker": "**unsupported**: localized: message correlation location in Message at source.json#/components/messages/order-created/correlationId"
+        }
+      },
+      {
+        "caseId": "prefix-is-not-exact-target",
+        "source": {
+          "asyncapi": "3.1.0",
+          "correlationId": {
+            "location": "$message.payload#/trace"
+          }
+        },
+        "role": "tracing",
+        "scope": "operation",
+        "representedRows": [
+          {
+            "part": "payload",
+            "path": [
+              "trace",
+              "id"
+            ],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": null,
+        "projected": {
+          "target": null,
+          "role": null,
+          "reply": null,
+          "coverage": "requires-source",
+          "marker": "**unsupported**: localized: message correlation location in Message at source.json#/components/messages/order-created/correlationId"
+        }
+      },
+      {
+        "caseId": "unmapped-scope",
+        "source": {
+          "asyncapi": "3.1.0",
+          "correlationId": {
+            "location": "$message.header#/message-id"
+          }
+        },
+        "role": "tracing",
+        "scope": "api-wide",
+        "representedRows": [
+          {
+            "part": "header",
+            "path": [
+              "message-id"
+            ],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": null,
+        "projected": {
+          "target": null,
+          "role": null,
+          "reply": null,
+          "coverage": "requires-source",
+          "marker": "**unsupported**: localized: message correlation location in Message Envelope at source.json#/components/messages/order-created/correlationId"
+        }
+      },
+      {
+        "caseId": "unmapped-with-reply",
+        "source": {
+          "asyncapi": "3.1.0",
+          "correlationId": {
+            "location": "$message.payload#/missing"
+          }
+        },
+        "role": "tracing",
+        "scope": "operation",
+        "representedRows": [
+          {
+            "part": "payload",
+            "path": [
+              "trace",
+              "id"
+            ],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": {
+          "matchingRule": "The reply request-id equals the original request-id."
+        },
+        "projected": {
+          "target": null,
+          "role": null,
+          "reply": {
+            "matchingRule": "The reply request-id equals the original request-id."
+          },
+          "coverage": "requires-source",
+          "marker": "**unsupported**: localized: message correlation location in Message at source.json#/components/messages/order-created/correlationId"
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/messageCorrelationExpectations/0",
+      "equals": {
+        "caseId": "header-deduplication",
+        "target": {
+          "part": "header",
+          "path": [
+            "message-id"
+          ],
+          "scope": "operation"
+        },
+        "role": "deduplication",
+        "reply": null,
+        "coverage": "complete",
+        "marker": null
+      }
+    },
+    {
+      "pointer": "/messageCorrelationExpectations/1",
+      "equals": {
+        "caseId": "header-nested",
+        "target": {
+          "part": "header",
+          "path": [
+            "MQMD",
+            "CorrelId"
+          ],
+          "scope": "operation"
+        },
+        "role": "tracing",
+        "reply": null,
+        "coverage": "complete",
+        "marker": null
+      }
+    },
+    {
+      "pointer": "/messageCorrelationExpectations/2",
+      "equals": {
+        "caseId": "case-insensitive-expression-prefix",
+        "target": {
+          "part": "header",
+          "path": [
+            "MQMD",
+            "CorrelId"
+          ],
+          "scope": "operation"
+        },
+        "role": "tracing",
+        "reply": null,
+        "coverage": "complete",
+        "marker": null
+      }
+    },
+    {
+      "pointer": "/messageCorrelationExpectations/3",
+      "equals": {
+        "caseId": "case-sensitive-pointer-token",
+        "target": null,
+        "role": null,
+        "reply": null,
+        "coverage": "requires-source",
+        "marker": "**unsupported**: localized: message correlation location in Message at source.json#/components/messages/order-created/correlationId"
+      }
+    },
+    {
+      "pointer": "/messageCorrelationExpectations/4",
+      "equals": {
+        "caseId": "whole-headers-have-no-row",
+        "target": null,
+        "role": null,
+        "reply": null,
+        "coverage": "requires-source",
+        "marker": "**unsupported**: localized: message correlation location in Message at source.json#/components/messages/order-created/correlationId"
+      }
+    },
+    {
+      "pointer": "/messageCorrelationExpectations/5",
+      "equals": {
+        "caseId": "newline-in-field-is-unrepresentable",
+        "target": null,
+        "role": null,
+        "reply": null,
+        "coverage": "requires-source",
+        "marker": "**unsupported**: localized: message correlation location in Message at source.json#/components/messages/order-created/correlationId"
+      }
+    },
+    {
+      "pointer": "/messageCorrelationExpectations/6",
+      "equals": {
+        "caseId": "payload-nested",
+        "target": {
+          "part": "payload",
+          "path": [
+            "trace",
+            "id"
+          ],
+          "scope": "operation"
+        },
+        "role": "non-reply-matching",
+        "reply": null,
+        "coverage": "complete",
+        "marker": null
+      }
+    },
+    {
+      "pointer": "/messageCorrelationExpectations/7",
+      "equals": {
+        "caseId": "api-wide-envelope",
+        "target": {
+          "part": "header",
+          "path": [
+            "correlation-id"
+          ],
+          "scope": "api-wide"
+        },
+        "role": "tracing",
+        "reply": null,
+        "coverage": "complete",
+        "marker": null
+      }
+    },
+    {
+      "pointer": "/messageCorrelationExpectations/8",
+      "equals": {
+        "caseId": "decoded-escape-and-fragment",
+        "target": {
+          "part": "payload",
+          "path": [
+            "trace/id",
+            "a~b",
+            "東京"
+          ],
+          "scope": "operation"
+        },
+        "role": "tracing",
+        "reply": null,
+        "coverage": "complete",
+        "marker": null
+      }
+    },
+    {
+      "pointer": "/messageCorrelationExpectations/9",
+      "equals": {
+        "caseId": "single-percent-decoding",
+        "target": {
+          "part": "payload",
+          "path": [
+            "trace%2Fid"
+          ],
+          "scope": "operation"
+        },
+        "role": "tracing",
+        "reply": null,
+        "coverage": "complete",
+        "marker": null
+      }
+    },
+    {
+      "pointer": "/messageCorrelationExpectations/10",
+      "equals": {
+        "caseId": "empty-property-is-not-root",
+        "target": null,
+        "role": null,
+        "reply": null,
+        "coverage": "requires-source",
+        "marker": "**unsupported**: localized: message correlation location in Message at source.json#/components/messages/order-created/correlationId"
+      }
+    },
+    {
+      "pointer": "/messageCorrelationExpectations/11",
+      "equals": {
+        "caseId": "represented-root",
+        "target": {
+          "part": "payload",
+          "path": [],
+          "scope": "operation"
+        },
+        "role": "tracing",
+        "reply": null,
+        "coverage": "complete",
+        "marker": null
+      }
+    },
+    {
+      "pointer": "/messageCorrelationExpectations/12",
+      "equals": {
+        "caseId": "empty-fragment-root",
+        "target": {
+          "part": "payload",
+          "path": [],
+          "scope": "operation"
+        },
+        "role": "tracing",
+        "reply": null,
+        "coverage": "complete",
+        "marker": null
+      }
+    },
+    {
+      "pointer": "/messageCorrelationExpectations/13",
+      "equals": {
+        "caseId": "independent-reply-matching",
+        "target": {
+          "part": "header",
+          "path": [
+            "message-id"
+          ],
+          "scope": "operation"
+        },
+        "role": "tracing",
+        "reply": {
+          "matchingRule": "The reply request-id equals the original request-id."
+        },
+        "coverage": "complete",
+        "marker": null
+      }
+    },
+    {
+      "pointer": "/messageCorrelationExpectations/14",
+      "equals": {
+        "caseId": "reply-contract-without-matching",
+        "target": {
+          "part": "header",
+          "path": [
+            "message-id"
+          ],
+          "scope": "operation"
+        },
+        "role": "tracing",
+        "reply": {
+          "matchingRule": null
+        },
+        "coverage": "complete",
+        "marker": null
+      }
+    },
+    {
+      "pointer": "/messageCorrelationExpectations/15",
+      "equals": {
+        "caseId": "malformed-pointer",
+        "target": null,
+        "role": null,
+        "reply": null,
+        "coverage": "requires-source",
+        "marker": "**unsupported**: localized: message correlation location in Message at source.json#/components/messages/order-created/correlationId"
+      }
+    },
+    {
+      "pointer": "/messageCorrelationExpectations/16",
+      "equals": {
+        "caseId": "invalid-utf8-fragment",
+        "target": null,
+        "role": null,
+        "reply": null,
+        "coverage": "requires-source",
+        "marker": "**unsupported**: localized: message correlation location in Message at source.json#/components/messages/order-created/correlationId"
+      }
+    },
+    {
+      "pointer": "/messageCorrelationExpectations/17",
+      "equals": {
+        "caseId": "wrong-message-part",
+        "target": null,
+        "role": null,
+        "reply": null,
+        "coverage": "requires-source",
+        "marker": "**unsupported**: localized: message correlation location in Message at source.json#/components/messages/order-created/correlationId"
+      }
+    },
+    {
+      "pointer": "/messageCorrelationExpectations/18",
+      "equals": {
+        "caseId": "header-case-sensitive",
+        "target": null,
+        "role": null,
+        "reply": null,
+        "coverage": "requires-source",
+        "marker": "**unsupported**: localized: message correlation location in Message at source.json#/components/messages/order-created/correlationId"
+      }
+    },
+    {
+      "pointer": "/messageCorrelationExpectations/19",
+      "equals": {
+        "caseId": "prefix-is-not-exact-target",
+        "target": null,
+        "role": null,
+        "reply": null,
+        "coverage": "requires-source",
+        "marker": "**unsupported**: localized: message correlation location in Message at source.json#/components/messages/order-created/correlationId"
+      }
+    },
+    {
+      "pointer": "/messageCorrelationExpectations/20",
+      "equals": {
+        "caseId": "unmapped-scope",
+        "target": null,
+        "role": null,
+        "reply": null,
+        "coverage": "requires-source",
+        "marker": "**unsupported**: localized: message correlation location in Message Envelope at source.json#/components/messages/order-created/correlationId"
+      }
+    },
+    {
+      "pointer": "/messageCorrelationExpectations/21",
+      "equals": {
+        "caseId": "unmapped-with-reply",
+        "target": null,
+        "role": null,
+        "reply": {
+          "matchingRule": "The reply request-id equals the original request-id."
+        },
+        "coverage": "requires-source",
+        "marker": "**unsupported**: localized: message correlation location in Message at source.json#/components/messages/order-created/correlationId"
+      }
+    }
+  ]
+}

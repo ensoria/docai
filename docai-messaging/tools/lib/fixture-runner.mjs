@@ -110,7 +110,7 @@ export function auditFixtureOneInvalidity({ manifestCases, corpusCases }) {
   return { passed: errors.length === 0, audited: invalidCases.length, errors };
 }
 
-export function auditCoreReleaseCoverage({ catalogRuleIds, manifestCases, coverageText }) {
+export function auditCoreReleaseCoverage({ catalogRuleIds, manifestCases, coverageText, lastRequiredRow = 0 }) {
   const catalogCounts = new Map();
   for (const ruleId of catalogRuleIds) {
     catalogCounts.set(ruleId, (catalogCounts.get(ruleId) ?? 0) + 1);
@@ -147,7 +147,7 @@ export function auditCoreReleaseCoverage({ catalogRuleIds, manifestCases, covera
       rowCounts.set(row.number, (rowCounts.get(row.number) ?? 0) + 1);
     }
     const rowNumbers = new Set(rowCounts.keys());
-    const maximum = Math.max(...rowNumbers);
+    const maximum = Math.max(lastRequiredRow, ...rowNumbers);
     for (let number = 1; number <= maximum; number += 1) {
       if (!rowNumbers.has(number)) {
         coverageErrors.push(`missing-coverage-row:R8-CORE-${String(number).padStart(3, "0")}`);

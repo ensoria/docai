@@ -1,0 +1,54 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "publication-example",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "protected-value-reformatted-not-synthetic",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"pattern\":\"^evt_[a-z]+$\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "distributionPolicy": {
+          "authorizedExampleScopes": [
+            "public-example"
+          ]
+        },
+        "sourceExample": {
+          "valueSource": "\"evt_withheld\"",
+          "scope": "public-example",
+          "classification": "credential"
+        },
+        "syntheticExample": {
+          "valueSource": " \"evt_withh\\u0065ld\" ",
+          "scope": "public-example",
+          "classification": "non-secret"
+        },
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "synthetic",
+            "valueSource": " \"evt_withh\\u0065ld\" "
+          },
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/publicationExampleExpectations/0",
+      "equals": {
+        "caseId": "protected-value-reformatted-not-synthetic",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    }
+  ]
+}

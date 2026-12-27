@@ -1,0 +1,57 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "publication-example",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "authorized-source-preferred",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"pattern\":\"^evt_[a-z]+$\"}",
+        "capabilities": {
+          "produceExample": false,
+          "validateExample": true
+        },
+        "distributionPolicy": {
+          "authorizedExampleScopes": [
+            "public-example"
+          ]
+        },
+        "sourceExample": {
+          "valueSource": "  \"evt_source\"  ",
+          "scope": "public-example",
+          "classification": "non-secret"
+        },
+        "syntheticExample": {
+          "valueSource": "\"evt_synthetic\"",
+          "scope": "public-example",
+          "classification": "non-secret"
+        },
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "synthetic",
+            "valueSource": "\"evt_synthetic\""
+          },
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/publicationExampleExpectations/0",
+      "equals": {
+        "caseId": "authorized-source-preferred",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "  \"evt_source\"  "
+        },
+        "issues": []
+      }
+    }
+  ]
+}

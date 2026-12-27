@@ -1,5 +1,27 @@
 const UTF8 = new TextDecoder("utf-8", { fatal: true });
 
+export function jsonRepresentationMediaType(mediaType) {
+  const base = mediaType.split(";", 1)[0];
+  const slash = base.indexOf("/");
+  return base === "application/json" || (slash !== -1 && base.slice(slash + 1).endsWith("+json"));
+}
+
+export function knownStructuredWireMediaType(mediaType) {
+  const base = mediaType.split(";", 1)[0];
+  const subtype = base.slice(base.indexOf("/") + 1);
+  return jsonRepresentationMediaType(mediaType)
+    || base.startsWith("text/")
+    || base.startsWith("multipart/")
+    || base === "application/cbor-seq"
+    || base === "application/json-seq"
+    || base === "application/vnd.msgpack"
+    || ["+xml", "+yaml", "+cbor", "+cbor-seq", "+json-seq"].some(suffix => subtype.endsWith(suffix))
+    || [
+      "xml", "yaml", "x-yaml", "csv", "cbor", "msgpack", "protobuf", "avro",
+      "ndjson", "x-ndjson", "x-www-form-urlencoded"
+    ].includes(subtype);
+}
+
 function invalid(message) {
   throw new SyntaxError(`Invalid media type: ${message}`);
 }
@@ -170,4 +192,8 @@ export function canonicalizeMediaType(sourceValue) {
   } catch {
     invalid("canonical result is not valid UTF-8");
   }
+}
+
+export function formatPayloadRepresentationReplacement(messageName, mediaType, description) {
+  return `**unsupported**: replaces payload representation ${messageName} ${Buffer.byteLength(mediaType, "utf8")}:${mediaType}: ${description}`;
 }

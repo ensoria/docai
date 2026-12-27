@@ -1,0 +1,132 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "named-field-additional-type-lost",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"}},\"additionalProperties\":{\"type\":\"integer\"},\"allOf\":[{\"properties\":{\"count\":{\"type\":\"number\"}},\"required\":[\"count\"],\"additionalProperties\":{\"type\":\"number\",\"minimum\":1}}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "object",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": {
+                "allowed": true,
+                "valueType": "int"
+              },
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "id",
+              "type": "number",
+              "requiredness": "no",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minimum",
+                  "valueSource": "1"
+                }
+              ],
+              "defaultBehavior": null
+            },
+            {
+              "path": "count",
+              "type": "number",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "{key}",
+              "type": "int",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minimum",
+                  "valueSource": "1"
+                }
+              ],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "named-field-additional-type-lost",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "object",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": {
+              "allowed": true,
+              "valueType": "int"
+            },
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "id",
+            "type": "number",
+            "requiredness": "no",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minimum",
+                "valueSource": "1"
+              }
+            ],
+            "defaultBehavior": null
+          },
+          {
+            "path": "count",
+            "type": "int",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "{key}",
+            "type": "int",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minimum",
+                "valueSource": "1"
+              }
+            ],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    }
+  ]
+}

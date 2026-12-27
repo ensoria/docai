@@ -1,0 +1,69 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "input-precedence",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "equal-priority-number-conflict",
+        "factDomain": "operation",
+        "precedence": {
+          "operation": [
+            [
+              "source",
+              "annotations"
+            ],
+            [
+              "defaults"
+            ]
+          ],
+          "delivery": [
+            [
+              "defaults"
+            ],
+            [
+              "source",
+              "annotations"
+            ]
+          ]
+        },
+        "inputs": [
+          {
+            "sourceId": "a",
+            "inputClass": "source",
+            "valueSource": "9007199254740992"
+          },
+          {
+            "sourceId": "b",
+            "inputClass": "annotations",
+            "valueSource": "9007199254740993"
+          }
+        ],
+        "projected": {
+          "outcome": "unknown",
+          "reason": "authoritative-conflict",
+          "sourceIds": [
+            "a",
+            "b"
+          ],
+          "valueSource": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/inputPrecedenceExpectations/0",
+      "equals": {
+        "caseId": "equal-priority-number-conflict",
+        "outcome": "generation-failure",
+        "reason": "authoritative-conflict",
+        "sourceIds": [
+          "a",
+          "b"
+        ],
+        "valueSource": null
+      }
+    }
+  ]
+}

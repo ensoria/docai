@@ -1,0 +1,50 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "binding-scope",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "inline-failure-missing-version-emitted-as-none",
+        "slot": "inline-failure",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": null,
+          "property": "client-role",
+          "valueRule": "Use the inline-failure role."
+        },
+        "sourceLocation": "source.json#/bindings/inline-failure",
+        "publicationMappings": [],
+        "owner": "rejection",
+        "projected": {
+          "slot": "inline-failure",
+          "owner": "rejection",
+          "state": "none",
+          "coverage": "complete",
+          "knowledge": "complete",
+          "contract": null,
+          "marker": null,
+          "adapter": null,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/bindingScopeExpectations/0",
+      "equals": {
+        "caseId": "inline-failure-missing-version-emitted-as-none",
+        "slot": "inline-failure",
+        "owner": "rejection",
+        "state": "unknown",
+        "coverage": "complete",
+        "knowledge": "requires-input",
+        "contract": null,
+        "marker": "**unknown**: inline-failure binding version requires source.json#/bindings/inline-failure",
+        "adapter": null,
+        "reason": null
+      }
+    }
+  ]
+}

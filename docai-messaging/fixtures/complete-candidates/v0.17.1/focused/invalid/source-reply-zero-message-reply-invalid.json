@@ -1,0 +1,82 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "asyncapi-reply-selection",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "zero-message-reply",
+        "source": {
+          "asyncapi": "3.1.0",
+          "channels": {
+            "request": {
+              "messages": {
+                "Command": {}
+              }
+            },
+            "reply": {
+              "messages": {
+                "Accepted": {},
+                "Rejected": {}
+              }
+            }
+          },
+          "operations": {
+            "request": {
+              "channel": {
+                "$ref": "#/channels/request"
+              },
+              "reply": {
+                "channel": {
+                  "$ref": "#/channels/reply"
+                },
+                "messages": []
+              }
+            }
+          }
+        },
+        "projected": {
+          "projectedOperationIds": [],
+          "operations": [
+            {
+              "operationId": "request",
+              "channelId": "reply",
+              "outcome": "emit-whole-reply-unsupported",
+              "reason": "zero-message reply",
+              "selection": "explicit-empty",
+              "replyMessages": [],
+              "indexReplyEntries": [],
+              "primaryOperationRetained": true
+            }
+          ],
+          "selectionInputFailures": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/replySelectionExpectations/0",
+      "equals": {
+        "caseId": "zero-message-reply",
+        "projectedOperationIds": [
+          "request"
+        ],
+        "operations": [
+          {
+            "operationId": "request",
+            "channelId": "reply",
+            "outcome": "emit-whole-reply-unsupported",
+            "reason": "zero-message reply",
+            "selection": "explicit-empty",
+            "replyMessages": [],
+            "indexReplyEntries": [],
+            "primaryOperationRetained": true
+          }
+        ],
+        "selectionInputFailures": [],
+        "sourceSpecification": "AsyncAPI 3.1.0"
+      }
+    }
+  ]
+}

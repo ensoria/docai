@@ -1,0 +1,93 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "asyncapi-reply-selection",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "omitted-reply-selection",
+        "source": {
+          "asyncapi": "3.1.0",
+          "channels": {
+            "request": {
+              "messages": {
+                "Command": {}
+              }
+            },
+            "reply": {
+              "messages": {
+                "Accepted": {},
+                "Rejected": {}
+              }
+            }
+          },
+          "operations": {
+            "request": {
+              "channel": {
+                "$ref": "#/channels/request"
+              },
+              "reply": {
+                "channel": {
+                  "$ref": "#/channels/reply"
+                }
+              }
+            }
+          }
+        },
+        "projected": {
+          "projectedOperationIds": [
+            "request"
+          ],
+          "operations": [
+            {
+              "operationId": "request",
+              "channelId": "reply",
+              "outcome": "emit-whole-reply-unknown",
+              "reason": "reply message set",
+              "selection": "omitted",
+              "candidateMessages": [
+                "Accepted",
+                "Rejected"
+              ],
+              "replyMessages": [],
+              "indexReplyEntries": [
+                "reply:Accepted"
+              ],
+              "primaryOperationRetained": true
+            }
+          ],
+          "selectionInputFailures": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/replySelectionExpectations/0",
+      "equals": {
+        "caseId": "omitted-reply-selection",
+        "projectedOperationIds": [
+          "request"
+        ],
+        "operations": [
+          {
+            "operationId": "request",
+            "channelId": "reply",
+            "outcome": "emit-whole-reply-unknown",
+            "reason": "reply message set",
+            "selection": "omitted",
+            "candidateMessages": [
+              "Accepted",
+              "Rejected"
+            ],
+            "replyMessages": [],
+            "indexReplyEntries": [],
+            "primaryOperationRetained": true
+          }
+        ],
+        "selectionInputFailures": [],
+        "sourceSpecification": "AsyncAPI 3.1.0"
+      }
+    }
+  ]
+}

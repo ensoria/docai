@@ -1,0 +1,18 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| reply-to | string | yes | no | `const=\"orders.replies\"`; Reply address. |",
+      "to": "| reply-to | string | yes | no | `const=\"orders.replies\"`; Reply address. |\n| audit-label | string | conditional | yes | `payload.tenantId` equals tenant_audit when required. |"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/core/messageDefinitions/byOperation/sendCreateOrder/0/name",
+      "equals": "CreateOrder"
+    }
+  ]
+}

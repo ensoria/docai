@@ -1,0 +1,28 @@
+{
+  "readerVersion": "1.0.0",
+  "documentVersion": "1.1.0",
+  "table": "headers",
+  "lines": [
+    "| Name | Type | Presence | Nullable | Meaning | Zeta | Alpha | x-a | x-b |",
+    "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+    "| trace | string | always | no | Identifier | ignored | ignored | ignored | ignored |"
+  ],
+  "equals": {
+    "header": [
+      "Name",
+      "Type",
+      "Presence",
+      "Nullable",
+      "Meaning"
+    ],
+    "rows": [
+      [
+        "trace",
+        "string",
+        "always",
+        "no",
+        "Identifier"
+      ]
+    ]
+  }
+}

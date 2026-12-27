@@ -1,9 +1,9 @@
 import { diagnostic } from "../diagnostics.mjs";
-import { compareExactJsonNumbers, equalExactJson, parseExactJson } from "../json-value.mjs";
+import { compareExactJsonNumbers, equalExactJson, greatestCommonDivisor, parseExactJson } from "../json-value.mjs";
 import { scanMarkdown } from "../markdown.mjs";
-import { canonicalizeMediaType } from "../media-type.mjs";
+import { canonicalizeMediaType, jsonRepresentationMediaType, knownStructuredWireMediaType } from "../media-type.mjs";
 import { validateSentenceLine } from "../sentence.mjs";
-import { parsePipeTable } from "../tables.mjs";
+import { matchesColumnPrefix as validHeader, parsePipeTable } from "../tables.mjs";
 import { bindingCoreLines } from "./core-binding-extensions.mjs";
 import {
   collectPostTableMarkers as postTableMarkers,
@@ -14,7 +14,7 @@ import { findExampleAdapter } from "./example-adapters.mjs";
 
 const MESSAGE_NAME = /^[A-Za-z0-9._-]+$/;
 const FAILURE_SHAPE_LABEL = /^[a-z][a-z0-9_-]*$/;
-const CONSTRAINT_KEYWORDS = [
+export const CONSTRAINT_KEYWORDS = [
   "const", "enum", "default", "default_annotation", "format", "format_annotation",
   "minimum", "exclusiveMinimum", "maximum", "exclusiveMaximum", "multipleOf",
   "minLength", "maxLength", "pattern", "minItems", "maxItems", "uniqueItems",
@@ -70,14 +70,6 @@ function standardColumns(direction, firstColumn) {
     : [firstColumn, "Type", "Presence", "Nullable", "Meaning"];
 }
 
-function validHeader(actual, expected) {
-  const prefix = actual.slice(0, expected.length);
-  const suffix = actual.slice(expected.length);
-  return prefix.length === expected.length
-    && prefix.every((cell, index) => cell === expected[index])
-    && suffix.every((cell) => cell.startsWith("x-") && cell.length > 2);
-}
-
 function tableAt(lines, startIndex) {
   const candidate = lines.slice(startIndex);
   const parsed = parsePipeTable(candidate);
@@ -103,8 +95,7 @@ function validDirectionRows(table, direction, payloadNullable) {
     const directionValue = row[directionIndex];
     if (direction === "SEND") {
       if (!["yes", "no", "conditional", "unknown"].includes(directionValue)) return false;
-      if (directionValue === "conditional"
-        && ["", "none", "unknown"].includes(row[meaningIndex])) return false;
+      if (directionValue === "conditional" && !hasConditionalMeaning(row[meaningIndex])) return false;
     } else if (["conditional", "none", "yes", "no"].includes(directionValue)) {
       return false;
     }
@@ -116,6 +107,10 @@ function validDirectionRows(table, direction, payloadNullable) {
     }
   }
   return true;
+}
+
+function hasUnknownMessageCells(table) {
+  return table.rows.some((row) => row.slice(0, 5).includes("unknown"));
 }
 
 function validateDirectionTable(file, lines, startIndex, direction, firstColumn, payloadNullable) {
@@ -130,7 +125,7 @@ function validateDirectionTable(file, lines, startIndex, direction, firstColumn,
   }
   const expected = standardColumns(direction, firstColumn);
   const markers = postTableMarkers(lines, table);
-  const hasUnknown = table.rows.some((row) => row.includes("unknown"));
+  const hasUnknown = hasUnknownMessageCells(table);
   const standardUnknownMarkers = markers.filter((marker) => marker.kind.type === "unknown");
   const collectionMarkers = markers.filter((marker) => marker.kind.type === "collection-unknown");
   const unnamedKind = firstColumn === "Name" ? "header" : "field";
@@ -153,6 +148,16 @@ function validateDirectionTable(file, lines, startIndex, direction, firstColumn,
       table.startLine,
       `${direction} Message tables require the direction-correct columns, values, unknown markers, and root-row invariants.`
     )];
+  }
+  if (firstColumn === "Name" && /^[1-9]/.test(file.metadata?.["docai-messaging"])) {
+    const names = new Set();
+    for (const [index, [name]] of table.rows.entries()) {
+      if (names.has(name)) {
+        return [messageDiagnostic("DM-MSG-001", file, table.startLine + 2 + index,
+          "Each logical Headers table requires unique decoded Name cells.")];
+      }
+      names.add(name);
+    }
   }
   return [];
 }
@@ -224,7 +229,7 @@ function compactJson(source) {
   return true;
 }
 
-function parseCompactJson(source) {
+export function parseCompactJson(source) {
   if (!compactJson(source)) return null;
   try {
     return { value: parseExactJson(source) };
@@ -233,7 +238,7 @@ function parseCompactJson(source) {
   }
 }
 
-function validFieldPath(path) {
+export function validFieldPath(path) {
   if (path === "$") return true;
   let cursor = 0;
   if (path[cursor] === "$") {
@@ -280,7 +285,7 @@ function validFieldPath(path) {
   return !needSegment;
 }
 
-function validType(type) {
+export function validType(type) {
   let source = type;
   while (source.endsWith("[]")) source = source.slice(0, -2);
   while (source.startsWith("map<string, ") && source.endsWith(">")) {
@@ -310,11 +315,13 @@ function parseConstraints(meaning) {
     const span = codeSpanAt(meaning, cursor);
     if (span === null) return { valid: false, fragments: [] };
     const equals = span.content.indexOf("=");
-    if (equals <= 0) return { valid: false, fragments: [] };
+    if (equals === -1) break;
+    if (equals === 0) return { valid: false, fragments: [] };
     const keyword = span.content.slice(0, equals);
+    if (!CONSTRAINT_KEYWORDS.includes(keyword)) break;
     const source = span.content.slice(equals + 1);
     const parsed = parseCompactJson(source);
-    if (!CONSTRAINT_KEYWORDS.includes(keyword) || parsed === null) {
+    if (parsed === null) {
       return { valid: false, fragments: [] };
     }
     fragments.push({ keyword, source, value: parsed.value });
@@ -349,8 +356,15 @@ function parseConstraints(meaning) {
     && !(names.has("format") && names.has("format_annotation"));
   return {
     valid: validOrder && unique.size === fragments.length && !laterFragment && validValues && exclusivePairs,
-    fragments
+    fragments,
+    prose: meaning.slice(cursor).replace(/^;\s*/u, "").trim()
   };
+}
+
+function hasConditionalMeaning(meaning) {
+  const firstKeyword = codeSpanAt(meaning, 0)?.content.split("=", 1)[0];
+  const condition = CONSTRAINT_KEYWORDS.includes(firstKeyword) ? parseConstraints(meaning).prose : meaning;
+  return condition !== undefined && !["", "none", "unknown"].includes(condition);
 }
 
 function fieldPathAncestors(path) {
@@ -387,7 +401,7 @@ function fieldPathAncestors(path) {
   return [...ancestors];
 }
 
-function escapePathSegment(value) {
+export function escapePathSegment(value) {
   return value.replace(/[\\.\[\]{}$]/g, "\\$&");
 }
 
@@ -544,13 +558,7 @@ function exactMultipleOf(value, divisor) {
   if (exponentDifference < 0n) return false;
   let numerator = BigInt(value.coefficient);
   let denominator = BigInt(divisor.coefficient);
-  const gcd = (left, right) => {
-    let a = left;
-    let b = right;
-    while (b !== 0n) [a, b] = [b, a % b];
-    return a;
-  };
-  const common = gcd(numerator, denominator);
+  const common = greatestCommonDivisor(numerator, denominator);
   numerator /= common;
   denominator /= common;
   let twos = 0n;
@@ -577,7 +585,7 @@ function compareCountToExact(count, exact) {
   return compareExactJsonNumbers(value, exact);
 }
 
-function satisfiesConstraints(value, fragments) {
+export function satisfiesConstraints(value, fragments) {
   for (const fragment of fragments) {
     const constraint = fragment.value;
     if (fragment.keyword === "const" && !equalExactJson(value, constraint)) return false;
@@ -632,7 +640,7 @@ function satisfiesConstraints(value, fragments) {
   return true;
 }
 
-function constraintsCompatibleWithType(type, nullable, fragments) {
+export function constraintsCompatibleWithType(type, nullable, fragments) {
   const keywords = new Set(fragments.map((fragment) => fragment.keyword));
   const numeric = ["minimum", "exclusiveMinimum", "maximum", "exclusiveMaximum", "multipleOf"];
   if (numeric.some((keyword) => keywords.has(keyword)) && !["int", "number", "any"].includes(type)) return false;
@@ -643,7 +651,7 @@ function constraintsCompatibleWithType(type, nullable, fragments) {
   if (["minProperties", "maxProperties"].some((keyword) => keywords.has(keyword))
     && type !== "any" && type !== "object" && !type.startsWith("map<string, ")) return false;
   for (const fragment of fragments) {
-    if (["const", "default", "default_annotation"].includes(fragment.keyword)
+    if (["const", "default"].includes(fragment.keyword)
       && !valueMatchesType(fragment.value, type, nullable)) return false;
     if (fragment.keyword === "enum"
       && !fragment.value.every((value) => valueMatchesType(value, type, nullable))) return false;
@@ -654,7 +662,7 @@ function constraintsCompatibleWithType(type, nullable, fragments) {
   return true;
 }
 
-function constraintsSatisfiable(fragments, nullable) {
+export function constraintsSatisfiable(fragments, nullable) {
   const byName = new Map(fragments.map((fragment) => [fragment.keyword, fragment]));
   const nullAllowedByConst = !byName.has("const") || byName.get("const").value === null;
   const nullAllowedByEnum = !byName.has("enum")
@@ -784,7 +792,10 @@ function validateFields(table, example, operation, message, formatUses, objectOp
     if (mandatory && observed.present !== observed.applicable) return false;
     for (const value of observed.values) {
       if (!valueMatchesType(value, entry.row[1], entry.row[3])) return false;
-      if (value !== null && !satisfiesConstraints(value, entry.constraints.fragments)) return false;
+      const applicable = value === null
+        ? entry.constraints.fragments.filter(fragment => fragment.keyword === "const" || fragment.keyword === "enum")
+        : entry.constraints.fragments;
+      if (!satisfiesConstraints(value, applicable)) return false;
     }
   }
   return true;
@@ -798,26 +809,6 @@ function canonicalMediaType(value) {
   } catch {
     return null;
   }
-}
-
-function jsonRepresentationMediaType(mediaType) {
-  const base = mediaType.split(";", 1)[0];
-  const slash = base.indexOf("/");
-  return base === "application/json"
-    || (slash !== -1 && base.slice(slash + 1).endsWith("+json"));
-}
-
-function structuredRepresentationMediaType(mediaType) {
-  const base = mediaType.split(";", 1)[0];
-  const subtype = base.slice(base.indexOf("/") + 1);
-  return jsonRepresentationMediaType(mediaType)
-    || base.startsWith("text/")
-    || subtype.endsWith("+xml")
-    || subtype.endsWith("+yaml")
-    || [
-      "xml", "yaml", "x-yaml", "csv", "cbor", "msgpack", "protobuf", "avro",
-      "ndjson", "x-ndjson", "x-www-form-urlencoded"
-    ].includes(subtype);
 }
 
 function representationReplacementMediaType(text, name) {
@@ -863,6 +854,7 @@ function validateVariantBlocks(file, markdown, region, mediaType, direction, ope
   if (markers.length === 0) return { diagnostics: [], valid: false };
   const diagnostics = [];
   const identities = [];
+  const taggedValues = [];
   let taggedKind = null;
   let taggedDiscriminator = null;
   for (let index = 0; index < markers.length; index += 1) {
@@ -893,6 +885,10 @@ function validateVariantBlocks(file, markdown, region, mediaType, direction, ope
         diagnostics.push(...payloadDiagnostic("DM-MSG-006", file, marker.line, "Every tagged variant block in one representation uses the same discriminator field path."));
       }
       discriminatorValue = parsed.value;
+      if (taggedValues.some(previous => previous.source !== source && equalExactJson(previous.value, discriminatorValue))) {
+        diagnostics.push(...payloadDiagnostic("DM-MSG-006", file, marker.line, "Tagged variant values must be distinct even when their JSON spellings differ."));
+      }
+      taggedValues.push({ source, value: discriminatorValue });
     } else if (value.includes(" = ")) {
       diagnostics.push(...payloadDiagnostic("DM-MSG-006", file, marker.line, "An invalid tagged marker cannot fall back to an untagged label."));
       continue;
@@ -901,12 +897,12 @@ function validateVariantBlocks(file, markdown, region, mediaType, direction, ope
     const blockEnd = markers[index + 1]?.line ?? region.at(-1).line + 1;
     const fence = exampleFence(markdown, marker.line, blockEnd);
     const table = fence === null ? null : tableFollowingFence(markdown, fence, blockEnd);
-    let example = null;
+    let example;
     const parseExample = fence === null ? null : exampleParser(mediaType, fence, exampleAdapters);
     if (parseExample !== null) {
-      try { example = parseExample(); } catch { example = null; }
+      try { example = parseExample(); } catch { example = undefined; }
     }
-    if (fence === null || example === null || table === null) {
+    if (fence === null || example === undefined || table === null) {
       diagnostics.push(...payloadDiagnostic("DM-MSG-006", file, marker.line, "Every variant requires one complete adapter-correct example and field table."));
       continue;
     }
@@ -921,9 +917,12 @@ function validateVariantBlocks(file, markdown, region, mediaType, direction, ope
       const constFragment = row === undefined
         ? null
         : parseConstraints(row[4]).fragments.find((fragment) => fragment.keyword === "const");
+      const observed = observeFieldPath(example, discriminator, new Map(table.rows.map(row => [row[0], { row }])));
       if (constFragment === undefined || constFragment === null
-        || !equalExactJson(constFragment.value, discriminatorValue)) {
-        diagnostics.push(...payloadDiagnostic("DM-MSG-006", file, marker.line, "A tagged variant discriminator row requires an exactly equal const fragment."));
+        || !equalExactJson(constFragment.value, discriminatorValue)
+        || observed.values.length === 0
+        || !observed.values.every(value => equalExactJson(value, discriminatorValue))) {
+        diagnostics.push(...payloadDiagnostic("DM-MSG-006", file, marker.line, "A tagged variant requires an exactly equal discriminator const and observed example value."));
       }
     }
   }
@@ -943,7 +942,7 @@ function validateExpandedRepresentation(file, markdown, region, direction, opera
   }
   const content = region.slice(1).filter((line) => line.text !== "");
   if (!content[0]?.text.startsWith("**payload_nullable**: ")) {
-    const rawValid = !structuredRepresentationMediaType(mediaType)
+    const rawValid = !knownStructuredWireMediaType(mediaType)
       && content.length > 0
       && content.every((line) => !line.text.startsWith("**") && !line.text.startsWith("|") && !line.text.startsWith("```"))
       && validateSentenceLine({ text: content.map((line) => line.text).join(" "), file: file.path, line: content[0]?.line ?? mediaLine.line }, 1, 2).value !== null;
@@ -1177,7 +1176,9 @@ function canonicalUnitState(lines, {
   const consumedLine = markers.at(-1)?.line ?? table.endLine;
   const standardUnknownMarkers = markers.filter((marker) => marker.kind.type === "unknown");
   const collectionMarkers = markers.filter((marker) => marker.kind.type === "collection-unknown");
-  const hasUnknownCell = table.rows.some((row) => row.includes("unknown"));
+  const hasUnknownCell = bindingTable
+    ? table.rows.some((row) => row.includes("unknown"))
+    : hasUnknownMessageCells(table);
   const validCollectionMarkers = collectionMarkers.every((marker) => (
     collectionUnknownPrefix !== null
       && marker.text.startsWith(collectionUnknownPrefix)

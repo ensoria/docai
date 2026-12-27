@@ -1,0 +1,25 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**variant**: archived",
+      "to": "**variant**: archived=old"
+    },
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**variant**: restored",
+      "to": "**variant**:  restored "
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/core/messageDefinitions/byOperation/r-untagged-operation/0/name",
+      "equals": "untagged-message"
+    }
+  ]
+}

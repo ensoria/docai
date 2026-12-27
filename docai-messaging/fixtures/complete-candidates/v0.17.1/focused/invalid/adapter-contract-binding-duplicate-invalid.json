@@ -1,0 +1,69 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "adapter-publication",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "selectionCases": [
+      {
+        "target": {
+          "protocol": "kafka",
+          "scope": "channel",
+          "bindingVersion": "0.5.0"
+        },
+        "caseId": "binding-duplicate",
+        "adapterClass": "protocol-binding",
+        "publicationMappings": [
+          {
+            "sourceId": "adapter-scope-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "channel",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "protocol-binding-mapping",
+            "ruleVersion": "1.0.0"
+          },
+          {
+            "sourceId": "mirror",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "channel",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "protocol-binding-mapping",
+            "ruleVersion": "1.0.0"
+          }
+        ],
+        "projectedSelection": {
+          "caseId": "binding-duplicate",
+          "ordinaryReaderRequirement": "normalized-contract-only",
+          "outcome": "supported",
+          "resolution": "publication-mapping",
+          "ruleId": "protocol-binding-mapping",
+          "ruleVersion": "1.0.0",
+          "mappingSourceIds": [
+            "adapter-scope-catalog"
+          ],
+          "projection": "emit-channel-binding"
+        }
+      }
+    ],
+    "publicationCases": [],
+    "actorCases": []
+  },
+  "assertions": [
+    {
+      "pointer": "/adapterSelectionExpectations/0",
+      "equals": {
+        "caseId": "binding-duplicate",
+        "ordinaryReaderRequirement": "normalized-contract-only",
+        "outcome": "generation-failure",
+        "reason": "duplicate-publication-mapping"
+      }
+    }
+  ]
+}

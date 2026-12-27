@@ -16,7 +16,7 @@ function filesUnder(root, relative) {
     return fs.statSync(file).isDirectory() ? filesUnder(root, child) : [child];
   });
 }
-function verifyBase(root, manifest) {
+export function verifyBase(root, manifest) {
   const actual = ["full", "compact", "source"].flatMap(dir => filesUnder(root, dir)).sort();
   const expected = Object.keys(manifest.base_files).sort();
   requireValue(JSON.stringify(actual) === JSON.stringify(expected), "base membership differs from pinned files");
@@ -36,11 +36,11 @@ export function runCompleteFixtureCorpus(corpusDir, { requireComplete = false } 
     .rules.map(entry => entry.rule_id));
   validateCorpusManifest(manifest, catalog);
   verifyBase(root, manifest);
-  const failures = new Map(), modes = new Map();
+  const failures = new Map(), modes = new Map(), tokenEvidenceCache = new Map();
   const corpus = runFixtureCorpus(root, (_file, entry) => {
     try {
       const result = entry.kind === "complete-source-scenario"
-        ? validateCompleteSourceFixture(root, entry) : validateCompleteFixtureRecipe(root, entry);
+        ? validateCompleteSourceFixture(root, entry, { tokenEvidenceCache, docaiMessagingVersion: manifest.docai_messaging }) : validateCompleteFixtureRecipe(root, entry);
       modes.set(entry.id, result.mode);
       return result;
     } catch (error) {

@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/alpha-delivery.md",
+      "operation": "replace",
+      "from": "- On timeout, retry with the retained alpha event identifier",
+      "to": "- On timeout, retry with the retained alpha event identifier\n### Embedded heading"
+    }
+  ],
+  "assertions": []
+}

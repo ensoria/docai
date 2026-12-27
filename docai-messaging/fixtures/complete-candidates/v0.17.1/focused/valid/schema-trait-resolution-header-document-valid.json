@@ -1,0 +1,25 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/alpha.md",
+      "operation": "replace",
+      "from": "#### Headers\n\nnone",
+      "to": "#### Headers\n\n| Name | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| trace | string | yes | no | `minLength=3`; Trace identifier. |\n| sequence | int | no | no | `minimum=9007199254740993`; Sequence. |\n| mode | string | no | no | Mode. |\n| flag | bool | no | no | `default=true`; The application uses the default as the effective value when constructing an omitted field. |\n| extra | string | no | yes | `default=null`; The application uses the default as the effective value when constructing an omitted field. |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/alpha.md",
+      "operation": "replace",
+      "from": "#### Headers\n\nnone",
+      "to": "#### Headers\n\n| Name | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| trace | string | yes | no | `minLength=3`; Trace identifier. |\n| sequence | int | no | no | `minimum=9007199254740993`; Sequence. |\n| mode | string | no | no | Mode. |\n| flag | bool | no | no | `default=true`; The application uses the default as the effective value when constructing an omitted field. |\n| extra | string | no | yes | `default=null`; The application uses the default as the effective value when constructing an omitted field. |"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/completeProfilePair/projection/docaiMessaging",
+      "equals": "0.17.1"
+    }
+  ]
+}

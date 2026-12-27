@@ -1,0 +1,583 @@
+{
+  "schemaVersion": "1.1.0",
+  "generatedBy": {
+    "tool": "build-source-shard-token-evidence.py",
+    "version": "1.1.0"
+  },
+  "measurementInput": {
+    "path": "measurement-input.json",
+    "sha256": "sha256:7f731218cdb0359558896801ef2706840a23a0b5711233ee524ad674ac501752"
+  },
+  "docaiMessaging": "1.0.0",
+  "projection": {
+    "manifestPath": "projection-input-manifest.json",
+    "manifestDigest": "sha256:d92583d0d587a90c4e77b720a6d320d120661c289a3830e5cf511d7805bccd65",
+    "classification": "synthetic-conformance",
+    "inputs": [
+      {
+        "role": "authoritative-source-catalog",
+        "path": "source-inputs/authoritative-sources.json",
+        "bytes": 8646,
+        "sha256": "sha256:139faa52aea35ec51a0b64bce231300a2655410b7d01a4311c54b9ce75b9e706"
+      },
+      {
+        "role": "projection-configuration",
+        "path": "source-inputs/projection-config.json",
+        "bytes": 805,
+        "sha256": "sha256:9837bce16378ddb3493065eb841e4273c3a49d94c37763a7adf12336c5e3d093"
+      }
+    ],
+    "catalogCellContributions": [
+      {
+        "providerSourceId": "z",
+        "targetSourceId": "b",
+        "column": "Location",
+        "value": "sources/b-authoritative-messaging-contract-reference.json"
+      }
+    ],
+    "projectionId": "b32:3esyhugvq6uqyttxw4qknuza2e"
+  },
+  "evaluatedProfiles": [
+    "full"
+  ],
+  "tokenizer": {
+    "library": "tiktoken",
+    "version": "0.13.0",
+    "encoding": "o200k_base"
+  },
+  "targetModel": null,
+  "tokenBudget": 4096,
+  "retrievalUnitPolicy": "Each run is one canonical UTF-8 envelope containing shared task context, representation-specific retrieval instructions, canonical JSON tool-result context, and exact loaded document bytes in declared order.",
+  "normalizationBoundary": "No document bytes are normalized. Envelope labels and JSON tool-result context use UTF-8, LF, sorted keys, compact separators, and ensure_ascii=false.",
+  "readerAccountingBoundary": "No preinstalled DocAI or baseline reader is excluded. Representation-specific instructions and selection/resolution tool-result context are counted in their respective runs.",
+  "tasks": [
+    {
+      "id": "resolve-source-b-provenance",
+      "control": {
+        "kind": "positive",
+        "expectedEmissionDecision": "emit-source-shards",
+        "observedEmissionDecision": "emit-source-shards"
+      },
+      "selectionInput": {
+        "documentPath": "CONVENTIONS.md",
+        "sourceRefs": [
+          "b"
+        ]
+      },
+      "catalogCellContributions": [
+        {
+          "providerSourceId": "z",
+          "targetSourceId": "b",
+          "column": "Location",
+          "value": "sources/b-authoritative-messaging-contract-reference.json"
+        }
+      ],
+      "runs": {
+        "sharded": {
+          "documentSet": "document-sets/sharded",
+          "baseline": false,
+          "identity": {
+            "setId": "b32:i3iih24b3izhlzwrtanug4znca",
+            "setDigest": "sha256:46d083eb81da3275e6d1981b43732d10b4635cc7d2f71cc0265007a145e25e0a",
+            "projectionId": "b32:3esyhugvq6uqyttxw4qknuza2e",
+            "projectionDigest": "sha256:d92583d0d587a90c4e77b720a6d320d120661c289a3830e5cf511d7805bccd65"
+          },
+          "catalogForms": {
+            "Sources": "sharded",
+            "Operations": "direct",
+            "Workflows": "direct",
+            "Unprojected Operations": "absent"
+          },
+          "consideredRootRows": [
+            "indexes/sources-a-c.md",
+            "indexes/sources-b.md",
+            "indexes/sources-d-y.md",
+            "indexes/sources-z.md"
+          ],
+          "loadedSourceShards": [
+            "indexes/sources-a-c.md",
+            "indexes/sources-b.md",
+            "indexes/sources-z.md"
+          ],
+          "matchingSourceShards": [
+            "indexes/sources-a-c.md",
+            "indexes/sources-b.md"
+          ],
+          "falsePositiveSourceShards": [
+            "indexes/sources-a-c.md"
+          ],
+          "transitiveSourceShards": [
+            "indexes/sources-z.md"
+          ],
+          "unloadedSourceShards": [
+            "indexes/sources-d-y.md"
+          ],
+          "fixedPoint": {
+            "requestedIds": [
+              "b"
+            ],
+            "resolvedIds": [
+              "a",
+              "b",
+              "c",
+              "z"
+            ],
+            "loadedPaths": [
+              "indexes/sources-a-c.md",
+              "indexes/sources-b.md",
+              "indexes/sources-z.md"
+            ]
+          },
+          "requiredContextPaths": [],
+          "consideredSupplementalContextPaths": [],
+          "loadedSupplementalContextPaths": [],
+          "loadAllSources": false,
+          "loadAllFallback": false,
+          "fullProfileFallback": false,
+          "wholeConventionsFallback": false,
+          "loadedDocuments": [
+            {
+              "path": "INDEX.md",
+              "bytes": 895,
+              "sha256": "sha256:c7d94f62b5a926b8d980551206f203b93b0f145955f138019b06210b78f9104e",
+              "tokens": 297
+            },
+            {
+              "path": "CONVENTIONS.md",
+              "bytes": 685,
+              "sha256": "sha256:5e010ec0b3fe56bd151f124855dbf2f3fed8d98bcdbf8bf82b13472ecfd01792",
+              "tokens": 194
+            },
+            {
+              "path": "indexes/sources-a-c.md",
+              "bytes": 602,
+              "sha256": "sha256:062028625921ba85f09f5c749d6aeec406ff4f64b494df8437a3759938eb4cf8",
+              "tokens": 172
+            },
+            {
+              "path": "indexes/sources-b.md",
+              "bytes": 489,
+              "sha256": "sha256:38f7e93eccf0fff5e2085591fe794f0a1019e50c238ac194c0e6a27d36ed0812",
+              "tokens": 149
+            },
+            {
+              "path": "indexes/sources-z.md",
+              "bytes": 492,
+              "sha256": "sha256:66c6141b8035da1887cd02036813705fb2681d94c67b40be79f262cc227ca626",
+              "tokens": 149
+            }
+          ],
+          "measurement": {
+            "envelopeBytes": 5735,
+            "envelopeSha256": "sha256:cd1764a1a2fe6c15ccf373bca8764afc8cfe879799a31ec471a063944de8b3bb",
+            "sharedContextTokens": 38,
+            "formatSpecificInstructionTokens": 69,
+            "toolResultContextTokens": 310,
+            "documentTokens": 1252,
+            "componentTokenSum": 1669,
+            "boundaryTokenDelta": 0
+          },
+          "totalTaskInputTokens": 1669
+        },
+        "direct": {
+          "documentSet": "document-sets/direct",
+          "baseline": true,
+          "identity": {
+            "setId": "b32:eqeqhtyt4yuiag3y6s6audwveq",
+            "setDigest": "sha256:240903cf13e628801b78f4bc0a0ed524c4a20a2f98bc8878361619bdf5be4968",
+            "projectionId": "b32:3esyhugvq6uqyttxw4qknuza2e",
+            "projectionDigest": "sha256:d92583d0d587a90c4e77b720a6d320d120661c289a3830e5cf511d7805bccd65"
+          },
+          "catalogForms": {
+            "Sources": "direct",
+            "Operations": "direct",
+            "Workflows": "direct",
+            "Unprojected Operations": "absent"
+          },
+          "consideredRootRows": [],
+          "loadedSourceShards": [],
+          "matchingSourceShards": [],
+          "falsePositiveSourceShards": [],
+          "transitiveSourceShards": [],
+          "unloadedSourceShards": [],
+          "fixedPoint": {
+            "requestedIds": [
+              "b"
+            ],
+            "resolvedIds": [
+              "b"
+            ],
+            "loadedPaths": [
+              "INDEX.md"
+            ]
+          },
+          "requiredContextPaths": [],
+          "consideredSupplementalContextPaths": [],
+          "loadedSupplementalContextPaths": [],
+          "loadAllSources": false,
+          "loadAllFallback": false,
+          "fullProfileFallback": false,
+          "wholeConventionsFallback": false,
+          "loadedDocuments": [
+            {
+              "path": "INDEX.md",
+              "bytes": 5343,
+              "sha256": "sha256:00ac70db6798d390c48cd0e3982b8ca3f8afb7ba30e3153f2197e7363edf01d1",
+              "tokens": 1193
+            },
+            {
+              "path": "CONVENTIONS.md",
+              "bytes": 685,
+              "sha256": "sha256:46617d2fb9f14909b8324fe54a3aea02c864e325a4fcf94575f232f99d4434ed",
+              "tokens": 195
+            }
+          ],
+          "measurement": {
+            "envelopeBytes": 7694,
+            "envelopeSha256": "sha256:7e22160b640d35a2d25aa35d53da64e9954e96c457f2695f06a668acc51ff333",
+            "sharedContextTokens": 38,
+            "formatSpecificInstructionTokens": 43,
+            "toolResultContextTokens": 207,
+            "documentTokens": 1517,
+            "componentTokenSum": 1805,
+            "boundaryTokenDelta": 0
+          },
+          "totalTaskInputTokens": 1805
+        }
+      }
+    },
+    {
+      "id": "resolve-all-source-provenance",
+      "control": {
+        "kind": "negative",
+        "expectedEmissionDecision": "retain-direct-sources",
+        "observedEmissionDecision": "retain-direct-sources"
+      },
+      "selectionInput": {
+        "documentPath": "INDEX.md",
+        "sourceRefs": "all"
+      },
+      "catalogCellContributions": [
+        {
+          "providerSourceId": "z",
+          "targetSourceId": "b",
+          "column": "Location",
+          "value": "sources/b-authoritative-messaging-contract-reference.json"
+        }
+      ],
+      "runs": {
+        "sharded": {
+          "documentSet": "document-sets/sharded",
+          "baseline": false,
+          "identity": {
+            "setId": "b32:i3iih24b3izhlzwrtanug4znca",
+            "setDigest": "sha256:46d083eb81da3275e6d1981b43732d10b4635cc7d2f71cc0265007a145e25e0a",
+            "projectionId": "b32:3esyhugvq6uqyttxw4qknuza2e",
+            "projectionDigest": "sha256:d92583d0d587a90c4e77b720a6d320d120661c289a3830e5cf511d7805bccd65"
+          },
+          "catalogForms": {
+            "Sources": "sharded",
+            "Operations": "direct",
+            "Workflows": "direct",
+            "Unprojected Operations": "absent"
+          },
+          "consideredRootRows": [
+            "indexes/sources-a-c.md",
+            "indexes/sources-b.md",
+            "indexes/sources-d-y.md",
+            "indexes/sources-z.md"
+          ],
+          "loadedSourceShards": [
+            "indexes/sources-a-c.md",
+            "indexes/sources-b.md",
+            "indexes/sources-d-y.md",
+            "indexes/sources-z.md"
+          ],
+          "matchingSourceShards": [
+            "indexes/sources-a-c.md",
+            "indexes/sources-b.md",
+            "indexes/sources-d-y.md",
+            "indexes/sources-z.md"
+          ],
+          "falsePositiveSourceShards": [],
+          "transitiveSourceShards": [],
+          "unloadedSourceShards": [],
+          "fixedPoint": {
+            "requestedIds": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f",
+              "g",
+              "h",
+              "i",
+              "j",
+              "k",
+              "l",
+              "m",
+              "n",
+              "o",
+              "p",
+              "q",
+              "r",
+              "s",
+              "t",
+              "u",
+              "v",
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "resolvedIds": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f",
+              "g",
+              "h",
+              "i",
+              "j",
+              "k",
+              "l",
+              "m",
+              "n",
+              "o",
+              "p",
+              "q",
+              "r",
+              "s",
+              "t",
+              "u",
+              "v",
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "loadedPaths": [
+              "indexes/sources-a-c.md",
+              "indexes/sources-b.md",
+              "indexes/sources-d-y.md",
+              "indexes/sources-z.md"
+            ]
+          },
+          "requiredContextPaths": [],
+          "consideredSupplementalContextPaths": [],
+          "loadedSupplementalContextPaths": [],
+          "loadAllSources": true,
+          "loadAllFallback": false,
+          "fullProfileFallback": false,
+          "wholeConventionsFallback": false,
+          "loadedDocuments": [
+            {
+              "path": "INDEX.md",
+              "bytes": 895,
+              "sha256": "sha256:c7d94f62b5a926b8d980551206f203b93b0f145955f138019b06210b78f9104e",
+              "tokens": 297
+            },
+            {
+              "path": "indexes/sources-a-c.md",
+              "bytes": 602,
+              "sha256": "sha256:062028625921ba85f09f5c749d6aeec406ff4f64b494df8437a3759938eb4cf8",
+              "tokens": 172
+            },
+            {
+              "path": "indexes/sources-b.md",
+              "bytes": 489,
+              "sha256": "sha256:38f7e93eccf0fff5e2085591fe794f0a1019e50c238ac194c0e6a27d36ed0812",
+              "tokens": 149
+            },
+            {
+              "path": "indexes/sources-d-y.md",
+              "bytes": 4754,
+              "sha256": "sha256:ea0c9307f7148a965c486d423654f0fc83a3e00477ac0eb7e3c490f98ed0af1c",
+              "tokens": 1046
+            },
+            {
+              "path": "indexes/sources-z.md",
+              "bytes": 492,
+              "sha256": "sha256:66c6141b8035da1887cd02036813705fb2681d94c67b40be79f262cc227ca626",
+              "tokens": 149
+            }
+          ],
+          "measurement": {
+            "envelopeBytes": 9892,
+            "envelopeSha256": "sha256:4d37261ef8b8d280b67771162a12439bbeff6c34e7e56ddfb295408faff2799f",
+            "sharedContextTokens": 38,
+            "formatSpecificInstructionTokens": 45,
+            "toolResultContextTokens": 409,
+            "documentTokens": 2110,
+            "componentTokenSum": 2602,
+            "boundaryTokenDelta": 0
+          },
+          "totalTaskInputTokens": 2602
+        },
+        "direct": {
+          "documentSet": "document-sets/direct",
+          "baseline": true,
+          "identity": {
+            "setId": "b32:eqeqhtyt4yuiag3y6s6audwveq",
+            "setDigest": "sha256:240903cf13e628801b78f4bc0a0ed524c4a20a2f98bc8878361619bdf5be4968",
+            "projectionId": "b32:3esyhugvq6uqyttxw4qknuza2e",
+            "projectionDigest": "sha256:d92583d0d587a90c4e77b720a6d320d120661c289a3830e5cf511d7805bccd65"
+          },
+          "catalogForms": {
+            "Sources": "direct",
+            "Operations": "direct",
+            "Workflows": "direct",
+            "Unprojected Operations": "absent"
+          },
+          "consideredRootRows": [],
+          "loadedSourceShards": [],
+          "matchingSourceShards": [],
+          "falsePositiveSourceShards": [],
+          "transitiveSourceShards": [],
+          "unloadedSourceShards": [],
+          "fixedPoint": {
+            "requestedIds": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f",
+              "g",
+              "h",
+              "i",
+              "j",
+              "k",
+              "l",
+              "m",
+              "n",
+              "o",
+              "p",
+              "q",
+              "r",
+              "s",
+              "t",
+              "u",
+              "v",
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "resolvedIds": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f",
+              "g",
+              "h",
+              "i",
+              "j",
+              "k",
+              "l",
+              "m",
+              "n",
+              "o",
+              "p",
+              "q",
+              "r",
+              "s",
+              "t",
+              "u",
+              "v",
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "loadedPaths": [
+              "INDEX.md"
+            ]
+          },
+          "requiredContextPaths": [],
+          "consideredSupplementalContextPaths": [],
+          "loadedSupplementalContextPaths": [],
+          "loadAllSources": true,
+          "loadAllFallback": false,
+          "fullProfileFallback": false,
+          "wholeConventionsFallback": false,
+          "loadedDocuments": [
+            {
+              "path": "INDEX.md",
+              "bytes": 5343,
+              "sha256": "sha256:00ac70db6798d390c48cd0e3982b8ca3f8afb7ba30e3153f2197e7363edf01d1",
+              "tokens": 1193
+            }
+          ],
+          "measurement": {
+            "envelopeBytes": 7039,
+            "envelopeSha256": "sha256:6fe26274e513ff7ea4ff0eee287fcd0f816ded2cbb22b99ef12cb84f40f45ac4",
+            "sharedContextTokens": 38,
+            "formatSpecificInstructionTokens": 40,
+            "toolResultContextTokens": 306,
+            "documentTokens": 1267,
+            "componentTokenSum": 1651,
+            "boundaryTokenDelta": 0
+          },
+          "totalTaskInputTokens": 1651
+        }
+      }
+    }
+  ],
+  "aggregates": {
+    "sharded": {
+      "p50": 1669,
+      "p95": 2602,
+      "maximum": 2602
+    },
+    "direct": {
+      "p50": 1651,
+      "p95": 1805,
+      "maximum": 1805
+    }
+  },
+  "claim": {
+    "scope": "exact source b resolution",
+    "taskIds": [
+      "resolve-source-b-provenance"
+    ],
+    "cacheOrBilledTokenSavings": false,
+    "shardedLowerThanDirect": true,
+    "absoluteTokensSavedAtMaximum": 136,
+    "relativeSavingsPercentAtMaximum": 7.535,
+    "unqualifiedSavingsSupported": false,
+    "disclosedTaskRegressions": [
+      {
+        "taskId": "resolve-all-source-provenance",
+        "shardedTotalTaskInputTokens": 2602,
+        "directTotalTaskInputTokens": 1651,
+        "tokenDelta": 951
+      }
+    ],
+    "disclosedAggregateRegressions": [
+      {
+        "statistic": "p50",
+        "shardedTotalTaskInputTokens": 1669,
+        "directTotalTaskInputTokens": 1651,
+        "tokenDelta": 18
+      },
+      {
+        "statistic": "p95",
+        "shardedTotalTaskInputTokens": 2602,
+        "directTotalTaskInputTokens": 1805,
+        "tokenDelta": 797
+      },
+      {
+        "statistic": "maximum",
+        "shardedTotalTaskInputTokens": 2602,
+        "directTotalTaskInputTokens": 1805,
+        "tokenDelta": 797
+      }
+    ]
+  }
+}

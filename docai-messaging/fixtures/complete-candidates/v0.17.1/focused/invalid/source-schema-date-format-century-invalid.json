@@ -1,0 +1,44 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "1900-versus-2000-leap-year",
+        "sourceSpecification": "AsyncAPI 3.0.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"date\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"1900-02-29\"",
+        "syntheticExample": "\"2000-02-29\"",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "\"1900-02-29\""
+          },
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "1900-versus-2000-leap-year",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "synthetic",
+          "valueSource": "\"2000-02-29\""
+        },
+        "issues": []
+      }
+    }
+  ]
+}

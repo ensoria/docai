@@ -1,0 +1,452 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "1900-versus-2000-leap-year",
+        "sourceSpecification": "AsyncAPI 3.0.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"date\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"1900-02-29\"",
+        "syntheticExample": "\"2000-02-29\"",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "synthetic",
+            "valueSource": "\"2000-02-29\""
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "invalid-day-of-month",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"date\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"2024-04-31\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "undelimited-century-year",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"date\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"02024-02-29\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "lowercase-time-with-fraction-and-unknown-local-offset",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"date-time\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"2024-02-29t14:25:00.0000000001-00:00\"",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "\"2024-02-29t14:25:00.0000000001-00:00\""
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "calendar-case-for-paired-document",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"date\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"2024-02-29\"",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "\"2024-02-29\""
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "timestamp-for-paired-document",
+        "sourceSpecification": "AsyncAPI 3.0.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"date-time\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"2026-01-02T03:05:00Z\"",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "\"2026-01-02T03:05:00Z\""
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "missing-offset",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"date-time\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"2024-02-29T14:25:00\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "invalid-offset-minute",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"date-time\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"2024-02-29T14:25:00+23:60\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "invalid-hour",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"date-time\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"2024-02-29T24:00:00Z\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "leap-sensitive-minute-shifted-into-next-day",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"date-time\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"2017-01-01T05:29:60+05:30\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "example-validation-unavailable",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "leap-sensitive-second59",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"date-time\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"2016-12-31T23:59:59Z\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "example-validation-unavailable",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "second60-outside-utc-month-ending-minute",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"date-time\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"2016-12-31T23:59:60+05:30\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "draft07-date-time-annotation",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"date-time\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"not a date-time\"",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "\"not a date-time\""
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "draft07-date-annotation",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"date\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"1900-02-29\"",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "\"1900-02-29\""
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "case-mismatched-format",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"DATE\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"2024-02-29\"",
+        "projected": {
+          "outcome": "localized-unsupported",
+          "reason": "unrecognized-format",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "format",
+              "reason": "unrecognized-format",
+              "placement": "localized"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "1900-versus-2000-leap-year",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "synthetic",
+          "valueSource": "\"2000-02-29\""
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/1",
+      "equals": {
+        "caseId": "invalid-day-of-month",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/2",
+      "equals": {
+        "caseId": "undelimited-century-year",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/3",
+      "equals": {
+        "caseId": "lowercase-time-with-fraction-and-unknown-local-offset",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "\"2024-02-29t14:25:00.0000000001-00:00\""
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/4",
+      "equals": {
+        "caseId": "calendar-case-for-paired-document",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "\"2024-02-29\""
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/5",
+      "equals": {
+        "caseId": "timestamp-for-paired-document",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "\"2026-01-02T03:05:00Z\""
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/6",
+      "equals": {
+        "caseId": "missing-offset",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/7",
+      "equals": {
+        "caseId": "invalid-offset-minute",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/8",
+      "equals": {
+        "caseId": "invalid-hour",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/9",
+      "equals": {
+        "caseId": "leap-sensitive-minute-shifted-into-next-day",
+        "outcome": "generation-failure",
+        "reason": "example-validation-unavailable",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/10",
+      "equals": {
+        "caseId": "leap-sensitive-second59",
+        "outcome": "generation-failure",
+        "reason": "example-validation-unavailable",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/11",
+      "equals": {
+        "caseId": "second60-outside-utc-month-ending-minute",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/12",
+      "equals": {
+        "caseId": "draft07-date-time-annotation",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "\"not a date-time\""
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/13",
+      "equals": {
+        "caseId": "draft07-date-annotation",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "\"1900-02-29\""
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/14",
+      "equals": {
+        "caseId": "case-mismatched-format",
+        "outcome": "localized-unsupported",
+        "reason": "unrecognized-format",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "format",
+            "reason": "unrecognized-format",
+            "placement": "localized"
+          }
+        ]
+      }
+    }
+  ]
+}

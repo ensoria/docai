@@ -1,0 +1,86 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "referenced-header-field-lost",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"asyncapi\":\"3.1.0\",\"components\":{\"messages\":{\"Selected\":{\"traits\":[{\"headers\":{\"$ref\":\"#/components/schemas/Header\"}}],\"headers\":{\"properties\":{\"local\":{\"type\":\"boolean\"}},\"required\":[\"local\"]}}},\"messageTraits\":{},\"schemas\":{\"Header\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"shared\":{\"type\":\"string\"}}}}}}",
+        "messageComponent": "Selected",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "object",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": {
+                "allowed": false,
+                "valueType": null
+              },
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "local",
+              "type": "bool",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "referenced-header-field-lost",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "object",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": {
+              "allowed": false,
+              "valueType": null
+            },
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "shared",
+            "type": "string",
+            "requiredness": "no",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "local",
+            "type": "bool",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    }
+  ]
+}

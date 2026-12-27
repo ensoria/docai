@@ -1,0 +1,107 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "adapter-publication",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "selectionCases": [],
+    "publicationCases": [],
+    "actorCases": [
+      {
+        "caseId": "binding-producer-assumed-from-reader",
+        "adapterClass": "protocol-binding",
+        "publicationScope": {
+          "identity": "adapter-contract",
+          "version": "3"
+        },
+        "adapterIdentity": {
+          "docaiMessagingVersion": "0.17.1",
+          "adapterClass": "protocol-binding",
+          "target": {
+            "protocol": "kafka",
+            "scope": "channel",
+            "bindingVersion": "0.5.0"
+          }
+        },
+        "ruleVersion": "1.0.0",
+        "producer": {
+          "publicationScopes": [
+            {
+              "identity": "adapter-contract",
+              "version": "3"
+            }
+          ],
+          "adapterRules": [
+            {
+              "adapterIdentity": {
+                "docaiMessagingVersion": "0.17.1",
+                "adapterClass": "protocol-binding",
+                "target": {
+                  "protocol": "kafka",
+                  "scope": "channel",
+                  "bindingVersion": "0.5.0"
+                }
+              },
+              "ruleVersion": "0.9.0"
+            }
+          ]
+        },
+        "sourceAwareValidator": {
+          "publicationScopes": [
+            {
+              "identity": "adapter-contract",
+              "version": "3"
+            }
+          ],
+          "adapterRules": [
+            {
+              "adapterIdentity": {
+                "docaiMessagingVersion": "0.17.1",
+                "adapterClass": "protocol-binding",
+                "target": {
+                  "protocol": "kafka",
+                  "scope": "channel",
+                  "bindingVersion": "0.5.0"
+                }
+              },
+              "ruleVersion": "1.0.0"
+            }
+          ]
+        },
+        "ordinaryReader": {
+          "publicationScopes": [
+            {
+              "identity": "adapter-contract",
+              "version": "3"
+            }
+          ],
+          "normalizedContractComplete": true,
+          "requiredRuntimeCapabilities": [
+            "fixture-runtime"
+          ],
+          "targetRuntimeCapabilities": [
+            "fixture-runtime"
+          ]
+        },
+        "projectedActors": {
+          "caseId": "binding-producer-assumed-from-reader",
+          "producerOutcome": "projected",
+          "sourceAwareValidatorOutcome": "validated",
+          "ordinaryReaderReady": true,
+          "ordinaryReaderBlockers": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/adapterActorExpectations/0",
+      "equals": {
+        "caseId": "binding-producer-assumed-from-reader",
+        "producerOutcome": "unsupported-adapter-rule",
+        "sourceAwareValidatorOutcome": "validated",
+        "ordinaryReaderReady": true,
+        "ordinaryReaderBlockers": []
+      }
+    }
+  ]
+}

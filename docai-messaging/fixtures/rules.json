@@ -1,9 +1,21 @@
 {
   "rules": [
     {
+      "rule_id": "DM-NAME-001",
+      "readme_section": "§3.4 Output Profiles and Incomplete Information / §3.5 Canonical Syntax and Boundaries",
+      "description": "Source-scenario name projections preserve override priority, authoritative source identifiers, stable derivation, uniqueness-scope collision handling and the required missing-identity fallback.",
+      "scope": "complete"
+    },
+    {
+      "rule_id": "DM-DEFAULT-001",
+      "readme_section": "§3.6 Authoritative Input Resolution and Schema Representability / §4.1 Section Rules — Channel",
+      "description": "Source-scenario Server Variable and Channel Parameter defaults preserve the applicable substitution and send behavior, address requiredness, placement and source value domain.",
+      "scope": "complete"
+    },
+    {
       "rule_id": "DM-META-001",
       "readme_section": "§3 File Structure",
-      "description": "Opening metadata uses the required standard keys in their defined order with valid standard values, separators, and value escapes.",
+      "description": "Opening metadata uses the required standard keys in their defined order with valid standard values, separators, and value escapes. A reader enforces supported versions and the future-key boundary of §3.1.",
       "scope": "core"
     },
     {
@@ -225,7 +237,7 @@
     {
       "rule_id": "DM-MSG-001",
       "readme_section": "§4.1 Section Rules — Message sections",
-      "description": "Primary and reply header and payload-field tables use direction-correct Required or Presence columns and values, valid Nullable values and unknown markers, and direction-correct root-row invariants.",
+      "description": "Primary and reply header and payload-field tables use direction-correct Required or Presence columns and values, valid Nullable values and unknown markers, and direction-correct root-row invariants. From 1.0.0 each logical Headers table has unique decoded Name cells.",
       "scope": "core"
     },
     {
@@ -393,7 +405,7 @@
     {
       "rule_id": "DM-PARSE-002",
       "readme_section": "§3.5 Canonical Syntax and Boundaries",
-      "description": "Pipe tables use source-level boundary pipes, escape parity, separators, and consistent column counts.",
+      "description": "Pipe tables use source-level boundary pipes, escape parity, separators, and consistent column counts. Exact-column reader inputs obey the version and suffix boundaries of §3.1.",
       "scope": "core"
     },
     {
@@ -490,6 +502,12 @@
       "rule_id": "DM-PROFILE-005",
       "readme_section": "§3.4 Output Profiles and Incomplete Information",
       "description": "A compact-only same_as marker replaces one payload representation, resolves directly backward to a complete expanded structured representation in the same channel file, preserves direction semantics and paired-full canonical equality, and declares a channel-file retrieval unit; full profiles, failure shapes, cross-file or recursive targets, and incomplete or raw representations are ineligible.",
+      "scope": "complete"
+    },
+    {
+      "rule_id": "DM-TOKEN-001",
+      "readme_section": "§6.2 Token Measurement Evidence / §8 Compliance Checklist",
+      "description": "Versioned out-of-band measurement evidence projections agree with verified artifact facts and symmetric reader accounting controls. This source-scenario diagnostic applies to measurement evidence, outside ordinary document validation.",
       "scope": "complete"
     }
   ]

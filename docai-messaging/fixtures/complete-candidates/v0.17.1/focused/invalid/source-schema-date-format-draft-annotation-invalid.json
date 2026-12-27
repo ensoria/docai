@@ -1,0 +1,43 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "draft07-date-time-annotation",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"date-time\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"not a date-time\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "\"not a date-time\""
+          },
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "draft07-date-time-annotation",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "\"not a date-time\""
+        },
+        "issues": []
+      }
+    }
+  ]
+}

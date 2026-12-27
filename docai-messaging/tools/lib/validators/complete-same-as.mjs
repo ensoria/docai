@@ -136,8 +136,9 @@ function sameIdentity(representation, identity) {
     && representation.mediaType === identity.mediaType;
 }
 
-function eligibleExpandedTarget(target) {
-  const content = target.sourceLines.filter((line) => line !== "");
+function eligibleExpandedTarget(target, lines) {
+  const content = lines.slice(target.line - 1, target.endLine - 1)
+    .filter(line => !line.inFence && line.text !== "").map(line => line.text);
   return /^\*\*payload_nullable\*\*: (?:yes|no)$/.test(content[1] ?? "")
     && !content.some((line) => (
       line === "unknown"
@@ -160,9 +161,6 @@ function analyzeFile(file) {
   for (const marker of allMarkers) {
     const representation = representations.find((entry) => entry.line === marker.line);
     const reference = parsedReference(marker.text);
-    const fallbackTarget = representations.filter((entry) => (
-      entry.kind === "expanded" && entry.line < marker.line
-    )).at(-1);
     let valid = true;
     const fail = (message) => {
       diagnostics.push(sameAsDiagnostic(file, marker.line, message));
@@ -176,6 +174,10 @@ function analyzeFile(file) {
       replacements.push({ line: marker.line, sourceLines: ["none"] });
       continue;
     }
+    const fallbackTarget = representations.filter((entry) => (
+      entry.kind === "expanded" && entry.line < marker.line && entry.direction === representation.direction
+      && (reference === null || entry.mediaType === reference.mediaType)
+    )).at(-1);
     if (reference === null) {
       fail("same_as requires one exact Operation, primary or Reply Message, Payload, and canonical media-type target.");
       if (fallbackTarget !== undefined) {
@@ -193,11 +195,13 @@ function analyzeFile(file) {
       target ??= fallbackTarget;
     }
     if (target === undefined) continue;
-    if (!eligibleExpandedTarget(target)) {
+    if (!eligibleExpandedTarget(target, scanned.value.lines)) {
       fail("same_as targets must be complete structured representations without raw, unknown, unsupported, or nested same_as content.");
     }
     if (target.direction !== representation.direction) {
       fail("same_as targets and references must use the same Required or Presence direction semantics.");
+      // Preserve the referenced media type when recovering for downstream validation.
+      target = fallbackTarget ?? target;
     }
     if (file.metadata?.["x-retrieval-unit"] !== "channel-file") {
       fail("same_as requires x-retrieval-unit: channel-file on its compact channel file.");

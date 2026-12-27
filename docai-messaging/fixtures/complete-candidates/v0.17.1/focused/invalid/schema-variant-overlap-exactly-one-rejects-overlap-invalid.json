@@ -1,0 +1,80 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "exactly-one-rejects-overlap",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"oneOf\":[{\"type\":\"integer\",\"maximum\":5},{\"type\":\"integer\",\"minimum\":3}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "low",
+              "exampleSource": "4"
+            },
+            {
+              "selector": "high",
+              "exampleSource": "7"
+            }
+          ],
+          "overlapRule": "exactly-one"
+        },
+        "projected": {
+          "outcome": "validated-variants",
+          "reason": null,
+          "example": null,
+          "issues": [],
+          "variantMapping": {
+            "kind": "untagged",
+            "keyword": "oneOf",
+            "branches": [
+              {
+                "path": "#/oneOf/0",
+                "selector": "low",
+                "exampleSource": "4",
+                "domains": [
+                  "integer"
+                ],
+                "matchingSelectors": [
+                  "low",
+                  "high"
+                ]
+              },
+              {
+                "path": "#/oneOf/1",
+                "selector": "high",
+                "exampleSource": "7",
+                "domains": [
+                  "integer"
+                ],
+                "matchingSelectors": [
+                  "high"
+                ]
+              }
+            ],
+            "overlapRule": "exactly-one"
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "exactly-one-rejects-overlap",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-variant-example",
+        "example": null,
+        "issues": []
+      }
+    }
+  ]
+}

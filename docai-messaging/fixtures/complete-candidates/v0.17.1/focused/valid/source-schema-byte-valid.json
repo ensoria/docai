@@ -1,0 +1,658 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "empty-octet-sequence",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"byte\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"\"",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "\"\""
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "canonical-two-pad-characters",
+        "sourceSpecification": "AsyncAPI 3.0.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"byte\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"Zg==\"",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "\"Zg==\""
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "canonical-one-pad-character",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"byte\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"Zm8=\"",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "\"Zm8=\""
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "complete-quantum-without-padding",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"byte\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"Zm9v\"",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "\"Zm9v\""
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "standard-plus-and-slash",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"byte\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"+/8=\"",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "\"+/8=\""
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "required-padding-missing",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"byte\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"Zg\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "excess-padding",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"byte\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"Zg===\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "embedded-padding",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"byte\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"Zg=Z\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "nonzero-pad-bits",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"byte\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"Zh==\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "nonzero-two-pad-bits",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"byte\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"Zm9=\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "urlsafe-alphabet",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"byte\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"-_8=\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "embedded-whitespace",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"byte\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"Z g==\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "non-ascii-alphabet",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"byte\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"雪AA=\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "canonical-synthetic-fallback",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"byte\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"Zh==\"",
+        "syntheticExample": "\"Zg==\"",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "synthetic",
+            "valueSource": "\"Zg==\""
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "nullable-byte-is-not-string",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":[\"string\",\"null\"],\"format\":\"byte\",\"minLength\":4,\"maxLength\":4}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "null",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "null"
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "length-applies-to-encoded-text",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"byte\",\"minLength\":4,\"maxLength\":4}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"Zg==\"",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "\"Zg==\""
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "valid-encoding-exceeds-length",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"byte\",\"maxLength\":4}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"Zm9vYg==\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "no-constraint-valid-example",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "binary-needs-octet-adapter-even-for-base64",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"binary\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"Zg==\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "example-validation-unavailable",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "binary-does-not-infer-text-encoding",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"binary\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"some literal text\"",
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "example-validation-unavailable",
+          "example": null,
+          "issues": []
+        }
+      },
+      {
+        "caseId": "draft07-does-not-register-byte",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"byte\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"Zg==\"",
+        "projected": {
+          "outcome": "localized-unsupported",
+          "reason": "unrecognized-format",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "format",
+              "reason": "unrecognized-format",
+              "placement": "localized"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "password-is-a-visibility-annotation",
+        "sourceSpecification": "AsyncAPI 3.0.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"password\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"synthetic label\"",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "\"synthetic label\""
+          },
+          "issues": []
+        }
+      },
+      {
+        "caseId": "json-escaped-encoded-text",
+        "sourceSpecification": "AsyncAPI 3.0.0",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"byte\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "\"\\u005ag==\"",
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "\"\\u005ag==\""
+          },
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "empty-octet-sequence",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "\"\""
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/1",
+      "equals": {
+        "caseId": "canonical-two-pad-characters",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "\"Zg==\""
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/2",
+      "equals": {
+        "caseId": "canonical-one-pad-character",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "\"Zm8=\""
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/3",
+      "equals": {
+        "caseId": "complete-quantum-without-padding",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "\"Zm9v\""
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/4",
+      "equals": {
+        "caseId": "standard-plus-and-slash",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "\"+/8=\""
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/5",
+      "equals": {
+        "caseId": "required-padding-missing",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/6",
+      "equals": {
+        "caseId": "excess-padding",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/7",
+      "equals": {
+        "caseId": "embedded-padding",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/8",
+      "equals": {
+        "caseId": "nonzero-pad-bits",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/9",
+      "equals": {
+        "caseId": "nonzero-two-pad-bits",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/10",
+      "equals": {
+        "caseId": "urlsafe-alphabet",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/11",
+      "equals": {
+        "caseId": "embedded-whitespace",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/12",
+      "equals": {
+        "caseId": "non-ascii-alphabet",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/13",
+      "equals": {
+        "caseId": "canonical-synthetic-fallback",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "synthetic",
+          "valueSource": "\"Zg==\""
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/14",
+      "equals": {
+        "caseId": "nullable-byte-is-not-string",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "null"
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/15",
+      "equals": {
+        "caseId": "length-applies-to-encoded-text",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "\"Zg==\""
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/16",
+      "equals": {
+        "caseId": "valid-encoding-exceeds-length",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/17",
+      "equals": {
+        "caseId": "binary-needs-octet-adapter-even-for-base64",
+        "outcome": "generation-failure",
+        "reason": "example-validation-unavailable",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/18",
+      "equals": {
+        "caseId": "binary-does-not-infer-text-encoding",
+        "outcome": "generation-failure",
+        "reason": "example-validation-unavailable",
+        "example": null,
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/19",
+      "equals": {
+        "caseId": "draft07-does-not-register-byte",
+        "outcome": "localized-unsupported",
+        "reason": "unrecognized-format",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "format",
+            "reason": "unrecognized-format",
+            "placement": "localized"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/20",
+      "equals": {
+        "caseId": "password-is-a-visibility-annotation",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "\"synthetic label\""
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/21",
+      "equals": {
+        "caseId": "json-escaped-encoded-text",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "\"\\u005ag==\""
+        },
+        "issues": []
+      }
+    }
+  ]
+}

@@ -164,6 +164,15 @@ test("DM-WF-001 and DM-WF-002 accept direct workflow routing and expose exact re
       loadedWorkflowPaths: ["workflows/order-cancellation.md"]
     }
   );
+  const selected = validateCompleteDocumentSet(documentSet, {
+    wholeSet: false, workflowSemanticPaths: ["workflows/order-cancellation.md"]
+  });
+  assert.deepEqual(selected.facts.complete.workflowRetrieval.semanticSelection, {
+    selector: { selectedPaths: ["workflows/order-cancellation.md"] },
+    loadedIndexPaths: ["INDEX.md"],
+    candidateWorkflowNames: ["Order cancellation"],
+    candidateWorkflowPaths: ["workflows/order-cancellation.md"]
+  });
 });
 
 test("DM-WF-002 rejects duplicate normalized workflow names", () => {
@@ -252,6 +261,39 @@ test("DM-WF-003 resolves overlapping workflow shards and records false positives
     result.facts.complete.workflowRetrieval.semanticFallback.loadedIndexPaths,
     ["indexes/workflows-early.md", "indexes/workflows-late.md"]
   );
+  const trace = paths => validateCompleteDocumentSet(documentSet, {
+    wholeSet: false, workflowSemanticPaths: paths
+  }).facts.complete.workflowRetrieval.semanticSelection;
+  assert.deepEqual(trace(["indexes/workflows-late.md"]), {
+    selector: { selectedPaths: ["indexes/workflows-late.md"] },
+    loadedIndexPaths: ["indexes/workflows-late.md"],
+    candidateWorkflowNames: ["Mike", "Zulu"],
+    candidateWorkflowPaths: ["workflows/mike.md", "workflows/zulu.md"]
+  });
+  for (const paths of [null, [], ["indexes/workflows-late.md", "indexes/missing.md"]]) {
+    assert.deepEqual(trace(paths), {
+      selector: null,
+      loadedIndexPaths: ["indexes/workflows-early.md", "indexes/workflows-late.md"],
+      candidateWorkflowNames: ["Alpha", "Mike", "November", "Zulu"],
+      candidateWorkflowPaths: ["workflows/alpha.md", "workflows/mike.md", "workflows/november.md", "workflows/zulu.md"]
+    });
+  }
+});
+
+test("DM-WF-003 retains sharded exact retrieval for every valid workflow name", () => {
+  const documentSet = cloneDocumentSet();
+  replaceWorkflowSection(documentSet, workflowShardTable([
+    { first: "__proto__", last: "__proto__", summary: "Special workflow", details: "indexes/workflows-special.md" }
+  ]));
+  addDocument(documentSet, "indexes/workflows-special.md", workflowIndexBody([
+    { name: "__proto__", summary: "Special flow", details: "workflows/special.md" }
+  ]));
+  addDocument(documentSet, "workflows/special.md", workflowBody("Special flow"));
+  const result = validateCompleteDocumentSet(documentSet, { wholeSet: false });
+  assert.deepEqual(result.diagnostics, []);
+  const exact = result.facts.complete.workflowRetrieval.exact;
+  assert.equal(Object.hasOwn(exact, "__proto__"), true);
+  assert.deepEqual(exact["__proto__"].loadedWorkflowPaths, ["workflows/special.md"]);
 });
 
 test("DM-WF-003 rejects a workflow shard whose declared bounds are not exact", () => {

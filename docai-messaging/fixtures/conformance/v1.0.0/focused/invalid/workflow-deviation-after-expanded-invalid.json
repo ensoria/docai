@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/alpha-delivery.md",
+      "operation": "replace",
+      "from": "## Steps\n\n1. SEND a.events (a-operation) -- retain the alpha event identifier\n2. SEND m.events (m-operation) -- record the correlated middle event",
+      "to": "## Steps\n\n1. SEND a.events (a-operation) -- retain the alpha event identifier\n2. SEND m.events (m-operation) -- record the correlated middle event\n\n**deviation**: Ordering requires the correlated event to be recorded before the next alpha delivery"
+    }
+  ],
+  "assertions": []
+}

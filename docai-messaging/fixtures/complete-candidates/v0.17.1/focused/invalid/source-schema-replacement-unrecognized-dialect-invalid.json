@@ -1,0 +1,57 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "unregistered-dialect",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"string\"}",
+        "replacementContext": {
+          "messageName": "tagged-message",
+          "mediaType": "application/json",
+          "sourceLocation": "source.json#/payload/$schema"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "validated-example",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "$schema",
+              "reason": "unsupported-schema-dialect",
+              "placement": "replacement"
+            }
+          ],
+          "replacement": "**unsupported**: replaces payload representation tagged-message 16:application/json: unregistered schema dialect at source.json#/payload/$schema"
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "unregistered-dialect",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "$schema",
+            "reason": "unsupported-schema-dialect",
+            "placement": "replacement"
+          }
+        ],
+        "replacement": "**unsupported**: replaces payload representation tagged-message 16:application/json: unregistered schema dialect at source.json#/payload/$schema"
+      }
+    }
+  ]
+}

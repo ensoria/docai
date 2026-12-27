@@ -1,0 +1,57 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**media_type**: text/csv;charset=utf-8\n\n**payload_nullable**: no\n\n```csv\nevent_id,status\n\"evt_03\",\"created\"\n```",
+      "to": "**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\n  \"event_id\": \"evt_03\",\n  \"status\": \"created\"\n}\n```"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**media_type**: text/csv;charset=utf-8\n\n**payload_nullable**: no\n\n```csv\nevent_id,status\nevt_03,created\n```",
+      "to": "**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\"event_id\":\"evt_03\",\"status\":\"created\"}\n```"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/completeProfilePair/projection/projectionId",
+      "equals": "b32:dc5xvbi44dtbngcpfoyfgzsda4"
+    },
+    {
+      "pointer": "/completeProfilePair/projection/projectionDigest",
+      "equals": "sha256:18bb7a851ce0e616984f2bb053664307ba430e1d647c564303db6958a129cb56"
+    },
+    {
+      "pointer": "/completeProfilePair/projection/perspective",
+      "equals": "storefront-service"
+    },
+    {
+      "pointer": "/completeProfilePair/full/profileLink",
+      "equals": "../compact/"
+    },
+    {
+      "pointer": "/completeProfilePair/compact/profileLink",
+      "equals": "../full/"
+    },
+    {
+      "pointer": "/completeProfilePair/full/setId",
+      "equals": "b32:5kwz67dye4x3teftwfrgjuj5ly"
+    },
+    {
+      "pointer": "/completeProfilePair/full/setDigest",
+      "equals": "sha256:eaad9f7c78272fb990b3b16264d13d5e84f9b9d62cf7749c3db3650ecd7ac564"
+    },
+    {
+      "pointer": "/completeProfilePair/compact/setId",
+      "equals": "b32:2m6felo27by4ilkoszko75d54m"
+    },
+    {
+      "pointer": "/completeProfilePair/compact/setDigest",
+      "equals": "sha256:d33c522ddaf871c42d4e9654eff47de35411f3f1b04881a4f01b1ded17deecad"
+    }
+  ]
+}

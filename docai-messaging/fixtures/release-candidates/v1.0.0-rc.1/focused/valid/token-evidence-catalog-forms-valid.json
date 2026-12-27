@@ -1,0 +1,61 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "token-evidence",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "catalog-forms",
+        "fact": "catalogForms",
+        "projected": {
+          "value": {
+            "Sources": [
+              "direct",
+              "sharded"
+            ],
+            "Operations": [
+              "direct",
+              "sharded"
+            ],
+            "Workflows": [
+              "direct",
+              "sharded"
+            ],
+            "Unprojected Operations": [
+              "direct",
+              "none",
+              "sharded"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/tokenEvidenceExpectations/0",
+      "equals": {
+        "caseId": "catalog-forms",
+        "value": {
+          "Sources": [
+            "direct",
+            "sharded"
+          ],
+          "Operations": [
+            "direct",
+            "sharded"
+          ],
+          "Workflows": [
+            "direct",
+            "sharded"
+          ],
+          "Unprojected Operations": [
+            "direct",
+            "none",
+            "sharded"
+          ]
+        }
+      }
+    }
+  ]
+}

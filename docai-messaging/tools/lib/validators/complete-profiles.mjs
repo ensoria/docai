@@ -61,11 +61,17 @@ function correspondingMetadataMatches(fullDocumentSet, compactDocumentSet) {
   const compactByPath = new Map(compactDocumentSet.files.map((file) => [file.path, file]));
   return fullDocumentSet.files.every((fullFile) => {
     const compactFile = compactByPath.get(fullFile.path);
-    return compactFile !== undefined
-      && ["coverage", "knowledge", "source_refs"].every((field) => (
+    return compactFile === undefined
+      || ["coverage", "knowledge", "source_refs"].every((field) => (
         fullFile.metadata[field] === compactFile.metadata[field]
       ));
   });
+}
+
+function missingPathsAreCatalogShards(paths, otherPaths, catalogs) {
+  const other = new Set(otherPaths);
+  const shards = new Set(Object.values(catalogs).flatMap(catalog => catalog.shardPaths));
+  return paths.every(path => other.has(path) || shards.has(path));
 }
 
 function representationWithIdentity(representations, identity) {
@@ -126,8 +132,7 @@ export function validateCompleteProfilePair(
   const fullPaths = fullDocumentSet.files.map((file) => file.path);
   const compactPaths = compactDocumentSet.files.map((file) => file.path);
   const pathParity = sameStringArray(fullPaths, compactPaths);
-  const fileMetadataParity = pathParity
-    && correspondingMetadataMatches(fullDocumentSet, compactDocumentSet);
+  const fileMetadataParity = correspondingMetadataMatches(fullDocumentSet, compactDocumentSet);
   const linkedCompactRoot = full.profileLink === null
     ? null
     : path.resolve(fullDocumentSet.rootDir, full.profileLink);
@@ -140,20 +145,25 @@ export function validateCompleteProfilePair(
     && full.root.metadata.perspective === compact.root.metadata.perspective
     && fullResult.facts.projectionId === compactResult.facts.projectionId
     && fullResult.facts.projectionDigest === compactResult.facts.projectionDigest;
-  const profileMismatch = !pairIdentityMatches
-    || !pathParity
+  const independentProfileMismatch = !pairIdentityMatches
     || !fileMetadataParity
     || linkedCompactRoot !== path.resolve(compactDocumentSet.rootDir)
     || linkedFullRoot !== path.resolve(fullDocumentSet.rootDir);
-  if (profileMismatch) {
+  const catalogMismatch = !isDeepStrictEqual(full.catalogs, compact.catalogs);
+  if (independentProfileMismatch || !pathParity) {
+    const shardPathConsequence = !independentProfileMismatch && catalogMismatch
+      && missingPathsAreCatalogShards(fullPaths, compactPaths, full.catalogs)
+      && missingPathsAreCatalogShards(compactPaths, fullPaths, compact.catalogs);
     diagnostics.push(diagnostic(
       "DM-PROFILE-001",
       "full/INDEX.md",
       1,
-      "Matching full and compact roots require exact paths, profiles, reciprocal profile links, DocAI version, perspective, projection identity, and corresponding coverage, knowledge, and source_refs."
+      "Matching full and compact roots require exact paths, profiles, reciprocal profile links, DocAI version, perspective, projection identity, and corresponding coverage, knowledge, and source_refs.",
+      "error",
+      shardPathConsequence
     ));
   }
-  if (!isDeepStrictEqual(full.catalogs, compact.catalogs)) {
+  if (catalogMismatch) {
     diagnostics.push(diagnostic(
       "DM-PROFILE-002",
       "compact/INDEX.md",

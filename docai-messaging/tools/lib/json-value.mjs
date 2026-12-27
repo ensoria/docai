@@ -202,6 +202,19 @@ export function parseExactJson(source) {
   return new ExactJsonParser(source).parse();
 }
 
+export function stringifyExactJson(value) {
+  if (value instanceof Map) {
+    return `{${[...value].map(([name, child]) => `${JSON.stringify(name)}:${stringifyExactJson(child)}`).join(",")}}`;
+  }
+  if (Array.isArray(value)) return `[${value.map(stringifyExactJson).join(",")}]`;
+  if (isNumberTuple(value)) {
+    const sign = value.sign < 0 ? "-" : "";
+    const exponent = value.exponent === 0n ? "" : `e${value.exponent}`;
+    return `${sign}${value.coefficient}${exponent}`;
+  }
+  return JSON.stringify(value);
+}
+
 export function compareExactJsonNumbers(left, right) {
   if (!isNumberTuple(left) || !isNumberTuple(right)) return null;
   if (left.sign !== right.sign) return left.sign < right.sign ? -1 : 1;
@@ -224,6 +237,60 @@ export function compareExactJsonNumbers(left, right) {
     }
   }
   return left.sign < 0 ? -magnitude : magnitude;
+}
+
+export function greatestCommonDivisor(left, right) {
+  let a = left;
+  let b = right;
+  while (b !== 0n) [a, b] = [b, a % b];
+  return a;
+}
+
+const maximumScaledDigits = 4096n;
+
+export function commonExactMultiple(left, right) {
+  const [lower, upper] = left.exponent <= right.exponent ? [left, right] : [right, left];
+  const lowerCoefficient = BigInt(lower.coefficient);
+  const upperCoefficient = BigInt(upper.coefficient);
+  let residual = lowerCoefficient / greatestCommonDivisor(lowerCoefficient, upperCoefficient);
+  // The higher exponent supplies powers of both 2 and 5. Cancel only
+  // factors present in the lower coefficient, without expanding 10^delta.
+  for (const factor of [2n, 5n]) {
+    let remaining = upper.exponent - lower.exponent;
+    while (remaining > 0n && residual % factor === 0n) {
+      residual /= factor;
+      remaining -= 1n;
+    }
+  }
+  return numberTuple(`${residual * upperCoefficient}e${upper.exponent}`);
+}
+
+export function proveNoExactMultipleInInterval(minimum, maximum, divisors) {
+  // Scale all decimals by a common power of ten. Their common multiples then
+  // lie on the integer grid given by the least common multiple of the divisors.
+  const values = [minimum.value, maximum.value, ...divisors].filter(value => value.sign !== 0);
+  const exponent = values.reduce((lowest, value) => value.exponent < lowest ? value.exponent : lowest,
+    divisors[0].exponent);
+  if (values.some(value => BigInt(value.coefficient.length) + value.exponent - exponent > maximumScaledDigits)) {
+    return false;
+  }
+  const scale = value => value.sign === 0 ? 0n
+    : BigInt(value.sign) * BigInt(value.coefficient) * 10n ** (value.exponent - exponent);
+  let step = 1n;
+  for (const divisor of divisors) {
+    const scaled = scale(divisor);
+    step = (step / greatestCommonDivisor(step, scaled)) * scaled;
+    if (BigInt(step.toString().length) > maximumScaledDigits) return false;
+  }
+  const lower = scale(minimum.value);
+  const upper = scale(maximum.value);
+  const lowerRemainder = lower % step;
+  const upperRemainder = upper % step;
+  // BigInt division truncates toward zero. Round the quotient into the
+  // interval and step over an endpoint if it is both exact and excluded.
+  const first = lower / step + (lowerRemainder > 0n || (lowerRemainder === 0n && minimum.excluded) ? 1n : 0n);
+  const last = upper / step - (upperRemainder < 0n || (upperRemainder === 0n && maximum.excluded) ? 1n : 0n);
+  return first > last;
 }
 
 export function equalExactJson(left, right) {

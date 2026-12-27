@@ -1,0 +1,43 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "asyncapi-payload-adapters",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "known-wire-unregistered-schema",
+        "source": {
+          "asyncapi": "3.1.0",
+          "message": {
+            "payload": {
+              "schemaFormat": "application/x-example-schema"
+            }
+          },
+          "defaultContentType": "application/json"
+        },
+        "projected": {
+          "outcome": "supported",
+          "wireSource": "root-default",
+          "wireTarget": "application/json",
+          "schemaTarget": "application/x-example-schema",
+          "schemaResolution": "no-exact-mapping",
+          "emittedMediaType": "application/json"
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/payloadAdapterExpectations/0",
+      "equals": {
+        "caseId": "known-wire-unregistered-schema",
+        "outcome": "emit-unsupported",
+        "wireSource": "root-default",
+        "wireTarget": "application/json",
+        "schemaTarget": "application/x-example-schema",
+        "schemaResolution": "no-exact-mapping",
+        "emittedMediaType": null
+      }
+    }
+  ]
+}

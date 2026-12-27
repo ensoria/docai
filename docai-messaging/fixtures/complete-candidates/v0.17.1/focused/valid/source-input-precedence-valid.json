@@ -1,0 +1,594 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "input-precedence",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "higher-authority-wins",
+        "factDomain": "operation",
+        "precedence": {
+          "operation": [
+            [
+              "source",
+              "annotations"
+            ],
+            [
+              "defaults"
+            ]
+          ],
+          "delivery": [
+            [
+              "defaults"
+            ],
+            [
+              "source",
+              "annotations"
+            ]
+          ]
+        },
+        "inputs": [
+          {
+            "sourceId": "lower",
+            "inputClass": "defaults",
+            "valueSource": "\"low\""
+          },
+          {
+            "sourceId": "higher",
+            "inputClass": "source",
+            "valueSource": "\"high\""
+          }
+        ],
+        "projected": {
+          "outcome": "resolved",
+          "reason": null,
+          "sourceIds": [
+            "higher"
+          ],
+          "valueSource": "\"high\""
+        }
+      },
+      {
+        "caseId": "domain-specific-reversal",
+        "factDomain": "delivery",
+        "precedence": {
+          "operation": [
+            [
+              "source",
+              "annotations"
+            ],
+            [
+              "defaults"
+            ]
+          ],
+          "delivery": [
+            [
+              "defaults"
+            ],
+            [
+              "source",
+              "annotations"
+            ]
+          ]
+        },
+        "inputs": [
+          {
+            "sourceId": "lower",
+            "inputClass": "defaults",
+            "valueSource": "\"low\""
+          },
+          {
+            "sourceId": "higher",
+            "inputClass": "source",
+            "valueSource": "\"high\""
+          }
+        ],
+        "projected": {
+          "outcome": "resolved",
+          "reason": null,
+          "sourceIds": [
+            "lower"
+          ],
+          "valueSource": "\"low\""
+        }
+      },
+      {
+        "caseId": "omitted-higher-allows-fallback",
+        "factDomain": "operation",
+        "precedence": {
+          "operation": [
+            [
+              "source",
+              "annotations"
+            ],
+            [
+              "defaults"
+            ]
+          ],
+          "delivery": [
+            [
+              "defaults"
+            ],
+            [
+              "source",
+              "annotations"
+            ]
+          ]
+        },
+        "inputs": [
+          {
+            "sourceId": "higher",
+            "inputClass": "source"
+          },
+          {
+            "sourceId": "lower",
+            "inputClass": "defaults",
+            "valueSource": "null"
+          }
+        ],
+        "projected": {
+          "outcome": "resolved",
+          "reason": null,
+          "sourceIds": [
+            "lower"
+          ],
+          "valueSource": "null"
+        }
+      },
+      {
+        "caseId": "known-absence-blocks-fallback",
+        "factDomain": "operation",
+        "precedence": {
+          "operation": [
+            [
+              "source",
+              "annotations"
+            ],
+            [
+              "defaults"
+            ]
+          ],
+          "delivery": [
+            [
+              "defaults"
+            ],
+            [
+              "source",
+              "annotations"
+            ]
+          ]
+        },
+        "inputs": [
+          {
+            "sourceId": "higher",
+            "inputClass": "source",
+            "knownAbsent": true
+          },
+          {
+            "sourceId": "lower",
+            "inputClass": "defaults",
+            "valueSource": "null"
+          }
+        ],
+        "projected": {
+          "outcome": "none",
+          "reason": null,
+          "sourceIds": [
+            "higher"
+          ],
+          "valueSource": null
+        }
+      },
+      {
+        "caseId": "all-facts-missing",
+        "factDomain": "operation",
+        "precedence": {
+          "operation": [
+            [
+              "source",
+              "annotations"
+            ],
+            [
+              "defaults"
+            ]
+          ],
+          "delivery": [
+            [
+              "defaults"
+            ],
+            [
+              "source",
+              "annotations"
+            ]
+          ]
+        },
+        "inputs": [
+          {
+            "sourceId": "higher",
+            "inputClass": "source"
+          },
+          {
+            "sourceId": "lower",
+            "inputClass": "defaults"
+          }
+        ],
+        "projected": {
+          "outcome": "unknown",
+          "reason": "no-authoritative-value",
+          "sourceIds": [],
+          "valueSource": null
+        }
+      },
+      {
+        "caseId": "equal-object-and-exact-number",
+        "factDomain": "operation",
+        "precedence": {
+          "operation": [
+            [
+              "source",
+              "annotations"
+            ],
+            [
+              "defaults"
+            ]
+          ],
+          "delivery": [
+            [
+              "defaults"
+            ],
+            [
+              "source",
+              "annotations"
+            ]
+          ]
+        },
+        "inputs": [
+          {
+            "sourceId": "zz-annotations",
+            "inputClass": "annotations",
+            "valueSource": "{\"array\":[1,2],\"n\":9007199254740993.0}"
+          },
+          {
+            "sourceId": "aa-source",
+            "inputClass": "source",
+            "valueSource": "{\"n\":9007199254740993,\"array\":[1.0,2e0]}"
+          }
+        ],
+        "projected": {
+          "outcome": "resolved",
+          "reason": null,
+          "sourceIds": [
+            "aa-source",
+            "zz-annotations"
+          ],
+          "valueSource": "{\"n\":9007199254740993,\"array\":[1.0,2e0]}"
+        }
+      },
+      {
+        "caseId": "equal-priority-number-conflict",
+        "factDomain": "operation",
+        "precedence": {
+          "operation": [
+            [
+              "source",
+              "annotations"
+            ],
+            [
+              "defaults"
+            ]
+          ],
+          "delivery": [
+            [
+              "defaults"
+            ],
+            [
+              "source",
+              "annotations"
+            ]
+          ]
+        },
+        "inputs": [
+          {
+            "sourceId": "a",
+            "inputClass": "source",
+            "valueSource": "9007199254740992"
+          },
+          {
+            "sourceId": "b",
+            "inputClass": "annotations",
+            "valueSource": "9007199254740993"
+          }
+        ],
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "authoritative-conflict",
+          "sourceIds": [
+            "a",
+            "b"
+          ],
+          "valueSource": null
+        }
+      },
+      {
+        "caseId": "known-absence-is-distinct-from-null",
+        "factDomain": "operation",
+        "precedence": {
+          "operation": [
+            [
+              "source",
+              "annotations"
+            ],
+            [
+              "defaults"
+            ]
+          ],
+          "delivery": [
+            [
+              "defaults"
+            ],
+            [
+              "source",
+              "annotations"
+            ]
+          ]
+        },
+        "inputs": [
+          {
+            "sourceId": "a",
+            "inputClass": "source",
+            "knownAbsent": true
+          },
+          {
+            "sourceId": "b",
+            "inputClass": "annotations",
+            "valueSource": "null"
+          }
+        ],
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "authoritative-conflict",
+          "sourceIds": [
+            "a",
+            "b"
+          ],
+          "valueSource": null
+        }
+      },
+      {
+        "caseId": "class-unconfigured",
+        "factDomain": "operation",
+        "precedence": {
+          "operation": [
+            [
+              "source",
+              "annotations"
+            ],
+            [
+              "defaults"
+            ]
+          ],
+          "delivery": [
+            [
+              "defaults"
+            ],
+            [
+              "source",
+              "annotations"
+            ]
+          ]
+        },
+        "inputs": [
+          {
+            "sourceId": "a",
+            "inputClass": "new-source",
+            "valueSource": "true"
+          }
+        ],
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "precedence-unresolved",
+          "sourceIds": [],
+          "valueSource": null
+        }
+      },
+      {
+        "caseId": "class-in-multiple-tiers",
+        "factDomain": "operation",
+        "precedence": {
+          "operation": [
+            [
+              "source"
+            ],
+            [
+              "source"
+            ]
+          ]
+        },
+        "inputs": [
+          {
+            "sourceId": "a",
+            "inputClass": "source",
+            "valueSource": "true"
+          }
+        ],
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "precedence-unresolved",
+          "sourceIds": [],
+          "valueSource": null
+        }
+      },
+      {
+        "caseId": "domain-unconfigured",
+        "factDomain": "unconfigured",
+        "precedence": {
+          "operation": [
+            [
+              "source",
+              "annotations"
+            ],
+            [
+              "defaults"
+            ]
+          ],
+          "delivery": [
+            [
+              "defaults"
+            ],
+            [
+              "source",
+              "annotations"
+            ]
+          ]
+        },
+        "inputs": [
+          {
+            "sourceId": "lower",
+            "inputClass": "defaults",
+            "valueSource": "\"low\""
+          },
+          {
+            "sourceId": "higher",
+            "inputClass": "source",
+            "valueSource": "\"high\""
+          }
+        ],
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "precedence-unresolved",
+          "sourceIds": [],
+          "valueSource": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/inputPrecedenceExpectations/0",
+      "equals": {
+        "caseId": "higher-authority-wins",
+        "outcome": "resolved",
+        "reason": null,
+        "sourceIds": [
+          "higher"
+        ],
+        "valueSource": "\"high\""
+      }
+    },
+    {
+      "pointer": "/inputPrecedenceExpectations/1",
+      "equals": {
+        "caseId": "domain-specific-reversal",
+        "outcome": "resolved",
+        "reason": null,
+        "sourceIds": [
+          "lower"
+        ],
+        "valueSource": "\"low\""
+      }
+    },
+    {
+      "pointer": "/inputPrecedenceExpectations/2",
+      "equals": {
+        "caseId": "omitted-higher-allows-fallback",
+        "outcome": "resolved",
+        "reason": null,
+        "sourceIds": [
+          "lower"
+        ],
+        "valueSource": "null"
+      }
+    },
+    {
+      "pointer": "/inputPrecedenceExpectations/3",
+      "equals": {
+        "caseId": "known-absence-blocks-fallback",
+        "outcome": "none",
+        "reason": null,
+        "sourceIds": [
+          "higher"
+        ],
+        "valueSource": null
+      }
+    },
+    {
+      "pointer": "/inputPrecedenceExpectations/4",
+      "equals": {
+        "caseId": "all-facts-missing",
+        "outcome": "unknown",
+        "reason": "no-authoritative-value",
+        "sourceIds": [],
+        "valueSource": null
+      }
+    },
+    {
+      "pointer": "/inputPrecedenceExpectations/5",
+      "equals": {
+        "caseId": "equal-object-and-exact-number",
+        "outcome": "resolved",
+        "reason": null,
+        "sourceIds": [
+          "aa-source",
+          "zz-annotations"
+        ],
+        "valueSource": "{\"n\":9007199254740993,\"array\":[1.0,2e0]}"
+      }
+    },
+    {
+      "pointer": "/inputPrecedenceExpectations/6",
+      "equals": {
+        "caseId": "equal-priority-number-conflict",
+        "outcome": "generation-failure",
+        "reason": "authoritative-conflict",
+        "sourceIds": [
+          "a",
+          "b"
+        ],
+        "valueSource": null
+      }
+    },
+    {
+      "pointer": "/inputPrecedenceExpectations/7",
+      "equals": {
+        "caseId": "known-absence-is-distinct-from-null",
+        "outcome": "generation-failure",
+        "reason": "authoritative-conflict",
+        "sourceIds": [
+          "a",
+          "b"
+        ],
+        "valueSource": null
+      }
+    },
+    {
+      "pointer": "/inputPrecedenceExpectations/8",
+      "equals": {
+        "caseId": "class-unconfigured",
+        "outcome": "generation-failure",
+        "reason": "precedence-unresolved",
+        "sourceIds": [],
+        "valueSource": null
+      }
+    },
+    {
+      "pointer": "/inputPrecedenceExpectations/9",
+      "equals": {
+        "caseId": "class-in-multiple-tiers",
+        "outcome": "generation-failure",
+        "reason": "precedence-unresolved",
+        "sourceIds": [],
+        "valueSource": null
+      }
+    },
+    {
+      "pointer": "/inputPrecedenceExpectations/10",
+      "equals": {
+        "caseId": "domain-unconfigured",
+        "outcome": "generation-failure",
+        "reason": "precedence-unresolved",
+        "sourceIds": [],
+        "valueSource": null
+      }
+    }
+  ]
+}

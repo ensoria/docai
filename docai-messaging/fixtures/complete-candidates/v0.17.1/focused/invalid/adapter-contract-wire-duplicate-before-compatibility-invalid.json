@@ -1,0 +1,91 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "adapter-publication",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "selectionCases": [
+      {
+        "mediaType": "application/json;charset=utf-8",
+        "schemaTarget": "application/schema+json;version=draft-07",
+        "caseId": "wire-duplicate-before-compatibility",
+        "adapterClass": "payload-wire",
+        "publicationMappings": [
+          {
+            "sourceId": "adapter-scope-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "payload-wire",
+            "target": "application/json;charset=utf-8",
+            "ruleId": "payload-wire-mapping",
+            "ruleVersion": "1.0.0",
+            "defines": [
+              "byte-encoding",
+              "character-encoding",
+              "parameter-semantics",
+              "decoded-value-model",
+              "full-example",
+              "compact-example",
+              "canonical-comparison",
+              "schema-composition"
+            ],
+            "compatibleSchemaTargets": [
+              "application/schema+json;version=draft-07"
+            ],
+            "emittedMediaType": "application/json;charset=utf-8",
+            "parameterHandling": "preserve"
+          },
+          {
+            "sourceId": "adapter-scope-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "payload-wire",
+            "target": "application/json;charset=utf-8",
+            "ruleId": "payload-wire-mapping",
+            "ruleVersion": "1.0.0",
+            "defines": [
+              "byte-encoding",
+              "character-encoding",
+              "parameter-semantics",
+              "decoded-value-model",
+              "full-example",
+              "compact-example",
+              "canonical-comparison",
+              "schema-composition"
+            ],
+            "compatibleSchemaTargets": [
+              "application/vnd.apache.avro+json;version=1.11.3"
+            ],
+            "emittedMediaType": "application/json;charset=utf-8",
+            "parameterHandling": "preserve"
+          }
+        ],
+        "projectedSelection": {
+          "caseId": "wire-duplicate-before-compatibility",
+          "ordinaryReaderRequirement": "normalized-contract-only",
+          "outcome": "supported",
+          "resolution": "publication-mapping",
+          "ruleId": "payload-wire-mapping",
+          "ruleVersion": "1.0.0",
+          "mappingSourceIds": [
+            "adapter-scope-catalog"
+          ],
+          "projection": "emit-payload-representation",
+          "effectiveTarget": "application/json;charset=utf-8",
+          "emittedMediaType": "application/json;charset=utf-8",
+          "mediaTypeResolution": "preserved"
+        }
+      }
+    ],
+    "publicationCases": [],
+    "actorCases": []
+  },
+  "assertions": [
+    {
+      "pointer": "/adapterSelectionExpectations/0",
+      "equals": {
+        "caseId": "wire-duplicate-before-compatibility",
+        "ordinaryReaderRequirement": "normalized-contract-only",
+        "outcome": "generation-failure",
+        "reason": "duplicate-publication-mapping"
+      }
+    }
+  ]
+}

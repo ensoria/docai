@@ -1,0 +1,46 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "no-header",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"asyncapi\":\"3.1.0\",\"components\":{\"messages\":{\"Selected\":{\"traits\":[{\"description\":\"only metadata\"}]}},\"messageTraits\":{},\"schemas\":{}}}",
+        "messageComponent": "Selected",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "object",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": {
+                "allowed": false,
+                "valueType": null
+              },
+              "fragments": [],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "no-header",
+        "payloadNullable": null,
+        "rows": [],
+        "reason": "trait-resolution-unavailable"
+      }
+    }
+  ]
+}

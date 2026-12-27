@@ -1,0 +1,39 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| message-id | string | always | no | `minLength=1`; Reply message identifier. |",
+      "to": "| message-id | string | always | no | `minLength=1`; Reply message identifier. |\n| audit-label | string | when payload.status equals accepted | yes | Reply audit label. |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| message-id | string | always | no | `minLength=1`; Reply message identifier. |",
+      "to": "| message-id | string | always | no | `minLength=1`; Reply message identifier. |\n| audit-label | string | when payload.status equals accepted | yes | Reply audit label. |"
+    },
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| acceptedAt | string | always | no | `format=\"date-time\"`; Command acceptance time. |",
+      "to": "| acceptedAt | string | when status equals accepted | no | `format=\"date-time\"`; Command acceptance time. |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| acceptedAt | string | always | no | `format=\"date-time\"`; Command acceptance time. |",
+      "to": "| acceptedAt | string | when status equals accepted | no | `format=\"date-time\"`; Command acceptance time. |"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/completeProfilePair/projection/docaiMessaging",
+      "equals": "0.17.1"
+    }
+  ]
+}

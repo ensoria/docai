@@ -1,0 +1,39 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**media_type**: text/csv;charset=utf-8\n\n**payload_nullable**: no\n\n```csv\nevent_id,status\n\"evt_03\",\"created\"\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| event_id | string | yes | no | Synthetic event identifier |\n| status | string | yes | no | Lifecycle status |",
+      "to": "**media_type**: text/csv;charset=utf-8\n\n**payload_nullable**: no\n\n```csv\nstatus\nunknown\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| status | string | yes | no | Lifecycle status |"
+    },
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\n  \"status\": \"created\",\n  \"event_id\": \"evt_04\"\n}\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| event_id | string | yes | no | Synthetic event identifier |\n| status | string | yes | no | Lifecycle status |",
+      "to": "**media_type**: text/csv;charset=utf-8\n\n**payload_nullable**: no\n\n```csv\nstatus\nunknown\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| status | string | yes | no | Lifecycle status |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**media_type**: text/csv;charset=utf-8\n\n**payload_nullable**: no\n\n```csv\nevent_id,status\nevt_03,created\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| event_id | string | yes | no | Synthetic event identifier |\n| status | string | yes | no | Lifecycle status |",
+      "to": "**media_type**: text/csv;charset=utf-8\n\n**payload_nullable**: no\n\n```csv\nstatus\nunknown\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| status | string | yes | no | Lifecycle status |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**same_as**: Operation r-json-original-operation Message json-original-message Payload application/json",
+      "to": "**same_as**: Operation r-csv-operation Message csv-message Payload text/csv;charset=utf-8"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/completeProfilePair/projection/docaiMessaging",
+      "equals": "0.17.1"
+    }
+  ]
+}

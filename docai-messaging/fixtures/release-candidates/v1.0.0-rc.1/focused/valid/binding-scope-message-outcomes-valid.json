@@ -1,0 +1,307 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "binding-scope",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "message-expanded",
+        "slot": "message",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the message role."
+        },
+        "sourceLocation": "source.json#/bindings/message",
+        "publicationMappings": [
+          {
+            "sourceId": "fixture-binding-catalog",
+            "docaiMessagingVersion": "1.0.0",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "message",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "message-binding-rule",
+            "ruleVersion": "1.0.0"
+          }
+        ],
+        "owner": "order-created",
+        "projected": {
+          "slot": "message",
+          "owner": "order-created",
+          "state": "expanded",
+          "coverage": "complete",
+          "knowledge": "complete",
+          "contract": {
+            "protocol": "kafka",
+            "property": "client-role",
+            "valueRule": "Use the message role."
+          },
+          "marker": null,
+          "adapter": {
+            "sourceId": "fixture-binding-catalog",
+            "ruleId": "message-binding-rule",
+            "ruleVersion": "1.0.0"
+          },
+          "reason": null
+        }
+      },
+      {
+        "caseId": "message-none",
+        "slot": "message",
+        "binding": null,
+        "sourceLocation": "source.json#/bindings/message",
+        "publicationMappings": [],
+        "owner": "order-created",
+        "projected": {
+          "slot": "message",
+          "owner": "order-created",
+          "state": "none",
+          "coverage": "complete",
+          "knowledge": "complete",
+          "contract": null,
+          "marker": null,
+          "adapter": null,
+          "reason": null
+        }
+      },
+      {
+        "caseId": "message-unknown",
+        "slot": "message",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": null,
+          "property": "client-role",
+          "valueRule": "Use the message role."
+        },
+        "sourceLocation": "source.json#/bindings/message",
+        "publicationMappings": [],
+        "owner": "order-created",
+        "projected": {
+          "slot": "message",
+          "owner": "order-created",
+          "state": "unknown",
+          "coverage": "complete",
+          "knowledge": "requires-input",
+          "contract": null,
+          "marker": "**unknown**: message binding version requires source.json#/bindings/message",
+          "adapter": null,
+          "reason": null
+        }
+      },
+      {
+        "caseId": "message-unsupported",
+        "slot": "message",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the message role."
+        },
+        "sourceLocation": "source.json#/bindings/message",
+        "publicationMappings": [],
+        "owner": "order-created",
+        "projected": {
+          "slot": "message",
+          "owner": "order-created",
+          "state": "unsupported",
+          "coverage": "requires-source",
+          "knowledge": "complete",
+          "contract": null,
+          "marker": "**unsupported**: replaces message Bindings order-created: kafka binding v0.5.0 at source.json#/bindings/message",
+          "adapter": null,
+          "reason": null
+        }
+      },
+      {
+        "caseId": "message-generation-failure",
+        "slot": "message",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the message role."
+        },
+        "sourceLocation": "source.json#/bindings/message",
+        "publicationMappings": [
+          {
+            "sourceId": "fixture-binding-catalog",
+            "docaiMessagingVersion": "1.0.0",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "message",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "message-binding-rule",
+            "ruleVersion": "1.0.0"
+          },
+          {
+            "sourceId": "fixture-binding-catalog",
+            "docaiMessagingVersion": "1.0.0",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "message",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "duplicate-rule",
+            "ruleVersion": "1.0.0"
+          }
+        ],
+        "owner": "order-created",
+        "projected": {
+          "slot": "message",
+          "owner": "order-created",
+          "state": "generation-failure",
+          "coverage": null,
+          "knowledge": null,
+          "contract": null,
+          "marker": null,
+          "adapter": null,
+          "reason": "duplicate-publication-mapping"
+        }
+      },
+      {
+        "caseId": "message-incompatible-version",
+        "slot": "message",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the message role."
+        },
+        "sourceLocation": "source.json#/bindings/message",
+        "publicationMappings": [
+          {
+            "sourceId": "fixture-binding-catalog",
+            "docaiMessagingVersion": "1.0.0",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "message",
+              "bindingVersion": "0.4.0"
+            },
+            "ruleId": "message-binding-rule",
+            "ruleVersion": "1.0.0"
+          }
+        ],
+        "owner": "order-created",
+        "projected": {
+          "slot": "message",
+          "owner": "order-created",
+          "state": "unsupported",
+          "coverage": "requires-source",
+          "knowledge": "complete",
+          "contract": null,
+          "marker": "**unsupported**: replaces message Bindings order-created: kafka binding v0.5.0 at source.json#/bindings/message",
+          "adapter": null,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/bindingScopeExpectations/0",
+      "equals": {
+        "caseId": "message-expanded",
+        "slot": "message",
+        "owner": "order-created",
+        "state": "expanded",
+        "coverage": "complete",
+        "knowledge": "complete",
+        "contract": {
+          "protocol": "kafka",
+          "property": "client-role",
+          "valueRule": "Use the message role."
+        },
+        "marker": null,
+        "adapter": {
+          "sourceId": "fixture-binding-catalog",
+          "ruleId": "message-binding-rule",
+          "ruleVersion": "1.0.0"
+        },
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/bindingScopeExpectations/1",
+      "equals": {
+        "caseId": "message-none",
+        "slot": "message",
+        "owner": "order-created",
+        "state": "none",
+        "coverage": "complete",
+        "knowledge": "complete",
+        "contract": null,
+        "marker": null,
+        "adapter": null,
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/bindingScopeExpectations/2",
+      "equals": {
+        "caseId": "message-unknown",
+        "slot": "message",
+        "owner": "order-created",
+        "state": "unknown",
+        "coverage": "complete",
+        "knowledge": "requires-input",
+        "contract": null,
+        "marker": "**unknown**: message binding version requires source.json#/bindings/message",
+        "adapter": null,
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/bindingScopeExpectations/3",
+      "equals": {
+        "caseId": "message-unsupported",
+        "slot": "message",
+        "owner": "order-created",
+        "state": "unsupported",
+        "coverage": "requires-source",
+        "knowledge": "complete",
+        "contract": null,
+        "marker": "**unsupported**: replaces message Bindings order-created: kafka binding v0.5.0 at source.json#/bindings/message",
+        "adapter": null,
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/bindingScopeExpectations/4",
+      "equals": {
+        "caseId": "message-generation-failure",
+        "slot": "message",
+        "owner": "order-created",
+        "state": "generation-failure",
+        "coverage": null,
+        "knowledge": null,
+        "contract": null,
+        "marker": null,
+        "adapter": null,
+        "reason": "duplicate-publication-mapping"
+      }
+    },
+    {
+      "pointer": "/bindingScopeExpectations/5",
+      "equals": {
+        "caseId": "message-incompatible-version",
+        "slot": "message",
+        "owner": "order-created",
+        "state": "unsupported",
+        "coverage": "requires-source",
+        "knowledge": "complete",
+        "contract": null,
+        "marker": "**unsupported**: replaces message Bindings order-created: kafka binding v0.5.0 at source.json#/bindings/message",
+        "adapter": null,
+        "reason": null
+      }
+    }
+  ]
+}

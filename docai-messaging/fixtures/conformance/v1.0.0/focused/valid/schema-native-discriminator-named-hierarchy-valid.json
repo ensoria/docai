@@ -1,0 +1,322 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "native-discriminator",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "native-31-default-and-override",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemasSource": "{\"Event\":{\"type\":\"object\",\"required\":[\"kind\",\"id\"],\"properties\":{\"kind\":{\"type\":\"string\"},\"id\":{\"type\":\"string\",\"minLength\":1}},\"discriminator\":\"kind\"},\"Created\":{\"allOf\":[{\"$ref\":\"#/components/schemas/Event\"},{\"type\":\"object\",\"properties\":{\"quantity\":{\"type\":\"integer\",\"minimum\":9007199254740993}},\"required\":[\"quantity\"]}]},\"Rejected\":{\"allOf\":[{\"$ref\":\"#/components/schemas/Event\"},{\"type\":\"object\",\"properties\":{\"kind\":{\"const\":\"denied\"},\"reason\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"reason\"]}]}}",
+        "baseSchema": "Event",
+        "examples": {
+          "Event": "{\"kind\":\"Event\",\"id\":\"evt_1\"}",
+          "Created": "{\"kind\":\"Created\",\"id\":\"evt_1\",\"quantity\":9007199254740993}",
+          "Rejected": "{\"kind\":\"denied\",\"id\":\"evt_1\",\"reason\":\"invalid\"}"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "validated-variants",
+          "reason": null,
+          "example": null,
+          "issues": [],
+          "variantMapping": {
+            "keyword": "oneOf",
+            "kind": "tagged",
+            "field": "kind",
+            "branches": [
+              {
+                "path": "#/components/schemas/Created",
+                "selector": "\"Created\"",
+                "exampleSource": "{\"kind\":\"Created\",\"id\":\"evt_1\",\"quantity\":9007199254740993}"
+              },
+              {
+                "path": "#/components/schemas/Event",
+                "selector": "\"Event\"",
+                "exampleSource": "{\"kind\":\"Event\",\"id\":\"evt_1\"}"
+              },
+              {
+                "path": "#/components/schemas/Rejected",
+                "selector": "\"denied\"",
+                "exampleSource": "{\"kind\":\"denied\",\"id\":\"evt_1\",\"reason\":\"invalid\"}"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "caseId": "native-30-default-and-override",
+        "sourceSpecification": "AsyncAPI 3.0.0",
+        "schemasSource": "{\"Event\":{\"type\":\"object\",\"required\":[\"kind\",\"id\"],\"properties\":{\"kind\":{\"type\":\"string\"},\"id\":{\"type\":\"string\",\"minLength\":1}},\"discriminator\":\"kind\"},\"Created\":{\"allOf\":[{\"$ref\":\"#/components/schemas/Event\"},{\"type\":\"object\",\"properties\":{\"quantity\":{\"type\":\"integer\",\"minimum\":9007199254740993}},\"required\":[\"quantity\"]}]},\"Rejected\":{\"allOf\":[{\"$ref\":\"#/components/schemas/Event\"},{\"type\":\"object\",\"properties\":{\"kind\":{\"const\":\"denied\"},\"reason\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"reason\"]}]}}",
+        "baseSchema": "Event",
+        "examples": {
+          "Event": "{\"kind\":\"Event\",\"id\":\"evt_1\"}",
+          "Created": "{\"kind\":\"Created\",\"id\":\"evt_1\",\"quantity\":9007199254740993}",
+          "Rejected": "{\"kind\":\"denied\",\"id\":\"evt_1\",\"reason\":\"invalid\"}"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "validated-variants",
+          "reason": null,
+          "example": null,
+          "issues": [],
+          "variantMapping": {
+            "keyword": "oneOf",
+            "kind": "tagged",
+            "field": "kind",
+            "branches": [
+              {
+                "path": "#/components/schemas/Created",
+                "selector": "\"Created\"",
+                "exampleSource": "{\"kind\":\"Created\",\"id\":\"evt_1\",\"quantity\":9007199254740993}"
+              },
+              {
+                "path": "#/components/schemas/Event",
+                "selector": "\"Event\"",
+                "exampleSource": "{\"kind\":\"Event\",\"id\":\"evt_1\"}"
+              },
+              {
+                "path": "#/components/schemas/Rejected",
+                "selector": "\"denied\"",
+                "exampleSource": "{\"kind\":\"denied\",\"id\":\"evt_1\",\"reason\":\"invalid\"}"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "caseId": "transitive-named-inheritance",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemasSource": "{\"Event\":{\"type\":\"object\",\"required\":[\"kind\",\"id\"],\"properties\":{\"kind\":{\"type\":\"string\"},\"id\":{\"type\":\"string\",\"minLength\":1}},\"discriminator\":\"kind\"},\"Created\":{\"allOf\":[{\"$ref\":\"#/components/schemas/Event\"},{\"type\":\"object\",\"properties\":{\"quantity\":{\"type\":\"integer\",\"minimum\":9007199254740993}},\"required\":[\"quantity\"]}]},\"Rejected\":{\"allOf\":[{\"$ref\":\"#/components/schemas/Event\"},{\"type\":\"object\",\"properties\":{\"kind\":{\"const\":\"denied\"},\"reason\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"reason\"]}]},\"Delivered\":{\"allOf\":[{\"$ref\":\"#/components/schemas/Created\"},{\"type\":\"object\",\"properties\":{\"receipt\":{\"type\":\"string\"}},\"required\":[\"receipt\"]}]}}",
+        "baseSchema": "Event",
+        "examples": {
+          "Event": "{\"kind\":\"Event\",\"id\":\"evt_1\"}",
+          "Created": "{\"kind\":\"Created\",\"id\":\"evt_1\",\"quantity\":9007199254740993}",
+          "Rejected": "{\"kind\":\"denied\",\"id\":\"evt_1\",\"reason\":\"invalid\"}",
+          "Delivered": "{\"kind\":\"Delivered\",\"id\":\"evt_1\",\"quantity\":9007199254740993,\"receipt\":\"ack\"}"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "validated-variants",
+          "reason": null,
+          "example": null,
+          "issues": [],
+          "variantMapping": {
+            "keyword": "oneOf",
+            "kind": "tagged",
+            "field": "kind",
+            "branches": [
+              {
+                "path": "#/components/schemas/Created",
+                "selector": "\"Created\"",
+                "exampleSource": "{\"kind\":\"Created\",\"id\":\"evt_1\",\"quantity\":9007199254740993}"
+              },
+              {
+                "path": "#/components/schemas/Delivered",
+                "selector": "\"Delivered\"",
+                "exampleSource": "{\"kind\":\"Delivered\",\"id\":\"evt_1\",\"quantity\":9007199254740993,\"receipt\":\"ack\"}"
+              },
+              {
+                "path": "#/components/schemas/Event",
+                "selector": "\"Event\"",
+                "exampleSource": "{\"kind\":\"Event\",\"id\":\"evt_1\"}"
+              },
+              {
+                "path": "#/components/schemas/Rejected",
+                "selector": "\"denied\"",
+                "exampleSource": "{\"kind\":\"denied\",\"id\":\"evt_1\",\"reason\":\"invalid\"}"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "caseId": "singleton-enum-override",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemasSource": "{\"Event\":{\"type\":\"object\",\"required\":[\"kind\",\"id\"],\"properties\":{\"kind\":{\"type\":\"string\"},\"id\":{\"type\":\"string\",\"minLength\":1}},\"discriminator\":\"kind\"},\"Created\":{\"allOf\":[{\"$ref\":\"#/components/schemas/Event\"},{\"type\":\"object\",\"properties\":{\"quantity\":{\"type\":\"integer\",\"minimum\":9007199254740993}},\"required\":[\"quantity\"]}]},\"Rejected\":{\"allOf\":[{\"$ref\":\"#/components/schemas/Event\"},{\"type\":\"object\",\"properties\":{\"kind\":{\"enum\":[\"denied\"]},\"reason\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"reason\"]}]}}",
+        "baseSchema": "Event",
+        "examples": {
+          "Event": "{\"kind\":\"Event\",\"id\":\"evt_1\"}",
+          "Created": "{\"kind\":\"Created\",\"id\":\"evt_1\",\"quantity\":9007199254740993}",
+          "Rejected": "{\"kind\":\"denied\",\"id\":\"evt_1\",\"reason\":\"invalid\"}"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "validated-variants",
+          "reason": null,
+          "example": null,
+          "issues": [],
+          "variantMapping": {
+            "keyword": "oneOf",
+            "kind": "tagged",
+            "field": "kind",
+            "branches": [
+              {
+                "path": "#/components/schemas/Created",
+                "selector": "\"Created\"",
+                "exampleSource": "{\"kind\":\"Created\",\"id\":\"evt_1\",\"quantity\":9007199254740993}"
+              },
+              {
+                "path": "#/components/schemas/Event",
+                "selector": "\"Event\"",
+                "exampleSource": "{\"kind\":\"Event\",\"id\":\"evt_1\"}"
+              },
+              {
+                "path": "#/components/schemas/Rejected",
+                "selector": "\"denied\"",
+                "exampleSource": "{\"kind\":\"denied\",\"id\":\"evt_1\",\"reason\":\"invalid\"}"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/nativeDiscriminatorExpectations/0",
+      "equals": {
+        "caseId": "native-31-default-and-override",
+        "outcome": "validated-variants",
+        "reason": null,
+        "example": null,
+        "issues": [],
+        "variantMapping": {
+          "keyword": "oneOf",
+          "kind": "tagged",
+          "field": "kind",
+          "branches": [
+            {
+              "path": "#/components/schemas/Created",
+              "selector": "\"Created\"",
+              "exampleSource": "{\"kind\":\"Created\",\"id\":\"evt_1\",\"quantity\":9007199254740993}"
+            },
+            {
+              "path": "#/components/schemas/Event",
+              "selector": "\"Event\"",
+              "exampleSource": "{\"kind\":\"Event\",\"id\":\"evt_1\"}"
+            },
+            {
+              "path": "#/components/schemas/Rejected",
+              "selector": "\"denied\"",
+              "exampleSource": "{\"kind\":\"denied\",\"id\":\"evt_1\",\"reason\":\"invalid\"}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pointer": "/nativeDiscriminatorExpectations/1",
+      "equals": {
+        "caseId": "native-30-default-and-override",
+        "outcome": "validated-variants",
+        "reason": null,
+        "example": null,
+        "issues": [],
+        "variantMapping": {
+          "keyword": "oneOf",
+          "kind": "tagged",
+          "field": "kind",
+          "branches": [
+            {
+              "path": "#/components/schemas/Created",
+              "selector": "\"Created\"",
+              "exampleSource": "{\"kind\":\"Created\",\"id\":\"evt_1\",\"quantity\":9007199254740993}"
+            },
+            {
+              "path": "#/components/schemas/Event",
+              "selector": "\"Event\"",
+              "exampleSource": "{\"kind\":\"Event\",\"id\":\"evt_1\"}"
+            },
+            {
+              "path": "#/components/schemas/Rejected",
+              "selector": "\"denied\"",
+              "exampleSource": "{\"kind\":\"denied\",\"id\":\"evt_1\",\"reason\":\"invalid\"}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pointer": "/nativeDiscriminatorExpectations/2",
+      "equals": {
+        "caseId": "transitive-named-inheritance",
+        "outcome": "validated-variants",
+        "reason": null,
+        "example": null,
+        "issues": [],
+        "variantMapping": {
+          "keyword": "oneOf",
+          "kind": "tagged",
+          "field": "kind",
+          "branches": [
+            {
+              "path": "#/components/schemas/Created",
+              "selector": "\"Created\"",
+              "exampleSource": "{\"kind\":\"Created\",\"id\":\"evt_1\",\"quantity\":9007199254740993}"
+            },
+            {
+              "path": "#/components/schemas/Delivered",
+              "selector": "\"Delivered\"",
+              "exampleSource": "{\"kind\":\"Delivered\",\"id\":\"evt_1\",\"quantity\":9007199254740993,\"receipt\":\"ack\"}"
+            },
+            {
+              "path": "#/components/schemas/Event",
+              "selector": "\"Event\"",
+              "exampleSource": "{\"kind\":\"Event\",\"id\":\"evt_1\"}"
+            },
+            {
+              "path": "#/components/schemas/Rejected",
+              "selector": "\"denied\"",
+              "exampleSource": "{\"kind\":\"denied\",\"id\":\"evt_1\",\"reason\":\"invalid\"}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pointer": "/nativeDiscriminatorExpectations/3",
+      "equals": {
+        "caseId": "singleton-enum-override",
+        "outcome": "validated-variants",
+        "reason": null,
+        "example": null,
+        "issues": [],
+        "variantMapping": {
+          "keyword": "oneOf",
+          "kind": "tagged",
+          "field": "kind",
+          "branches": [
+            {
+              "path": "#/components/schemas/Created",
+              "selector": "\"Created\"",
+              "exampleSource": "{\"kind\":\"Created\",\"id\":\"evt_1\",\"quantity\":9007199254740993}"
+            },
+            {
+              "path": "#/components/schemas/Event",
+              "selector": "\"Event\"",
+              "exampleSource": "{\"kind\":\"Event\",\"id\":\"evt_1\"}"
+            },
+            {
+              "path": "#/components/schemas/Rejected",
+              "selector": "\"denied\"",
+              "exampleSource": "{\"kind\":\"denied\",\"id\":\"evt_1\",\"reason\":\"invalid\"}"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

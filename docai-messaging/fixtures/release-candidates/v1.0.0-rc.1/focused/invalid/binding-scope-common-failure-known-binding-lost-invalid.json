@@ -1,0 +1,50 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "binding-scope",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "common-failure-known-binding-lost",
+        "slot": "common-failure",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the common-failure role."
+        },
+        "sourceLocation": "source.json#/bindings/common-failure",
+        "publicationMappings": [],
+        "owner": "broker-fault",
+        "projected": {
+          "slot": "common-failure",
+          "owner": "broker-fault",
+          "state": "unknown",
+          "coverage": "complete",
+          "knowledge": "requires-input",
+          "contract": null,
+          "marker": "**unknown**: binding version requires input",
+          "adapter": null,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/bindingScopeExpectations/0",
+      "equals": {
+        "caseId": "common-failure-known-binding-lost",
+        "slot": "common-failure",
+        "owner": "broker-fault",
+        "state": "unsupported",
+        "coverage": "requires-source",
+        "knowledge": "complete",
+        "contract": null,
+        "marker": "**unsupported**: replaces failure shape broker-fault: kafka binding v0.5.0 at source.json#/bindings/common-failure",
+        "adapter": null,
+        "reason": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "adapter-publication",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "selectionCases": [
+      {
+        "target": {
+          "protocol": "kafka",
+          "encoding": "record-headers",
+          "specificationVersion": "asyncapi-kafka-binding-0.5.0"
+        },
+        "schemaTarget": "application/schema+json;version=draft-07",
+        "caseId": "header-compatible-target-in-string",
+        "adapterClass": "header-encoding",
+        "publicationMappings": [
+          {
+            "sourceId": "adapter-scope-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "header-encoding",
+            "target": {
+              "protocol": "kafka",
+              "encoding": "record-headers",
+              "specificationVersion": "asyncapi-kafka-binding-0.5.0"
+            },
+            "ruleId": "header-encoding-mapping",
+            "ruleVersion": "1.0.0",
+            "defines": [
+              "encoding",
+              "exposure"
+            ],
+            "compatibleSchemaTargets": "application/schema+json;version=draft-07"
+          }
+        ],
+        "projectedSelection": {
+          "caseId": "header-compatible-target-in-string",
+          "ordinaryReaderRequirement": "normalized-contract-only",
+          "outcome": "supported",
+          "resolution": "publication-mapping",
+          "ruleId": "header-encoding-mapping",
+          "ruleVersion": "1.0.0",
+          "mappingSourceIds": [
+            "adapter-scope-catalog"
+          ],
+          "projection": "emit-header-map"
+        }
+      }
+    ],
+    "publicationCases": [],
+    "actorCases": []
+  },
+  "assertions": [
+    {
+      "pointer": "/adapterSelectionExpectations/0",
+      "equals": {
+        "caseId": "header-compatible-target-in-string",
+        "ordinaryReaderRequirement": "normalized-contract-only",
+        "outcome": "emit-unsupported",
+        "resolution": "no-exact-mapping",
+        "projection": "replace-header-representation"
+      }
+    }
+  ]
+}

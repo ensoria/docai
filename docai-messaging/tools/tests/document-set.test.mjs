@@ -3573,6 +3573,12 @@ for (const [name, payload] of [
     "**payload_required**: yes", "", "**media_type**: application/yaml", "",
     "Opaque structured bytes are limited to 2 MiB and have no integrity metadata."
   ]],
+  ...["application/cbor-seq", "application/vnd.example+cbor", "application/vnd.example+cbor-seq",
+    "application/vnd.msgpack", "multipart/form-data;boundary=sample", "application/json-seq", "application/vnd.example+json-seq"]
+    .map(mediaType => [`structured ${mediaType} disguised as raw binary`, [
+      "**payload_required**: yes", "", `**media_type**: ${mediaType}`, "",
+      "Opaque receipt bytes are limited to 2 MiB and have no integrity metadata."
+    ]]),
   ["prose between payload nullability and its concrete example", [
     "**payload_required**: yes", "", "**media_type**: application/json", "",
     "**payload_nullable**: no", "", "Unexpected representation prose.", "",
@@ -3778,6 +3784,29 @@ task6Test("accepts DM-MSG-006 ordered tagged variants with exact discriminator c
   });
   assert.ok(!ruleIds(taskScoped(root)).includes("DM-MSG-006"));
 });
+
+for (const [type, first, second] of [
+  ["number", "1", "1.0"],
+  ["string", '"a"', '"\\u0061"']
+]) {
+  task6Test(`DM-MSG-006 rejects equivalent ${type} tags with different spellings`, (t) => {
+    const blocks = [first, second].sort().flatMap(value => [
+      `**variant**: kind = ${value}`, "",
+      "```json", `{"kind":${value}}`, "```", "",
+      "| Field | Type | Required | Nullable | Constraints / Meaning |",
+      "|---|---|---|---|---|", `| kind | ${type} | yes | no | \`const=${value}\` |`, ""
+    ]);
+    const root = createFlatOperationSet(t, {
+      channelBody: operationBody(BASIC_OPERATION_ROW, {
+        messages: payloadMessage("create-order", [
+          "**payload_required**: yes", "", "**media_type**: application/json", "",
+          "**payload_nullable**: no", "", ...blocks
+        ])
+      })
+    });
+    assert.deepEqual(ruleIds(taskScoped(root)), ["DM-MSG-006"]);
+  });
+}
 
 task6Test("accepts DM-MSG-006 ordered untagged complete variants", (t) => {
   const root = createFlatOperationSet(t, {

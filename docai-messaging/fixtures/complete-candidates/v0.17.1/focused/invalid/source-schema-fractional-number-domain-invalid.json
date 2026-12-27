@@ -1,0 +1,43 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "fractional-number-domain",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"number\",\"minimum\":0.1,\"maximum\":0.9}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "sourceExample": "0.5",
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "0.5"
+          },
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "fractional-number-domain",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "0.5"
+        },
+        "issues": []
+      }
+    }
+  ]
+}

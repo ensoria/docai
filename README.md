@@ -20,9 +20,9 @@ The existing repository tag `v1.0.0` identifies the DocAI HTTP release only. It 
 
 ### [DocAI Messaging](docai-messaging/README.md)
 
-DocAI Messaging is a documentation format for message-driven APIs. It is currently an unfinished, pre-1.0 Draft specification at version `0.17.1`, versioned independently from DocAI HTTP.
+DocAI Messaging is a documentation format for message-driven APIs. Its first Stable specification is `v1.0.0`, with a [conformance corpus](docai-messaging/fixtures/conformance/v1.0.0/) frozen from the reviewed `v1.0.0-rc.1` snapshot.
 
-Its publication label is **Compatibility Core implementation target**: only the defined Core rules and matching fixture scope are implementation targets. The full specification is not yet complete-generator-ready, compatibility-stable, or Stable. Advanced structures such as compact profiles, workflows, and non-JSON representations remain draft material outside that implementation target. See the [DocAI Messaging specification](docai-messaging/README.md) for the authoritative version, scope, and limitations.
+The Stable scope covers Compatibility Core and the complete generator surface, including compact profiles, workflows and non-JSON representations. The [release notes](docai-messaging/RELEASE.md) describe the review and verification process. The [token measurements](docai-messaging/fixtures/conformance/v1.0.0/TOKEN-EVIDENCE.md) report costs and regressions for the evaluated tasks.
 
 ## Evidence Status
 

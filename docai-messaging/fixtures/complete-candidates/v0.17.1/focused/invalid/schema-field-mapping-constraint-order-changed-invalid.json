@@ -1,0 +1,162 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "constraint-order-changed",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"text\":{\"type\":\"string\",\"pattern\":\"^[a-z]+$\",\"maxLength\":5,\"minLength\":1,\"format\":\"email\",\"default\":\"a\"},\"n\":{\"type\":\"integer\",\"maximum\":10,\"minimum\":0,\"multipleOf\":2}},\"required\":[\"n\"]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "object",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": {
+                "allowed": false,
+                "valueType": null
+              },
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "text",
+              "type": "string",
+              "requiredness": "no",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "default_annotation",
+                  "valueSource": "\"a\""
+                },
+                {
+                  "keyword": "format_annotation",
+                  "valueSource": "\"email\""
+                },
+                {
+                  "keyword": "minLength",
+                  "valueSource": "1"
+                },
+                {
+                  "keyword": "maxLength",
+                  "valueSource": "5"
+                },
+                {
+                  "keyword": "pattern",
+                  "valueSource": "\"^[a-z]+$\""
+                }
+              ],
+              "defaultBehavior": "annotation-only"
+            },
+            {
+              "path": "n",
+              "type": "int",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "maximum",
+                  "valueSource": "1e1"
+                },
+                {
+                  "keyword": "minimum",
+                  "valueSource": "0"
+                },
+                {
+                  "keyword": "multipleOf",
+                  "valueSource": "2"
+                }
+              ],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "constraint-order-changed",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "object",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": {
+              "allowed": false,
+              "valueType": null
+            },
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "text",
+            "type": "string",
+            "requiredness": "no",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "default_annotation",
+                "valueSource": "\"a\""
+              },
+              {
+                "keyword": "format_annotation",
+                "valueSource": "\"email\""
+              },
+              {
+                "keyword": "minLength",
+                "valueSource": "1"
+              },
+              {
+                "keyword": "maxLength",
+                "valueSource": "5"
+              },
+              {
+                "keyword": "pattern",
+                "valueSource": "\"^[a-z]+$\""
+              }
+            ],
+            "defaultBehavior": "annotation-only"
+          },
+          {
+            "path": "n",
+            "type": "int",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minimum",
+                "valueSource": "0"
+              },
+              {
+                "keyword": "maximum",
+                "valueSource": "1e1"
+              },
+              {
+                "keyword": "multipleOf",
+                "valueSource": "2"
+              }
+            ],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "receive-optionality-lost",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"},\"required\":[\"id\",\"payload\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":9007199254740993},\"label\":{\"type\":[\"string\",\"null\"],\"minLength\":1},\"payload\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"flag\"],\"properties\":{\"flag\":{\"type\":\"boolean\"},\"optional\":{\"type\":\"number\"}}},\"literal.path\":{\"type\":\"string\"},\"list\":{\"type\":\"array\",\"items\":{\"type\":[\"integer\",\"null\"]},\"minItems\":1}}}",
+        "direction": "RECEIVE",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "object",
+              "requiredness": "always",
+              "nullable": "no",
+              "openness": {
+                "allowed": true,
+                "valueType": "string"
+              },
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "id",
+              "type": "int",
+              "requiredness": "always",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minimum",
+                  "valueSource": "9007199254740993"
+                }
+              ],
+              "defaultBehavior": null
+            },
+            {
+              "path": "label",
+              "type": "string",
+              "requiredness": "optional",
+              "nullable": "yes",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minLength",
+                  "valueSource": "1"
+                }
+              ],
+              "defaultBehavior": null
+            },
+            {
+              "path": "payload",
+              "type": "object",
+              "requiredness": "always",
+              "nullable": "no",
+              "openness": {
+                "allowed": false,
+                "valueType": null
+              },
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "payload.flag",
+              "type": "bool",
+              "requiredness": "always",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "payload.optional",
+              "type": "number",
+              "requiredness": "always",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "literal\\.path",
+              "type": "string",
+              "requiredness": "optional",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "list",
+              "type": "int[]",
+              "requiredness": "optional",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minItems",
+                  "valueSource": "1"
+                }
+              ],
+              "defaultBehavior": null
+            },
+            {
+              "path": "list[]",
+              "type": "int",
+              "requiredness": "always",
+              "nullable": "yes",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "{key}",
+              "type": "string",
+              "requiredness": "always",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "receive-optionality-lost",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "object",
+            "requiredness": "always",
+            "nullable": "no",
+            "openness": {
+              "allowed": true,
+              "valueType": "string"
+            },
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "id",
+            "type": "int",
+            "requiredness": "always",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minimum",
+                "valueSource": "9007199254740993"
+              }
+            ],
+            "defaultBehavior": null
+          },
+          {
+            "path": "label",
+            "type": "string",
+            "requiredness": "optional",
+            "nullable": "yes",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minLength",
+                "valueSource": "1"
+              }
+            ],
+            "defaultBehavior": null
+          },
+          {
+            "path": "payload",
+            "type": "object",
+            "requiredness": "always",
+            "nullable": "no",
+            "openness": {
+              "allowed": false,
+              "valueType": null
+            },
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "payload.flag",
+            "type": "bool",
+            "requiredness": "always",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "payload.optional",
+            "type": "number",
+            "requiredness": "optional",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "literal\\.path",
+            "type": "string",
+            "requiredness": "optional",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "list",
+            "type": "int[]",
+            "requiredness": "optional",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minItems",
+                "valueSource": "1"
+              }
+            ],
+            "defaultBehavior": null
+          },
+          {
+            "path": "list[]",
+            "type": "int",
+            "requiredness": "always",
+            "nullable": "yes",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "{key}",
+            "type": "string",
+            "requiredness": "always",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    }
+  ]
+}

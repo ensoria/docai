@@ -1,0 +1,74 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "binding-scope",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "operation-duplicates-picked-first",
+        "slot": "operation",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the operation role."
+        },
+        "sourceLocation": "source.json#/bindings/operation",
+        "publicationMappings": [
+          {
+            "sourceId": "fixture-binding-catalog",
+            "docaiMessagingVersion": "1.0.0",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "operation",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "operation-binding-rule",
+            "ruleVersion": "1.0.0"
+          },
+          {
+            "sourceId": "fixture-binding-catalog",
+            "docaiMessagingVersion": "1.0.0",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "operation",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "duplicate-rule",
+            "ruleVersion": "1.0.0"
+          }
+        ],
+        "projected": {
+          "slot": "operation",
+          "owner": null,
+          "state": "expanded",
+          "coverage": "complete",
+          "knowledge": "complete",
+          "contract": null,
+          "marker": null,
+          "adapter": null,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/bindingScopeExpectations/0",
+      "equals": {
+        "caseId": "operation-duplicates-picked-first",
+        "slot": "operation",
+        "owner": null,
+        "state": "generation-failure",
+        "coverage": null,
+        "knowledge": null,
+        "contract": null,
+        "marker": null,
+        "adapter": null,
+        "reason": "duplicate-publication-mapping"
+      }
+    }
+  ]
+}

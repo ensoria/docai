@@ -1,0 +1,78 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "bound-disjointness-lost",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"oneOf\":[{\"type\":\"integer\",\"maximum\":9007199254740992},{\"type\":\"integer\",\"minimum\":9007199254740993}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "first",
+              "exampleSource": "9007199254740992"
+            },
+            {
+              "selector": "second",
+              "exampleSource": "9007199254740993"
+            }
+          ]
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "exact-variant-mapping-unavailable",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "oneOf",
+              "reason": "exact-variant-mapping-unavailable",
+              "placement": "unresolved"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "bound-disjointness-lost",
+        "outcome": "validated-variants",
+        "reason": null,
+        "example": null,
+        "issues": [],
+        "variantMapping": {
+          "kind": "untagged",
+          "keyword": "oneOf",
+          "branches": [
+            {
+              "path": "#/oneOf/0",
+              "selector": "first",
+              "exampleSource": "9007199254740992",
+              "domains": [
+                "integer"
+              ]
+            },
+            {
+              "path": "#/oneOf/1",
+              "selector": "second",
+              "exampleSource": "9007199254740993",
+              "domains": [
+                "integer"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,433 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "tuple-array-multibyte-media",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"array\",\"items\":[{\"type\":\"string\"},{\"type\":\"integer\"}]}",
+        "replacementContext": {
+          "messageName": "tagged-message",
+          "mediaType": "application/json;title=\"雪: UTF-8\"",
+          "sourceLocation": "source.json#/payload/tuple/items"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "items",
+              "reason": "tuple-array",
+              "placement": "replacement"
+            }
+          ],
+          "replacement": "**unsupported**: replaces payload representation tagged-message 35:application/json;title=\"雪: UTF-8\": tuple array at source.json#/payload/tuple/items"
+        }
+      },
+      {
+        "caseId": "recursive-representation",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"definitions\":{\"node\":{\"type\":\"object\",\"properties\":{\"next\":{\"$ref\":\"#/definitions/node\"}}}},\"$ref\":\"#/definitions/node\"}",
+        "replacementContext": {
+          "messageName": "tagged-message",
+          "mediaType": "application/json",
+          "sourceLocation": "source.json#/definitions/node/properties/next"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#/definitions/node/properties/next",
+              "keyword": "$ref",
+              "reason": "recursive-schema",
+              "placement": "replacement",
+              "useSite": "#/properties/next"
+            }
+          ],
+          "replacement": "**unsupported**: replaces payload representation tagged-message 16:application/json: recursive schema at source.json#/definitions/node/properties/next"
+        }
+      },
+      {
+        "caseId": "pattern-key-map",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"patternProperties\":{\"^id_\":{\"type\":\"integer\"}}}",
+        "replacementContext": {
+          "messageName": "tagged-message",
+          "mediaType": "application/json",
+          "sourceLocation": "source.json#/payload/patternProperties"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "patternProperties",
+              "reason": "unsupported-schema-keyword",
+              "placement": "replacement"
+            }
+          ],
+          "replacement": "**unsupported**: replaces payload representation tagged-message 16:application/json: schema keyword patternProperties at source.json#/payload/patternProperties"
+        }
+      },
+      {
+        "caseId": "conditional-representation",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"integer\",\"if\":{\"minimum\":10},\"then\":{\"multipleOf\":2},\"else\":{\"const\":1}}",
+        "replacementContext": {
+          "messageName": "tagged-message",
+          "mediaType": "application/json",
+          "sourceLocation": "source.json#/payload"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "else",
+              "reason": "unsupported-schema-keyword",
+              "placement": "replacement"
+            },
+            {
+              "path": "#",
+              "keyword": "if",
+              "reason": "unsupported-schema-keyword",
+              "placement": "replacement"
+            },
+            {
+              "path": "#",
+              "keyword": "then",
+              "reason": "unsupported-schema-keyword",
+              "placement": "replacement"
+            }
+          ],
+          "replacement": "**unsupported**: replaces payload representation tagged-message 16:application/json: schema keyword else, schema keyword if, schema keyword then at source.json#/payload"
+        }
+      },
+      {
+        "caseId": "non-disclosing-unknown-keyword",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"private\\nclause\":true}",
+        "replacementContext": {
+          "messageName": "tagged-message",
+          "mediaType": "application/json",
+          "sourceLocation": "source.json#/locations/public-extension"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "private\nclause",
+              "reason": "unknown-schema-keyword",
+              "placement": "replacement"
+            }
+          ],
+          "replacement": "**unsupported**: replaces payload representation tagged-message 16:application/json: unregistered schema keyword at source.json#/locations/public-extension"
+        }
+      },
+      {
+        "caseId": "unregistered-dialect",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"string\"}",
+        "replacementContext": {
+          "messageName": "tagged-message",
+          "mediaType": "application/json",
+          "sourceLocation": "source.json#/payload/$schema"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "$schema",
+              "reason": "unsupported-schema-dialect",
+              "placement": "replacement"
+            }
+          ],
+          "replacement": "**unsupported**: replaces payload representation tagged-message 16:application/json: unregistered schema dialect at source.json#/payload/$schema"
+        }
+      },
+      {
+        "caseId": "no-publication-safe-location",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"array\",\"items\":[{\"type\":\"string\"}]}",
+        "replacementContext": {
+          "messageName": "tagged-message",
+          "mediaType": "application/json",
+          "sourceLocation": null
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "publication-safe-source-location-unavailable",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "items",
+              "reason": "tuple-array",
+              "placement": "replacement"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "local-format-retains-representation",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"format\":\"custom-value\"}",
+        "replacementContext": {
+          "messageName": "tagged-message",
+          "mediaType": "application/json",
+          "sourceLocation": "source.json#/payload"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "localized-unsupported",
+          "reason": "unrecognized-format",
+          "example": null,
+          "issues": [
+            {
+              "path": "#",
+              "keyword": "format",
+              "reason": "unrecognized-format",
+              "placement": "localized"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "empty-representation-domain",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"integer\",\"minimum\":10,\"maximum\":9}",
+        "replacementContext": {
+          "messageName": "tagged-message",
+          "mediaType": "application/json",
+          "sourceLocation": "source.json#/payload"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "provably-empty-supported-schema",
+          "example": null,
+          "issues": [],
+          "replacement": "**unsupported**: replaces payload representation tagged-message 16:application/json: effective supported schema permits no valid decoded instance at source.json#/payload"
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "tuple-array-multibyte-media",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "items",
+            "reason": "tuple-array",
+            "placement": "replacement"
+          }
+        ],
+        "replacement": "**unsupported**: replaces payload representation tagged-message 35:application/json;title=\"雪: UTF-8\": tuple array at source.json#/payload/tuple/items"
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/1",
+      "equals": {
+        "caseId": "recursive-representation",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#/definitions/node/properties/next",
+            "keyword": "$ref",
+            "reason": "recursive-schema",
+            "placement": "replacement",
+            "useSite": "#/properties/next"
+          }
+        ],
+        "replacement": "**unsupported**: replaces payload representation tagged-message 16:application/json: recursive schema at source.json#/definitions/node/properties/next"
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/2",
+      "equals": {
+        "caseId": "pattern-key-map",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "patternProperties",
+            "reason": "unsupported-schema-keyword",
+            "placement": "replacement"
+          }
+        ],
+        "replacement": "**unsupported**: replaces payload representation tagged-message 16:application/json: schema keyword patternProperties at source.json#/payload/patternProperties"
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/3",
+      "equals": {
+        "caseId": "conditional-representation",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "else",
+            "reason": "unsupported-schema-keyword",
+            "placement": "replacement"
+          },
+          {
+            "path": "#",
+            "keyword": "if",
+            "reason": "unsupported-schema-keyword",
+            "placement": "replacement"
+          },
+          {
+            "path": "#",
+            "keyword": "then",
+            "reason": "unsupported-schema-keyword",
+            "placement": "replacement"
+          }
+        ],
+        "replacement": "**unsupported**: replaces payload representation tagged-message 16:application/json: schema keyword else, schema keyword if, schema keyword then at source.json#/payload"
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/4",
+      "equals": {
+        "caseId": "non-disclosing-unknown-keyword",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "private\nclause",
+            "reason": "unknown-schema-keyword",
+            "placement": "replacement"
+          }
+        ],
+        "replacement": "**unsupported**: replaces payload representation tagged-message 16:application/json: unregistered schema keyword at source.json#/locations/public-extension"
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/5",
+      "equals": {
+        "caseId": "unregistered-dialect",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "$schema",
+            "reason": "unsupported-schema-dialect",
+            "placement": "replacement"
+          }
+        ],
+        "replacement": "**unsupported**: replaces payload representation tagged-message 16:application/json: unregistered schema dialect at source.json#/payload/$schema"
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/6",
+      "equals": {
+        "caseId": "no-publication-safe-location",
+        "outcome": "generation-failure",
+        "reason": "publication-safe-source-location-unavailable",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "items",
+            "reason": "tuple-array",
+            "placement": "replacement"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/7",
+      "equals": {
+        "caseId": "local-format-retains-representation",
+        "outcome": "localized-unsupported",
+        "reason": "unrecognized-format",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "format",
+            "reason": "unrecognized-format",
+            "placement": "localized"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/8",
+      "equals": {
+        "caseId": "empty-representation-domain",
+        "outcome": "replacement-unsupported",
+        "reason": "provably-empty-supported-schema",
+        "example": null,
+        "issues": [],
+        "replacement": "**unsupported**: replaces payload representation tagged-message 16:application/json: effective supported schema permits no valid decoded instance at source.json#/payload"
+      }
+    }
+  ]
+}

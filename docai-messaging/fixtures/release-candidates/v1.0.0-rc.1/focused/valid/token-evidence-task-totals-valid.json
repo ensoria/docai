@@ -1,0 +1,477 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "token-evidence",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "task-totals",
+        "fact": "tasks",
+        "projected": {
+          "value": [
+            {
+              "id": "storefront/construct-create-order",
+              "taskClass": "SEND construction",
+              "totals": {
+                "full": 4818,
+                "compact": 4772,
+                "baseline": 2154
+              }
+            },
+            {
+              "id": "storefront/handle-order-created",
+              "taskClass": "RECEIVE handling",
+              "totals": {
+                "full": 4813,
+                "compact": 4767,
+                "baseline": 1755
+              }
+            },
+            {
+              "id": "storefront/handle-order-accepted-reply",
+              "taskClass": "reply handling",
+              "totals": {
+                "full": 4812,
+                "compact": 4766,
+                "baseline": 2148
+              }
+            },
+            {
+              "id": "storefront/recover-order-created",
+              "taskClass": "failure recovery",
+              "totals": {
+                "full": 4815,
+                "compact": 4769,
+                "baseline": 1757
+              }
+            },
+            {
+              "id": "workflow/alpha-required-selective",
+              "taskClass": "workflow operation",
+              "totals": {
+                "full": 4083,
+                "compact": 4064,
+                "baseline": 875
+              }
+            },
+            {
+              "id": "workflow/alpha-required-whole",
+              "taskClass": "workflow operation",
+              "totals": {
+                "full": 4656,
+                "compact": 4647,
+                "baseline": 875
+              }
+            },
+            {
+              "id": "workflow/alpha-supplemental-selective",
+              "taskClass": "supplemental workflow",
+              "totals": {
+                "full": 5114,
+                "compact": 5093,
+                "baseline": 1016
+              }
+            },
+            {
+              "id": "workflow/alpha-supplemental-whole",
+              "taskClass": "supplemental workflow",
+              "totals": {
+                "full": 4946,
+                "compact": 4933,
+                "baseline": 1016
+              }
+            },
+            {
+              "id": "workflow/alpha-direct-workflow",
+              "taskClass": "workflow completion",
+              "totals": {
+                "full": 4675,
+                "compact": 4666,
+                "baseline": 871
+              }
+            },
+            {
+              "id": "workflow/middle-reference",
+              "taskClass": "supplemental reference",
+              "totals": {
+                "full": 3631,
+                "compact": 3612,
+                "baseline": 742
+              }
+            },
+            {
+              "id": "routing/operation-direct",
+              "taskClass": "operation routing",
+              "totals": {
+                "full": 4070,
+                "compact": 4060,
+                "baseline": 2103
+              }
+            },
+            {
+              "id": "routing/operation-sharded",
+              "taskClass": "operation routing",
+              "totals": {
+                "full": 4817,
+                "compact": 4784,
+                "baseline": 2103
+              }
+            },
+            {
+              "id": "routing/workflow-direct",
+              "taskClass": "workflow routing",
+              "totals": {
+                "full": 3517,
+                "compact": 3554,
+                "baseline": 842
+              }
+            },
+            {
+              "id": "routing/workflow-sharded",
+              "taskClass": "workflow routing",
+              "totals": {
+                "full": 4815,
+                "compact": 4837,
+                "baseline": 842
+              }
+            },
+            {
+              "id": "routing/unprojected-direct",
+              "taskClass": "unprojected routing",
+              "totals": {
+                "full": 1834,
+                "compact": 1884,
+                "baseline": 301
+              }
+            },
+            {
+              "id": "routing/unprojected-sharded",
+              "taskClass": "unprojected routing",
+              "totals": {
+                "full": 2028,
+                "compact": 2037,
+                "baseline": 301
+              }
+            },
+            {
+              "id": "routing/operation-load-all",
+              "taskClass": "operation routing",
+              "totals": {
+                "full": 5128,
+                "compact": 5099,
+                "baseline": 2104
+              }
+            },
+            {
+              "id": "routing/workflow-load-all",
+              "taskClass": "workflow routing",
+              "totals": {
+                "full": 4837,
+                "compact": 4859,
+                "baseline": 845
+              }
+            },
+            {
+              "id": "routing/unprojected-load-all",
+              "taskClass": "unprojected routing",
+              "totals": {
+                "full": 2021,
+                "compact": 2030,
+                "baseline": 293
+              }
+            },
+            {
+              "id": "routing/full-profile-fallback",
+              "taskClass": "operation routing",
+              "totals": {
+                "full": 4819,
+                "compact": 5586,
+                "baseline": 2103
+              }
+            },
+            {
+              "id": "routing/workflow-false-positive",
+              "taskClass": "workflow routing",
+              "totals": {
+                "full": 5208,
+                "compact": 5282,
+                "baseline": 979
+              }
+            },
+            {
+              "id": "routing/unprojected-false-positive",
+              "taskClass": "unprojected routing",
+              "totals": {
+                "full": 2292,
+                "compact": 2324,
+                "baseline": 301
+              }
+            },
+            {
+              "id": "routing/workflow-overlap-load-all",
+              "taskClass": "workflow routing",
+              "totals": {
+                "full": 4958,
+                "compact": 5027,
+                "baseline": 845
+              }
+            },
+            {
+              "id": "routing/unprojected-overlap-load-all",
+              "taskClass": "unprojected routing",
+              "totals": {
+                "full": 2515,
+                "compact": 2545,
+                "baseline": 293
+              }
+            },
+            {
+              "id": "routing/workflow-existing-false-positive-load-all",
+              "taskClass": "workflow routing",
+              "totals": {
+                "full": 5226,
+                "compact": 5300,
+                "baseline": 979
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/tokenEvidenceExpectations/0",
+      "equals": {
+        "caseId": "task-totals",
+        "value": [
+          {
+            "id": "storefront/construct-create-order",
+            "taskClass": "SEND construction",
+            "totals": {
+              "full": 4818,
+              "compact": 4772,
+              "baseline": 2154
+            }
+          },
+          {
+            "id": "storefront/handle-order-created",
+            "taskClass": "RECEIVE handling",
+            "totals": {
+              "full": 4813,
+              "compact": 4767,
+              "baseline": 1755
+            }
+          },
+          {
+            "id": "storefront/handle-order-accepted-reply",
+            "taskClass": "reply handling",
+            "totals": {
+              "full": 4812,
+              "compact": 4766,
+              "baseline": 2148
+            }
+          },
+          {
+            "id": "storefront/recover-order-created",
+            "taskClass": "failure recovery",
+            "totals": {
+              "full": 4815,
+              "compact": 4769,
+              "baseline": 1757
+            }
+          },
+          {
+            "id": "workflow/alpha-required-selective",
+            "taskClass": "workflow operation",
+            "totals": {
+              "full": 4083,
+              "compact": 4064,
+              "baseline": 875
+            }
+          },
+          {
+            "id": "workflow/alpha-required-whole",
+            "taskClass": "workflow operation",
+            "totals": {
+              "full": 4656,
+              "compact": 4647,
+              "baseline": 875
+            }
+          },
+          {
+            "id": "workflow/alpha-supplemental-selective",
+            "taskClass": "supplemental workflow",
+            "totals": {
+              "full": 5114,
+              "compact": 5093,
+              "baseline": 1016
+            }
+          },
+          {
+            "id": "workflow/alpha-supplemental-whole",
+            "taskClass": "supplemental workflow",
+            "totals": {
+              "full": 4946,
+              "compact": 4933,
+              "baseline": 1016
+            }
+          },
+          {
+            "id": "workflow/alpha-direct-workflow",
+            "taskClass": "workflow completion",
+            "totals": {
+              "full": 4675,
+              "compact": 4666,
+              "baseline": 871
+            }
+          },
+          {
+            "id": "workflow/middle-reference",
+            "taskClass": "supplemental reference",
+            "totals": {
+              "full": 3631,
+              "compact": 3612,
+              "baseline": 742
+            }
+          },
+          {
+            "id": "routing/operation-direct",
+            "taskClass": "operation routing",
+            "totals": {
+              "full": 4070,
+              "compact": 4060,
+              "baseline": 2103
+            }
+          },
+          {
+            "id": "routing/operation-sharded",
+            "taskClass": "operation routing",
+            "totals": {
+              "full": 4817,
+              "compact": 4784,
+              "baseline": 2103
+            }
+          },
+          {
+            "id": "routing/workflow-direct",
+            "taskClass": "workflow routing",
+            "totals": {
+              "full": 3517,
+              "compact": 3554,
+              "baseline": 842
+            }
+          },
+          {
+            "id": "routing/workflow-sharded",
+            "taskClass": "workflow routing",
+            "totals": {
+              "full": 4815,
+              "compact": 4837,
+              "baseline": 842
+            }
+          },
+          {
+            "id": "routing/unprojected-direct",
+            "taskClass": "unprojected routing",
+            "totals": {
+              "full": 1834,
+              "compact": 1884,
+              "baseline": 301
+            }
+          },
+          {
+            "id": "routing/unprojected-sharded",
+            "taskClass": "unprojected routing",
+            "totals": {
+              "full": 2028,
+              "compact": 2037,
+              "baseline": 301
+            }
+          },
+          {
+            "id": "routing/operation-load-all",
+            "taskClass": "operation routing",
+            "totals": {
+              "full": 5128,
+              "compact": 5099,
+              "baseline": 2104
+            }
+          },
+          {
+            "id": "routing/workflow-load-all",
+            "taskClass": "workflow routing",
+            "totals": {
+              "full": 4837,
+              "compact": 4859,
+              "baseline": 845
+            }
+          },
+          {
+            "id": "routing/unprojected-load-all",
+            "taskClass": "unprojected routing",
+            "totals": {
+              "full": 2021,
+              "compact": 2030,
+              "baseline": 293
+            }
+          },
+          {
+            "id": "routing/full-profile-fallback",
+            "taskClass": "operation routing",
+            "totals": {
+              "full": 4819,
+              "compact": 5586,
+              "baseline": 2103
+            }
+          },
+          {
+            "id": "routing/workflow-false-positive",
+            "taskClass": "workflow routing",
+            "totals": {
+              "full": 5208,
+              "compact": 5282,
+              "baseline": 979
+            }
+          },
+          {
+            "id": "routing/unprojected-false-positive",
+            "taskClass": "unprojected routing",
+            "totals": {
+              "full": 2292,
+              "compact": 2324,
+              "baseline": 301
+            }
+          },
+          {
+            "id": "routing/workflow-overlap-load-all",
+            "taskClass": "workflow routing",
+            "totals": {
+              "full": 4958,
+              "compact": 5027,
+              "baseline": 845
+            }
+          },
+          {
+            "id": "routing/unprojected-overlap-load-all",
+            "taskClass": "unprojected routing",
+            "totals": {
+              "full": 2515,
+              "compact": 2545,
+              "baseline": 293
+            }
+          },
+          {
+            "id": "routing/workflow-existing-false-positive-load-all",
+            "taskClass": "workflow routing",
+            "totals": {
+              "full": 5226,
+              "compact": 5300,
+              "baseline": 979
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

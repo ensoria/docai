@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/alpha-delivery.md",
+      "operation": "replace",
+      "from": "## Preconditions\n\n- Caller-local alpha event data is validated",
+      "to": "## Preconditions\n\n**deviation**: Authentication uses a workflow-scoped service token\n**deviation**: Authentication uses a workflow-scoped service token\n\n- Caller-local alpha event data is validated"
+    }
+  ],
+  "assertions": []
+}

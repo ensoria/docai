@@ -1,0 +1,20 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "### Related\n\nnone\n\n## SEND orders.commands",
+      "to": "### Related\n\nSee the order submission guide.\nThe reconciliation guide covers prior orders.\n\n## SEND orders.commands"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "### Related\n\nnone\n\n## SEND orders.commands",
+      "to": "### Related\n\nThe reconciliation guide covers prior orders.\nSee the order submission guide.\n\n## SEND orders.commands"
+    }
+  ],
+  "assertions": []
+}

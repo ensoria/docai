@@ -1,0 +1,25 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "`format=\"date-time\"`; Order creation time.",
+      "to": "`default_annotation=1`; `format=\"date-time\"`; Order creation time."
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "`format=\"date-time\"`; Order creation time.",
+      "to": "`default_annotation=1`; `format=\"date-time\"`; Order creation time."
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/completeProfilePair/projection/docaiMessaging",
+      "equals": "0.17.1"
+    }
+  ]
+}

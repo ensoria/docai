@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "compact",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "```csv\nevent_id,status\nevt_03,created\n```",
+      "to": "```text\nevent_id,status\nevt_03,created\n```"
+    }
+  ],
+  "assertions": []
+}

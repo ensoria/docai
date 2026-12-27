@@ -1,0 +1,183 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "token-evidence",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "regressions",
+        "fact": "regressions",
+        "projected": {
+          "value": {
+            "fullVsBaseline": {
+              "tasks": [],
+              "aggregates": [
+                "p50",
+                "p95",
+                "maximum"
+              ],
+              "allMeasuredTotalsLower": false
+            },
+            "compactVsBaseline": {
+              "tasks": [
+                "storefront/construct-create-order",
+                "storefront/handle-order-created",
+                "storefront/handle-order-accepted-reply",
+                "storefront/recover-order-created",
+                "workflow/alpha-required-selective",
+                "workflow/alpha-required-whole",
+                "workflow/alpha-supplemental-selective",
+                "workflow/alpha-supplemental-whole",
+                "workflow/alpha-direct-workflow",
+                "workflow/middle-reference",
+                "routing/operation-direct",
+                "routing/operation-sharded",
+                "routing/workflow-direct",
+                "routing/workflow-sharded",
+                "routing/unprojected-direct",
+                "routing/unprojected-sharded",
+                "routing/operation-load-all",
+                "routing/workflow-load-all",
+                "routing/unprojected-load-all",
+                "routing/full-profile-fallback",
+                "routing/workflow-false-positive",
+                "routing/unprojected-false-positive",
+                "routing/workflow-overlap-load-all",
+                "routing/unprojected-overlap-load-all",
+                "routing/workflow-existing-false-positive-load-all"
+              ],
+              "aggregates": [
+                "p50",
+                "p95",
+                "maximum"
+              ],
+              "allMeasuredTotalsLower": false
+            },
+            "compactVsFull": {
+              "tasks": [
+                "routing/workflow-direct",
+                "routing/workflow-sharded",
+                "routing/unprojected-direct",
+                "routing/unprojected-sharded",
+                "routing/workflow-load-all",
+                "routing/unprojected-load-all",
+                "routing/full-profile-fallback",
+                "routing/workflow-false-positive",
+                "routing/unprojected-false-positive",
+                "routing/workflow-overlap-load-all",
+                "routing/unprojected-overlap-load-all",
+                "routing/workflow-existing-false-positive-load-all"
+              ],
+              "aggregates": [
+                "p95",
+                "maximum"
+              ],
+              "allMeasuredTotalsLower": false
+            }
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/tokenEvidenceExpectations/0",
+      "equals": {
+        "caseId": "regressions",
+        "value": {
+          "fullVsBaseline": {
+            "tasks": [
+              "storefront/construct-create-order",
+              "storefront/handle-order-created",
+              "storefront/handle-order-accepted-reply",
+              "storefront/recover-order-created",
+              "workflow/alpha-required-selective",
+              "workflow/alpha-required-whole",
+              "workflow/alpha-supplemental-selective",
+              "workflow/alpha-supplemental-whole",
+              "workflow/alpha-direct-workflow",
+              "workflow/middle-reference",
+              "routing/operation-direct",
+              "routing/operation-sharded",
+              "routing/workflow-direct",
+              "routing/workflow-sharded",
+              "routing/unprojected-direct",
+              "routing/unprojected-sharded",
+              "routing/operation-load-all",
+              "routing/workflow-load-all",
+              "routing/unprojected-load-all",
+              "routing/full-profile-fallback",
+              "routing/workflow-false-positive",
+              "routing/unprojected-false-positive",
+              "routing/workflow-overlap-load-all",
+              "routing/unprojected-overlap-load-all",
+              "routing/workflow-existing-false-positive-load-all"
+            ],
+            "aggregates": [
+              "p50",
+              "p95",
+              "maximum"
+            ],
+            "allMeasuredTotalsLower": false
+          },
+          "compactVsBaseline": {
+            "tasks": [
+              "storefront/construct-create-order",
+              "storefront/handle-order-created",
+              "storefront/handle-order-accepted-reply",
+              "storefront/recover-order-created",
+              "workflow/alpha-required-selective",
+              "workflow/alpha-required-whole",
+              "workflow/alpha-supplemental-selective",
+              "workflow/alpha-supplemental-whole",
+              "workflow/alpha-direct-workflow",
+              "workflow/middle-reference",
+              "routing/operation-direct",
+              "routing/operation-sharded",
+              "routing/workflow-direct",
+              "routing/workflow-sharded",
+              "routing/unprojected-direct",
+              "routing/unprojected-sharded",
+              "routing/operation-load-all",
+              "routing/workflow-load-all",
+              "routing/unprojected-load-all",
+              "routing/full-profile-fallback",
+              "routing/workflow-false-positive",
+              "routing/unprojected-false-positive",
+              "routing/workflow-overlap-load-all",
+              "routing/unprojected-overlap-load-all",
+              "routing/workflow-existing-false-positive-load-all"
+            ],
+            "aggregates": [
+              "p50",
+              "p95",
+              "maximum"
+            ],
+            "allMeasuredTotalsLower": false
+          },
+          "compactVsFull": {
+            "tasks": [
+              "routing/workflow-direct",
+              "routing/workflow-sharded",
+              "routing/unprojected-direct",
+              "routing/unprojected-sharded",
+              "routing/workflow-load-all",
+              "routing/unprojected-load-all",
+              "routing/full-profile-fallback",
+              "routing/workflow-false-positive",
+              "routing/unprojected-false-positive",
+              "routing/workflow-overlap-load-all",
+              "routing/unprojected-overlap-load-all",
+              "routing/workflow-existing-false-positive-load-all"
+            ],
+            "aggregates": [
+              "p95",
+              "maximum"
+            ],
+            "allMeasuredTotalsLower": false
+          }
+        }
+      }
+    }
+  ]
+}

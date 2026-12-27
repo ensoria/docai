@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "### Message CreateOrder",
+      "to": "### Message OtherOrder"
+    }
+  ],
+  "assertions": []
+}

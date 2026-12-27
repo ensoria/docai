@@ -1,0 +1,64 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "native-discriminator",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "recursive-inheritance",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemasSource": "{\"Event\":{\"type\":\"object\",\"required\":[\"kind\",\"id\"],\"properties\":{\"kind\":{\"type\":\"string\"},\"id\":{\"type\":\"string\",\"minLength\":1}},\"discriminator\":\"kind\",\"allOf\":[{\"$ref\":\"#/components/schemas/Created\"}]},\"Created\":{\"allOf\":[{\"$ref\":\"#/components/schemas/Event\"},{\"type\":\"object\",\"properties\":{\"quantity\":{\"type\":\"integer\",\"minimum\":9007199254740993}},\"required\":[\"quantity\"]}]},\"Rejected\":{\"allOf\":[{\"$ref\":\"#/components/schemas/Event\"},{\"type\":\"object\",\"properties\":{\"kind\":{\"const\":\"denied\"},\"reason\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"reason\"]}]}}",
+        "baseSchema": "Event",
+        "examples": {
+          "Event": "{\"kind\":\"Event\",\"id\":\"evt_1\"}",
+          "Created": "{\"kind\":\"Created\",\"id\":\"evt_1\",\"quantity\":9007199254740993}",
+          "Rejected": "{\"kind\":\"denied\",\"id\":\"evt_1\",\"reason\":\"invalid\"}"
+        },
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "validated-variants",
+          "reason": null,
+          "example": null,
+          "issues": [],
+          "variantMapping": {
+            "keyword": "oneOf",
+            "kind": "tagged",
+            "field": "kind",
+            "branches": [
+              {
+                "path": "#/components/schemas/Created",
+                "selector": "\"Created\"",
+                "exampleSource": "{\"kind\":\"Created\",\"id\":\"evt_1\",\"quantity\":9007199254740993}"
+              },
+              {
+                "path": "#/components/schemas/Event",
+                "selector": "\"Event\"",
+                "exampleSource": "{\"kind\":\"Event\",\"id\":\"evt_1\"}"
+              },
+              {
+                "path": "#/components/schemas/Rejected",
+                "selector": "\"denied\"",
+                "exampleSource": "{\"kind\":\"denied\",\"id\":\"evt_1\",\"reason\":\"invalid\"}"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/nativeDiscriminatorExpectations/0",
+      "equals": {
+        "caseId": "recursive-inheritance",
+        "outcome": "generation-failure",
+        "reason": "schema-reference-resolution-unavailable",
+        "example": null,
+        "issues": []
+      }
+    }
+  ]
+}

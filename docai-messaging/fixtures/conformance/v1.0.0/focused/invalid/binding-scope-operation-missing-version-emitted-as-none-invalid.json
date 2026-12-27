@@ -1,0 +1,49 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "binding-scope",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "operation-missing-version-emitted-as-none",
+        "slot": "operation",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": null,
+          "property": "client-role",
+          "valueRule": "Use the operation role."
+        },
+        "sourceLocation": "source.json#/bindings/operation",
+        "publicationMappings": [],
+        "projected": {
+          "slot": "operation",
+          "owner": null,
+          "state": "none",
+          "coverage": "complete",
+          "knowledge": "complete",
+          "contract": null,
+          "marker": null,
+          "adapter": null,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/bindingScopeExpectations/0",
+      "equals": {
+        "caseId": "operation-missing-version-emitted-as-none",
+        "slot": "operation",
+        "owner": null,
+        "state": "unknown",
+        "coverage": "complete",
+        "knowledge": "requires-input",
+        "contract": null,
+        "marker": "**unknown**: operation binding version requires source.json#/bindings/operation",
+        "adapter": null,
+        "reason": null
+      }
+    }
+  ]
+}

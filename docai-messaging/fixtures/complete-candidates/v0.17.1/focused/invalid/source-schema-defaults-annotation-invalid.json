@@ -1,0 +1,36 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-defaults",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "draft07-annotation",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "direction": "RECEIVE",
+        "requiredness": "optional",
+        "valueSource": "\"east\"",
+        "runtimePreservesDefault": true,
+        "type": "string",
+        "projected": {
+          "coverage": "complete",
+          "fragment": "`default_annotation=\"east\"`",
+          "requiredBehavior": "receive-effective-value-when-absent",
+          "requiredness": "optional"
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaDefaultExpectations/0",
+      "equals": {
+        "caseId": "draft07-annotation",
+        "coverage": "complete",
+        "fragment": "`default_annotation=\"east\"`",
+        "requiredBehavior": "annotation-only",
+        "requiredness": "optional"
+      }
+    }
+  ]
+}

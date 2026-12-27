@@ -1,0 +1,99 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "INDEX.md",
+      "operation": "replace",
+      "from": "| Name | Summary | Details |\n|---|---|---|\n| Alpha delivery | Deliver alpha and record the middle event | workflows/alpha-delivery.md |\n| Alpha observability | Observe alpha delivery with synthetic traces | workflows/alpha-observability.md |\n| State none | Exercise every workflow section's none state | workflows/state-none.md |\n| State unknown | Exercise every workflow section's whole-section unknown state | workflows/state-unknown.md |\n| State unsupported | Exercise every workflow section's replacement unsupported state | workflows/state-unsupported.md |",
+      "to": "### Workflow Shards\n\n| First name | Last name | Summary | Details |\n|---|---|---|---|\n| Alpha delivery | State unsupported | Outer workflow bounds | indexes/workflows-outer.md |\n| Alpha observability | State unknown | Inner workflow bounds | indexes/workflows-inner.md |"
+    },
+    {
+      "profile": "full",
+      "path": "indexes/workflows-outer.md",
+      "operation": "add",
+      "content": "> docai-messaging: 0.17.1 | profile: full | perspective: storefront-service | coverage: complete | knowledge: complete | source_refs: complete-contexts\n\n# Messaging Workflow Index\n\n## Workflows\n\n| Name | Summary | Details |\n|---|---|---|\n| Alpha delivery | Deliver alpha and record the middle event | workflows/alpha-delivery.md |\n| State unsupported | Exercise every workflow section's replacement unsupported state | workflows/state-unsupported.md |\n\n> docai-identity: set_id: b32:gfmi3or2obeyzaibo5dxqqyn6q | projection_id: b32:vjb6ukulldji3iam5c3fgnte3e\n"
+    },
+    {
+      "profile": "full",
+      "path": "indexes/workflows-inner.md",
+      "operation": "add",
+      "content": "> docai-messaging: 0.17.1 | profile: full | perspective: storefront-service | coverage: complete | knowledge: complete | source_refs: complete-contexts\n\n# Messaging Workflow Index\n\n## Workflows\n\n| Name | Summary | Details |\n|---|---|---|\n| Alpha observability | Observe alpha delivery with synthetic traces | workflows/alpha-observability.md |\n| State none | Exercise every workflow section's none state | workflows/state-none.md |\n| State unknown | Exercise every workflow section's whole-section unknown state | workflows/state-unknown.md |\n\n> docai-identity: set_id: b32:gfmi3or2obeyzaibo5dxqqyn6q | projection_id: b32:vjb6ukulldji3iam5c3fgnte3e\n"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/complete/workflows/form",
+      "equals": "sharded"
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/0/title",
+      "equals": "Alpha delivery across operation boundaries"
+    },
+    {
+      "pointer": "/complete/workflowRetrieval/exact/Alpha delivery",
+      "equals": {
+        "selector": {
+          "name": "Alpha delivery"
+        },
+        "loadedIndexPaths": [
+          "indexes/workflows-outer.md"
+        ],
+        "falsePositiveIndexPaths": [],
+        "matchedWorkflowNames": [
+          "Alpha delivery"
+        ],
+        "loadedWorkflowPaths": [
+          "workflows/alpha-delivery.md"
+        ]
+      }
+    },
+    {
+      "pointer": "/complete/workflowRetrieval/exact/Alpha observability",
+      "equals": {
+        "selector": {
+          "name": "Alpha observability"
+        },
+        "loadedIndexPaths": [
+          "indexes/workflows-inner.md",
+          "indexes/workflows-outer.md"
+        ],
+        "falsePositiveIndexPaths": [
+          "indexes/workflows-outer.md"
+        ],
+        "matchedWorkflowNames": [
+          "Alpha observability"
+        ],
+        "loadedWorkflowPaths": [
+          "workflows/alpha-observability.md"
+        ]
+      }
+    },
+    {
+      "pointer": "/complete/workflowRetrieval/semanticSelection",
+      "equals": {
+        "selector": {
+          "selectedPaths": [
+            "indexes/workflows-inner.md"
+          ]
+        },
+        "loadedIndexPaths": [
+          "indexes/workflows-inner.md"
+        ],
+        "candidateWorkflowNames": [
+          "Alpha observability",
+          "State none",
+          "State unknown"
+        ],
+        "candidateWorkflowPaths": [
+          "workflows/alpha-observability.md",
+          "workflows/state-none.md",
+          "workflows/state-unknown.md"
+        ]
+      }
+    }
+  ],
+  "workflowSemanticPaths": [
+    "indexes/workflows-inner.md"
+  ]
+}

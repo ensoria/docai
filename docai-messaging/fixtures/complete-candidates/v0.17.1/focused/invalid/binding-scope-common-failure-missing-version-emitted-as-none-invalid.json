@@ -1,0 +1,50 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "binding-scope",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "common-failure-missing-version-emitted-as-none",
+        "slot": "common-failure",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": null,
+          "property": "client-role",
+          "valueRule": "Use the common-failure role."
+        },
+        "sourceLocation": "source.json#/bindings/common-failure",
+        "publicationMappings": [],
+        "owner": "broker-fault",
+        "projected": {
+          "slot": "common-failure",
+          "owner": "broker-fault",
+          "state": "none",
+          "coverage": "complete",
+          "knowledge": "complete",
+          "contract": null,
+          "marker": null,
+          "adapter": null,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/bindingScopeExpectations/0",
+      "equals": {
+        "caseId": "common-failure-missing-version-emitted-as-none",
+        "slot": "common-failure",
+        "owner": "broker-fault",
+        "state": "unknown",
+        "coverage": "complete",
+        "knowledge": "requires-input",
+        "contract": null,
+        "marker": "**unknown**: common-failure binding version requires source.json#/bindings/common-failure",
+        "adapter": null,
+        "reason": null
+      }
+    }
+  ]
+}

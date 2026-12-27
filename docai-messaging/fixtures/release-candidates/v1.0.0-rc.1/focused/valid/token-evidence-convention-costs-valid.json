@@ -1,0 +1,47 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "token-evidence",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "convention-costs",
+        "fact": "conventionCosts",
+        "projected": {
+          "value": {
+            "required-workflow": {
+              "full": -573,
+              "compact": -583,
+              "baseline": 0
+            },
+            "supplemental-workflow": {
+              "full": 168,
+              "compact": 160,
+              "baseline": 0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/tokenEvidenceExpectations/0",
+      "equals": {
+        "caseId": "convention-costs",
+        "value": {
+          "required-workflow": {
+            "full": -573,
+            "compact": -583,
+            "baseline": 0
+          },
+          "supplemental-workflow": {
+            "full": 168,
+            "compact": 160,
+            "baseline": 0
+          }
+        }
+      }
+    }
+  ]
+}

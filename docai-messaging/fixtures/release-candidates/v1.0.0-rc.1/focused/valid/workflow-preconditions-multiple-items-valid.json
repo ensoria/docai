@@ -1,0 +1,21 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/alpha-delivery.md",
+      "operation": "replace",
+      "from": "- Caller-local alpha event data is validated",
+      "to": "- Caller-local alpha event data is validated\n- The event identifier is retained"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/complete/workflowDefinitions/0/sections/Preconditions/items",
+      "equals": [
+        "Caller-local alpha event data is validated",
+        "The event identifier is retained"
+      ]
+    }
+  ]
+}

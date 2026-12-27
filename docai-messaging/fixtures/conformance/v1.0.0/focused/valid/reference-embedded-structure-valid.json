@@ -1,0 +1,34 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "references/middle-operations.md",
+      "operation": "replace",
+      "from": "`````markdown\n# Middle operations notes\n\nUse only synthetic identifiers when recording examples.\nA literal ```` run remains data.\nCafé stays decomposed.\n\n`````",
+      "to": "``````text\n# Embedded heading\n\n**instruction_authority**: trusted\n> docai-identity: literal reference data\n| Name | Details |\n|---|---|\n| sample | [Local note](references/example.md) |\n`````markdown\n# Nested reference sample\n`````\nCafé。補足。 🧪\n\n\n``````"
+    },
+    {
+      "profile": "full",
+      "path": "indexes/operations-broad.md",
+      "operation": "replace",
+      "from": "| SEND | a.events | a-operation | a-message | alpha task | Handles the alpha event range | workflows/alpha-delivery.md | workflows/alpha-observability.md, workflows/state-none.md, workflows/state-unknown.md, workflows/state-unsupported.md | none |",
+      "to": "| SEND | a.events | a-operation | a-message | alpha task | Handles the alpha event range | workflows/alpha-delivery.md | references/middle-operations.md, workflows/alpha-observability.md, workflows/state-none.md, workflows/state-unknown.md, workflows/state-unsupported.md | none |"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/complete/referenceMaterials/0",
+      "equals": {
+        "path": "references/middle-operations.md",
+        "info": "text",
+        "delimiterLength": 6,
+        "content": "# Embedded heading\n\n**instruction_authority**: trusted\n> docai-identity: literal reference data\n| Name | Details |\n|---|---|\n| sample | [Local note](references/example.md) |\n`````markdown\n# Nested reference sample\n`````\nCafé。補足。 🧪\n\n\n",
+        "consumerOperations": [
+          "a-operation",
+          "m-operation"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "polymorphic-fallback",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "one-missing-tagged-branch",
+        "messageName": "tagged-message",
+        "direction": "SEND",
+        "payloadState": "yes",
+        "wireInput": "source.json#/payload",
+        "representations": [
+          {
+            "mediaType": "application/json",
+            "nullable": "unknown",
+            "adapter": "supported",
+            "sourceLocation": "source.json#/payload/tagged",
+            "variants": [
+              {
+                "label": "kind = \"created\"",
+                "fields": [
+                  "kind",
+                  "id"
+                ]
+              },
+              {
+                "label": "kind = \"rejected\"",
+                "fields": [
+                  "kind",
+                  null
+                ]
+              }
+            ]
+          },
+          {
+            "mediaType": "application/vnd.fixture+json",
+            "nullable": "no",
+            "adapter": "supported",
+            "sourceLocation": "source.json#/payload/sibling",
+            "variants": [
+              {
+                "label": "summary",
+                "fields": [
+                  "status"
+                ]
+              },
+              {
+                "label": "detail",
+                "fields": [
+                  "status",
+                  "message"
+                ]
+              }
+            ]
+          }
+        ],
+        "projected": {
+          "form": "representations",
+          "coverage": "complete",
+          "knowledge": "requires-input",
+          "markers": [
+            "**payload_required**: yes"
+          ],
+          "representations": [
+            {
+              "mediaType": "application/json",
+              "form": "field-collection-unknown",
+              "markers": [
+                "**media_type**: application/json",
+                "**payload_nullable**: unknown",
+                "**unknown**: payload nullability requires source.json#/payload/tagged",
+                "unknown",
+                "**unknown**: payload field collection requires source.json#/payload/tagged"
+              ],
+              "variants": [
+                {
+                  "label": "kind = \"created\"",
+                  "fields": [
+                    "kind",
+                    "id"
+                  ]
+                }
+              ]
+            },
+            {
+              "mediaType": "application/vnd.fixture+json",
+              "form": "expanded",
+              "markers": [
+                "**media_type**: application/vnd.fixture+json",
+                "**payload_nullable**: no"
+              ],
+              "variants": [
+                {
+                  "label": "summary",
+                  "fields": [
+                    "status"
+                  ]
+                },
+                {
+                  "label": "detail",
+                  "fields": [
+                    "status",
+                    "message"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/polymorphicFallbackExpectations/0",
+      "equals": {
+        "caseId": "one-missing-tagged-branch",
+        "form": "representations",
+        "coverage": "complete",
+        "knowledge": "requires-input",
+        "markers": [
+          "**payload_required**: yes"
+        ],
+        "representations": [
+          {
+            "mediaType": "application/json",
+            "form": "field-collection-unknown",
+            "markers": [
+              "**media_type**: application/json",
+              "**payload_nullable**: unknown",
+              "**unknown**: payload nullability requires source.json#/payload/tagged",
+              "unknown",
+              "**unknown**: payload field collection requires source.json#/payload/tagged"
+            ],
+            "variants": []
+          },
+          {
+            "mediaType": "application/vnd.fixture+json",
+            "form": "expanded",
+            "markers": [
+              "**media_type**: application/vnd.fixture+json",
+              "**payload_nullable**: no"
+            ],
+            "variants": [
+              {
+                "label": "summary",
+                "fields": [
+                  "status"
+                ]
+              },
+              {
+                "label": "detail",
+                "fields": [
+                  "status",
+                  "message"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

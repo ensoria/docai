@@ -1,0 +1,89 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "polymorphic-fallback",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "missing-wire-identity-removes-all-representations",
+        "messageName": "tagged-message",
+        "direction": "SEND",
+        "payloadState": "yes",
+        "wireInput": "source.json#/payload",
+        "representations": [
+          {
+            "mediaType": null,
+            "nullable": "no",
+            "adapter": "supported",
+            "sourceLocation": "source.json#/payload/tagged",
+            "variants": [
+              {
+                "label": "kind = \"created\"",
+                "fields": [
+                  "kind",
+                  "id"
+                ]
+              },
+              {
+                "label": "kind = \"rejected\"",
+                "fields": [
+                  "kind",
+                  null
+                ]
+              }
+            ]
+          },
+          {
+            "mediaType": "application/vnd.fixture+json",
+            "nullable": "no",
+            "adapter": "supported",
+            "sourceLocation": "source.json#/payload/sibling",
+            "variants": [
+              {
+                "label": "summary",
+                "fields": [
+                  "status"
+                ]
+              },
+              {
+                "label": "detail",
+                "fields": [
+                  "status",
+                  "message"
+                ]
+              }
+            ]
+          }
+        ],
+        "projected": {
+          "form": "representations",
+          "coverage": "complete",
+          "knowledge": "requires-input",
+          "markers": [
+            "**payload_required**: yes",
+            "unknown",
+            "**unknown**: payload representation set requires source.json#/payload"
+          ],
+          "representations": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/polymorphicFallbackExpectations/0",
+      "equals": {
+        "caseId": "missing-wire-identity-removes-all-representations",
+        "form": "representation-set-unknown",
+        "coverage": "complete",
+        "knowledge": "requires-input",
+        "markers": [
+          "**payload_required**: yes",
+          "unknown",
+          "**unknown**: payload representation set requires source.json#/payload"
+        ],
+        "representations": []
+      }
+    }
+  ]
+}

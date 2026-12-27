@@ -1,0 +1,20 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "> docai-messaging: 0.17.1 | profile: compact | perspective: storefront-service | coverage: complete | knowledge: complete | source_refs: storefront-asyncapi-3.1.0, storefront-behavior",
+      "to": "> docai-messaging: 0.17.1 | profile: compact | perspective: storefront-service | coverage: complete | knowledge: complete | source_refs: storefront-asyncapi-3.1.0, storefront-behavior | x-retrieval-unit: channel-file"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "**media_type**: application/json\n\n**payload_nullable**: no\n\n```json\n{\"acceptedAt\":\"2026-01-02T03:04:05Z\",\"orderId\":\"ord_01HXYZ\",\"status\":\"accepted\"}\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | object | always | no | Additional properties are forbidden. |\n| acceptedAt | string | always | no | `format=\"date-time\"`; Command acceptance time. |\n| orderId | string | always | no | `pattern=\"^ord_[A-Za-z0-9]+$\"`; Order identifier. |\n| status | string | always | no | `const=\"accepted\"`; Accepted state. |",
+      "to": "The sender selects application/json for default subscribers and application/vnd.example+json for vendor subscribers. The receiver branches on the wire media type.\n\n**media_type**: application/vnd.example+json\n\n**payload_nullable**: no\n\n```json\n{\"acceptedAt\":\"2026-01-02T03:04:05Z\",\"orderId\":\"ord_01HXYZ\",\"status\":\"accepted\"}\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | object | always | no | Additional properties are forbidden. |\n| acceptedAt | string | always | no | `format=\"date-time\"`; Command acceptance time. |\n| orderId | string | always | no | `pattern=\"^ord_[A-Za-z0-9]+$\"`; Order identifier. |\n| status | string | always | no | `const=\"accepted\"`; Accepted state. |\n\n**same_as**: Operation sendCreateOrder Message CreateOrder Payload application/json"
+    }
+  ],
+  "assertions": []
+}

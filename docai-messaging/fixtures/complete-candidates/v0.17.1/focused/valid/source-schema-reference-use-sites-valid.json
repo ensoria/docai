@@ -1,0 +1,249 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "reused-order-clock",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"object\",\"definitions\":{\"clock\":{\"type\":\"string\",\"format\":\"custom-order-clock\"}},\"required\":[\"createdAt\",\"orderId\",\"status\"],\"properties\":{\"createdAt\":{\"$ref\":\"#/definitions/clock\"},\"updatedAt\":{\"$ref\":\"#/definitions/clock\"},\"orderId\":{\"type\":\"string\",\"pattern\":\"^ord_[A-Za-z0-9]+$\"},\"status\":{\"const\":\"created\"}}}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "localized-unsupported",
+          "reason": "unrecognized-format",
+          "example": null,
+          "issues": [
+            {
+              "path": "#/definitions/clock",
+              "useSite": "#/properties/createdAt",
+              "keyword": "format",
+              "reason": "unrecognized-format",
+              "placement": "localized"
+            },
+            {
+              "path": "#/definitions/clock",
+              "useSite": "#/properties/updatedAt",
+              "keyword": "format",
+              "reason": "unrecognized-format",
+              "placement": "localized"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "aliased-format-under-map-and-array",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"definitions\":{\"reusable/key\":{\"type\":\"object\",\"properties\":{\"unit~code\":{\"type\":\"string\",\"format\":\"custom-unit\"}}},\"alias\":{\"$ref\":\"#/definitions/reusable~1key\"}},\"type\":\"object\",\"additionalProperties\":{\"type\":\"array\",\"items\":{\"$ref\":\"#/definitions/alias\"}}}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "localized-unsupported",
+          "reason": "unrecognized-format",
+          "example": null,
+          "issues": [
+            {
+              "path": "#/definitions/reusable~1key/properties/unit~0code",
+              "useSite": "#/additionalProperties/items/properties/unit~0code",
+              "keyword": "format",
+              "reason": "unrecognized-format",
+              "placement": "localized"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "same-recursive-definition-in-two-fields",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"definitions\":{\"node\":{\"type\":\"object\",\"properties\":{\"next\":{\"$ref\":\"#/definitions/node\"}}}},\"type\":\"object\",\"properties\":{\"right\":{\"$ref\":\"#/definitions/node\"},\"left\":{\"$ref\":\"#/definitions/node\"}}}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "replacement-unsupported",
+          "reason": "unsupported-schema-feature",
+          "example": null,
+          "issues": [
+            {
+              "path": "#/definitions/node/properties/next",
+              "useSite": "#/properties/left/properties/next",
+              "keyword": "$ref",
+              "reason": "recursive-schema",
+              "placement": "replacement"
+            },
+            {
+              "path": "#/definitions/node/properties/next",
+              "useSite": "#/properties/right/properties/next",
+              "keyword": "$ref",
+              "reason": "recursive-schema",
+              "placement": "replacement"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "unused-unsupported-definition",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"definitions\":{\"unused\":{\"type\":\"string\",\"format\":\"custom-unit\"}},\"type\":\"string\"}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "source",
+            "valueSource": "\"ready\""
+          },
+          "issues": []
+        },
+        "sourceExample": "\"ready\""
+      },
+      {
+        "caseId": "unresolved-reference-under-two-uses",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"definitions\":{\"alias\":{\"$ref\":\"#/definitions/unavailable\"}},\"type\":\"object\",\"properties\":{\"a\":{\"$ref\":\"#/definitions/alias\"},\"b\":{\"$ref\":\"#/definitions/alias\"}}}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "schema-reference-resolution-unavailable",
+          "example": null,
+          "issues": [
+            {
+              "path": "#/definitions/alias",
+              "useSite": "#/properties/a",
+              "keyword": "$ref",
+              "reason": "unresolved-schema-reference",
+              "placement": "unresolved"
+            },
+            {
+              "path": "#/definitions/alias",
+              "useSite": "#/properties/b",
+              "keyword": "$ref",
+              "reason": "unresolved-schema-reference",
+              "placement": "unresolved"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "reused-order-clock",
+        "outcome": "localized-unsupported",
+        "reason": "unrecognized-format",
+        "example": null,
+        "issues": [
+          {
+            "path": "#/definitions/clock",
+            "useSite": "#/properties/createdAt",
+            "keyword": "format",
+            "reason": "unrecognized-format",
+            "placement": "localized"
+          },
+          {
+            "path": "#/definitions/clock",
+            "useSite": "#/properties/updatedAt",
+            "keyword": "format",
+            "reason": "unrecognized-format",
+            "placement": "localized"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/1",
+      "equals": {
+        "caseId": "aliased-format-under-map-and-array",
+        "outcome": "localized-unsupported",
+        "reason": "unrecognized-format",
+        "example": null,
+        "issues": [
+          {
+            "path": "#/definitions/reusable~1key/properties/unit~0code",
+            "useSite": "#/additionalProperties/items/properties/unit~0code",
+            "keyword": "format",
+            "reason": "unrecognized-format",
+            "placement": "localized"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/2",
+      "equals": {
+        "caseId": "same-recursive-definition-in-two-fields",
+        "outcome": "replacement-unsupported",
+        "reason": "unsupported-schema-feature",
+        "example": null,
+        "issues": [
+          {
+            "path": "#/definitions/node/properties/next",
+            "useSite": "#/properties/left/properties/next",
+            "keyword": "$ref",
+            "reason": "recursive-schema",
+            "placement": "replacement"
+          },
+          {
+            "path": "#/definitions/node/properties/next",
+            "useSite": "#/properties/right/properties/next",
+            "keyword": "$ref",
+            "reason": "recursive-schema",
+            "placement": "replacement"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/3",
+      "equals": {
+        "caseId": "unused-unsupported-definition",
+        "outcome": "validated-example",
+        "reason": null,
+        "example": {
+          "origin": "source",
+          "valueSource": "\"ready\""
+        },
+        "issues": []
+      }
+    },
+    {
+      "pointer": "/schemaRepresentationExpectations/4",
+      "equals": {
+        "caseId": "unresolved-reference-under-two-uses",
+        "outcome": "generation-failure",
+        "reason": "schema-reference-resolution-unavailable",
+        "example": null,
+        "issues": [
+          {
+            "path": "#/definitions/alias",
+            "useSite": "#/properties/a",
+            "keyword": "$ref",
+            "reason": "unresolved-schema-reference",
+            "placement": "unresolved"
+          },
+          {
+            "path": "#/definitions/alias",
+            "useSite": "#/properties/b",
+            "keyword": "$ref",
+            "reason": "unresolved-schema-reference",
+            "placement": "unresolved"
+          }
+        ]
+      }
+    }
+  ]
+}

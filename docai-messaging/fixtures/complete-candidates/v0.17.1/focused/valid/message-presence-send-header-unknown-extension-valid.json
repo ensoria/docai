@@ -1,0 +1,18 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| Name | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| correlation-id | string | yes | no | `minLength=1`; Correlates the acceptance reply. |\n| message-id | string | yes | no | `minLength=1`; Message identifier used for deduplication. |\n| reply-to | string | yes | no | `const=\"orders.replies\"`; Reply address. |",
+      "to": "| Name | Type | Required | Nullable | Constraints / Meaning | x-audit |\n|---|---|---|---|---|---|\n| correlation-id | string | yes | no | `minLength=1`; Correlates the acceptance reply. | unknown |\n| message-id | string | yes | no | `minLength=1`; Message identifier used for deduplication. | unknown |\n| reply-to | string | yes | no | `const=\"orders.replies\"`; Reply address. | unknown |"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/completeProfilePair/projection/docaiMessaging",
+      "equals": "0.17.1"
+    }
+  ]
+}

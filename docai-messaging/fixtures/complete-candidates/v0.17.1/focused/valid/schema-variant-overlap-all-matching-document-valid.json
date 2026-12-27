@@ -1,0 +1,25 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "The receiver identifies the applicable lifecycle shape from the complete decoded value.\n\n**variant**: archived\n\n```json\n{\"reason\":\"expired\"}\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | object | always | no | Additional properties are forbidden. |\n| reason | string | always | no | Archival reason |\n\n**variant**: restored\n\n```json\n{\"id\":\"evt_02\"}\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | object | always | no | Additional properties are forbidden. |\n| id | string | always | no | Synthetic event identifier |",
+      "to": "The receiver accepts a value matching at least one variant. For a value matching multiple variants, the receiver selects every matching variant.\n\n**variant**: high\n\n```json\n7\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | int | always | no | `minimum=3`; Quantity. |\n\n**variant**: low\n\n```json\n4\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | int | always | no | `maximum=5`; Quantity. |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "The receiver identifies the applicable lifecycle shape from the complete decoded value.\n\n**variant**: archived\n\n```json\n{\"reason\":\"expired\"}\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | object | always | no | Additional properties are forbidden. |\n| reason | string | always | no | Archival reason |\n\n**variant**: restored\n\n```json\n{\"id\":\"evt_02\"}\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | object | always | no | Additional properties are forbidden. |\n| id | string | always | no | Synthetic event identifier |",
+      "to": "The receiver accepts a value matching at least one variant. For a value matching multiple variants, the receiver selects every matching variant.\n\n**variant**: high\n\n```json\n7\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | int | always | no | `minimum=3`; Quantity. |\n\n**variant**: low\n\n```json\n4\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | int | always | no | `maximum=5`; Quantity. |"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/completeProfilePair/projection/docaiMessaging",
+      "equals": "0.17.1"
+    }
+  ]
+}

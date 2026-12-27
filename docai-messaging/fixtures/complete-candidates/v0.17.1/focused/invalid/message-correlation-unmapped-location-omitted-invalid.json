@@ -1,0 +1,51 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "message-correlation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "unmapped-location-omitted",
+        "source": {
+          "asyncapi": "3.1.0",
+          "correlationId": {
+            "location": "$message.header#/missing"
+          }
+        },
+        "role": "tracing",
+        "scope": "operation",
+        "representedRows": [
+          {
+            "part": "header",
+            "path": [
+              "message-id"
+            ],
+            "scope": "operation"
+          }
+        ],
+        "sourceLocation": "source.json#/components/messages/order-created/correlationId",
+        "reply": null,
+        "projected": {
+          "target": null,
+          "role": null,
+          "reply": null,
+          "coverage": "requires-source",
+          "marker": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/messageCorrelationExpectations/0",
+      "equals": {
+        "caseId": "unmapped-location-omitted",
+        "target": null,
+        "role": null,
+        "reply": null,
+        "coverage": "requires-source",
+        "marker": "**unsupported**: localized: message correlation location in Message at source.json#/components/messages/order-created/correlationId"
+      }
+    }
+  ]
+}

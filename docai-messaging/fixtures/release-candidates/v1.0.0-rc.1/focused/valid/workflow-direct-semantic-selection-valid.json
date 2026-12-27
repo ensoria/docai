@@ -1,0 +1,62 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "INDEX.md",
+      "operation": "replace",
+      "from": "| Alpha delivery | Deliver alpha",
+      "to": "|  Alpha delivery   | Deliver alpha"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/complete/workflows/form",
+      "equals": "direct"
+    },
+    {
+      "pointer": "/complete/workflowDefinitions/0/title",
+      "equals": "Alpha delivery across operation boundaries"
+    },
+    {
+      "pointer": "/complete/workflowRetrieval/exact/Alpha delivery",
+      "equals": {
+        "selector": {
+          "name": "Alpha delivery"
+        },
+        "loadedIndexPaths": [
+          "INDEX.md"
+        ],
+        "falsePositiveIndexPaths": [],
+        "matchedWorkflowNames": [
+          "Alpha delivery"
+        ],
+        "loadedWorkflowPaths": [
+          "workflows/alpha-delivery.md"
+        ]
+      }
+    },
+    {
+      "pointer": "/complete/workflowRetrieval/semanticSelection",
+      "equals": {
+        "selector": {
+          "selectedPaths": [
+            "workflows/alpha-delivery.md"
+          ]
+        },
+        "loadedIndexPaths": [
+          "INDEX.md"
+        ],
+        "candidateWorkflowNames": [
+          "Alpha delivery"
+        ],
+        "candidateWorkflowPaths": [
+          "workflows/alpha-delivery.md"
+        ]
+      }
+    }
+  ],
+  "workflowSemanticPaths": [
+    "workflows/alpha-delivery.md"
+  ]
+}

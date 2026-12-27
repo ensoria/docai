@@ -1,0 +1,25 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/alpha-delivery.md",
+      "operation": "replace",
+      "from": "2. SEND m.events (m-operation) -- record the correlated middle event",
+      "to": "2. SEND m.events (m-operation) -- record the correlated middle event within five seconds"
+    },
+    {
+      "profile": "compact",
+      "path": "workflows/alpha-delivery.md",
+      "operation": "replace",
+      "from": "2. SEND m.events (m-operation) -- record the correlated middle event",
+      "to": "2. SEND m.events (m-operation) -- record the correlated middle event within five seconds"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/completeProfilePair/projection/docaiMessaging",
+      "equals": "1.0.0"
+    }
+  ]
+}

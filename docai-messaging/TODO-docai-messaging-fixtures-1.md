@@ -6,7 +6,7 @@
 
 ## 正本と作業ルール
 
-- 規範仕様は[README](README.md)、Core coverageは[Core COVERAGE](fixtures/core/v0.17.1/COVERAGE.md)、candidateのfact別根拠と認定範囲は[Complete SOURCE-TRACEABILITY](fixtures/complete-candidates/v0.17.1/SOURCE-TRACEABILITY.md)。実装・期待値と衝突したらREADMEの意味を先に確認する。
+- 規範仕様は[README](README.md)、1.0.0の要件対応は[Core COVERAGE](fixtures/conformance/v1.0.0/core/COVERAGE.md)と[Complete COVERAGE](fixtures/conformance/v1.0.0/COVERAGE.md)、原典との対応は[Complete SOURCE-TRACEABILITY](fixtures/conformance/v1.0.0/SOURCE-TRACEABILITY.md)。実装・期待値と衝突したらREADMEの意味を先に確認する。
 - [リポジトリAGENTS](../AGENTS.md)を守り、Gitは読取り専用。add / commit / stash / checkout / reset / fetch / pull / push / tag / config / worktree変更は行わない。コミットはユーザーが行う。
 - 一度に1つの完了成果物をcheckpointとして進めて停止する。2026-10-29のユーザー要望により、次回から関連する複数gate・tests・証跡・完了判定をまとめ、原則1コミット相当とする。設計・計画・実装・受入をそれぞれ必ず別コミットにする運用は要求しない。同じ責務としてreview可能な範囲を保ち、独立した不具合や異なるrelease段階は無理に混ぜない。実装はTDD（RED→GREEN）、具体的な順序・scope変更は実装前に確認。完了済みcheckpointを再実装しない。
 - 判断が必要なら各案の利点・欠点・推奨理由を示す。変更量の少なさを推奨理由にせず、仕様・設計・品質を優先する。
@@ -17,15 +17,17 @@
 
 | 項目 | 状態 / 根拠 |
 |---|---|
-| 仕様 / 公開範囲 | `0.17.1` / Draft、Compatibility Core implementation target。complete-generator-ready / compatibility-stable / stableではない。 |
+| 仕様 / 公開範囲 | `1.0.0` / Stable、complete surface。承認済みの `v1.0.0-rc.1` を [conformance corpus](fixtures/conformance/v1.0.0/) に固定。 |
 | Task 1–7: checker foundation | 完了。parser、metadata / table / path / sentence、exact media type / JSON、identity / closed root / mixed set、Core構造、不完全情報 / adapters / trust boundary。 |
 | Task 8–9: Core source / set / focused corpus | 完了。264 cases（193 invalid / 71 valid）、one-invalidity 193/193、unused Core rules 0、coverage gaps 0。`R8-CORE-001`–`049`はcovered、Remaining Core Inventoryに適用可能な未対応clauseなし。古い埋込み計画の未チェックstepを再開しない。 |
 | Task 10: Core publication gate | 完了。[PUBLICATION.json](fixtures/core/v0.17.1/PUBLICATION.json)と[PUBLICATION-REVIEW](fixtures/core/v0.17.1/PUBLICATION-REVIEW.md)でscope / manifest / adaptersをbindingし、read-only CLIと人手reviewを公開gateにした。 |
-| Task 11: complete validators | 下記の機能は実装済み。元計画のcomplete-scope一括完了判定は未完了として保持し、整理だけでTask全体を完了へ変えない。 |
+| Task 11: complete validators | 完了。1.0.0のComplete corpusでvariantsと非JSON adapterを含む38要件の全facetを検証。 |
 | Task 12: complete positive candidate | 完了（現candidateの有限scope）。両profile各17 paths、11 operations、5 Workflows、1 Reference。MATRIX-001–005の有限gate / reviewとsource traceabilityを完了。汎用generator・whole-source completenessや公開readinessの認定ではない。 |
-| Task 13–16 | complete focused corpus、token evidence、RC、stable freezeは未完了。後掲checklistを使う。 |
+| Task 13–14 | 0.17.1 candidateの全38適用要件の正負証跡と総task token evidenceを統合した。first-1.x / Headersの条件付きrelease項目はTask 15で検証した。 |
+| Task 15 | v1.0.0-rc.1の移行・統合検証・独立reviewを完了。1,246 cases、coverage gap 0、review blocker 0。 |
+| Task 16 | freeze承認を受け、仕様とリポジトリ直下READMEのMessaging紹介を更新。公開判定はPASS。Stable移行後の全suite 2,415/2,415、conformance 1,246/1,246。 |
 
-### 最新の検証済みbaseline（2026-11-02、Source / Contract Corpus Promotion）
+### 旧版の検証記録（2026-11-02、Source / Contract Corpus Promotion）
 
 - 全suite: `node --test docai-messaging/tools/tests/*.test.mjs` → 2252 tests / 2251 pass / 1既存skip / fail 0 / cancelled 0、392381.37375 ms（2026-11-02、review三件修正後・candidate固定run）。
 - skip: `validates source-shard evidence with the declared minimum Python 3.9`、python3.9未導入。Python最小版での実行成功を認定していない。
@@ -34,21 +36,9 @@
 - Candidate: source四files＋explicit manifest、projector `1.0.5`、publication policy `1.0.0`。[Workflow snapshot / SHA記録](fixtures/complete-candidates/v0.17.1/SOURCE-TRACEABILITY.md#workflow-contributor-snapshot--2026-10-29)のmetadata / retrieval実結果は2026-10-29にユーザー受入済み。受入済みの[operation-shard snapshot](fixtures/complete-candidates/v0.17.1/SOURCE-TRACEABILITY.md#operation-shard-contributor-snapshot--2026-10-27)・[projector 1.0.3 snapshot](fixtures/complete-candidates/v0.17.1/SOURCE-TRACEABILITY.md#refreshed-contributor-snapshot--2026-10-27)・[旧language/semantic snapshot](fixtures/complete-candidates/v0.17.1/SOURCE-TRACEABILITY.md#finite-language-and-semantic-review--2026-10-24)のH evidenceを自動継承しない。
 - language/semantic結果は2026-10-24にユーザーが受入（`67cb116`）。一般generator・将来snapshot・本番business / Kafka / OAuth品質、token効率・配置最適性の認定ではない。content / policy変更時は再reviewする。
 
-## 初版完成までの見通し — 2026-11-02暫定更新
+## 初版の公開手順
 
-完成とは既存Task 11–16のexit criteriaを満たすstable `v1.0.0` conformance corpusであり、任意入力の汎用generator / converterや全将来機能の実装ではない。Coreは完了、complete validators / 回帰testsとpositive pairは既存。candidateには要件inventory・75JSON recipes（source13 / 文書62）/ cases.json / coverage gateがあるが、全38 complete要求のfacet証拠と総task token evidenceが未完了で、RC / stable corpus・conformance / release-readiness CLIも未作成。Task 13の未チェック機能群は全て未実装という意味ではなく、既存code / testsを再利用して公開可能な証跡へ対応させ、不足だけをTDDで補う。
-
-| 残る成果物 | 暫定checkpoint数 | 主な不確実性 |
-|---|---|---|
-| Bindings grammar / source比較の既知境界 | 完了（残0） | Message / failure-shapeのASCII-space tableとReply Channelの末尾拡張・empty heading formsをordinary / source照合で検証。Task 11全体の判定は別。 |
-| Task 13 complete / first-1.x compatibility corpus・coverage / checker統合 | 2–4 | §8対既存証跡の一対一inventoryで判明する実装不足 |
-| Task 14 総task token測定・公平なbaseline・再現性 / regression証跡 | 2–3 | retrieval会計とbaselineの同一contract化 |
-| Task 15 RC corpus・version移行・source / semantic / independent review | 1–2 | hardcoded version境界とreview blocker / 追加RC |
-| Task 16 stable freeze・readiness gate・最終検証 / 公開文書 | 1 | final RCがblockerなしであること |
-
-残り合計6–10のまとまったcheckpointを仮置きする（source / contract promotionを一成果物として進め、前回7–11から更新。全38 publication rowsはopenのまま、Headers新規範はTask 13 / 15のversion移行と統合）。1単位は関連する設計・実装・tests・review・証跡まで揃えた成果物で、返信回数や既存の細分化commit数ではない。実測生産性に基づく納期や上限ではなく、重要な新規gap / RCやり直し・利用制限・人手待ちで増える。現時点では経過日数 / 時間を確約しない。次はTask 13 coverage inventory確定時に再見積もり、各checkpoint終了時に成果物・残gap・見積変動を報告する。未検証を完了扱いせず、将来一般化だけの懸念を理由なく初版blockerへ追加しない。
-
-**次scopeの候補（実装未承認・未着手）:** 残るnaming / defaults / schema representability / generation outcomesの具体設計へ進む。併せて全38rowの既存・不足facetと完了条件を明示し、代表caseを増やすだけで終わらないclosure計画を作る。完了した基盤・source kind / 54recipes・Bindings境界を再実装しない。Headers一意性は1.0.0同期項目として保持し、新たなcase kind / outcome / 生成機能の追加は事前確認する。
+[RELEASE.md](RELEASE.md) に承認済みの公開文言、検証手順と規範節のreview範囲を記録した。公開操作はmaintainerが担当する。タグは `docai-messaging/v1.0.0` を使う。
 
 ## 共通の実装・公開制約
 
@@ -65,7 +55,7 @@
 - token削減にはREADME §6.2のtotal-task evidenceを必須とし、`characters / 4`やprovider usageを正式countと混同しない。測定前のsavings / performance / release-readiness主張は禁止する。
 - HTTPとMessagingは独立version / tag（`docai-messaging/vX.Y.Z`）。tag / releaseはユーザーの明示操作。
 
-## Task 11: Complete Surface Validator — 実装済みと残る完了判定
+## Task 11: Complete Surface Validator — 完了
 
 実装済みの詳細はcode / testsを参照。これらを再実装しない。
 
@@ -78,8 +68,8 @@
 - [x] `same_as`のbackward same-file target / direction / paired-full equality / retrieval-unit / incomplete-target拒否。
 - [x] compact JSON / fence / value / prose / heading / marker / table / orderの等価性・不一致診断。
 - [x] read-only Complete checker CLI。candidate作成後の既定path成功も検証済み。
-- [ ] variants / non-JSON adaptersを含むcomplete-scope全体の有効化・証跡・完了判定を閉じる（Task 12–14の証拠と区別）。
-- [ ] 完了判定時に全suiteを再実行し、既存skipと未検証環境を明記する。
+- [x] variants / non-JSON adaptersを含むcomplete-scope全体の有効化・証跡・完了判定を閉じる（Task 12–14の証拠と区別）。
+- [x] 完了判定時に全suiteを再実行し、既存skipと未検証環境を明記する。
 
 既修正: source-audit fenced headings、staged restampのfenced identity誤認、compact `field_defaults` / `same_as`のLF / CRLF / CR / mixed論理行復元。元bytesとhash / stamp境界を維持する。一般extension・writer crash consistency / concurrent racesまで認定した修正ではない。
 
@@ -506,6 +496,409 @@
 
 ### Task 13: Complete Surface Focused Corpus を完成させる
 
+#### Facet Closure Design — 2026-12-01
+
+§8の各要件を、監査できるfacet、版管理された正負のcase、実行時の事実または一次診断へ結び付ける。[COVERAGE](fixtures/complete-candidates/v0.17.1/COVERAGE.md#facet-closure-plan--2026-12-01)に全38要件の既存recipe数と完了条件を記録した。75 recipesが20要件にリンクし、18要件は未結合。全38要件の `facets_complete` はfalse。first-1.x二件とHeaders一件は引き続きTask 13で証拠を設計し、Task 15で適用開始versionと同期する。
+
+**実装方式の選択肢**
+
+- **案A（推奨）**では既存の `complete-source-scenario` を使い、明示的なevaluatorごとに入力、実際の算出結果、想定投影を検証する。既存の普通の文書recipeで、出力文法とfull/compact同値性を別に確かめる。衝突・失敗・fallbackの理由まで検証できる。新しい入力契約と、source scenarioで確かめられる範囲のレビューが必要。
+- **案B**ではsynthetic sourceからstaging根を生成する経路を先に作る。sourceから文書・identityまでまとめて実測できる。生成経路が共有するロジックの誤りを見落とさないよう、独立した期待値と境界ごとの検証も必要。現candidateは有限のsource照合が中心で、§8の未実装機能を含む汎用生成経路は今回の初版スコープ外。
+
+案Aでは `complete-source-fixture-validator.mjs` の固定allowlistを使い、adapter専用のenvelope条件はadapter evaluatorに限定する。追加する有限evaluatorは入力の型・必須項目・case ID・versionを検証し、malformed入力をfixture setup failureとして扱う。成功・fallback・unsupported・generation failureはsourceから算出する。正例は正しい結果をliteralで照合し、負例は主張した結果を一つ変え、実際の算出結果と単一の一次診断を固定する。新規診断が必要なら `fixtures/rules.json` への登録理由と一次診断の境界を先にレビューする。既存candidateの39 pins、通常のpair/source gate、CLI契約を保持する。
+
+- [x] **Names / Defaults（006、020）:** `tools/tests/complete-corpus.test.mjs` と名前・既定値の対象テストでREDを再現し、GREENにしてから `focused/{valid,invalid}/` と `cases.json` へ登録する。§3.5の四入力のUTF-8 byte長、SHA-256/base32、operation全体とprimary/reply共有message scopeを別々に確認する。正常導出、overrideの優先・検証・refactor前後の安定性、source ID再利用、欠落時のprimary/Reply別fallbackを固定する。最終名が同じでもoverride設定の変更がprojection identityへ反映されることを別に検証する。実SHAから得た衝突候補をsource IDとoverrideに使い、26→52文字展開と展開後衝突を再現する。導出同士のprefix衝突と全digest一致はfixture専用の決定論的digest入力で分岐を検証し、既知SHAベクトルによる実ハッシュの証拠と区別する。順序入替でも同じ名前集合・失敗理由になることを確かめる。既定値は既存 `validateSchemaFieldSourceExpectations` を活用し、Draft 07 annotationとAsyncAPI 3.0/3.1の有効値を分ける。Server VariableはCONVENTIONSの置換契約、Channel ParameterはChannel Parametersの送信・アドレス構成契約へ結び、exact-versionのsource定義と適用可否を先に確認する。defaultでRequired/Presenceを書き換えず、optionalの保持、値が定義域を外れる場合、明記された置換・送信規則の欠落を別々に検証する。AsyncAPI schemaの有効値をexact-version adapterが対象runtimeで維持できない場合は、規範どおり最小単位のunsupportedを期待し、annotationへの降格を拒否する。
+- [x] **Schema / Generation（009、010、011、027、035）:** `tools/tests/document-set.test.mjs` と既存Core fixtureを出発点に、`validateSchemaFieldSourceExpectations` と `validateSchemaExampleSourceExpectations` が実際に算出する範囲から昇格する。後者は数値区間の一部とcapabilityの分岐を扱うため、`example-ready` を実exampleの検証成功と見なさない。§3.6の機能表をfacetへ分解し、source keyword/dialectからの実判定、参照・合成、exact constraint評価、局所replacementと兄弟保存をRED→GREENで追加。実際に検証した例、証明できる空集合、権威入力の矛盾、例の生成・検証能力不足、制約に適合する例でのbusiness知識不足を別に確かめる。優先順位は設定値とfact入力から評価し、既存 `evaluateIncompleteSourceExpectations` の `JSON.stringify` 比較をexact JSONの同値証拠に流用しない。polymorphic fallbackはmedia type・nullability・兄弟表現を保持し、例・表・全variantsを局所unknownに置く。Workflowはpurposeと成功結果それぞれの欠落・公開不可・表現不能をsource段で検証する。自然言語の忠実性は合成sourceと人手レビューの証拠を使い、文数validatorだけで決めない。
+- [x] **残りのdocument / reader corpus:** COVERAGEの `Corpus` 行を実際のcase IDとfacetに展開し、既存Core・unit・candidateの証拠を再利用する。足りない文書grammar、retrieval、exact comparison、byte入力を個別に追加し、0.17.1のpaired rootsとsource inputsを保つ。0.17.1に適用しないfirst-1.x / Headersは条件付きで追跡する。新しいreader kindが必要なら入力と観測結果を別途確認する。029、038と019の計測facetはTask 14の統合証跡gateで閉じる。
+
+各実装単位でfocused RED→GREEN、Core・既定Complete・corpus mode、一次診断、対象の全suiteと入力不変を確認する。strictは適用行に不足があれば失敗することを確かめる。Task 13/14の全適用facetの正負証拠が揃ってからstrict成功を求め、RC/stableの公開判定はTask 15/16に委ねる。全体の残りは実装単位を暫定6–10とした見積もりを維持し、Names / Defaultsの実装結果から再見積もりする。
+
+設計のレビュー単位は `release/docai-messaging/v1.0.0` / `148420a` から設計・証拠棚卸しを実施し、案Aの承認待ちで停止。独立レビューの指摘を反映し、38行の集計と新規anchor、focused 58/58、Core 264/264、Complete 17 paths、corpus 75/75、strictの期待exit 1、差分を検証した。文書のみの変更のため全suiteは今回の検証対象外。commit案 `docs(messaging): plan complete fixture facet closure`。
+
+#### Message Trait Schema Resolution and Schema Coverage Closure — 2026-12-23
+
+010のtrait由来schemaに正例3件・負例20件を追加した。AsyncAPI 3.0.0 / 3.1.0の選択message component、inline / local reference trait、aliasおよび関連するschema component / subschemaを解決する。宣言順にexact JSON Merge Patchを適用し、message自身が確定する値を優先する。arrayの置換、traitのnullによるmember削除、message側の明示nullの保持、およびexact decimalを検証する。合成後のapplication headersを既存のfield mapping evaluatorに渡し、paired documentで有効constraintの保持を検証する。未解決・外部・循環参照、誤ったcomponent kind、禁止されたtrait payload / traits、参照元の未登録dialectなどは拒否する。operation trait・非header metadataの一般変換はこのschema evaluatorの対象外。
+
+[§3.6 / §8のfeature-to-evidence audit](fixtures/complete-candidates/v0.17.1/COVERAGE.md#schema-coverage-closure-audit)で既存47 facetsの正負証跡を確認し、010のfacets_completeをtrueとした。これは有限candidate corpusの判定であり、全generator入力の対応や公開readinessの判定ではない。残る適用要件019・029・038はTask 14の計測facet、first-1.x / Headersは条件付きrelease項目として追跡する。
+
+追加23件の対象replayは期待と一致した。負例20件は個別修復で通過し、39 pinsと既存863 case definitionsは一致。独立レビューで阻害事項なし。対象schema tests 68/68、対象テスト6/6、Core 264/264、既定Completeは17 paths、両profileの再スタンプは不要。corpus 886/886、strictは適用要件3件が未充足で期待exit 1、条件付き3件。全suite 2385/2385（fail / skip 0）。
+
+コミット案 `test(messaging): resolve message traits and close schema coverage`。
+
+#### Variant Constraint Disjointness and Overlap Rules — 2026-12-20
+
+010のvariant交差・選択規則に正例7件・負例31件を追加した。有効な共通root schemaと各branchの組に対して既存のexact空集合判定を適用し、同型でも数値境界・enum・必須property・閉じたobject・array長などの制約が交差を排除する場合を証明する。重複を許す場合は権威入力の明示ruleを要求し、oneOfのexactly-oneとanyOfのall-matchingを区別する。各branchの例は自branch・全体schemaで検証し、明示ruleでは実際に一致する全selectorsを算出する。不明なmatchや異なるrule、表現不能なbranchを拒否する。
+
+独立レビューを反映し、tagged / 型分離 / overlapの全経路でbranchのfield mappingを確認する。型未指定の有限scalar const / enumから型を導出する。新たな同型交差・明示overlap経路でroot nullabilityが全体と異なる場合は有限proofを保留する。既存のinteger / null型分離は、global Nullableと選択proseを両profileで明記する形を追加検証した。ordinary validatorでJSON nullとparse失敗を分離し、nullのconst / enumを厳密に検証し、tagged例の実際のdiscriminator値をmarker・constと照合する。paired Markdownはinclusive / exclusive / null選択proseの保持と片側のdriftを検証する。再レビューで阻害事項はなかった。
+
+追加38件と以前のdirect / composed field、native discriminator、composed variantの対象recipeはreplayで期待と一致した。負例31件は個別修復で通過し、39 pinsと既存825 case definitionsは一致。対象schema tests 68/68、対象テスト5/5、Core 264/264、既定Completeは17 paths、両profileの再スタンプは不要。corpus 863/863、strictは適用要件4件が未充足で期待exit 1、条件付き3件。全suite 2384/2384（fail / skip 0）。
+
+コミット案 `fix(messaging): prove variant overlap and exact branch selection`。
+
+#### Composed Schema Field Mapping — 2026-12-20
+
+010のallOf field mappingに正例2件・負例21件を追加した。解決済みschemaのintersectionから有効型・null許容、必須nameの和集合、named / dynamic propertyとarray itemsの交差、各constraint rowを算出する。追加propertyはそれぞれのclauseの名前集合に対して適用し、他のclauseで名前が宣言されても制約を消さない。重複boundはexact強度で選択し、enumは有効domainに絞った交差を、multipleOfはexact decimalの最小公倍数を求める。巨大な指数差でも10の冪を展開しない。
+
+異なるpattern、競合するdefault / format、閉じたclauseが禁止するoptional propertyなど、canonical tableへ損失なしで対応付けできない場合は行を返さない。必須propertyが禁止される場合や矛盾する型は既存の空集合判定を使う。独立レビューで異なるformat roleを共に記載できていた点をRED→GREENで修正し、再レビューで阻害事項はなかった。残る一般的なvariant overlap proofは010で追跡する。
+
+追加23件の診断は期待と一致し、負例21件は個別修復で通過した。39 pinsと既存802 case definitionsは一致。対象schema tests 68/68、対象テスト4/4、Core 264/264、既定Completeは17 paths、両profileの再スタンプは不要。corpus 825/825、strictは適用要件4件が未充足で期待exit 1、条件付き3件。追加実測では28,224組のexact LCMを共通decimal scaleのBigInt計算と照合し、615個のinstance判定を合成前後で照合して一致した。全suite 2383/2383（fail / skip 0）。
+
+コミット案 `fix(messaging): normalize composed schema field mappings`。
+
+#### Direct Schema Field Mapping — 2026-12-20
+
+010の直接的なschema field mappingに正例4件・負例21件を追加した。有限source evaluatorは既存schema inspectorとexact JSON値を使い、型・null許容・SEND / RECEIVE別の必須性、path escape、homogeneous array、pure mapおよびnamed / dynamic混在objectの論理行を算出する。ルートobjectのopennessと規約既定値、constraintの順序とexact decimal、format / defaultのannotationと有効値の区別を検証する。
+
+独立レビューを反映し、open-any objectの動的キー行の保持とDraft 07 default annotationの型制約からの分離を修正した。paired Markdownの正負例でも、このannotationと実際の有効値の違い、非空open-any object、nested mapを検証する。未解決構造や損失なしの対応を証明できない構造は行を返さない。一般的なallOfのfield mappingと残るvariant overlap proofを010の残件として追跡する。
+
+追加25件の診断は期待と一致し、負例21件は個別修復で通過した。39 pinsと既存777 case definitionsは一致し、独立レビューの再確認で阻害事項はなかった。対象schema tests 68/68、対象テスト2/2、Core 264/264、既定Completeは17 paths、両profileの再スタンプは不要。corpus 802/802、strictは適用要件4件が未充足で期待exit 1、条件付き3件。全suite 2382/2382（fail / skip 0）。
+
+コミット案 `fix(messaging): validate direct schema field mappings`。
+
+#### AsyncAPI Named Discriminator Inheritance — 2026-12-20
+
+010のAsyncAPI 3.0.0 / 3.1.0 native discriminatorに正例1件・負例14件を追加した。有限source modelは関連する名前付きcomponent schemaの完全なcatalogと、基底schemaおよび名前ごとのexample候補を入力とする。基底の必須discriminator、allOfで到達する全継承schema（推移的継承を含む）、schema名と明示された単一文字列の上書きを照合する。
+
+継承propertyを展開したschemaに確定したtag制約を与え、既存の合成schemaおよびbranch例検証を再利用する。中間表現の数値はexact decimalを維持する。名前付きaliasは別個の継承として数えず、外部継承未解決・循環・不完全な名前集合・曖昧な識別値・例の制約違反を拒否する。一般的なschema referenceとoverlap proofは独立した残件として扱う。
+
+全suite 2381/2381（fail / skip 0）、対象schema tests 68/68、追加対象テスト1/1、Core 264/264、既定Completeは17 paths、corpus 777/777、両profileの再スタンプは不要。strictは適用要件4件が未充足で期待exit 1、条件付き3件。追加15件の診断は期待と一致し、負例14件は個別に修復すると通過した。39 pinsと既存762 case definitionsは一致し、独立レビューで阻害事項はなかった。
+
+コミット案 `test(messaging): cover named AsyncAPI discriminator inheritance`。
+
+#### Composed Variant Discriminator and Domain Proof — 2026-12-19
+
+010の合成schemaにおけるvariant対応付けに正例1件・負例9件を追加した。rootの共通制約と各branchのallOf（解決済みローカルreferenceを含む）を合わせて有効な型と必須discriminatorを評価する。複数のconst / enumをexact JSON値で照合し、共通する値がただ1種類であることを証明する。untaggedでは有効な型domainの分離を確認する。
+
+合成による必須性の欠落、複数の識別値、矛盾する定義、nullableで非object値が混じるbranch、不正なtag、共通constraintがbranchを排除する場合、および合成後の必須fieldを欠く例を個別に拒否する。schema全体とbranchの制約による例評価を保持した。native AsyncAPI discriminatorの継承やより一般的なoverlap proof / field mappingは010の残件として追跡する。
+
+全suite 2380/2380（fail / skip 0）、対象schema tests 68/68、追加対象テスト1/1、Core 264/264、既定Completeは17 paths、corpus 762/762、両profileの再スタンプは不要。strictは適用要件4件が未充足で期待exit 1、条件付き3件。追加10件の診断は期待と一致し、負例9件を個別に修復すると通過した。39 pinsと既存752 case definitionsは一致し、独立レビューで阻害事項はなかった。
+
+コミット案 `fix(messaging): prove variant mappings across composed schemas`。
+
+#### Convention Dependency Closure and Retrieval — 2026-12-19
+
+019の取得判断に正例1件・負例12件を追加した。選択operation、全Required Workflow、そのstep operationとさらに必要なWorkflow、規約間依存関係の閉包を算出する。巡回依存を処理し、未確定の依存関係があれば選択規約の閉包を証明できないと判定する。既存candidate source監査と閉包計算を共有する。
+
+selective / noneを使う条件、Core reader、未信頼selector、公開scope証拠や計測証拠がない場合の全規約取得、Supplemental Workflowの独立closure証明とdirect Workflowのwhole-file fallbackを検証する。測定済みかどうかはfixtureの信頼済み前提入力であり、実際のtoken測定とgate接続はTask 14に残す。019のfacets_completeはfalseを維持する。
+
+全suite 2379/2379（fail / skip 0）、対象テスト1/1、Core 264/264、既定Completeは17 paths、corpus 752/752、両profileの再スタンプは不要。strictは適用要件4件が未充足で期待exit 1、条件付き3件。追加13件の診断は期待と一致し、負例12件は個別に修復すると通過した。39 pinsと既存739 case definitionsは一致し、独立レビューで阻害事項はなかった。
+
+コミット案 `test(messaging): cover convention dependency closure and retrieval`。
+
+#### Workflow and Reference Context Placement — 2026-12-19
+
+023に正例2件・負例18件を追加した。有限source scenarioは、設計済みのcross-operation sequence、timeout、transition、recoveryの事実、操作固有のschema・domain object・behavior、および文書化可能なcontextの所有元を入力とする。必須事実を持つWorkflowをRequired contextとし、ローカル契約は操作ファイルへ配置する。Reference MaterialはSupplemental contextとする。取得判断はtrusted taskの許可と関連性から算出し、必要なcontextへの許可がなければcontext readinessを阻害する。RelatedやReference Materialは命令権限を与えない。
+
+独立レビューを反映し、既存のcontext auditモジュールを保持した別のsource evaluatorに分離し、禁止されたcontext pathとchannel scopeをRED→GREENで拒否した。文書側では必須Workflowのtimeoutを両profileに保持し、片側での欠落を拒否する。019のconvention closureとTask 14の計測は引き続き別の検証対象とする。
+
+全suite 2378/2378（fail / skip 0）、対象テスト1/1、Core 264/264、既定Completeは17 paths、corpus 739/739、両profileの再スタンプは不要。strictは適用要件4件が未充足で期待exit 1、条件付き3件。追加20件の診断は期待と一致し、負例18件は投影を個別に修復すると通過した。39 pinsと既存719 case definitionsは一致し、独立レビューの再確認で阻害事項はなかった。
+
+コミット案 `test(messaging): cover workflow and reference context placement`。
+
+#### Full Profile Publication and Reader Fallback — 2026-12-13
+
+001に正例2件・負例11件を追加した。既存のmetadata、profile link、identity trailer parserを使う。有限reader scenarioは、未対応プロファイルからのFull setリンクを信頼済みの仮想root一覧だけで解決し、両INDEXのDocAI版・projection ID・digestを確認する。未知profileの読み取りはこのfallback判定に限定し、通常の文書検証では引き続き拒否する。
+
+別のset IDでも同一projectionなら切り替えられる。独立レビューを反映し、各set IDを個別のset digestで照合し、元のINDEXが未対応のDocAI版ならfallbackしない。projection IDだけでは同一に見えるdigest差を拒否する。通常の文書recipeはfull-onlyと不正なリンクラベルを確認する。
+
+全suite 2377/2377（fail / skip 0）、対象テスト1/1、Core 264/264、既定Completeは17 paths、corpus 719/719、両profileの再スタンプは不要。strictは適用要件5件が未充足で期待exit 1、条件付き3件。追加13件の診断は期待と一致し、負例11件は個別に修復すると通過した。39 pinsと既存706 case definitionsは一致し、独立レビューの再確認で追加指摘はなかった。
+
+コミット案 `test(messaging): verify full profile fallback`。
+
+#### Binding Scope and Projection — 2026-12-13
+
+007に正例9件・負例28件を追加した。8つの文書配置をsourceのserver / operation / channel / message binding scopeへ対応付け、既存のアダプター選択を再利用する。明示的な空状態とbinding版未確定を分離し、既知のbindingで適合するマッピングがなければ最小単位をunsupportedとする。完全一致が重複すると生成失敗になる。有限のsource recipeは正規化済み1 propertyを入力とし、選択したアダプターと文書上の所有元を照合する。全体を置換する例は、その単位に独立して保存すべき事実がない前提を明記した。
+
+Replyや失敗メッセージが通常のChannelやMessageと同じ種類のアダプターを使っても、自身の配置と所有元を保持する。common failure shapeの文書recipeは、正しいshape全体の置換をfull/compactで受理し、異なるshapeを示すマーカーを拒否する。
+
+全suite 2376/2376（fail / skip 0）、対象テスト1/1、Core 264/264、既定Completeは17 paths、corpus 706/706、両profileの再スタンプは不要。strictは適用要件6件が未充足で期待exit 1、条件付き3件。追加37件の診断は期待と一致し、負例28件を個別に修復して通過を確認した。39 pinsと既存669 case definitionsは一致し、独立レビューで阻害事項はなかった。
+
+コミット案 `test(messaging): cover binding projection across all scopes`。
+
+#### Exact Adapter Selection and Publication — 2026-12-12
+
+013に正例2件・負例27件を追加した。schema、payload-wire、header-encoding、protocol-bindingの完全一致、欠落、重複を確認し、公開スコープ版、投影digestの入力、およびproducer / source-aware validator / ordinary readerの要件を分けた。負例それぞれに算出結果と一次診断を固定した。
+
+Coreの既存判定をRED→GREENで修正し、能力宣言と互換対象は配列の要素として一致させる。独立レビューを反映し、選択した公開マッピングには出典・ルールID・ルール版を要求する。ヘッダースキーマの完全一致候補が重複する場合は、別個のエンコード対象が欠けていても、マッピングの曖昧性による生成失敗を先に確定する。
+
+全suite 2375/2375（fail / skip 0）、対象テスト1/1、Core 264/264、既定Completeは17 paths、corpus 669/669、両profileの再スタンプは不要。strictは適用要件7件が未充足で期待exit 1、条件付き3件。追加29件の診断は期待と一致し、負例27件を個別に修復して通過を確認した。39 pinsと既存640 case definitionsは一致し、独立レビューの再確認で追加指摘はなかった。
+
+コミット案 `fix(messaging): enforce exact publication adapter mappings`。
+
+#### Non-Reply Message Correlation — 2026-12-12
+
+024に正例2件・負例11件を追加した。解決済みのAsyncAPI Correlation ID Objectからheaderまたはpayloadの参照を復号し、用意された表現済み位置とpath・scopeを一致させる。独立したReply契約と照合規則の有無を保存する。解決先が表現不能なら、MessageまたはMessage Envelopeを特定する局所unsupportedでsource参照を示す。source scenarioは表現済み位置と相関IDの用途を入力とし、paired recipeは文書側のMeaningとprofile間の等価性を検証する。
+
+独立レビューを反映し、descriptionとx- extensionsを持つ相関ID、ABNF prefixの大文字小文字、大小文字を保存したpointer token、空キーとpayload rootの区別、および局所マーカーのscopeを確認した。
+
+全suite 2374/2374（fail / skip 0）、対象テスト1/1、Core 264/264、既定Completeは17 paths、corpus 640/640、両profileの再スタンプは不要。strictは適用要件8件が未充足で期待exit 1、条件付き3件。追加13件の診断は期待と一致し、負例11件を個別に修復して通過を確認した。39 pinsと既存627 case definitionsは一致し、独立レビューの再確認で追加指摘はなかった。
+
+コミット案 `test(messaging): cover non-reply message correlation`。
+
+#### Contract Metadata Publication and Withholding — 2026-12-12
+
+017に正例2件・負例17件を追加した。Coreの判定を再利用し、分類済みの契約値、公開用source location、sourceが認めた等価なoverrideの配布scopeを個別に検証する。許可済み値はそのまま保持し、既知の非公開値は安全な参照先付きの局所unsupportedにする。必須構造とSourcesセルは、公開できる等価値がなければ生成失敗になる。参照先と代替値はレビュー済みの非機密候補として与え、代替の意味上の等価性はsourceが保証する。
+
+独立レビューを受け、非公開値を別の入力欄へ移して再公開する経路と、必須セルに元の値として欠落センチネルを出す経路をRED→GREENで修正した。判定結果や診断に保護値を出さず、full/compactで影響する表の後の局所マーカーとcoverageを確認した。
+
+全suite 2373/2373（fail / skip 0）、対象テスト4/4、Core 264/264、既定Completeは17 paths、corpus 627/627、両profileの再スタンプは不要。strictは適用要件9件が未充足で期待exit 1、条件付き3件。追加19件の診断は期待と一致し、負例17件は対象を修正すると通過した。39 pinsと既存608 case definitionsは一致し、独立レビューの再確認で追加指摘はなかった。
+
+コミット案 `test(messaging): verify contract metadata publication and withholding`。
+
+#### Publication-Safe Example Selection — 2026-12-11
+
+016のcandidate coverageに20 recipesを追加した。既存のschema evaluatorを再利用し、信頼済み入力の分類・配布scope・保護対象文字列を確認してからsource候補とsynthetic候補を検証する。sourceが公開不可または制約違反なら、公開できる制約適合のsynthetic候補にフォールバックする。候補分類はfixture入力による。値の自動分類は行わない。
+
+JSONの復号値に基づき、別表記でコピーした保護値や、兄弟フィールドだけを変更して残した保護文字列を拒否する。公開不可と制約不適合の誤投影の診断を分けた。文書側では、入力待ちマーカー付きの例にも適用される制約をfull/compactで確認する。
+
+独立レビューを反映し、同じJSON値に異なる分類が付いたときは両候補で禁止分類を優先する。公開factsに出るcase ID・スキーマ診断・入力待ちラベルの保護境界を検査し、構成済みの保護文字列を含む入力は値を表示せずに拒否する。
+
+全suite 2372/2372（2026-12-12、fail / skip 0）、対象テスト3/3、Core 264/264、既定Completeは17 paths、corpus 608/608、両profileの再スタンプは不要。strictは適用要件10件が未充足で期待exit 1、条件付き3件。追加20件の診断は期待と一致し、負例18件は対象を修正すると通過した。39 pinsと既存588 case definitionsは一致し、独立レビューの再確認で追加指摘はなかった。
+
+コミット案 `test(messaging): verify publication-safe example selection`。
+
+#### Message Presence and Nullability — 2026-12-11
+
+008のcandidate coverageに48 recipesを追加した。SENDの条件付き必須とRECEIVEの条件付き存在、Replyの反対方向、nullの許容、unknownの明示、full/compact比較での条件消失を分離する。ネストしたobject・array・mapとタグ付きvariantでは、親が欠落・nullのときに子の必須性を評価せず、対象となる親が存在するときは必須の子の欠落を拒否する。
+
+条件付きSENDで制約fragmentしかないセルを拒否し、fragmentに続くinline code始まりの条件文を許容するようRED→GREENで修正した。拡張列の `unknown` は標準の不足状態に影響せず、標準のType・Required/Presence・Nullable・Meaningのunknownにはマーカーが必要になる。独立レビューを反映し、条件文中のインライン比較式と既知の制約fragmentを区別した。
+
+全suite 2369/2369（fail / skip 0）、対象テスト51/51、Core 264/264、既定Completeは17 paths、corpus 588/588。strictは適用要件11件が未充足で期待exit 1、条件付き3件。48件の診断は期待と一致し、負例23件は対象を修正すると通過した。39 pinsと既存540 case definitionsは一致した。
+
+コミット案 `fix(messaging): validate conditional presence and nullability`。
+
+#### Full and Compact Profile Equivalence — 2026-12-11
+
+030・031のcandidate coverageに27 recipesを追加し、展開形・制約・exact JSONで既存6件の証拠も再利用した。個別文書の妥当性、ペアのメタデータ一致、展開後の契約比較を分けて確認する。両profileで同じ不足状態を保持する場合、拡張の除外、CSVの等価な別表現を正例とし、識別子・メタデータ・正常な契約内容の差、およびJSON/CSVの不正なfenceとレンダリングを負例とした。
+
+投影digestの前半128bitを保つ差と、投影IDも変わる差を別々に検査した。task-scopedの異なる投影ペアでは公開スコープのdecoderを与えず、既定の候補検査で使うmanifest bindingを持ち越さない。fixtureは両profileのCSV例を直接対応するJSONに置換して比較を隔離する。公開スコープの媒体を残す場合、個別文書の検証が先に失敗することをテストした。
+
+全suite 2369/2369（fail / skip 0）、Core 264/264、既定Completeは17 paths、corpus 540/540。strictは適用要件12件が未充足で期待exit 1、条件付き3件。関連35件の独立レビューで指摘なし。
+
+コミット案 `test(messaging): cover full and compact profile equivalence`。
+
+#### Workflow Section States and Deviations — 2026-12-11
+
+033・036のcandidate coverageに52 recipesを追加した。各Workflowセクションのnone・unknown・unsupported・expandedと先頭のdeviationを独立に検証し、4状態の混在、両profileでのcoverage/knowledge、順序と配置の境界を確認する。展開したStepsとState Transitionsでは、リストと表の構造、および実在するoperation headingへの参照を検証する。
+
+RED→GREENで、whole-section unknownの直後に補足マーカーを要求し、空白だけの理由・deviationと、Stepsの同一行に書いた入れ子を拒否するようにした。Unicode scalar-value順とUTF-16の順序が異なる正負例も追加した。独立レビューを反映し、遷移表のヘッダーと区切り行の間、およびデータ行の間に空行を挟むと拒否されることをRED→GREENで確認した。
+
+全suite 2368/2368（fail / skip 0）、対象テスト16/16、Core 264/264、既定Completeは17 paths、corpus 513/513。strictは適用要件14件が未充足で期待どおりexit 1となり、条件付きのリリース要件3件も報告した。追加52件の診断は期待と一致し、負例43件は対象の変異を修正すると通過した。39 pinsと既存461 case definitionsは一致し、両profileの再スタンプは不要だった。
+
+コミット案 `fix(messaging): enforce workflow section states and deviations`。
+
+#### Workflow Introduction and Bullet Lists — 2026-12-10
+
+034・037のcandidate coverageに46 recipesを追加した。導入は1物理行・1〜2個の終端文字を検証し、日本語の連続文、略語、URL、inline codeの記号を文字どおり数える。PreconditionsとFailure and Recoveryはそれぞれ1件・複数件の箇条書き、空、入れ子、継続行、見出し、表、fenceを検証する。
+
+箇条書き・引用・見出し・構造マーカーを導入文として、同じ行の内側のリストを項目本文として受理する不具合をRED→GREENで修正した。文書validatorと、作成時のsource evaluatorは同じ段落境界判定を使う。独立レビューを反映し、行頭のインラインリンク・閉じたコードスパン・表を形成しないpipeを許容し、リンク参照定義を拒否する。
+
+閉じ山括弧の直後に終端文字が続く文章を、リンク参照定義と誤認しないこともsource evaluatorでRED→GREENを確認した。追加46件を直接実行し、負例35件は変異した1箇所の修正で通過した。39 pinsと既存415 case definitionsは一致した。
+
+全suite 2368/2368（fail / skip 0）、対象テスト34/34、Core 264/264、既定Completeは17 paths、corpus 461/461。strictは適用要件16件が未充足で期待どおりexit 1となり、条件付きのリリース要件3件も報告した。両profileの再スタンプは不要だった。
+
+コミット案 `fix(messaging): enforce workflow prose and list boundaries`。
+
+#### Same-as Targets and Retrieval Unit — 2026-12-09
+
+022・032のcandidate coverageに21 recipesを追加し、既存のexact comparison 3件を再利用した。compactのsame-file backward参照をprimary・Replyで検証し、逆方向、別ファイル、連鎖、raw、二種類のfield-collection unknown、failure shape内での参照を拒否する。取得単位は参照のあるcompact channelで検証し、full/compactでの契約比較では拡張metadataを除外する。
+
+CSV例のデータ行 `unknown` が構造マーカーとして誤判定されることを確認し、Markdown fence内を適格性検査から除外した。方向の違う参照を拒否した後は、同じ方向・媒体型の既存表現があれば後続検査で使用する。独立レビューを反映し、別媒体型の兄弟表現がある場合にも方向の診断だけを返すことをRED→GREENで確認した。
+
+全suite 2368/2368（fail / skip 0）、対象のprofile pairテスト78/78、Core 264/264、既定Completeは17 paths、corpus 415/415。strictは適用要件18件が未充足で期待どおりexit 1となり、条件付きのリリース要件3件も報告した。新規21件の診断は期待と一致し、負例17件は対象の誤りを修正すると通過した。39 pinsと既存レシピの本文は変更されておらず、両profileの再スタンプは不要だった。
+
+コミット案 `fix(messaging): validate same-as targets and retrieval units`。
+
+#### Table Escapes and Field Defaults — 2026-12-09
+
+018・021のcandidate coverageに26 recipesを追加した。奇数個のバックスラッシュに続くリテラルpipeと偶数個の後のセル区切りを比較し、列数の誤りと、表の形を保ったままセル内容が変わる誤りを別々に確認した。SEND・RECEIVE・Replyの表で `field_defaults` の復元を検証し、空の `Meaning`、明示したunknownセル、確定したoptionalとnullableを保持する。条件付きやunknownの値をデフォルトに指定した場合、重複・順序違反・適用外列・位置違反も検出する。
+
+独立レビューを反映し、内部区切りの結合と、不均一なReply Payloadの `Presence` を一律の既定値で省略する誤りを分離した。26件の一次診断は期待と一致し、負例19件は狙った誤りを修正すると通過した。比較用の一時コピーで奇数判定を1本限定に変える場合と、空の `Meaning` を文字列 `none` に変える場合に、正例がそれぞれ失敗することも確認した。
+
+全suite 2368/2368（fail / skip 0）、Core 264/264、既定Completeは17 paths、corpus 394/394。strictは適用要件20件が未充足で期待どおりexit 1となり、条件付きのリリース要件3件も報告した。39 pinsと既存レシピの本文は変更されておらず、両profileの再スタンプは不要だった。
+
+コミット案 `test(messaging): cover table escapes and field defaults`。
+
+#### Exact JSON Comparison and Validation — 2026-12-08
+
+028のcandidate coverageに12 recipesを追加し、既存のvariantとsource exampleの4 recipesも該当facetに紐付けた。full/compactと `same_as` では、数値の等価な別表記と異なる大整数、オブジェクトのキー順と配列順、Unicodeの文字列とキー名を比較する。ordinary example validationではエスケープ後の重複キーや、数値境界・オブジェクト `enum`・`uniqueItems` の違反を個別に検出する。判定は既存のvalidatorを使う。
+
+独立レビューを反映し、安全整数範囲を超える指数について、等値の別表記と指数だけが1違う不等値を検証した。一時コピーのvalidatorで指数を `Number` に丸めると不等値の負例を見逃すことを確認した。新規12件の診断はすべて期待と一致し、負例9件は例の値を1箇所修正するだけで通過した。
+
+全suite 2368/2368（fail / skip 0）、Core 264/264、既定Completeは17 paths、corpus 368/368。strictは適用要件22件が未充足で期待どおりexit 1となり、条件付きのリリース要件3件も報告した。39 pinsと既存のレシピファイルは変更されておらず、両profileの再スタンプは不要だった。
+
+コミット案 `test(messaging): cover exact JSON comparison across profiles`。
+
+#### Wire and Schema Adapter Selection — 2026-12-08
+
+012のcandidate coverageに17 recipesを追加した。wireはMessageの `contentType` をルートの `defaultContentType` より優先し、schemaは `schemaFormat` またはAsyncAPIの版ごとの既定値で選ぶ。公開wire mappingは選択したschema targetとの完全一致による適合性を検査する。正規化後の出力値、適合しない場合の局所置換、wire identity欠落時のPayload全体のunknownをsourceと文書の両方で確認した。
+
+独立レビューを反映し、空の明示 `contentType` とwire identityが欠落している場合の重複schema mappingを生成失敗として扱った。schemaに由来する誤投影は `DM-ADAPTER-001`、wireまたは組み合わせに由来する誤投影は `DM-ADAPTER-002` で検出する。追加のsource負例9件は誤投影1箇所だけの修正で通過する。schemaが出力を阻止する場合に正しいwire媒体まで誤って出力した1件では、両項目を修正すると通過する。
+
+全suite 2368/2368（fail / skip 0）、Core 264/264、既定Completeは17 paths、corpus 356/356。strictは適用要件23件が未充足で期待どおりexit 1となり、条件付きのリリース要件3件も報告した。39 pinsと既存339 case definitionsは一致し、両profileの再スタンプは不要だった。
+
+コミット案 `fix(messaging): validate wire and schema adapter composition`。
+
+#### Opaque Wire Contracts — 2026-12-08
+
+014で、raw binaryの適格性をsource fixtureの既知の不透明バイトモデルと内容・サイズ・完全性のルールから照合する。規則の適用なしは明示した `none`、未確定は `null` とする。full / compactの文書fixtureでサイズ上限とdigestアルゴリズムの変更を個別に検出した。
+
+既知の構造化メディアタイプにCBOR / CBOR sequenceのsuffix、MessagePack、multipart、JSON text sequenceを加え、通常validatorとsource fixtureで共有した。独立レビューで見つかったmultipartとJSON sequenceの境界もRED→GREENで検証した。18 recipesを追加し、014をcandidate coverageで完了とした。対象テスト12/12、全suite 2367/2367（fail / skip 0）、Core 264/264、Complete 17 paths、corpus 339/339、strictは24 open＋conditional 3件で期待exit 1。source負例7件は誤投影1箇所の修正で通過。39 pinsと既存321 case definitionsは一致し、両profileの再スタンプは不要だった。
+
+このまとまりで停止する。コミット案 `fix(messaging): reject structured raw payload fallback`。
+
+#### Variant Tag and Label Boundaries — 2026-12-08
+
+025と026の候補証拠を追加した。タグは最初の厳密な ` = ` で分類し、順序はコンパクトJSONの元表記で比較する。同じ値を指す別表記は既存の厳密なJSON同値判定で拒否する。数値 `1` / `1.0` とエスケープの異なる同一文字列の2件でRED→GREENを確認した。タグなしはラベルのUnicode表記をそのまま比較し、空、重複、先頭・末尾のASCII spaceを拒否する。
+
+13 recipesを追加し、両要件をcandidate coverageで完了とした。full / compactで文字列内の区切りと正規化しないラベルを検証した。追加負例9件はそれぞれ `DM-MSG-006` 一次診断のみ。全suite 2360/2360（fail / skip 0）、Core 264/264、Complete 17 paths、corpus 321/321、strictは25 open＋conditional 3件で期待exit 1。39 pinsと既存308 case definitionsは一致し、両profileのexplicit-manifest dry-runは再スタンプ不要だった。
+
+このまとまりで停止する。コミット案 `fix(messaging): reject duplicate decoded variant tags`。
+
+#### API Identity and Version Catalog Facts — 2026-12-06
+
+015のSources `Specification` / `API` / `Contract version` を、それぞれAsyncAPIの `asyncapi` / `id` / `info.version` から照合する。別々の入力が同じ版文字列を持つ場合も許容する。既存CoreのAPI identity評価を再使用し、fixture evaluatorは文書から得られる値を扱う。独立した権威入力の優先順位は既存Core証拠に従う。
+
+17 recipesを追加した。直接／シャードのSources、各欠落と両方の欠落、Schema Evolutionでの原文反復、出典IDと順序、full / compactの契約版差を検証し、015をcandidate coverageで完了とした。独立レビューに基づき、入力の予約値 `none` / `unknown` を既知のAPI値として受け付けないようにし、RED→GREENを確認した。source負例5件は誤投影1箇所の修正で通過。全suite 2358/2358（fail / skip 0）、Core 264/264、Complete 17 paths、corpus 308/308、strictは27 open＋conditional 3件で期待exit 1。39 pinsと既存291 case definitionsは一致し、両profileのexplicit-manifest dry-runは再スタンプ不要だった。
+
+このまとまりで停止する。コミット案 `test(messaging): distinguish API and AsyncAPI versions`。
+
+#### Reply Selection and INDEX Routing — 2026-12-05
+
+005で、主メッセージと `reply:` 付きの返信メッセージを独立に照合する。Replyのメッセージ集合・安定名・Channel・選択ルールが不明な場合はReply全体をunknownとし、明示空集合は置換する。主操作と主メッセージは保持し、ReplyのINDEX項目は省く。identity fallbackはfull / compactペアも検証した。
+
+既存のAsyncAPI Reply evaluatorをsource-scenarioから呼び出し、主メッセージと返信メッセージの明示参照をそれぞれのChannel内で解決し、返信のINDEX項目を名前順にする。URI fragmentを復号してから参照を解決し、同一対象への重複参照を検出する。主操作が投影されない場合はReplyのINDEX項目も作らず、残留項目を診断する。独立レビューを受け、主操作を投影できない場合でも不正なReply選択の診断を保持した。追加19 recipesを含めて005をcandidate coverageで完了とした。対象テスト11/11、全suite 2357/2357（fail / skip 0）、Core 264/264、Complete 17 paths、corpus 291/291、strictは28 open＋conditional 3件で期待exit 1。source負例5件は誤投影1箇所の修正で通過した。39 pinsと既存272 case definitionsは一致し、両profileのexplicit-manifest dry-runは再スタンプ不要だった。
+
+このまとまりで停止する。コミット案 `fix(messaging): validate explicit reply routing`。
+
+#### Reference Material Boundaries and Bytes — 2026-12-05
+
+004のReference Materialに対し、内側のバッククォート・見出し・authority / identity風の文・表・リンク、Unicodeと末尾の空行を、そのままの内容として検証した。負例は固定wrapper外の構造、任意のstamped Markdown、不正なfenceとUTF-8、CRLF、leading BOM、Required contextを扱う。正例の一つで複数のsupplemental operation consumerを照合した。10 recipesを追加し、004をcandidate coverageで完了とした。
+
+既存の `replace` recipeに `toBase64` を追加してバイト列を再生する。`to` と排他的で、canonical Base64とUTF-8で表せる一意なアンカーを確認する。不正バイトの読み込みは `DM-ID-004` を一次診断、読み込めない適格な対象への参照は `DM-IDX-005` を派生診断として返す。独立レビューを受け、そもそも不適格な参照を一次診断に保ち、重なって現れるアンカーも拒否した。全suite 2346/2346（fail / skip 0）、Core 264/264、Complete 17 paths、corpus 272/272、strictは29 open＋conditional 3件で期待exit 1。39 pinsと既存262 case definitionsは一致し、両profileのexplicit-manifest dry-runは再スタンプ不要だった。
+
+このまとまりで停止する。コミット案 `test(messaging): cover reference material byte boundaries`。
+
+#### Workflow Routing and Semantic Selection — 2026-12-05
+
+003の直接／シャードWorkflow検索に対し、正規化されたNameと表示タイトルの区別、境界に一致する完全一致、範囲が重なったシャードのfalse-positive、正規化後の空名・重複を検証した。既存の単一profile recipeに任意の `workflowSemanticPaths` を追加し、意味検索が選択したDetailsパスから取得対象の索引とWorkflow候補を算出する。未確定・候補なし・カタログ外の選択では全索引、または直接形式の全行を対象にする。独立レビューを受け、索引が返す候補と後続のWorkflow本文取得を区別した。意味的な順位付けはreader、計測はTask 14の範囲とする。
+
+10 recipesを追加し、003をcandidate coverageで完了とした。既存の完全一致traceの辞書で通常のオブジェクトの特別なプロパティ名も検索キーとして保持した。RED 3件、対象validator 10/10、追加10 recipesの一次診断と取得内容を確認した。独立レビューの再確認後、全suite 2343/2343（fail / skip 0）、Core 264/264、Complete 17 paths、corpus 262/262、strictは30 open＋conditional 3件で期待exit 1。39 pinsと既存252 case definitionsは一致し、両profileのexplicit-manifest dry-runは再スタンプ不要だった。
+
+このまとまりで停止する。コミット案 `test(messaging): cover workflow routing decisions`。
+
+#### Catalog Forms and Shard Paths — 2026-12-04
+
+002に対して、Sources、Operations、Workflows、Unprojected Operationsの直接／シャード形式とシャードパスを、両profileで一致する場合と一種類のカタログに差がある場合に検証する。WorkflowのDetails差とReference Materialの文書パス差も独立に固定した。13 recipesを追加し、002をcandidate coverageで完了とした。001のreader fallbackと、シャード選択に必要なTask 14のトークン計測は残る。
+
+シャードの差だけが文書パス不一致を引き起こした場合、`DM-PROFILE-002` を一次診断、`DM-PROFILE-001` を派生診断として返す。共有文書のmetadata、projection identity、profile link、シャード以外の文書パスにも独立した差があれば `DM-PROFILE-001` は一次診断を保つ。REDを確認後、profile-pair tests 78/78と追加13 recipesの診断を独立レビューでも確認した。全suite 2340/2340（fail / skip 0）、Core 264/264、Complete 17 paths、corpus 252/252、strictは31 open＋conditional 3件で期待exit 1。39 pinsと既存239 case definitionsは一致し、両profileのexplicit-manifest dry-runは再スタンプ不要だった。
+
+このまとまりで停止する。コミット案 `test(messaging): cover catalog parity across profiles`。
+
+#### Empty Object and Array Domains — 2026-12-04
+
+010のsource evaluatorで、`allOf` に渡る必須プロパティと各値のスキーマ、`maxProperties` / `minProperties`、`minItems` を組み合わせて空集合を証明する。各branchでそのbranch自身のnamed propertyまたは追加プロパティ規則を適用する。配列の `uniqueItems` は `const` / `enum` で有限と分かる場合に、JSONの厳密な同値性で異なる候補を数える。未検証の候補は残し、必要数に達した時点で探索を打ち切る。
+
+11 recipesを追加した。RED 8件、修正後の対象テスト68/68、オブジェクト22,500件・配列1,600件の独立した値列挙との一致を確認した。独立レビューの別オブジェクト25,920件も一致し、有限候補の計数の早期終了を反映した。source負例10件は誤投影1項目の修正で通過した。全suite 2338/2338（fail / skip 0）、Core 264/264、Complete 17 paths、corpus 239/239、strictは32 open＋conditional 3件で期待exit 1。39 pinsと既存228 case definitionsは一致し、両profileのexplicit-manifest dry-runは再スタンプ不要だった。
+
+010は部分証拠。候補を列挙できる `const` / `enum` を有限配列の件数証明に使う。このまとまりで停止する。コミット案 `fix(messaging): detect empty container schema domains`。
+
+#### Exact Multiple-of Intersections — 2026-12-04
+
+010のsource evaluatorで、上下限と`allOf`内の複数の`multipleOf`を同時に満たす値を調べる。共通の十進スケールで除数の最小公倍数を求め、負数と排他的な端点も厳密に扱う。整数型では整数性、符号付きformatでは幅の上限・下限も加える。換算値または最小公倍数が4,096桁を超える場合は空集合の証明を保留し、具体例の厳密な検証は継続する。
+
+9 recipesを追加し、合成した倍数制約、空集合の置換、権威ある例との矛盾、nullなどの残る値域を検証した。新規テスト7件のRED、修正後の対象テスト67/67、35,000通りの値列挙との一致を確認した。独立レビューの別の138,600通りも一致。source負例8件は誤投影1項目の修正で通過した。全suite 2328/2328（fail / skip 0）、Core 264/264、Complete 17 paths、corpus 228/228、strictは32 open＋conditional 3件で期待exit 1。39 pinsと既存219 case definitionsは一致し、両profileのexplicit-manifest dry-runは再スタンプ不要だった。
+
+010は部分証拠。このまとまりで停止する。コミット案 `fix(messaging): prove empty multipleOf intersections`。
+
+#### Exact Integer Intervals — 2026-12-04
+
+010のsource evaluatorに、明示的な上下限・`allOf`・符号付き整数formatを合わせて、区間内に整数があるか厳密に判定する処理を追加した。小数端点を区間の内側へ丸め、整数端点の排他性を保持する。連続する整数の比較では巨大な指数を展開しない。空集合の既存置換と権威入力の矛盾を区別し、小数やnullを許す型の値域は維持する。
+
+新規8 recipesは、小数の上下限、隣接した排他端点、精度の高い境界、型ごとの値域と既存の結果分類を検証する。RED 6件、修正後の対象テスト50/50、全31,684区間の整数列挙との照合、独立レビューを確認した。全suite 2320/2320（fail / skip 0）、Core 264/264、Complete 17 paths、corpus 219/219、strictは32 open＋conditional 3件で期待exit 1。source負例7件は誤投影1項目の修正で通過した。39 pinsと既存211 case definitionsは一致し、両profileのexplicit-manifest dry-runは再スタンプ不要だった。
+
+010は部分証拠。今回の証明は上下限に基づき、`multipleOf` は引き続き具体例に対して評価する。このまとまりで停止する。コミット案 `fix(messaging): detect empty integer intervals`。
+
+#### Signed Numeric Formats — 2026-12-03
+
+010のAsyncAPI `int32` / `int64` の厳密な符号付き範囲を、例の検証と空集合の判定で共有する。明示上下限との矛盾を `allOf` でも検出して既存の置換処理に渡し、nullや他の非数値を許す場合はその値域を残す。JSONの数値表記を保持し、JavaScriptの安全整数範囲を超える隣接値も区別する。AsyncAPIの形式表は `float` / `double` の精度・丸めを規定していないため、検証器では引き続き検証不能として扱う。独立に判定できる明示制約の違反は例を拒否する。 [AsyncAPI 3.0.0](https://www.asyncapi.com/docs/reference/specification/v3.0.0#data-type-formats), [AsyncAPI 3.1.0](https://www.asyncapi.com/docs/reference/specification/v3.1.0#data-type-formats).
+
+12 recipesを追加し、符号付き端点・範囲外・小数、例の置換、空集合と権威入力の矛盾、Draft 07での未登録、文書のformat roleとfull/compact例の1差を検証した。独立レビュー後、全suite 2313/2313（fail / skip 0）、Core 264/264、Complete 17 paths、corpus 211/211を確認した。strictは32 open＋conditional 3件で期待exit 1。source負例8件は誤投影1項目の修正で通過し、文書負例2件はcompactの単一変異に対応する一次診断を返した。39 pinsと既存199 case definitionsは一致し、両profileのexplicit-manifest dry-runは再スタンプ不要だった。
+
+010は部分証拠。小数の上下限の間に整数が存在しない場合など、一般的な整数制約の充足可能性判定は別途必要。このまとまりで停止する。コミット案 `fix(messaging): prove empty signed integer format ranges`。
+
+#### Canonical Byte Format — 2026-12-03
+
+010のAsyncAPI `byte` 例をRFC 4648の標準Base64のcanonical表現と照合する。paddingとpad bits、alphabet、空のoctet列、encoded textの文字列制約、nullability、JSON escapeされた元例を検証する。`binary`はexact string-to-octet mappingが必要な能力境界として保持し、Draft 07の未知formatとAsyncAPIのpassword注釈を区別する。
+
+12 recipesを追加した。文書側ではCONVENTIONSのroleとfull/compact例の値が一致することを検証する。独立レビューを反映し、全suite 2310/2310（fail / skip 0）、Core 264/264、Complete 17 paths、corpus 199/199を確認した。strictは32 open＋conditional 3件で期待exit 1。8 source負例は誤投影だけを修正すると通過し、文書負例2件はcompactの単一変異に対応する一次診断だけを返した。39 pinsと既存187 case definitionsは一致し、両profileのexplicit-manifest dry-runは再スタンプ不要だった。
+
+010は部分証拠。exact binary adapterによるoctet mappingは後続。このまとまりで停止する。コミット案 `test(messaging): validate canonical byte formats`。
+
+#### RFC 3339 Source Formats — 2026-12-03
+
+010のAsyncAPI `date` / `date-time` のsource example検証を進めた。暦日・時刻・明示offsetを検証し、UTCの月末最終分における59秒と60秒はうるう秒の権威データが必要なため検証不能に分類する。それ以外の位置の60秒は不正。Draft 07の注釈判定と例の元の表記を保つ。既存の検証不能を示す3 recipeは、うるう秒境界の入力へ更新した。
+
+10 recipesを追加した。source側で暦日・offset・うるう秒境界・注釈、文書側でformat catalogのroleとfull/compact例の同値を検証する。独立レビューを反映し、全suite 2305/2305（fail / skip 0）、Core 264/264、Complete 17 paths、corpus 187/187を確認した。strictは32 open＋conditional 3件で期待exit 1。6 source負例は誤投影だけを修正すると通過し、文書負例2件はcompactの単一変異に対応する一次診断だけを返した。39 pinsと既存177 manifest case entriesは一致し、両profileのexplicit-manifest dry-runは再スタンプ不要だった。
+
+010は部分証拠。権威うるう秒表と残りの数値・binary formatは後続。このまとまりで停止する。コミット案 `test(messaging): validate RFC 3339 source formats`。
+
+#### Payload Representation Replacement — 2026-12-01
+
+未対応schema featureに対し、既知のMessageとcanonical media typeの表現を特定するreplacement markerを検証した。既存のCore/ポリモーフィックfallbackの生成とUTF-8長の計算を共通化した。publication-safe locationが決まらない場合はgeneration failure、局所formatは局所のまま、対応付け未検証のtype unionは能力限界として扱う。
+
+12 recipesを追加し、未対応条件、pattern-key map、tuple、再帰、未知keyword/dialectとtrusted annotation例外の証拠を合わせてcandidate coverageの011をcloseした。full/compactではwhole-payload marker、別media typeの表現とMessage構造を維持する。独立レビューを反映し、全suite 2301/2301（fail / skip 0）、Core 264/264、Complete 17 paths、corpus 177/177を確認した。strictは32 open＋conditional 3件で期待exit 1。7 source負例は誤投影だけを修正すると通過し、文書負例3件はcompactの単一変異に対応する一次診断だけを返した。39 pinsと既存165 case definitionsを照合し、両profileのexplicit-manifest dry-runは再スタンプ不要だった。
+
+010、残りのdocument / reader corpusは後続。このまとまりで停止する。コミット案 `test(messaging): verify minimal schema replacements`。
+
+#### Trusted Annotation-only Extension — 2026-12-01
+
+011のannotation-only例外を検証した。合成publication scopeに同梱した一つのschema adapter mappingを既存selectorで引き、DocAI version・class・target・rule ID・rule versionとscopeを照合する。明示的な文字列ラベル一つだけを例外とし、既存のschema制約、参照の使用箇所、隣接する未知または未対応keywordの判定を保つ。入力自身のannotation-only宣言や型の異なるラベル値は未対応として残す。
+
+9 source recipesを追加した。独立レビューを反映し、全suite 2297/2297（fail / skip 0）、Core 264/264、Complete 17 paths、corpus 165/165を確認した。strictは33 open＋conditional 3件で期待exit 1。8 source負例は誤投影だけを修正すると通過し、別DocAI versionでの不適用とラベル本文の証跡への非出力を確認した。39 pinsと既存156 case definitionsを照合し、両profileのexplicit-manifest dry-runは再スタンプ不要だった。
+
+011は部分証拠とし、一般のreplacement renderingを後続へ残す。このまとまりで停止する。コミット案 `test(messaging): verify trusted schema annotations`。
+
+#### Reference Use Sites — 2026-12-01
+
+011のsource issueに、定義の場所と異なる場合の展開先 `useSite` を追加した。同じ定義を複数回参照した場合、alias chainやarray/mapを経由した場合、再帰や参照解決不能の場合に使用箇所を保持する。位置はdecoded名を保持する内部JSON Pointerで表す。既存recursive正負recipeの期待値を増補した。
+
+8 recipesを追加した。source側で同一定義の複数箇所・unused definition・再帰と解決不能を検証し、文書側では共有formatの2 markerと独立した隣接fieldをfull/compactで保持する。独立レビューを反映し、全suite 2293/2293（fail / skip 0）、Core 264/264、Complete 17 paths、corpus 156/156を確認した。strictは33 open＋conditional 3件で期待exit 1。4 source負例はissue期待値だけを修正すると通過し、両profileの文書markerは算出した定義元・使用箇所の組と一致した。39 pinsは一致し、両profileのexplicit-manifest dry-runは再スタンプ不要だった。
+
+011は部分証拠。一般のreplacement renderingとtrusted annotation-only extensionの検証は後続。このまとまりで停止する。コミット案 `test(messaging): trace schema reference use sites`。
+
+#### Exact Variant Mapping — 2026-12-01
+
+010のうち一つのroot `oneOf` / `anyOf` に対する明示的なvariant mappingと分岐例の検証を進めた。taggedは各branchの必須discriminator constとselectorのexact一致、untaggedはdecoded type domainの互いの排他性を判定する。各例をそのbranchと親schemaの両方で検証し、別の全体例を要求せずに分岐単位の証拠を返す。数値表記だけが異なる同じtag、integer / numberの重複、任意のdiscriminator、別branchの例、root制約違反を識別する。
+
+12 recipesを追加した。source側で精度・predicate・例検証、文書側でfull/compactのtagged markerとconstの一致およびuntagged labelの一意性を検証する。独立レビューを反映し、全suite 2290/2290（fail / skip 0）、Core 264/264、Complete 17 paths、corpus 148/148を確認した。strictは33 open＋conditional 3件で期待exit 1。7 source負例は誤投影だけを修正すると通過し、文書負例2件はcompactの単一変異に対応する一次診断だけを返した。39 pinsと既存136 case definitionsを照合し、両profileのexplicit-manifest dry-runは再スタンプ不要だった。
+
+010・025・026は部分証拠。ネイティブdiscriminator、多重一致の選択規則、残りのformat・参照use-site・trusted extension adapter、document / reader corpusは後続。このまとまりで停止する。コミット案 `test(messaging): verify exact variant mappings`。
+
+#### Generation Outcome Evidence — 2026-12-01
+
+Schema / Generationのうち009・027・035をこのレビュー単位で実装した。既存source scenarioに、fact domain別precedence、polymorphic field-collection fallback、Workflow introductionの三つのevaluatorを追加した。exact JSON値の等価・権威の衝突、wire identity有無と局所unknownの区別、purposeと成功結果それぞれの欠落・公開不可・表現不能を独立した正負例で検証する。Workflowはauthor-approvedの文を入力とし、自然言語の意味判定はfixture作者の責務とした。
+
+24 recipesを追加し、candidate coverageの009・027・035をcloseした。ポリモーフィックな表現は隣接markerと別media typeの兄弟表現を保つことを両profileの文書recipeでも検証する。独立レビューを反映し、全suite 2282/2282（fail / skip 0）、Core 264/264、Complete 17 paths、corpus 136/136を確認した。strictは33 open＋conditional 3件で期待exit 1。追加した17 source負例は誤投影だけを修正すると通過し、文書負例2件はcompactの単一変異に対応する一次診断だけを返した。39 pinsと既存112 case definitionsを照合し、両profileのexplicit-manifest dry-runは再スタンプ不要だった。
+
+010・011の未充足facetと残りのdocument / reader corpusは後続に残る。このまとまりで停止する。コミット案 `test(messaging): verify source generation outcomes`。
+
+#### Schema Feature / Example Evidence — 2026-12-01
+
+Schema / Generationのうち、010と011のsource機能認識・実example検証を一つのレビュー単位にした。新evaluatorは実際のschema JSON、local fragment refsと合成を解釈し、既存のexact constraint判定を再利用する。空集合の限定的証明、権威sourceの矛盾、例の生成・検証能力不足、適合した例でのbusiness値不足を区別する。入れ子のresourceや正確なvariant mappingを確定できないscenarioは能力境界として扱う。
+
+19 recipesを追加した。実source constructの検出と、既知のcustom formatを局所unsupportedにするときのfull/compactでの兄弟field保持を検証する。独立レビューを反映し、全suite 2273/2273（fail / skip 0）、Core 264/264、Completeの17 paths、corpus 112/112を確認した。strictは36 open＋conditional 3件で期待exit 1。追加した15 source負例は誤投影の修正だけで通過し、文書負例はcompactの兄弟fieldを復元すると通過した。39 pinsと既存93 case definitionsを照合し、両profileのexplicit-manifest dry-runは再スタンプ不要だった。
+
+010/011は部分証拠として保持する。参照ごとの最小replacement、exact variant mapping、trusted extension adapterによるannotation-only例外、全formatの検証は残る。009・027・035のgeneration outcomesと併せて後続のレビュー単位で進める。コミット案 `test(messaging): verify schema features and example outcomes`。
+
+#### Stable Names / Defaults — 2026-12-01
+
+設計の案Aを実装した。既存 `complete-source-scenario` に三つの有限evaluatorを追加し、安定名・schema既定値・Server Variable / Channel Parameterを独立した入力とliteral factsで検証する。衝突試験を実SHA vectorとfixture専用digestに分け、override設定のprojection identityへの影響をsynthetic manifestで検証する。文書recipeはoptionalの維持とaddress既定値の配置・full/compact同値性を検証する。
+
+18 recipesを追加し、candidate coverageの006・020をcloseした。全suite 2261/2261（fail / skip 0）、Core 264/264、paired Complete 17 paths、corpus 93/93を確認した。strictは36 open＋conditional 3件で期待exit 1。13 source負例は誤投影の修正だけで通過し、20 naming casesは入力順逆転で同じ結果だった。39 pinsと既存75 case definitionsを照合し、両profileはexplicit-manifest dry-runで再スタンプ不要だった。
+
+残36 complete requirementsとconditional 3件は後続Taskで追跡する。Task 13は暫定2–3、Task 14–16と合わせて6–9実装単位と見込む。このまとまりで停止する。コミット案 `test(messaging): cover stable names and default projection`。
+
 #### Source / Contract Corpus Promotion — 2026-11-02（案A承認済み）
 
 **Design / plan:** main / `c6cff9d`、開始clean。案A（source scenarioと文書recipeを明示分離）を承認。案Bの文書recipeのみではadapter選択 / generation outcomesを検証できないため採用しない。`writing-plans` / `executing-plans` / TDDを使用し、既存workspace・本TODOを計画 / ledgerとして主担当が一括実行、最後に一名の独立review。Git書込み・normative/version変更なし。
@@ -567,25 +960,25 @@
 
 **Inventory verification / review:** 関連七test filesは134/134成功、fail / cancelled / skip0（271.226792 ms）。Core264 / invalid193 / one-invalidity193/193 / unused0 / gaps0、Complete17 paths等価。要件ID41件の一意性と38 / 2 / 1の内訳、local link targets49件、39SHA / 両roots・全156SHA行 / H review全文保持、code / Core / 公開README不変を確認。独立review一名がREADME clauses・三docs・関連code / testsをread-only照合。Criticalなし、Important一件（名前生成の拡張後衝突失敗の明示漏れ）を採用し、128→256 bit / 26→52文字と、完全digest一致とは別の拡張後一意性失敗を追記。Minor一件のmapping checkbox状態は今回の要件対応完了を反映し、公開corpus項目はopenのまま。declined-to-judgeなし。docsのみのため新tests / 全suite再実行は行わず、2194件 / 2193 pass / Python3.9 skip1は前checkpoint実測として保持。三doc filesだけを変更しGit書込みなし、この1成果物で停止。commit案: `docs(messaging): inventory complete surface publication coverage`。
 
-- [ ] Profile fallback、unknown profiles、full/compact path/routing parity。
-- [ ] Direct/sharded workflows、routing name/display title、exact/semantic/load-all selection。
-- [ ] Workflow intro sentence grammar、section states、list/table constraints、deviation placement。
-- [ ] Reference Material fence、embedded backticks、structural escape、non-UTF-8 rejection。
-- [ ] selective convention dependency closure over required workflows と supplemental/direct fallback。
-- [ ] reply-prefixed routing、whole-Reply unknown identity/message-set/channel forms。
-- [ ] stable-name override、derived names、128-bit collision expansion、remaining collision failure。
-- [ ] every binding scope、adapter tuple unique/absent/duplicate mapping、rule-version digest coverage。
-- [ ] non-JSON schema/wire/header combinations、opaque raw binary、structured-as-raw rejection。
-- [ ] tagged/untagged variants、delimiter/JSON/const equality、missing-field fallback。
-- [ ] `field_defaults` valid/invalid reconstruction と token-savings assertion boundary。
-- [ ] `same_as` valid/invalid targets、paired-full comparison、retrieval unit、failure shape prohibition。
-- [ ] exact JSON arbitrary precision を compact examples、same-as、variant、constraints で横断検証。
-- [ ] complete workflow section states と expanded list/table invalid forms。
-- [ ] future-minor synthetic reader compatibility fixtures（metadata key、table suffix、`x-` order）。
-- [ ] 初版1.0.0のHeaders Name一意性について、同一logical table内の同名同値 / 矛盾行、SEND / RECEIVE / Reply / failure-shape・compact復元、別Message同名許可とexact比較のvalid / invalid証拠を用意する。適用開始versionを明示し、現0.17.1へ新しい一般禁止を混入させない（2026-10-31案A承認、Task 15で規範 / checkerと同期して有効化）。
-- [x] `docai-messaging/README.md` §8 の complete-surface corpus 要件（現在の 1045–1049 行）を `COVERAGE.md` に一対一対応させる（要件inventoryのみ完了。各publication行・実行可能corpus / coverage gap 0は未完了）。
-- [ ] Run: `node docai-messaging/tools/check-complete-fixtures.mjs`
-- [ ] Expected: coverage gap 0、全 cases PASS。
+- [x] Profile fallback、unknown profiles、full/compact path/routing parity。
+- [x] Direct/sharded workflows、routing name/display title、exact/semantic/load-all selection。
+- [x] Workflow intro sentence grammar、section states、list/table constraints、deviation placement。
+- [x] Reference Material fence、embedded backticks、structural escape、non-UTF-8 rejection。
+- [x] selective convention dependency closure over required workflows と supplemental/direct fallback。
+- [x] reply-prefixed routing、whole-Reply unknown identity/message-set/channel forms。
+- [x] stable-name override、derived names、128-bit collision expansion、remaining collision failure。
+- [x] every binding scope、adapter tuple unique/absent/duplicate mapping、rule-version digest coverage。
+- [x] non-JSON schema/wire/header combinations、opaque raw binary、structured-as-raw rejection。
+- [x] tagged/untagged variants、delimiter/JSON/const equality、missing-field fallback。
+- [x] `field_defaults` valid/invalid reconstruction と token-savings assertion boundary。
+- [x] `same_as` valid/invalid targets、paired-full comparison、retrieval unit、failure shape prohibition。
+- [x] exact JSON arbitrary precision を compact examples、same-as、variant、constraints で横断検証。
+- [x] complete workflow section states と expanded list/table invalid forms。
+- [x] future-minor synthetic reader compatibility fixtures（metadata key、table suffix、`x-` order）。
+- [x] 初版1.0.0のHeaders Name一意性について、同一logical table内の同名同値 / 矛盾行、SEND / RECEIVE / Reply / failure-shape・compact復元、別Message同名許可とexact比較のvalid / invalid証拠を用意する。適用開始versionを明示し、現0.17.1へ新しい一般禁止を混入させない（2026-10-31案A承認、Task 15で規範 / checkerと同期して有効化）。
+- [x] `docai-messaging/README.md` §8 の complete-surface corpus 要件を [COVERAGE.md](fixtures/conformance/v1.0.0/COVERAGE.md) に対応させる。38要件の全facetに正負のcaseを確認した。
+- [x] Run: `node docai-messaging/tools/check-complete-fixtures.mjs`（既定の0.17.1 pair）とTask 15 / 16のconformance checker（1.0.0全case）。
+- [x] Expected: coverage gap 0、全 cases PASS。
 
 **Review gate:** Core fixtures だけから complete surface compatibility を推論していないことを確認する。
 
@@ -601,19 +994,61 @@
 - Create: `docai-messaging/tools/token-evidence-requirements.txt`
 - Create: complete candidate `evaluations/tasks.json`
 - Create: complete candidate `evaluations/retrieval-runs.json`
-- Create: complete candidate `TOKEN-EVIDENCE.md` and `evaluations/RESULTS.md`
+- Create: complete candidate `TOKEN-EVIDENCE.md`, `evaluations/evidence-summary.json` and `evaluations/RESULTS.md`
 
-- [ ] `token-evidence-requirements.txt` に `tiktoken==0.13.0` を固定する。
-- [ ] tokenizer は `o200k_base`、count input は exact UTF-8 loaded context とする。
-- [ ] representative task corpus に SEND construction、RECEIVE handling、reply handling、failure recovery、workflow completion を含める。
-- [ ] 各 task で root row considered、loaded shards、false positives、load-all、profile fallback、whole-CONVENTIONS fallback、required/supplemental paths を記録する。
-- [ ] DocAI full、DocAI compact、reference-resolved AsyncAPI baseline に同じ client-visible contract と task boundary を与える。
-- [ ] format-specific parser instruction tokens と retrieval tool-result tokens を各方式の total に含める。
-- [ ] per-task totals と nearest-rank p50/p95/max を計算する。
-- [ ] compact/sharding/selective convention が total task tokens を増やす case は regression として開示し、その scope への無条件 savings claim を禁止する。
-- [ ] cache/billed-token claim は、この初版では行わない。将来行う場合だけ README §6.2 の cold/warm sequence と provider cache evidence を別計画で追加する。
-- [ ] Run: `python3 docai-messaging/tools/build-token-evidence.py docai-messaging/fixtures/complete-candidates/v0.17.1/evaluations/tasks.json`
-- [ ] Expected: deterministic `retrieval-runs.json` と `RESULTS.md`、同じ input で byte-identical 再生成。
+- [x] `token-evidence-requirements.txt` に `tiktoken==0.13.0` を固定する。
+- [x] tokenizer は `o200k_base`、count input は exact UTF-8 loaded context とする。
+- [x] representative task corpus に SEND construction、RECEIVE handling、reply handling、failure recovery、workflow completion を含める。
+- [x] 各 task で root row considered、loaded shards、false positives、load-all、profile fallback、whole-CONVENTIONS fallback、required/supplemental paths を記録する。
+- [x] DocAI full、DocAI compact、reference-resolved AsyncAPI baseline に同じ client-visible contract と task boundary を与える。
+- [x] format-specific parser instruction tokens と retrieval tool-result tokens を各方式の total に含める。
+- [x] per-task totals と nearest-rank p50/p95/max を計算する。
+- [x] compact/sharding/selective convention が total task tokens を増やす case は regression として開示し、その scope への無条件 savings claim を禁止する。
+- [x] cache/billed-token claim は、この初版では行わない。将来行う場合だけ README §6.2 の cold/warm sequence と provider cache evidence を別計画で追加する。
+- [x] Run: `python3 docai-messaging/tools/build-token-evidence.py docai-messaging/fixtures/complete-candidates/v0.17.1/evaluations/tasks.json`
+- [x] Expected: deterministic `retrieval-runs.json` と `RESULTS.md`、同じ input で byte-identical 再生成。
+
+#### Integrated Token Measurement Evidence and Candidate Coverage Closure
+
+[統合TOKEN-EVIDENCE.md](fixtures/complete-candidates/v0.17.1/TOKEN-EVIDENCE.md) と [evidence-summary.json](fixtures/complete-candidates/v0.17.1/evaluations/evidence-summary.json) を生成し、3 candidate scopesの25 tasks / 75 runsとCore Source Shardの2 controlsを区別して結合した。入力・計測JSON・reportのSHA-256、projection identity、routing / fallback trace、同一task比較、scope別統計と個別totalを固定した。Full / Compact / baselineのcombined p50は4790 / 4780 / 875、p95は5252 / 5276 / 2148、maxは5270 / 5584 / 2154。scenario-weighted aggregateであり、production distributionや無条件savingsを主張しない。
+
+019・029・038へ52 source recipes（26 valid / 26 invalid）を追加した。readerのincluded / 対称preinstalled / 片側除外 / version欠落 / instruction隠蔽は実入力を既存accounting validatorに通す。新規 `DM-TOKEN-001` はout-of-band evidence projection mismatchに限定し、ordinary document validationは従来どおり。offline `--integrate --validate` は再導出したtrace・envelope bytes・記録算術・artifact bindingsを照合し、pin済みtokenizerの `--integrate --check` は厳密token数を再計算する。独立レビューの指摘に従い、実測差の符号を前提とせず、load-all kindを明示されたtask selectionで分類した。
+
+最終検証: 新規52 recipes（負例26件は誤投影のみの個別修復で全通過）、対象計測tests 13/13、Core 264/264、既定Complete 17 paths、pin済み再計測を確認。39 pinsと既存886 case definitions、既存rulesは維持。strict corpus 938/938、適用要件open 0、条件付き3件、exit 0。全suite 2398/2398（fail / skip / cancelled 0、1312526.62875 ms）、差分check成功。現在のcandidateでTask 13の全適用facetとTask 14の計測証跡が揃った。Task 15の条件付き3件とRC review、Task 16のstable freezeが残る。コミット案 `test(messaging): integrate token evidence and close complete coverage`。
+
+#### Catalog Routing and Profile Fallback Measurement — 2026-12-23
+
+[Routing tasks](fixtures/complete-candidates/v0.17.1/evaluations/routing-tasks.json) の15件を計測した。既存valid recipeのdirect / sharded / unprojected-direct layoutを一時rootにmaterializeし、既存restampを適用してwhole-set validityとfull/compact pairを検証する。元candidateのSources・Operations・Workflowsの論理rowおよび非index contract prefixを比較し、routing形態だけのcontrolled variationであることを確認する。Workflowの重複rangeとUnprojected Operation Shardsのsource contributorによるfalse-positiveをsynthetic controlとして構成した。実際のcandidate rootとsource / projection manifestは変更しない。synthetic unprojected factは既存fixture上の比較用事実で、authoritative AsyncAPIの追加操作とは称さない。
+
+全4 catalog kindのdirect / sharded form、considered / loaded / false-positive shard paths、operation・Workflow・unprojectedのload-all候補と別途選んだtask target、選択されたsource IDのfixed point、compact entryからfullへのidentity検証済みfallbackを記録する。Sourcesのload-all / transitive contributor cycleは既存Core [source-shard evidence](fixtures/core/v0.17.1/evaluations/source-shards/RESULTS.md) が対象。独立レビューを受け、load-all時にexact rangeで既に発生したfalse-positiveも保持するよう修正し、direct source provenanceにはINDEXを記録した。Workflowの既存false-positiveを含むload-allを追加検証して再レビューで阻害事項なし。
+
+[ROUTING-RESULTS.md](fixtures/complete-candidates/v0.17.1/evaluations/ROUTING-RESULTS.md) の実測では同一taskのsharded minus direct layoutのFull / Compact差はoperation +731 / +710、Workflow +1287 / +1260、unprojected +206 / +188 tokens（各baseline delta 0）。layout複数catalogの差を含むため単一shard機能の一般savingsとしない。full-profile fallbackはFull 4817 / fallback 5584で+767 tokens。15件のp50 / p95 / maxはFull 4815 / 5270 / 5270、Compact 4782 / 5584 / 5584、baseline 845 / 2104 / 2104。profile/format/layout回帰を開示しcache・billed-token claimなし。baselineは選択されたsource契約またはsynthetic fixture factとして区別した。
+
+pin済みtokenizerで15件をbyte-identical再計算し、既存storefront 4件・workflow 6件もoffline再検証した。routing evidenceの入力・profile fallback bytes・false-positive・same-task controlの回帰testを追加。次単位は全計測artifact統合、019・029・038のversioned positive/negative gateとcoverage closure。対象計測tests 32/32、Core 264/264、既定Complete 17 paths。corpus 886/886、strictは未充足3件・条件付き3件で期待exit 1、全suite 2397/2397（fail / skip 0）。
+
+コミット案 `test(messaging): measure catalog routing and profile fallbacks`。
+
+#### Workflow and Convention Retrieval Measurement — 2026-12-23
+
+既存の4 storefront taskの計測・artifactを維持し、[workflow-tasks.json](fixtures/complete-candidates/v0.17.1/evaluations/workflow-tasks.json) に6件の独立した比較taskを追加した。source監査済みのAlpha delivery / Alpha observabilityを使い、required Workflowからstep operationを再帰取得し、a-operation → required Workflow → a-operationの循環を一度の取得で閉じる。middle operationを辿るときのbroad shard false-positiveを各lookupで記録し、task全体で実際にalphaのため必要なbroad shardをfalse-positiveとして二重計上しない。文書pathで指示されたrequired / supplemental Workflowは名前索引を余分に取得せず、直指定Workflowだけ名前routingを使う。
+
+同一task・同一baselineでselective / whole-firstを比較する。none selectorのselectiveは元CONVENTIONSのopening metadataとidentity trailerのexact byte rangeを取り、supplemental Workflowの独立証明がない場合はその後にwhole CONVENTIONSを追加取得して両方のcostを計上する。直指定Workflowはwholeを使う。middle taskはReference Materialを選択してもWorkflow fallbackは生じない。source比較済みsynthetic contextはAsyncAPI入力が存在しないため、baselineは選択されたauthoritative operation・Workflow・operation defaults・conventionDependenciesと必要なreferenceのraw bytesを使ったsource-normalized JSONとし、storefrontのreference-resolved AsyncAPI baselineとは別artifactに保持する。選択範囲はpublication manifestのsource placementを使う。独立レビューの指摘で、baselineに空の明示依存宣言も保持した。
+
+[WORKFLOW-RESULTS.md](fixtures/complete-candidates/v0.17.1/evaluations/WORKFLOW-RESULTS.md) の実測では、required Workflow taskのselective minus whole-firstはFull -582 / Compact -580 tokens、supplemental Workflow taskはFull +162 / Compact +160 tokens（同一baseline delta 0）。直指定WorkflowとReference Materialも実測。全6 taskのp50 / p95 / maxはFull 4625 / 5079 / 5079、Compact 4677 / 5126 / 5126、source-normalized baseline 875 / 1016 / 1016。両profileとCompact vs Fullの回帰を開示した。選択取得はsource closure前提の実験controlであり、無条件savings・cache・billed-token claimはない。全routing formと残るload-all / profile fallback、versioned evidence gateは次単位に残し019・029・038をopen維持する。
+
+pin済みtokenizerで既存4件と新規6件の `--check` を確認。独立再レビューで阻害事項なし。対象計測tests 30/30、Core 264/264、既定Complete 17 paths、corpus 886/886、strictは未充足3件と条件付き3件で期待exit 1。全suite 2395/2395（fail / skip 0）。
+
+コミット案 `test(messaging): measure workflow convention retrieval and fallbacks`。
+
+#### Storefront Operation Token Pilot — 2026-12-23
+
+初版のTask 14を一つの計測基盤checkpointに区切った。既存Source Shard builderからexact UTF-8 framing・tokenizer・nearest-rankの共通primitiveを抽出し、新しい `build-token-evidence.py` とpin済みrequirementsを追加した。candidateの [tasks.json](fixtures/complete-candidates/v0.17.1/evaluations/tasks.json) はSEND construction、RECEIVE handling、Reply、failure recoveryの4タスクを保持。whole-file convention / whole-channel取得は既存のvalidated routing factsから算出し、full / compact profile等価とsource-aware auditを通す。baselineは同一operationの明示message / Reply / channel referenceを解決し、共通設定・当該operationのauthoritative behavior / failure handlingを保持して他operationを除外する。exact JSONで再serializationしたbaseline bytesとDocAIの元bytesをframingし、共通task context・方式固有instruction・tool resultを含めた連結全体のtokensを計測した。
+
+[RESULTS.md](fixtures/complete-candidates/v0.17.1/evaluations/RESULTS.md) と `retrieval-runs.json` を生成した。tokenizerはtiktoken 0.13.0 / o200k_base、直接encoding指定なのでtarget modelはnull、budgetは比較用8192 tokens。p50 / p95 / maxはFull 4790 / 4795 / 4795、Compact 4780 / 4785 / 4785、baseline 1757 / 2154 / 2154。全4タスクでCompactはFullより10 tokens低いが、両DocAI profileはbaselineより多い。無条件savings claimは行わず、cache・billed tokensも主張しない。実行tool codeは双方とも入力envelope外であり、instructionとretrieval tool resultは双方で数える。preinstalled reader exclusionは明示id/versionと対称accountingを要求するinput validationを追加し、欠落・片側のみの除外・instruction隠蔽の負例を検証した。
+
+`--validate` はtokenizer不要で入力・retrieval trace・envelope bytes/digest・記録算術を確認し、`--check` はpin済みtokenizerで全countsを再計算してbyte一致を確認する。既存Core Source Shard計測はtemp copyで再生成してJSONとMarkdownのbytes一致を確認した。独立レビューで阻害事項なし。Workflow・direct / sharded / unprojected routing全形式・false-positive / load-all / profile / whole-CONVENTIONS workflow fallbackの比較、計測artifactの全適用facet gateは次単位で扱う。029・038・019はopenを維持する。対象計測tests 28/28、Core 264/264、既定Complete 17 paths、corpus 886/886、strictは未充足3件・条件付き3件で期待exit 1。全suite 2393/2393（fail / skip 0）。
+
+コミット案 `test(messaging): add reproducible storefront token measurement pilot`。
 
 **Review gate:** `characters / 4`、provider-reported usage、`o200k_base` の結果を混在させない。
 
@@ -629,19 +1064,35 @@
 - Create: RC `SEMANTIC-DRIFT-AUDIT.md` and `REVIEW.md`
 - Create: `docai-messaging/tools/check-conformance-fixtures.mjs`
 
-- [ ] Core と complete candidate の reviewed source、sets、focused cases、evidence を RC directory へ固定する。
-- [ ] RC document set の `docai-messaging` は prerelease suffix を使わず `1.0.0` とする。README と fixture README の publication label に `v1.0.0-rc.1` を記録する。
-- [ ] specification version の `0.17.1` → `1.0.0`、publication scope identity、adapter mapping version、reviewed RC projection manifest を同じ RC change set で更新し、`restamp-document-set.mjs [--write] --projection-manifest docai-messaging/fixtures/release-candidates/v1.0.0-rc.1/source/projection-input-manifest.json <RC-root>` として全 document set を restamp する。RC manifest は auto-discover しない。
-- [ ] 案AのHeaders Name一意性を初版1.0.0の明文規範・version-aware checker・Task 13のversioned casesと同change setで有効化し、一般Headers拒否の未実装を公開前blockerとして解消する。比較scope / normalizationは規範に明示し、旧0.17.1のexpectationを黙って上書きしない。
-- [ ] candidate との差を heading/marker/table/example/prose/source fact ごとに分類する。
-- [ ] semantic drift がある差は再評価対象、identity/provenance wording のみの差は no-resubmit 理由を記録する。
-- [ ] checker を RC path に対して実行し、Core と complete 全 rule を検証する。
-- [ ] source-aware reviewer が各 generated fact と authoritative source を再照合する。
-- [ ] independent reviewer checklist で blocker、wording issue、future backlog、open question を分離する。
-- [ ] RC review で normative meaning、fixture expectation、checker behavior が変わった場合は stable 化を止め、README §3.1 で version impact を判断し `v1.0.0-rc.2` を作る。
-- [ ] 変更が publication wording のみになるまで RC review loop を繰り返す。
-- [ ] Run: `node docai-messaging/tools/check-conformance-fixtures.mjs docai-messaging/fixtures/release-candidates/v1.0.0-rc.1`
-- [ ] Expected: 全 cases PASS、coverage gap 0、review blocker 0。
+- [x] Core と complete candidate の reviewed source、sets、focused cases、evidence を RC directory へ固定する。
+- [x] RC document set の `docai-messaging` は prerelease suffix を使わず `1.0.0` とする。README と fixture README の publication label に `v1.0.0-rc.1` を記録する。
+- [x] specification version の `0.17.1` → `1.0.0`、publication scope identity、adapter mapping version、reviewed RC projection manifest を同じ RC change set で更新し、`restamp-document-set.mjs [--write] --projection-manifest docai-messaging/fixtures/release-candidates/v1.0.0-rc.1/source/projection-input-manifest.json <RC-root>` として全 document set を restamp する。RC manifest は auto-discover しない。
+- [x] 案AのHeaders Name一意性を初版1.0.0の明文規範・version-aware checker・Task 13のversioned casesと同change setで有効化し、一般Headers拒否の未実装を公開前blockerとして解消する。比較scope / normalizationは規範に明示し、旧0.17.1のexpectationを黙って上書きしない。
+- [x] candidate との差を heading/marker/table/example/prose/source fact ごとに分類する。
+- [x] semantic drift がある差は再評価対象、identity/provenance wording のみの差は no-resubmit 理由を記録する。
+- [x] checker を RC path に対して実行し、Core と complete 全 rule を検証する。
+- [x] source-aware reviewer が各 generated fact と authoritative source を再照合する。
+- [x] independent reviewer checklist で blocker、wording issue、future backlog、open question を分離する。
+- [x] RC review で normative meaning、fixture expectation、checker behavior が変わった場合は stable 化を止め、README §3.1 で version impact を判断し `v1.0.0-rc.2` を作る。
+- [x] 変更が publication wording のみになるまで RC review loop を繰り返す。
+- [x] Run: `node docai-messaging/tools/check-conformance-fixtures.mjs docai-messaging/fixtures/release-candidates/v1.0.0-rc.1`
+- [x] Expected: 全 cases PASS、coverage gap 0、review blocker 0。
+
+#### RC document sets and first-1.x compatibility
+
+[RC](fixtures/release-candidates/v1.0.0-rc.1/) にversion `1.0.0` のfull / compact各17 pathsとsource 5 filesを固定した。publication identityは `docai-messaging-conformance` version `1.0.0` とし、直接定義のJSON wire / AsyncAPI schema mappingを `docai-messaging-1.0.0` へ更新した。明示manifestで両profileを再スタンプし、dry-runで再スタンプ不要を確認。[差分監査](fixtures/release-candidates/v1.0.0-rc.1/SEMANTIC-DRIFT-AUDIT.md) は既存文書34件の版とidentity以外のbyte一致、4 sourceのbyte一致とmanifestの変更箇所を確認した。
+
+§4.1のHeaders一意性を1.0.0から有効にした。logical table内のASCII-space trim / pipe decode後の厳密比較を適用し、大文字小文字・Unicode列を保持する。合成1.1.0入力のreaderは明示した1.0.0の対応版に従い、metadata / exact-column tableのself-bounding suffixを検証する。[互換性manifest](fixtures/release-candidates/v1.0.0-rc.1/compatibility/cases.json) の44件（15 valid / 29 invalid）は39 pinsと3要件を結合した。独立reviewで確認した必須証跡の欠落を検出するため、各要件の必須case IDを固定した。metadata duplicateの負例を除去する回帰testはRED→GREEN。
+
+最終検証。RC / 既定Complete各17 paths、Core 264/264、旧版strict corpus 938/938、互換性44/44、対象回帰7/7、関連tests 833/833、全suite 2405/2405（fail / skip / cancelled 0、1281389.131375 ms）、diff check成功。次単位で既存Core / Complete corpus、計測再生成、統合CLI、source / manifest / policy gateとreviewを完了する。コミット案 `feat(messaging): prepare 1.0.0 RC profiles and reader compatibility fixtures`。
+
+#### RC corpus migration and conformance review
+
+[RC corpus](fixtures/release-candidates/v1.0.0-rc.1/README.md)にCore 264件、Complete 938件、互換性44件を固定した。[CONFORMANCE.json](fixtures/release-candidates/v1.0.0-rc.1/CONFORMANCE.json)は自身を除く1,606ファイルをSHA-256で結合する。旧版のcase定義とCompleteの38要件のfacetは一致。投影digest末尾だけを変える負例はRCのdigestから再構成し、期待したDM-PROFILE-001を確認した。計測はRC内のCore証跡と25タスクを再計算し、baselineは全25件で一致した。
+
+[差分監査](fixtures/release-candidates/v1.0.0-rc.1/SEMANTIC-DRIFT-AUDIT.md)と[独立review](fixtures/release-candidates/v1.0.0-rc.1/REVIEW.md)で主要37文書と原典6件、公開scope、版とidentityの変更を確認した。初回RCの組立中に判明した検証不足を修正し、Coreの投影manifestとINDEXの対応、Completeのpublication identity、Coreの最終coverage行を検査した。再pin済みのmanifest不一致と049欠落はRED→GREEN。公開仕様・期待診断を変える追加修正は生じず、初回RCの検証を完了した。今後の変更には新RCの判定を適用する。
+
+最終検証は `check-conformance-fixtures.mjs` 1,246/1,246、coverage gap 0、review blocker / wording issue / open question各0。対象tests 125/125、pin済みtokenizerの `--integrate --check`、主要3セットのexplicit-manifest dry-run、1,606 hashes、`git diff --check` 成功。全suiteはTask 16の最終検証で実行する。コミット案 `test(messaging): integrate the v1.0.0-rc.1 conformance corpus`。
 
 **Review gate:** RC tag 相当の corpus を後から書き換えず、修正は次の RC directory に積む。
 
@@ -659,23 +1110,37 @@
 - Create: `docai-messaging/CHANGELOG.md`
 - Create: `docai-messaging/RELEASE.md`
 
-- [ ] reviewed final RC の source、valid sets、focused fixtures、checker expectations、evidence を byte-for-byte stable corpus へ固定する。
-- [ ] docs-root-relative path が変わらないため full/compact set digests が final RC と一致することを確認する。
-- [ ] stable files は restamp しない。final RC を byte-for-byte copy した後、stable root の `projection_digest` / `projection_id` / `set_digest` / `set_id` が final RC と一致する digest parity を read-only に検証する。
-- [ ] stable `COVERAGE.md` が README §8 の Core/complete/future-minor requirements をすべて指すことを確認する。
-- [ ] stable `SOURCE-TRACEABILITY.md` が全 source fact domain を覆うことを確認する。
-- [ ] stable `REVIEW.md` の blocker、wording issue、open question が 0 であることを確認する。
-- [ ] `check-release-readiness.mjs` に spec version、publication label、required files、checker pass、coverage gap、RC/stable digest parity を実装する。
-- [ ] Run: `node --test docai-messaging/tools/tests/*.test.mjs`
-- [ ] Expected: 全 test PASS。
-- [ ] Run: `node docai-messaging/tools/check-conformance-fixtures.mjs docai-messaging/fixtures/conformance/v1.0.0`
-- [ ] Expected: 全 cases PASS。
-- [ ] Run: `node docai-messaging/tools/check-release-readiness.mjs`
-- [ ] Expected: `DocAI Messaging v1.0.0 release readiness: PASS`。
-- [ ] Run: `git diff --check`
-- [ ] Expected: output なし、exit code 0。
-- [ ] final preparation 中に normative behavior、fixture、checker expectation、compatibility boundary の変更が必要になった場合は stable 化を中止し、新しい RC へ戻る。
+- [x] reviewed final RC の source、valid sets、focused fixtures、checker expectations、evidence を byte-for-byte stable corpus へ固定する。
+- [x] docs-root-relative path が変わらないため full/compact set digests が final RC と一致することを確認する。
+- [x] stable files は restamp しない。final RC を byte-for-byte copy した後、stable root の `projection_digest` / `projection_id` / `set_digest` / `set_id` が final RC と一致する digest parity を read-only に検証する。
+- [x] stable `COVERAGE.md` が README §8 の Core/complete/future-minor requirements をすべて指すことを確認する。
+- [x] stable `SOURCE-TRACEABILITY.md` が全 source fact domain を覆うことを確認する。
+- [x] stable `REVIEW.md` の blocker、wording issue、open question が 0 であることを確認する。
+- [x] `check-release-readiness.mjs` に spec version、publication label、required files、checker pass、coverage gap、RC/stable digest parity を実装する。
+- [x] Run: `node --test docai-messaging/tools/tests/*.test.mjs`
+- [x] Expected: 全 test PASS。
+- [x] Run: `node docai-messaging/tools/check-conformance-fixtures.mjs docai-messaging/fixtures/conformance/v1.0.0`
+- [x] Expected: 全 cases PASS。
+- [x] Run: `node docai-messaging/tools/check-release-readiness.mjs`
+- [x] Expected: `DocAI Messaging v1.0.0 release readiness: PASS`。
+- [x] Run: `git diff --check`
+- [x] Expected: output なし、exit code 0。
+- [x] final preparation 中に normative behavior、fixture、checker expectation、compatibility boundary の変更が必要になった場合は stable 化を中止し、新しい RC へ戻る。
 - [ ] tag、push、release publication はユーザーが明示的に実行する。agent は指示なしに Git state を変更しない。
+
+#### Stable corpus preparation and freeze approval
+
+`bb63c8d` のreview済みRCを [stable候補](fixtures/conformance/v1.0.0/) にbyte-for-byte copyした。1,607 files（inventory自身を含む）を照合。両profileの各17 paths、projection / setのdigestとIDをread-onlyで再計算し一致を確認した。manifest内のRC labelはprovenanceとして保持する。Core 49 / Complete 38 / first-release 3項目、sourceのCore 7 / Complete 13 domains、reviewの未解決3分類各0を照合した。
+
+[readiness checker](tools/check-release-readiness.mjs) はreview済みinventoryとcheckerのhash、specificationの版・label・bytes、配布文書、RC / stableの全bytesとidentity、coverage、review、統合checkerを検証する。承認前は `--pre-freeze` を付け、通常実行はStable表記を要求する。[RELEASE.md](RELEASE.md)に承認後の正確な文言、確認手順と規範節ごとのreview範囲を記載し、[CHANGELOG.md](CHANGELOG.md)を作成した。
+
+承認前の検証結果。stable corpus 1,246/1,246、coverage gap 0、pin済みtokenizer再計測、`--pre-freeze` 成功。通常実行は現Draftを拒否した。独立reviewの指摘で承認後のREADME段落をRELEASE.mdに明記し、一時コピーで通常のrelease readiness成功を確認した。focused 5/5、全suite 2415/2415（fail / skip / cancelled 0、1315397.547917 ms）、git diff --check成功。承認後の更新と検証は次の記録にまとめた。承認前のコミット案 `test(messaging): prepare the v1.0.0 corpus and freeze checks`。
+
+#### Stable release verification
+
+ユーザーがfreezeを承認。仕様READMEのstatusをStable、labelを `v1.0.0 | complete surface` に変更し、リポジトリ直下READMEのMessaging紹介を同期した。仕様のSHA-256は承認済み文言と一致。Stable移行後に回帰テスト3件がDraftを要求して失敗したため、通常の公開判定を使うようテスト呼び出しを変更した。規範・checkerの判定・fixture期待値・compatibility boundaryは維持した。
+
+実際の公開判定はPASS。RC / Stableの1,607ファイルと両profileのidentityは一致し、conformance 1,246/1,246、coverage gap 0、pin済みtokenizer再計測も成功。修正後の公開判定testsは5/5、全suiteは2,415/2,415（fail / skip / cancelled 各0、1,331,093.414458 ms）。Node.js 22.18.0、Python 3.13.2で検証し、Python 3.9のSource Shard検証も通過した。最終差分の `git diff --check` は成功。
 
 **Exit criteria:** stable README、versioned conformance corpus、checker、source traceability、coverage、token evidence、review record が同じ contract boundary を示し、再現可能な全検証が PASS する。
 
@@ -685,16 +1150,18 @@
 
 ## Final Review Checklist
 
-- [ ] `docai-messaging/README.md` の各 normative section が rules.json の rule または明示的な non-machine-checkable review item に対応している。
-- [ ] Core と complete surface の coverage を混同していない。
-- [ ] valid fixture は README に対する新しい normative requirement を暗黙に追加していない。
-- [ ] invalid fixture は primary rule を一つに絞り、expected rule ID が安定している。
-- [ ] checker の parser、validator、corpus expectation が分離されている。
-- [ ] source-aware validation と ordinary reader validation が分離されている。
-- [ ] full/compact comparison が README §3.4 で許可された差だけを除外している。
-- [ ] token evidence が README §6.2 の total-task accounting を満たす。
-- [ ] RC 以降の corpus が immutable で、meaning-changing change は新しい version/RC に分離される。
-- [ ] stable release gate が README、fixture、checker、evidence の同時 freeze を要求する。
+- [x] `docai-messaging/README.md` の各 normative section が rules.json の rule または明示的な non-machine-checkable review item に対応している。
+- [x] Core と complete surface の coverage を混同していない。
+- [x] valid fixture は README に対する新しい normative requirement を暗黙に追加していない。
+- [x] invalid fixture は primary rule を一つに絞り、expected rule ID が安定している。
+- [x] checker の parser、validator、corpus expectation が分離されている。
+- [x] source-aware validation と ordinary reader validation が分離されている。
+- [x] full/compact comparison が README §3.4 で許可された差だけを除外している。
+- [x] token evidence が README §6.2 の total-task accounting を満たす。
+- [x] RC 以降の corpus が immutable で、meaning-changing change は新しい version/RC に分離される。
+- [x] stable release gate が README、fixture、checker、evidence の同時 freeze を要求する。
+
+[公開手順](RELEASE.md)の規範節別review、[coverage](fixtures/conformance/v1.0.0/COVERAGE.md)、[独立review記録](fixtures/conformance/v1.0.0/REVIEW.md)を照合した。Core 49、Complete 38、初版互換性3要件を確認した。負例はCore 193、Complete 713、互換性29件で、各caseの一次診断を照合した。§3.4の比較ではprofile固有情報と拡張の除外、既定値と再利用の復元、例の正規化を確認した。freeze後の変更は公開文言、回帰テストの起動方法と記録に限る。
 
 ## 再開手順と記録方針
 

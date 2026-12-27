@@ -1,0 +1,1854 @@
+{
+  "docai_messaging": "1.0.0",
+  "scope": "compatibility-core",
+  "cases": [
+    {
+      "id": "core-valid-full-set",
+      "kind": "document-set",
+      "path": "valid/full",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "identity-closed-root-extra-file",
+      "kind": "document-set",
+      "path": "focused/invalid/identity-closed-root-extra-file",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-ID-004"]
+    },
+    {
+      "id": "identity-format-version-mixed",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/identity-format-version-mixed",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-ID-005"]
+    },
+    {
+      "id": "identity-perspective-mixed",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/identity-perspective-mixed",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-ID-007"]
+    },
+    {
+      "id": "identity-perspective-normalization-mixed",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/identity-perspective-normalization-mixed",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-ID-007"]
+    },
+    {
+      "id": "identity-profile-mixed",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/identity-profile-mixed",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-ID-006"]
+    },
+    {
+      "id": "identity-projection-id-mixed",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/identity-projection-id-mixed",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-ID-009"]
+    },
+    {
+      "id": "identity-projection-short-id-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/identity-projection-short-id-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-ID-002"]
+    },
+    {
+      "id": "identity-set-id-mixed",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/identity-set-id-mixed",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-ID-008"]
+    },
+    {
+      "id": "identity-set-short-id-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/identity-set-short-id-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-ID-002"]
+    },
+    {
+      "id": "identity-task-scoped-stale-digest",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/identity-task-scoped-stale-digest",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "identity-task-scoped-stale-digest-whole-set-invalid",
+      "kind": "document-set",
+      "path": "focused/valid/identity-task-scoped-stale-digest",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-ID-003"]
+    },
+    {
+      "id": "identity-trailer-malformed-projection-digest",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/identity-trailer-malformed-projection-digest",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-ID-001"]
+    },
+    {
+      "id": "identity-trailer-missing",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/identity-trailer-missing",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-ID-001"]
+    },
+    {
+      "id": "identity-whole-set-valid",
+      "kind": "document-set",
+      "path": "focused/valid/identity-whole-set",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "metadata-canonical-extensions-and-escapes",
+      "kind": "metadata-line",
+      "path": "focused/valid/metadata-canonical-extensions-and-escapes.md",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "metadata-coverage-invalid",
+      "kind": "metadata-line",
+      "path": "focused/invalid/metadata-coverage-invalid.md",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-META-001"]
+    },
+    {
+      "id": "metadata-duplicate-extension-key",
+      "kind": "metadata-line",
+      "path": "focused/invalid/metadata-duplicate-extension-key.md",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-META-004"]
+    },
+    {
+      "id": "metadata-duplicate-standard-key",
+      "kind": "metadata-line",
+      "path": "focused/invalid/metadata-duplicate-standard-key.md",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-META-004"]
+    },
+    {
+      "id": "metadata-extension-disallowed-punctuation",
+      "kind": "metadata-line",
+      "path": "focused/invalid/metadata-extension-disallowed-punctuation.md",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-META-001"]
+    },
+    {
+      "id": "metadata-extension-empty-suffix",
+      "kind": "metadata-line",
+      "path": "focused/invalid/metadata-extension-empty-suffix.md",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-META-001"]
+    },
+    {
+      "id": "metadata-extension-uppercase",
+      "kind": "metadata-line",
+      "path": "focused/invalid/metadata-extension-uppercase.md",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-META-001"]
+    },
+    {
+      "id": "metadata-format-version-invalid",
+      "kind": "metadata-line",
+      "path": "focused/invalid/metadata-format-version-invalid.md",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-META-001"]
+    },
+    {
+      "id": "metadata-knowledge-invalid",
+      "kind": "metadata-line",
+      "path": "focused/invalid/metadata-knowledge-invalid.md",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-META-001"]
+    },
+    {
+      "id": "metadata-missing-standard-key",
+      "kind": "metadata-line",
+      "path": "focused/invalid/metadata-missing-standard-key.md",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-META-001"]
+    },
+    {
+      "id": "metadata-perspective-empty",
+      "kind": "metadata-line",
+      "path": "focused/invalid/metadata-perspective-empty.md",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-META-001"]
+    },
+    {
+      "id": "metadata-perspective-leading-space",
+      "kind": "metadata-line",
+      "path": "focused/invalid/metadata-perspective-leading-space.md",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-META-001"]
+    },
+    {
+      "id": "metadata-perspective-trailing-space",
+      "kind": "metadata-line",
+      "path": "focused/invalid/metadata-perspective-trailing-space.md",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-META-001"]
+    },
+    {
+      "id": "metadata-profile-invalid",
+      "kind": "metadata-line",
+      "path": "focused/invalid/metadata-profile-invalid.md",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-META-001"]
+    },
+    {
+      "id": "metadata-standard-key-order-invalid",
+      "kind": "metadata-line",
+      "path": "focused/invalid/metadata-standard-key-order-invalid.md",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-META-001"]
+    },
+    {
+      "id": "metadata-trailing-backslash",
+      "kind": "metadata-line",
+      "path": "focused/invalid/metadata-trailing-backslash.md",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-META-001"]
+    },
+    {
+      "id": "metadata-unknown-escape",
+      "kind": "metadata-line",
+      "path": "focused/invalid/metadata-unknown-escape.md",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-META-001"]
+    },
+    {
+      "id": "metadata-unknown-non-extension-key",
+      "kind": "metadata-line",
+      "path": "focused/invalid/metadata-unknown-non-extension-key.md",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-META-001"]
+    },
+    {
+      "id": "operations-flat-routing-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/operations-flat-routing-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "operations-flat-table-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/operations-flat-table-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-IDX-003"]
+    },
+    {
+      "id": "operations-hierarchical-bounds-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/operations-hierarchical-bounds-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-IDX-006"]
+    },
+    {
+      "id": "operations-hierarchical-overlap-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/operations-hierarchical-overlap-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "operations-profile-path-parity-invalid",
+      "kind": "operation-profile-pair",
+      "path": "focused/invalid/operations-profile-path-parity-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-IDX-006"]
+    },
+    {
+      "id": "operations-profile-path-parity-valid",
+      "kind": "operation-profile-pair",
+      "path": "focused/valid/operations-profile-path-parity-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "operations-row-action-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/operations-row-action-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-IDX-004"]
+    },
+    {
+      "id": "contexts-duplicate-path-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/contexts-duplicate-path-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-IDX-005"]
+    },
+    {
+      "id": "contexts-none-path-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/contexts-none-path-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "contexts-order-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/contexts-order-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-IDX-005"]
+    },
+    {
+      "id": "contexts-overlap-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/contexts-overlap-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-IDX-005"]
+    },
+    {
+      "id": "contexts-required-reference-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/contexts-required-reference-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-IDX-005"]
+    },
+    {
+      "id": "contexts-required-supplemental-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/contexts-required-supplemental-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "contexts-separator-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/contexts-separator-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-IDX-005"]
+    },
+    {
+      "id": "contexts-supplemental-channel-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/contexts-supplemental-channel-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-IDX-005"]
+    },
+    {
+      "id": "unprojected-direct-byte-length-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/unprojected-direct-byte-length-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-IDX-008"]
+    },
+    {
+      "id": "unprojected-direct-multibyte-sensitive-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/unprojected-direct-multibyte-sensitive-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "unprojected-sharded-group-split-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/unprojected-sharded-group-split-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-IDX-009"]
+    },
+    {
+      "id": "unprojected-sharded-retrieval-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/unprojected-sharded-retrieval-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "unprojected-source-collision-invalid",
+      "kind": "unprojected-source-scenario",
+      "path": "focused/invalid/unprojected-source-collision-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-IDX-008"]
+    },
+    {
+      "id": "unprojected-source-missing-identity-invalid",
+      "kind": "unprojected-source-scenario",
+      "path": "focused/invalid/unprojected-source-missing-identity-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-IDX-008"]
+    },
+    {
+      "id": "unprojected-source-missing-location-invalid",
+      "kind": "unprojected-source-scenario",
+      "path": "focused/invalid/unprojected-source-missing-location-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-IDX-008"]
+    },
+    {
+      "id": "unprojected-source-sensitive-valid",
+      "kind": "unprojected-source-scenario",
+      "path": "focused/valid/unprojected-source-sensitive-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "unprojected-unrelated-marker-readiness-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/unprojected-unrelated-marker-readiness-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "perspective-action-only-fallback-valid",
+      "kind": "perspective-source-scenario",
+      "path": "focused/valid/perspective-action-only-fallback-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "perspective-counterpart-complete-valid",
+      "kind": "perspective-source-scenario",
+      "path": "focused/valid/perspective-counterpart-complete-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "perspective-counterpart-conflict-invalid",
+      "kind": "perspective-source-scenario",
+      "path": "focused/invalid/perspective-counterpart-conflict-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-INC-001"]
+    },
+    {
+      "id": "perspective-counterpart-missing-valid",
+      "kind": "perspective-source-scenario",
+      "path": "focused/valid/perspective-counterpart-missing-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "perspective-same-application-valid",
+      "kind": "perspective-source-scenario",
+      "path": "focused/valid/perspective-same-application-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "asyncapi-3.0.0-operation-message-selection-valid",
+      "kind": "asyncapi-operation-message-selection",
+      "path": "focused/valid/asyncapi-3.0.0-operation-message-selection-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "asyncapi-3.0.0-operation-message-zero-invalid",
+      "kind": "asyncapi-operation-message-selection",
+      "path": "focused/invalid/asyncapi-3.0.0-operation-message-zero-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-IDX-008"]
+    },
+    {
+      "id": "asyncapi-3.1.0-operation-message-selection-valid",
+      "kind": "asyncapi-operation-message-selection",
+      "path": "focused/valid/asyncapi-3.1.0-operation-message-selection-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "asyncapi-3.1.0-operation-message-zero-invalid",
+      "kind": "asyncapi-operation-message-selection",
+      "path": "focused/invalid/asyncapi-3.1.0-operation-message-zero-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-IDX-008"]
+    },
+    {
+      "id": "asyncapi-3.0.0-reply-authoritative-selection-valid",
+      "kind": "asyncapi-reply-message-selection",
+      "path": "focused/valid/asyncapi-3.0.0-reply-authoritative-selection-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "asyncapi-3.0.0-reply-message-index-invalid",
+      "kind": "asyncapi-reply-message-selection",
+      "path": "focused/invalid/asyncapi-3.0.0-reply-message-index-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-REPLY-003"]
+    },
+    {
+      "id": "asyncapi-3.0.0-reply-message-selection-valid",
+      "kind": "asyncapi-reply-message-selection",
+      "path": "focused/valid/asyncapi-3.0.0-reply-message-selection-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "asyncapi-3.1.0-reply-authoritative-selection-valid",
+      "kind": "asyncapi-reply-message-selection",
+      "path": "focused/valid/asyncapi-3.1.0-reply-authoritative-selection-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "asyncapi-3.1.0-reply-message-index-invalid",
+      "kind": "asyncapi-reply-message-selection",
+      "path": "focused/invalid/asyncapi-3.1.0-reply-message-index-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-REPLY-003"]
+    },
+    {
+      "id": "asyncapi-3.1.0-reply-message-selection-valid",
+      "kind": "asyncapi-reply-message-selection",
+      "path": "focused/valid/asyncapi-3.1.0-reply-message-selection-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "reply-independent-operation-projection-invalid",
+      "kind": "asyncapi-reply-message-selection",
+      "path": "focused/invalid/reply-independent-operation-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-REPLY-003"]
+    },
+    {
+      "id": "reply-independent-operation-valid",
+      "kind": "asyncapi-reply-message-selection",
+      "path": "focused/valid/reply-independent-operation-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "reply-selection-ambiguous-identity-invalid",
+      "kind": "asyncapi-reply-message-selection",
+      "path": "focused/invalid/reply-selection-ambiguous-identity-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-REPLY-003"]
+    },
+    {
+      "id": "reply-selection-duplicate-target-invalid",
+      "kind": "asyncapi-reply-message-selection",
+      "path": "focused/invalid/reply-selection-duplicate-target-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-REPLY-003"]
+    },
+    {
+      "id": "reply-selection-duplicate-identity-invalid",
+      "kind": "asyncapi-reply-message-selection",
+      "path": "focused/invalid/reply-selection-duplicate-identity-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-REPLY-003"]
+    },
+    {
+      "id": "reply-selection-missing-identity-invalid",
+      "kind": "asyncapi-reply-message-selection",
+      "path": "focused/invalid/reply-selection-missing-identity-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-REPLY-003"]
+    },
+    {
+      "id": "reply-selection-out-of-scope-identity-invalid",
+      "kind": "asyncapi-reply-message-selection",
+      "path": "focused/invalid/reply-selection-out-of-scope-identity-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-REPLY-003"]
+    },
+    {
+      "id": "reply-selection-unmatched-target-invalid",
+      "kind": "asyncapi-reply-message-selection",
+      "path": "focused/invalid/reply-selection-unmatched-target-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-REPLY-003"]
+    },
+    {
+      "id": "reply-selection-unresolved-identity-invalid",
+      "kind": "asyncapi-reply-message-selection",
+      "path": "focused/invalid/reply-selection-unresolved-identity-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-REPLY-003"]
+    },
+    {
+      "id": "conventions-format-catalog-duplicate-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/conventions-format-catalog-duplicate-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-CONV-003"]
+    },
+    {
+      "id": "conventions-format-catalog-missing-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/conventions-format-catalog-missing-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-CONV-003"]
+    },
+    {
+      "id": "conventions-required-workflow-format-closure-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/conventions-required-workflow-format-closure-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-CONV-003"]
+    },
+    {
+      "id": "conventions-required-workflow-format-closure-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/conventions-required-workflow-format-closure-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "common-failure-shape-replacement-content-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/common-failure-shape-replacement-content-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-CONV-004"]
+    },
+    {
+      "id": "common-failure-shape-replacement-mismatch-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/common-failure-shape-replacement-mismatch-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-CONV-004"]
+    },
+    {
+      "id": "failure-common-reference-unresolved-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/failure-common-reference-unresolved-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-FAIL-002"]
+    },
+    {
+      "id": "conventions-state-mixed-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/conventions-state-mixed-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-CONV-002"]
+    },
+    {
+      "id": "conventions-states-format-failures-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/conventions-states-format-failures-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "failure-inline-reference-unresolved-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/failure-inline-reference-unresolved-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-FAIL-002"]
+    },
+    {
+      "id": "failure-shape-replacement-mismatch-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/failure-shape-replacement-mismatch-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-FAIL-003"]
+    },
+    {
+      "id": "behavior-delivery-token-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/behavior-delivery-token-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-OP-003"]
+    },
+    {
+      "id": "behavior-exactly-once-unqualified-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/behavior-exactly-once-unqualified-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-OP-003"]
+    },
+    {
+      "id": "behavior-key-order-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/behavior-key-order-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-OP-003"]
+    },
+    {
+      "id": "behavior-six-keys-delivery-unknown-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/behavior-six-keys-delivery-unknown-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "behavior-unknown-marker-missing-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/behavior-unknown-marker-missing-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-OP-003"]
+    },
+    {
+      "id": "binding-channel-table-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/binding-channel-table-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-OP-004"]
+    },
+    {
+      "id": "binding-failure-table-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/binding-failure-table-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-FAIL-003"]
+    },
+    {
+      "id": "binding-message-table-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/binding-message-table-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-002"]
+    },
+    {
+      "id": "binding-operation-table-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/binding-operation-table-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-OP-004"]
+    },
+    {
+      "id": "binding-reply-channel-table-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/binding-reply-channel-table-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-REPLY-002"]
+    },
+    {
+      "id": "binding-reply-message-table-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/binding-reply-message-table-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-002"]
+    },
+    {
+      "id": "binding-scopes-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/binding-scopes-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "message-primary-replacement-name-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/message-primary-replacement-name-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-003"]
+    },
+    {
+      "id": "message-primary-replacement-subsection-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/message-primary-replacement-subsection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-003"]
+    },
+    {
+      "id": "message-replacements-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/message-replacements-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "message-reply-replacement-name-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/message-reply-replacement-name-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-003"]
+    },
+    {
+      "id": "message-reply-replacement-subsection-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/message-reply-replacement-subsection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-003"]
+    },
+    {
+      "id": "message-selection-primary-projection-invalid",
+      "kind": "message-selection-source-scenario",
+      "path": "source/focused/message-selection-primary-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-IDX-008"]
+    },
+    {
+      "id": "message-selection-reply-projection-invalid",
+      "kind": "message-selection-source-scenario",
+      "path": "source/focused/message-selection-reply-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-REPLY-001"]
+    },
+    {
+      "id": "message-selection-source-outcomes-valid",
+      "kind": "message-selection-source-scenario",
+      "path": "source/focused/message-selection-source-outcomes-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "message-direction-nullable-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/message-direction-nullable-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-001"]
+    },
+    {
+      "id": "message-direction-receive-bare-conditional-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/message-direction-receive-bare-conditional-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-001"]
+    },
+    {
+      "id": "message-direction-receive-required-columns-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/message-direction-receive-required-columns-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-001"]
+    },
+    {
+      "id": "message-direction-send-conditional-meaning-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/message-direction-send-conditional-meaning-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-001"]
+    },
+    {
+      "id": "message-direction-send-presence-columns-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/message-direction-send-presence-columns-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-001"]
+    },
+    {
+      "id": "message-direction-unknown-marker-missing-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/message-direction-unknown-marker-missing-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-001"]
+    },
+    {
+      "id": "message-direction-values-and-nested-ancestors-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/message-direction-values-and-nested-ancestors-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "payload-field-collection-coexists-table-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/payload-field-collection-coexists-table-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-004"]
+    },
+    {
+      "id": "payload-generic-whole-section-unknown-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/payload-generic-whole-section-unknown-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-004"]
+    },
+    {
+      "id": "payload-partial-example-retained-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/payload-partial-example-retained-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-004"]
+    },
+    {
+      "id": "payload-partial-marker-missing-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/payload-partial-marker-missing-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-004"]
+    },
+    {
+      "id": "payload-unknown-forms-and-partial-collections-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/payload-unknown-forms-and-partial-collections-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "payload-whole-unknown-coexists-representation-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/payload-whole-unknown-coexists-representation-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-004"]
+    },
+    {
+      "id": "payload-default-annotation-effective-behavior-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/payload-default-annotation-effective-behavior-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-005"]
+    },
+    {
+      "id": "payload-default-send-behavior-missing-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/payload-default-send-behavior-missing-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-005"]
+    },
+    {
+      "id": "payload-exact-constraints-defaults-formats-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/payload-exact-constraints-defaults-formats-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "payload-exact-unique-items-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/payload-exact-unique-items-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-005"]
+    },
+    {
+      "id": "payload-format-catalog-role-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/payload-format-catalog-role-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-CONV-003"]
+    },
+    {
+      "id": "payload-media-identities-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/payload-media-identities-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "payload-media-identity-byte-mismatch-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/payload-media-identity-byte-mismatch-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-004"]
+    },
+    {
+      "id": "payload-media-identity-duplicate-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/payload-media-identity-duplicate-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-006"]
+    },
+    {
+      "id": "payload-media-identity-leading-zero-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/payload-media-identity-leading-zero-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-004"]
+    },
+    {
+      "id": "payload-media-identity-media-type-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/payload-media-identity-media-type-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-004"]
+    },
+    {
+      "id": "payload-parameterized-json-as-raw-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/payload-parameterized-json-as-raw-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-004"]
+    },
+    {
+      "id": "payload-structured-xml-as-raw-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/payload-structured-xml-as-raw-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-004"]
+    },
+    {
+      "id": "payload-unsatisfiable-constraints-replacement-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/payload-unsatisfiable-constraints-replacement-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "payload-valid-example-values-constraint-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/payload-valid-example-values-constraint-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-005"]
+    },
+    {
+      "id": "payload-valid-example-values-unknown-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/payload-valid-example-values-unknown-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "payload-wire-and-raw-boundaries-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/payload-wire-and-raw-boundaries-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "reply-channel-unknown-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/reply-channel-unknown-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-REPLY-002"]
+    },
+    {
+      "id": "reply-correlation-none-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/reply-correlation-none-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-REPLY-002"]
+    },
+    {
+      "id": "reply-dynamic-channel-parameters-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/reply-dynamic-channel-parameters-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-REPLY-002"]
+    },
+    {
+      "id": "reply-send-timeout-none-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/reply-send-timeout-none-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-REPLY-002"]
+    },
+    {
+      "id": "reply-static-channel-parameters-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/reply-static-channel-parameters-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-REPLY-002"]
+    },
+    {
+      "id": "reply-states-routing-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/reply-states-routing-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "reply-whole-fallback-coexists-expanded-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/reply-whole-fallback-coexists-expanded-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-REPLY-001"]
+    },
+    {
+      "id": "reply-whole-fallback-index-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/reply-whole-fallback-index-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-REPLY-003"]
+    },
+    {
+      "id": "reply-whole-fallback-subsection-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/reply-whole-fallback-subsection-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-REPLY-001"]
+    },
+    {
+      "id": "failure-action-recovery-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/failure-action-recovery-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-FAIL-002"]
+    },
+    {
+      "id": "failure-actions-and-shapes-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/failure-actions-and-shapes-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "failure-deviation-order-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/failure-deviation-order-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-FAIL-001"]
+    },
+    {
+      "id": "failure-inline-order-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/failure-inline-order-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-FAIL-002"]
+    },
+    {
+      "id": "failure-inline-replacement-content-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/failure-inline-replacement-content-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-FAIL-003"]
+    },
+    {
+      "id": "failure-reference-embedded-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/failure-reference-embedded-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-FAIL-002"]
+    },
+    {
+      "id": "failure-signal-root-presence-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/failure-signal-root-presence-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-FAIL-003"]
+    },
+    {
+      "id": "failure-signal-root-row-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/failure-signal-root-row-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "failure-state-mixed-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/failure-state-mixed-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-FAIL-001"]
+    },
+    {
+      "id": "publication-safety-feature-class-disclosure-invalid",
+      "kind": "publication-safety-source-scenario",
+      "path": "focused/invalid/publication-safety-feature-class-disclosure-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-TRUST-003"]
+    },
+    {
+      "id": "publication-safety-identical-override-invalid",
+      "kind": "publication-safety-source-scenario",
+      "path": "focused/invalid/publication-safety-identical-override-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-TRUST-003"]
+    },
+    {
+      "id": "publication-safety-location-disclosure-invalid",
+      "kind": "publication-safety-source-scenario",
+      "path": "focused/invalid/publication-safety-location-disclosure-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-TRUST-003"]
+    },
+    {
+      "id": "publication-safety-mandatory-catalog-invalid",
+      "kind": "publication-safety-source-scenario",
+      "path": "focused/invalid/publication-safety-mandatory-catalog-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-TRUST-003"]
+    },
+    {
+      "id": "publication-safety-mandatory-invalid",
+      "kind": "publication-safety-source-scenario",
+      "path": "focused/invalid/publication-safety-mandatory-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-TRUST-003"]
+    },
+    {
+      "id": "publication-safety-mandatory-location-invalid",
+      "kind": "publication-safety-source-scenario",
+      "path": "focused/invalid/publication-safety-mandatory-location-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-TRUST-003"]
+    },
+    {
+      "id": "publication-safety-override-disclosure-invalid",
+      "kind": "publication-safety-source-scenario",
+      "path": "focused/invalid/publication-safety-override-disclosure-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-TRUST-003"]
+    },
+    {
+      "id": "publication-safety-source-valid",
+      "kind": "publication-safety-source-scenario",
+      "path": "focused/valid/publication-safety-source-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "trust-boundary-authority-invalid",
+      "kind": "trust-boundary-source-scenario",
+      "path": "focused/invalid/trust-boundary-authority-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-TRUST-001"]
+    },
+    {
+      "id": "trust-boundary-navigation-denial-missing-invalid",
+      "kind": "trust-boundary-source-scenario",
+      "path": "focused/invalid/trust-boundary-navigation-denial-missing-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-TRUST-001"]
+    },
+    {
+      "id": "trust-boundary-source-valid",
+      "kind": "trust-boundary-source-scenario",
+      "path": "focused/valid/trust-boundary-source-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "trust-boundary-structure-invalid",
+      "kind": "trust-boundary-source-scenario",
+      "path": "focused/invalid/trust-boundary-structure-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-TRUST-002"]
+    },
+    {
+      "id": "payload-object-openness-missing-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/payload-object-openness-missing-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-005"]
+    },
+    {
+      "id": "payload-recursive-replacement-coexists-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/payload-recursive-replacement-coexists-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-004"]
+    },
+    {
+      "id": "payload-root-nullable-mismatch-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/payload-root-nullable-mismatch-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-001"]
+    },
+    {
+      "id": "payload-root-receive-presence-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/payload-root-receive-presence-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-001"]
+    },
+    {
+      "id": "payload-root-scalar-row-missing-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/payload-root-scalar-row-missing-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-005"]
+    },
+    {
+      "id": "payload-root-send-required-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/payload-root-send-required-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-001"]
+    },
+    {
+      "id": "payload-root-shapes-and-recursive-unsupported-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/payload-root-shapes-and-recursive-unsupported-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "sentence-adjacent-japanese-valid",
+      "kind": "sentence-line",
+      "path": "focused/valid/sentence-adjacent-japanese-valid.md",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "sentence-literal-inline-terminator-valid",
+      "kind": "sentence-line",
+      "path": "focused/valid/sentence-literal-inline-terminator-valid.md",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "sentence-three-terminators-invalid",
+      "kind": "sentence-line",
+      "path": "focused/invalid/sentence-three-terminators-invalid.md",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-PARSE-004"]
+    },
+    {
+      "id": "sentence-two-lines-invalid",
+      "kind": "sentence-line",
+      "path": "focused/invalid/sentence-two-lines-invalid.md",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-PARSE-004"]
+    },
+    {
+      "id": "sentence-unterminated-invalid",
+      "kind": "sentence-line",
+      "path": "focused/invalid/sentence-unterminated-invalid.md",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-PARSE-004"]
+    },
+    {
+      "id": "sentence-operation-message-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/sentence-operation-message-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "sentence-operation-unterminated-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/sentence-operation-unterminated-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-OP-002"]
+    },
+    {
+      "id": "sentence-operation-three-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/sentence-operation-three-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-OP-002"]
+    },
+    {
+      "id": "sentence-message-unterminated-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/sentence-message-unterminated-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-003"]
+    },
+    {
+      "id": "sentence-message-abbreviation-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/sentence-message-abbreviation-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-003"]
+    },
+    {
+      "id": "table-extension-columns-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/table-extension-columns-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "table-extension-column-before-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/table-extension-column-before-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-001"]
+    },
+    {
+      "id": "table-extension-column-between-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/table-extension-column-between-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-001"]
+    },
+    {
+      "id": "schema-custom-format-projection-invalid",
+      "kind": "schema-field-source-scenario",
+      "path": "source/focused/schema-custom-format-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-005"]
+    },
+    {
+      "id": "schema-example-projection-invalid",
+      "kind": "schema-example-source-scenario",
+      "path": "source/focused/schema-example-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-005"]
+    },
+    {
+      "id": "schema-example-projection-valid",
+      "kind": "schema-example-source-scenario",
+      "path": "source/focused/schema-example-projection-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "partial-collection-no-sibling-form-invalid",
+      "kind": "partial-collection-source-scenario",
+      "path": "source/focused/partial-collection-no-sibling-form-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-INC-005"]
+    },
+    {
+      "id": "partial-collection-source-valid",
+      "kind": "partial-collection-source-scenario",
+      "path": "source/focused/partial-collection-source-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "partial-collection-synthetic-member-invalid",
+      "kind": "partial-collection-source-scenario",
+      "path": "source/focused/partial-collection-synthetic-member-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-INC-004"]
+    },
+    {
+      "id": "adapter-defined-header-schema-projection-invalid",
+      "kind": "adapter-source-scenario",
+      "path": "source/focused/adapter-defined-header-schema-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-ADAPTER-003"]
+    },
+    {
+      "id": "adapter-defined-header-schema-valid",
+      "kind": "adapter-source-scenario",
+      "path": "source/focused/adapter-defined-header-schema-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "adapter-header-encoding-projection-invalid",
+      "kind": "adapter-source-scenario",
+      "path": "source/focused/adapter-header-encoding-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-ADAPTER-003"]
+    },
+    {
+      "id": "adapter-parameterized-wire-projection-invalid",
+      "kind": "adapter-source-scenario",
+      "path": "source/focused/adapter-parameterized-wire-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-ADAPTER-002"]
+    },
+    {
+      "id": "adapter-wire-header-projection-valid",
+      "kind": "adapter-source-scenario",
+      "path": "source/focused/adapter-wire-header-projection-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "adapter-publication-scope-projection-invalid",
+      "kind": "adapter-publication-source-scenario",
+      "path": "source/focused/adapter-publication-scope-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-ADAPTER-004"]
+    },
+    {
+      "id": "adapter-publication-scope-valid",
+      "kind": "adapter-publication-source-scenario",
+      "path": "source/focused/adapter-publication-scope-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "media-type-canonicalization-projection-invalid",
+      "kind": "adapter-source-scenario",
+      "path": "source/focused/media-type-canonicalization-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-ADAPTER-002"]
+    },
+    {
+      "id": "media-type-canonicalization-valid",
+      "kind": "adapter-source-scenario",
+      "path": "source/focused/media-type-canonicalization-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "payload-media-identity-projection-invalid",
+      "kind": "payload-media-identity-source-scenario",
+      "path": "source/focused/payload-media-identity-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-ADAPTER-002"]
+    },
+    {
+      "id": "payload-media-identity-valid",
+      "kind": "payload-media-identity-source-scenario",
+      "path": "source/focused/payload-media-identity-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "schema-adapter-duplicate-mapping-projection-invalid",
+      "kind": "adapter-source-scenario",
+      "path": "source/focused/schema-adapter-duplicate-mapping-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-ADAPTER-001"]
+    },
+    {
+      "id": "schema-adapter-targets-valid",
+      "kind": "adapter-source-scenario",
+      "path": "source/focused/schema-adapter-targets-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "schema-format-default-projection-valid",
+      "kind": "schema-field-source-scenario",
+      "path": "source/focused/schema-format-default-projection-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "sources-direct-columns-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/sources-direct-columns-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-SRC-001"]
+    },
+    {
+      "id": "sources-direct-duplicate-id-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/sources-direct-duplicate-id-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-SRC-002"]
+    },
+    {
+      "id": "sources-direct-known-revision-none-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/sources-direct-known-revision-none-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "source-api-identity-resolution-valid",
+      "kind": "source-api-identity-scenario",
+      "path": "source/focused/source-api-identity-resolution-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "source-api-identity-derivation-invalid",
+      "kind": "source-api-identity-scenario",
+      "path": "source/focused/source-api-identity-derivation-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-SRC-003"]
+    },
+    {
+      "id": "source-api-identity-conflict-invalid",
+      "kind": "source-api-identity-scenario",
+      "path": "source/focused/source-api-identity-conflict-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-SRC-003"]
+    },
+    {
+      "id": "sources-api-identity-version-markers-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/sources-api-identity-version-markers-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "sources-version-marker-source-id-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/sources-version-marker-source-id-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-SRC-003"]
+    },
+    {
+      "id": "sources-api-marker-order-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/sources-api-marker-order-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-SRC-003"]
+    },
+    {
+      "id": "sources-conventions-marker-order-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/sources-conventions-marker-order-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-SRC-003"]
+    },
+    {
+      "id": "sources-conventions-marker-placement-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/sources-conventions-marker-placement-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-SRC-003"]
+    },
+    {
+      "id": "sources-conventions-orphan-marker-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/sources-conventions-orphan-marker-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-SRC-003"]
+    },
+    {
+      "id": "sources-conventions-whole-unknown-markers-valid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/valid/sources-conventions-whole-unknown-markers-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "sources-direct-unknown-api-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/sources-direct-unknown-api-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "sources-revision-sha-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/sources-revision-sha-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-SRC-004"]
+    },
+    {
+      "id": "sources-shard-bounds-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/sources-shard-bounds-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-SRC-006"]
+    },
+    {
+      "id": "source-shard-provenance-fixed-point-valid",
+      "kind": "source-shard-provenance-scenario",
+      "path": "source/focused/source-shard-provenance-fixed-point-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "source-shard-provenance-omission-invalid",
+      "kind": "source-shard-provenance-scenario",
+      "path": "source/focused/source-shard-provenance-omission-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-SRC-005"]
+    },
+    {
+      "id": "sources-sharded-cycle-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/sources-sharded-cycle-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "sources-sharded-duplicate-row-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/sources-sharded-duplicate-row-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-SRC-007"]
+    },
+    {
+      "id": "sources-sharded-missing-row-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/sources-sharded-missing-row-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-SRC-007"]
+    },
+    {
+      "id": "sources-sharded-overlap-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/sources-sharded-overlap-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "sources-source-refs-missing-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/sources-source-refs-missing-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-SRC-005"]
+    },
+    {
+      "id": "sources-unknown-conventions-repeat-missing-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/sources-unknown-conventions-repeat-missing-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-SRC-003"]
+    },
+    {
+      "id": "sources-unknown-marker-missing-invalid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/invalid/sources-unknown-marker-missing-invalid",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-SRC-003"]
+    },
+    {
+      "id": "behavior-marker-group-split-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/behavior-marker-group-split-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-OP-003"]
+    },
+    {
+      "id": "behavior-marker-order-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/behavior-marker-order-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-OP-003"]
+    },
+    {
+      "id": "post-table-marker-groups-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/post-table-marker-groups-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "post-table-marker-collection-order-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/post-table-marker-collection-order-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-OP-004"]
+    },
+    {
+      "id": "post-table-marker-rank-order-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/post-table-marker-rank-order-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-OP-004"]
+    },
+    {
+      "id": "post-table-marker-unicode-order-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/post-table-marker-unicode-order-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-FAIL-002"]
+    },
+    {
+      "id": "post-table-marker-reply-order-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/post-table-marker-reply-order-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-REPLY-002"]
+    },
+    {
+      "id": "post-table-marker-group-split-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/post-table-marker-group-split-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-OP-004"]
+    },
+    {
+      "id": "canonical-deviations-deprecation-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/canonical-deviations-deprecation-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "operation-deviation-incomplete-states-valid",
+      "kind": "task-scoped-document-set",
+      "path": "focused/valid/operation-deviation-incomplete-states-valid",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "deprecated-summary-mismatch-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/deprecated-summary-mismatch-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-OP-002"]
+    },
+    {
+      "id": "deviation-failure-shape-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/deviation-failure-shape-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-FAIL-003"]
+    },
+    {
+      "id": "deviation-message-heading-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/deviation-message-heading-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-003"]
+    },
+    {
+      "id": "deviation-order-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/deviation-order-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-OP-003"]
+    },
+    {
+      "id": "deviation-related-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/deviation-related-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-OP-001"]
+    },
+    {
+      "id": "deviation-split-example-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/deviation-split-example-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-004"]
+    },
+    {
+      "id": "deviation-split-payload-sequence-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/deviation-split-payload-sequence-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-004"]
+    },
+    {
+      "id": "deviation-split-post-table-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/deviation-split-post-table-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-MSG-004"]
+    },
+    {
+      "id": "deviation-split-table-invalid",
+      "kind": "task-scoped-document-set-mutation",
+      "path": "focused/invalid/deviation-split-table-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-OP-004"]
+    },
+    {
+      "id": "language-localized-structure-invalid",
+      "kind": "language-structure-source-scenario",
+      "path": "focused/invalid/language-localized-structure-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-LANG-001"]
+    },
+    {
+      "id": "language-mixed-prose-invalid",
+      "kind": "language-structure-source-scenario",
+      "path": "focused/invalid/language-mixed-prose-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-LANG-001"]
+    },
+    {
+      "id": "language-structure-source-valid",
+      "kind": "language-structure-source-scenario",
+      "path": "focused/valid/language-structure-source-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "implementation-readiness-capability-matrix-valid",
+      "kind": "implementation-readiness-source-scenario",
+      "path": "focused/valid/implementation-readiness-capability-matrix-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "implementation-readiness-required-workflow-valid",
+      "kind": "implementation-readiness-source-scenario",
+      "path": "focused/valid/implementation-readiness-required-workflow-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "implementation-readiness-projection-invalid",
+      "kind": "implementation-readiness-source-scenario",
+      "path": "focused/invalid/implementation-readiness-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-INC-003"]
+    },
+    {
+      "id": "implementation-readiness-required-workflow-projection-invalid",
+      "kind": "implementation-readiness-source-scenario",
+      "path": "focused/invalid/implementation-readiness-required-workflow-projection-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-INC-003"]
+    },
+    {
+      "id": "routing-provenance-closure-valid",
+      "kind": "routing-provenance-source-scenario",
+      "path": "source/focused/routing-provenance-closure-valid.json",
+      "expected": "valid",
+      "expected_rule_ids": []
+    },
+    {
+      "id": "routing-provenance-closure-invalid",
+      "kind": "routing-provenance-source-scenario",
+      "path": "source/focused/routing-provenance-closure-invalid.json",
+      "expected": "invalid",
+      "expected_rule_ids": ["DM-IDX-007"]
+    }
+  ]
+}

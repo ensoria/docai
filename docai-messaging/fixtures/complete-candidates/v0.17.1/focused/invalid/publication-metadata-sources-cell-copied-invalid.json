@@ -1,0 +1,40 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "publication-metadata",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "sources-cell-copied",
+        "factRole": "mandatory-catalog-cell",
+        "featureClass": "source location",
+        "source": {
+          "value": "FIXTURE-PRIVATE-CONTRACT-VALUE",
+          "scope": "partner-contract",
+          "classification": "credential"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "emit-exact",
+          "emittedValue": "FIXTURE-PRIVATE-CONTRACT-VALUE",
+          "coverage": "complete",
+          "knowledge": "complete"
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/publicationMetadataExpectations/0",
+      "equals": {
+        "caseId": "sources-cell-copied",
+        "outcome": "generation-failure",
+        "reason": "publication-safe-value-unavailable"
+      }
+    }
+  ]
+}

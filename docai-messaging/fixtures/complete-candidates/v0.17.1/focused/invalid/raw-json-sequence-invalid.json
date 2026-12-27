@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**media_type**: application/octet-stream",
+      "to": "**media_type**: application/json-seq"
+    }
+  ],
+  "assertions": []
+}

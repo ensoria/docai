@@ -1,0 +1,78 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "effective-domain-overlap",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":[\"number\",\"null\"],\"anyOf\":[{\"allOf\":[{\"type\":\"number\"},{\"type\":\"integer\"}]},{\"allOf\":[{\"type\":\"number\"},{\"type\":\"integer\"}]}]}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "variantRule": {
+          "kind": "untagged",
+          "branches": [
+            {
+              "selector": "first",
+              "exampleSource": "1"
+            },
+            {
+              "selector": "second",
+              "exampleSource": "2"
+            }
+          ]
+        },
+        "projected": {
+          "outcome": "validated-variants",
+          "reason": null,
+          "example": null,
+          "issues": [],
+          "variantMapping": {
+            "keyword": "anyOf",
+            "kind": "untagged",
+            "branches": [
+              {
+                "path": "#/anyOf/0",
+                "selector": "first",
+                "exampleSource": "1",
+                "domains": [
+                  "integer"
+                ]
+              },
+              {
+                "path": "#/anyOf/1",
+                "selector": "second",
+                "exampleSource": "2",
+                "domains": [
+                  "integer"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "effective-domain-overlap",
+        "outcome": "generation-failure",
+        "reason": "exact-variant-mapping-unavailable",
+        "example": null,
+        "issues": [
+          {
+            "path": "#",
+            "keyword": "anyOf",
+            "reason": "exact-variant-mapping-unavailable",
+            "placement": "unresolved"
+          }
+        ]
+      }
+    }
+  ]
+}

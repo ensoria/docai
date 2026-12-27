@@ -10,6 +10,7 @@ import { runCompleteFixtureCorpus } from "../lib/complete-corpus.mjs";
 import { readCorpusJson } from "../lib/complete-corpus-contract.mjs";
 import { validateCompleteFixtureRecipe } from "../lib/complete-fixture-validator.mjs";
 import { validateCompleteSourceFixture } from "../lib/complete-source-fixture-validator.mjs";
+import { parseOpeningMetadata } from "../lib/metadata.mjs";
 
 const checker = fileURLToPath(new URL("../check-complete-fixtures.mjs", import.meta.url));
 function sourceFixture(t) {
@@ -30,6 +31,42 @@ function saveSource(f) {
   write(f.root, "cases.json", f.manifest);
   write(f.root, f.manifest.cases[0].path, f.recipe);
 }
+test("source catalog keeps AsyncAPI specification separate when contract version is missing", t => {
+  const { root, manifest } = sourceFixture(t);
+  const entry = manifest.cases[0];
+  const expected = {
+    specification: "AsyncAPI 3.1.0",
+    api: "urn:example:shipping",
+    contractVersion: "unknown",
+    markers: ["**unknown**: API contract version for source shipping requires authoritative API contract version input"],
+    knowledge: "requires-input"
+  };
+  const recipe = { mode: "source-scenario", evaluator: "asyncapi-source-catalog", scenario: {
+    docaiMessagingVersion: "0.17.1",
+    cases: [{ caseId: "missing-contract", sourceId: "shipping",
+      source: { asyncapi: "3.1.0", id: "urn:example:shipping", info: { title: "Shipping" } },
+      projected: expected }]
+  }, assertions: [{ pointer: "/sourceCatalogExpectations/0", equals: { caseId: "missing-contract", ...expected } }] };
+  write(root, entry.path, recipe);
+  assert.deepEqual(validateCompleteSourceFixture(root, entry).diagnostics, []);
+  recipe.scenario.cases[0].projected = { ...expected, contractVersion: "3.1.0" };
+  write(root, entry.path, recipe);
+  assert.deepEqual(validateCompleteSourceFixture(root, entry).diagnostics.map(item => item.ruleId), ["DM-SRC-003"]);
+  recipe.scenario.cases[0].source.info.version = null;
+  write(root, entry.path, recipe);
+  assert.throws(() => validateCompleteSourceFixture(root, entry), /contract version/);
+  for (const reserved of ["unknown", "none"]) {
+    const { source } = recipe.scenario.cases[0];
+    source.info.version = reserved;
+    write(root, entry.path, recipe);
+    assert.throws(() => validateCompleteSourceFixture(root, entry), /contract version/);
+    delete source.info.version;
+    source.id = reserved;
+    write(root, entry.path, recipe);
+    assert.throws(() => validateCompleteSourceFixture(root, entry), /API identity/);
+    source.id = "urn:example:shipping";
+  }
+});
 test("source scenario derives adapter facts from source and preserves input bytes", t => {
   const f = sourceFixture(t); saveSource(f);
   const before = snapshot(f.root), result = runCompleteFixtureCorpus(f.root);
@@ -105,6 +142,199 @@ test("repairing only the beyond-IEEE754 example restores pair equivalence", t =>
     .replace('{"n":9007199254740993,', '{"n":9007199254740992,');
   write(root, entry.path, recipe);
   assert.deepEqual(validateCompleteFixtureRecipe(root, entry).diagnostics, []);
+});
+test("publication example facts and diagnostics omit classified values", () => {
+  const manifest = readCorpusJson(path.join(candidate, "cases.json"));
+  for (const id of ["publication-example-source-selection-valid", "publication-example-nested-protected-string-copied-invalid"]) {
+    const entry = manifest.cases.find(item => item.id === id);
+    const result = validateCompleteSourceFixture(candidate, entry);
+    assert.deepEqual(result.diagnostics.map(item => item.ruleId), entry.expected_rule_ids);
+    assert.doesNotMatch(JSON.stringify(result), /evt_withheld|evt_withh\\u0065ld/);
+  }
+});
+test("publication example rejects protected values in public scenario fields", t => {
+  const root = copyCandidate(t);
+  const manifest = readCorpusJson(path.join(root, "cases.json"));
+  const entry = manifest.cases.find(item => item.id === "publication-example-protected-clone-copied-invalid");
+  const recipe = readCorpusJson(path.join(root, entry.path));
+  const original = recipe.scenario.cases[0];
+  original.distributionPolicy.protectedStrings = ["evt_withheld"];
+
+  for (const [fields, message] of [
+    [{ schemaSource: '{"type":"object","properties":{"evt_withh\\u0065ld":{"unknownKeyword":true}}}' }, /schema must be publication-safe/],
+    [{ caseId: "evt_withheld" }, /case ID must be publication-safe/],
+    [{ missingBusinessInput: "evt_withheld" }, /business input label must be publication-safe/]
+  ]) {
+    recipe.scenario.cases[0] = { ...original, ...fields };
+    write(root, entry.path, recipe);
+    assert.throws(() => validateCompleteSourceFixture(root, entry), error => {
+      assert.match(error.message, message);
+      assert.doesNotMatch(error.message, /evt_withheld/);
+      return true;
+    });
+  }
+});
+test("publication example refuses an authorized source alias of a prohibited synthetic value", t => {
+  const root = copyCandidate(t);
+  const manifest = readCorpusJson(path.join(root, "cases.json"));
+  const entry = manifest.cases.find(item => item.id === "publication-example-protected-clone-copied-invalid");
+  const recipe = readCorpusJson(path.join(root, entry.path));
+  const item = recipe.scenario.cases[0];
+  item.sourceExample.classification = "non-secret";
+  item.syntheticExample.classification = "credential";
+  item.projected.example = { origin: "source", valueSource: item.sourceExample.valueSource };
+  write(root, entry.path, recipe);
+  const result = validateCompleteSourceFixture(root, entry);
+  assert.deepEqual(result.diagnostics.map(item => item.ruleId), ["DM-TRUST-003"]);
+  assert.doesNotMatch(JSON.stringify(result), /evt_withheld/);
+});
+test("publication metadata facts and diagnostics omit withheld values", () => {
+  const manifest = readCorpusJson(path.join(candidate, "cases.json"));
+  for (const entry of manifest.cases.filter(item =>
+    item.kind === "complete-source-scenario" && item.id.startsWith("publication-metadata-"))) {
+    const result = validateCompleteSourceFixture(candidate, entry);
+    assert.deepEqual(result.diagnostics.map(item => item.ruleId), entry.expected_rule_ids, entry.id);
+    assert.doesNotMatch(JSON.stringify(result), /FIXTURE-PRIVATE|prohibitedOutputValues/, entry.id);
+  }
+});
+test("message correlation evidence requires unique exact represented locations", t => {
+  const root = copyCandidate(t);
+  const manifest = readCorpusJson(path.join(root, "cases.json"));
+  const entry = manifest.cases.find(item => item.id === "message-correlation-exact-locations-valid");
+  assert.deepEqual(validateCompleteSourceFixture(root, entry).diagnostics, []);
+  const recipe = readCorpusJson(path.join(root, entry.path));
+  const { representedRows } = recipe.scenario.cases[0];
+  const { part, scope, path: tokens } = representedRows[0];
+  representedRows.push({ scope, part, path: [...tokens] });
+  write(root, entry.path, recipe);
+  assert.throws(() => validateCompleteSourceFixture(root, entry), /represented correlation locations must contain unique strings/);
+});
+test("adapter contract witnesses distinguish exact selections and rejected claims", () => {
+  const manifest = readCorpusJson(path.join(candidate, "cases.json"));
+  const entries = manifest.cases.filter(item => item.id.startsWith("adapter-contract-"));
+  assert.ok(entries.length > 0);
+  for (const entry of entries) {
+    const { diagnostics } = validateCompleteSourceFixture(candidate, entry);
+    assert.deepEqual(diagnostics.map(item => item.ruleId), entry.expected_rule_ids, entry.id);
+  }
+});
+test("binding scope witnesses preserve local outcomes across all source placements", () => {
+  const manifest = readCorpusJson(path.join(candidate, "cases.json"));
+  const entries = manifest.cases.filter(item => item.kind === "complete-source-scenario" && item.id.startsWith("binding-scope-"));
+  assert.ok(entries.length > 0);
+  for (const entry of entries) {
+    const { diagnostics } = validateCompleteSourceFixture(candidate, entry);
+    assert.deepEqual(diagnostics.map(item => item.ruleId), entry.expected_rule_ids, entry.id);
+  }
+});
+test("profile fallback reads an unknown profile without admitting it to ordinary validation", () => {
+  const manifest = readCorpusJson(path.join(candidate, "cases.json"));
+  const entry = manifest.cases.find(item => item.id === "profile-fallback-reader-decisions-valid");
+  const recipe = readCorpusJson(path.join(candidate, entry.path));
+  const opening = recipe.scenario.cases[0].indexes[0].index.split("\n")[0];
+  assert.equal(parseOpeningMetadata(opening).value, null);
+  const { diagnostics, facts } = validateCompleteSourceFixture(candidate, entry);
+  assert.deepEqual(diagnostics, []);
+  assert.equal(facts.profileFallbackExpectations[0].selectedRoot, "full");
+});
+test("context placement rejects forbidden source context targets", t => {
+  const root = copyCandidate(t);
+  const manifest = readCorpusJson(path.join(root, "cases.json"));
+  const entry = manifest.cases.find(item => item.id === "context-placement-workflow-and-inline-valid");
+  const recipe = readCorpusJson(path.join(root, entry.path));
+  assert.deepEqual(validateCompleteSourceFixture(root, entry).diagnostics, []);
+  const original = recipe.scenario.cases[0].contexts[0].path;
+  for (const forbidden of ["INDEX.md", "CONVENTIONS.md", "channels/alpha.md", "indexes/operations-broad.md"]) {
+    const item = recipe.scenario.cases[0];
+    item.contexts[0].path = forbidden;
+    item.trustedTask.authorizedPaths = item.trustedTask.authorizedPaths.map(path => path === original ? forbidden : path);
+    write(root, entry.path, recipe);
+    assert.throws(() => validateCompleteSourceFixture(root, entry), /invalid context source/);
+    item.trustedTask.authorizedPaths = item.trustedTask.authorizedPaths.map(path => path === forbidden ? original : path);
+  }
+});
+test("convention dependency proof cannot select a workflow outside the supplemental list", t => {
+  const root = copyCandidate(t);
+  const manifest = readCorpusJson(path.join(root, "cases.json"));
+  const entry = manifest.cases.find(item => item.id === "convention-dependency-reader-decisions-valid");
+  assert.deepEqual(validateCompleteSourceFixture(root, entry).diagnostics, []);
+  const recipe = readCorpusJson(path.join(root, entry.path));
+  const item = recipe.scenario.cases[0];
+  item.task.selectedSupplemental = ["workflows/sequence.md"];
+  write(root, entry.path, recipe);
+  assert.throws(() => validateCompleteSourceFixture(root, entry), /invalid supplemental workflow selection/);
+});
+test("composed variant witnesses prove effective discriminators and branch domains", () => {
+  const manifest = readCorpusJson(path.join(candidate, "cases.json"));
+  const entries = manifest.cases.filter(item => item.id.startsWith("schema-composed-variant-"));
+  assert.ok(entries.length > 0);
+  for (const entry of entries) {
+    const { diagnostics } = validateCompleteSourceFixture(candidate, entry);
+    assert.deepEqual(diagnostics.map(item => item.ruleId), entry.expected_rule_ids, entry.id);
+  }
+});
+test("native discriminator witnesses derive named inheritance and exact tag overrides", () => {
+  const manifest = readCorpusJson(path.join(candidate, "cases.json"));
+  const entries = manifest.cases.filter(item => item.id.startsWith("schema-native-discriminator-"));
+  assert.ok(entries.length > 0);
+  for (const entry of entries) {
+    const { diagnostics } = validateCompleteSourceFixture(candidate, entry);
+    assert.deepEqual(diagnostics.map(item => item.ruleId), entry.expected_rule_ids, entry.id);
+  }
+});
+test("direct schema field mapping witnesses preserve source and paired document contracts", () => {
+  const manifest = readCorpusJson(path.join(candidate, "cases.json"));
+  const entries = manifest.cases.filter(item => item.id.startsWith("schema-field-mapping-"));
+  assert.equal(entries.length, 25);
+  for (const entry of entries) {
+    const validate = entry.kind === "complete-source-scenario"
+      ? validateCompleteSourceFixture : validateCompleteFixtureRecipe;
+    const { diagnostics } = validate(candidate, entry);
+    assert.deepEqual(diagnostics.map(item => item.ruleId), entry.expected_rule_ids, entry.id);
+  }
+});
+test("composed schema field mapping witnesses retain each conjunct's effective contract", () => {
+  const manifest = readCorpusJson(path.join(candidate, "cases.json"));
+  const entries = manifest.cases.filter(item => item.id.startsWith("schema-intersection-field-"));
+  assert.equal(entries.length, 23);
+  for (const entry of entries) {
+    const { diagnostics } = validateCompleteSourceFixture(candidate, entry);
+    assert.deepEqual(diagnostics.map(item => item.ruleId), entry.expected_rule_ids, entry.id);
+  }
+});
+test("variant overlap witnesses prove constraint disjointness and explicit branch selection", () => {
+  const manifest = readCorpusJson(path.join(candidate, "cases.json"));
+  const entries = manifest.cases.filter(item => item.id.startsWith("schema-variant-overlap-"));
+  assert.equal(entries.length, 38);
+  for (const entry of entries) {
+    const validate = entry.kind === "complete-source-scenario"
+      ? validateCompleteSourceFixture : validateCompleteFixtureRecipe;
+    const { diagnostics } = validate(candidate, entry);
+    assert.deepEqual(diagnostics.map(item => item.ruleId), entry.expected_rule_ids, entry.id);
+  }
+});
+test("message trait witnesses resolve component headers and preserve target precedence", () => {
+  const manifest = readCorpusJson(path.join(candidate, "cases.json"));
+  const entries = manifest.cases.filter(item => item.id.startsWith("schema-trait-resolution-"));
+  assert.equal(entries.length, 23);
+  for (const entry of entries) {
+    const validate = entry.kind === "complete-source-scenario"
+      ? validateCompleteSourceFixture : validateCompleteFixtureRecipe;
+    const { diagnostics } = validate(candidate, entry);
+    assert.deepEqual(diagnostics.map(item => item.ruleId), entry.expected_rule_ids, entry.id);
+  }
+});
+test("projection-drift recipes cannot use publication-scoped example adapters", t => {
+  const root = copyCandidate(t), manifest = readCorpusJson(path.join(root, "cases.json"));
+  const entry = manifest.cases.find(item => item.id === "profile-equivalence-projection-digest-only-invalid");
+  assert.deepEqual(validateCompleteFixtureRecipe(root, entry).diagnostics.map(item => item.ruleId), ["DM-PROFILE-001"]);
+  const recipe = readCorpusJson(path.join(root, entry.path));
+  recipe.changes = recipe.changes.filter(change => change.path === "INDEX.md");
+  write(root, entry.path, recipe);
+
+  const { diagnostics, facts } = validateCompleteFixtureRecipe(root, entry);
+  assert.deepEqual([...new Set(diagnostics.map(item => item.ruleId))], ["DM-MSG-004"]);
+  assert.equal(facts.completeProfilePair, null);
 });
 for (const [label, mutate, pattern] of [
   ["unknown evaluator", f => { f.recipe.evaluator = "constructor"; }, /evaluator/],
@@ -297,6 +527,39 @@ test("complete corpus reloads exact semantic mutations and preserves the origina
   assert.equal(result.passed, 1, result.report);
   assert.deepEqual(snapshot(root), before);
 });
+test("complete corpus replays malformed UTF-8 and reports its unusable reference as a cascade", (t) => {
+  const { root, recipe, manifest } = fixture(t);
+  const entry = { ...manifest.cases[0], kind: "complete-full", expected: "invalid" };
+  recipe.mode = "task-scoped";
+  recipe.changes = [{ profile: "full", path: "references/middle-operations.md", operation: "replace",
+    from: "Cafe", toBase64: "wyg=" }];
+  recipe.assertions = [];
+  write(root, entry.path, recipe);
+  const before = snapshot(root);
+  const result = validateCompleteFixtureRecipe(root, entry);
+  assert.deepEqual(result.diagnostics.map(({ ruleId, cascade }) => [ruleId, cascade]), [
+    ["DM-ID-004", false], ["DM-IDX-005", true]
+  ]);
+  assert.deepEqual(snapshot(root), before);
+});
+test("complete corpus rejects ambiguous and noncanonical binary replacements", (t) => {
+  const { root, recipe, manifest } = fixture(t);
+  const entry = { ...manifest.cases[0], kind: "complete-full" };
+  const change = { profile: "full", path: "references/middle-operations.md", operation: "replace", from: "Cafe" };
+  recipe.mode = "task-scoped";
+  recipe.changes = [{ ...change, to: "Cafe", toBase64: "wyg=" }];
+  write(root, entry.path, recipe);
+  assert.throws(() => validateCompleteFixtureRecipe(root, entry), /one replacement/);
+  recipe.changes = [{ ...change, toBase64: "wyh=" }];
+  write(root, entry.path, recipe);
+  assert.throws(() => validateCompleteFixtureRecipe(root, entry), /canonical Base64/);
+  recipe.changes = [{ ...change, to: "aaaaa" }, { ...change, from: "aaaa", toBase64: "wyg=" }];
+  write(root, entry.path, recipe);
+  assert.throws(() => validateCompleteFixtureRecipe(root, entry), /exact anchor mismatch/);
+  recipe.changes = [{ ...change, to: "🧪" }, { ...change, from: "\ud83e", toBase64: "wyg=" }];
+  write(root, entry.path, recipe);
+  assert.throws(() => validateCompleteFixtureRecipe(root, entry), /surrogate/);
+});
 for (const [name, mutate, pattern] of [
   ["unknown manifest fields", f => { f.manifest.surprise = true; }, /manifest/],
   ["missing requirement", f => { f.manifest.requirements.pop(); }, /requirement/],
@@ -314,6 +577,7 @@ for (const [name, mutate, pattern] of [
 });
 for (const [name, mutate, pattern] of [
   ["unknown recipe fields", r => { r.extra = true; }, /recipe/],
+  ["semantic selection on a profile pair", r => { r.workflowSemanticPaths = []; }, /one profile/],
   ["whole-set mutation masquerade", r => { r.changes = [{ profile: "full", path: "INDEX.md", operation: "remove" }]; }, /mode/],
   ["missing fact pointer", r => { r.assertions[0].pointer = "/missing"; }, /fact-mismatch/],
   ["escaping mutation path", r => { r.mode = "task-scoped"; r.changes = [{ profile: "full", path: "../outside.md", operation: "remove" }]; }, /path/],
@@ -323,6 +587,16 @@ for (const [name, mutate, pattern] of [
   const result = runCompleteFixtureCorpus(root);
   assert.equal(result.failed, 1);
   assert.match(result.report, pattern);
+});
+test("complete corpus rejects unsafe workflow semantic path input", (t) => {
+  const { root, manifest, recipe } = fixture(t);
+  manifest.cases[0].kind = "complete-full";
+  recipe.workflowSemanticPaths = ["../outside.md"];
+  write(root, "cases.json", manifest);
+  write(root, manifest.cases[0].path, recipe);
+  const result = runCompleteFixtureCorpus(root);
+  assert.equal(result.failed, 1);
+  assert.match(result.report, /unsafe path/);
 });
 test("complete corpus CLI exposes incomplete coverage and strict failure without writing inputs", (t) => {
   const { root } = fixture(t), before = snapshot(root);
@@ -334,19 +608,27 @@ test("complete corpus CLI exposes incomplete coverage and strict failure without
   assert.equal(strict.status, 1);
   assert.deepEqual(snapshot(root), before);
 });
-test("initial versioned complete corpus exercises all fifteen complete rules with positive and negative evidence", () => {
+test("versioned complete corpus exercises every complete rule with positive and negative evidence", () => {
   const before = snapshot(candidate);
   const result = runCompleteFixtureCorpus(candidate);
   assert.equal(result.failed, 0, result.report);
   assert.equal(result.exitCode, 0, result.report);
   const rules = JSON.parse(fs.readFileSync(new URL("../../fixtures/rules.json", import.meta.url), "utf8"))
     .rules.filter(entry => entry.scope === "complete").map(entry => entry.rule_id);
-  assert.equal(rules.length, 15);
   for (const rule of rules) {
     assert.ok(result.ruleCoverage[rule].valid.length > 0, `${rule}: missing positive evidence`);
     assert.ok(result.ruleCoverage[rule].invalid.length > 0, `${rule}: missing negative evidence`);
   }
-  assert.equal(result.coverage.open.length, 38);
+  assert.deepEqual(result.coverage.open.map(row => row.id), []);
+  assert.deepEqual(result.coverage.rows.filter(row => row.covered).map(row => row.id),
+    ["R8-COMPLETE-001", "R8-COMPLETE-002", "R8-COMPLETE-003", "R8-COMPLETE-004", "R8-COMPLETE-005", "R8-COMPLETE-006",
+      "R8-COMPLETE-007", "R8-COMPLETE-008", "R8-COMPLETE-009", "R8-COMPLETE-010", "R8-COMPLETE-011", "R8-COMPLETE-012", "R8-COMPLETE-013",
+      "R8-COMPLETE-014", "R8-COMPLETE-015",
+      "R8-COMPLETE-016", "R8-COMPLETE-017",
+      "R8-COMPLETE-018", "R8-COMPLETE-019", "R8-COMPLETE-020", "R8-COMPLETE-021", "R8-COMPLETE-022", "R8-COMPLETE-023", "R8-COMPLETE-024", "R8-COMPLETE-025",
+      "R8-COMPLETE-026", "R8-COMPLETE-027", "R8-COMPLETE-028", "R8-COMPLETE-029", "R8-COMPLETE-030", "R8-COMPLETE-031",
+      "R8-COMPLETE-032", "R8-COMPLETE-033", "R8-COMPLETE-034", "R8-COMPLETE-035", "R8-COMPLETE-036",
+      "R8-COMPLETE-037", "R8-COMPLETE-038"]);
   assert.equal(result.publicationReady, false);
   assert.deepEqual(snapshot(candidate), before);
 });
@@ -359,10 +641,83 @@ test("versioned source and document witnesses exercise promoted contract facets"
     "exact-pair-numeric-spelling-valid", "exact-pair-beyond-ieee-invalid", "exact-variant-const-invalid",
     "exact-same-as-valid", "exact-array-order-invalid", "exact-duplicate-name-invalid",
     "exact-variant-numeric-spelling-valid", "exact-variant-beyond-ieee-invalid",
+    "exact-object-key-order-and-escaping-valid", "exact-object-member-name-invalid",
+    "exact-same-as-beyond-ieee-invalid", "exact-arbitrary-exponent-huge-spelling-valid",
+    "exact-arbitrary-exponent-unequal-invalid",
+    "exact-decoded-duplicate-member-invalid", "exact-constraint-values-valid",
+    "table-escape-and-default-reconstruction-valid", "table-escape-structural-pipe-joins-cells-invalid",
+    "table-escape-decoded-cell-drift-invalid", "table-default-reply-headers-and-payload-valid",
+    "table-default-receive-literal-none-invalid", "table-default-keeps-unknown-cell-valid",
+    "same-as-fenced-csv-unknown-literal-valid", "same-as-retrieval-extension-pair-valid",
+    "same-as-local-field-collection-unknown-invalid", "same-as-named-field-collection-unknown-invalid",
+    "same-as-backward-reply-target-valid", "same-as-wrong-direction-invalid",
+    "workflow-intro-adjacent-japanese-sentences-valid", "workflow-intro-subheading-invalid",
+    "workflow-intro-literal-url-invalid", "workflow-preconditions-nested-marker-invalid",
+    "workflow-recovery-multiple-items-valid", "workflow-recovery-soft-wrapped-item-invalid",
+    "workflow-intro-inline-autolink-valid", "workflow-intro-leading-inline-code-valid",
+    "workflow-recovery-link-definition-invalid",
+    "workflow-state-mixed-sections-valid", "workflow-state-steps-unknown-gap-invalid",
+    "workflow-state-step-nested-inline-invalid", "workflow-deviation-after-unsupported-invalid",
+    "workflow-state-transitions-header-gap-invalid", "workflow-state-transitions-body-gap-invalid",
+    "workflow-deviation-unicode-scalar-order-valid", "workflow-deviation-utf16-order-invalid",
+    "profile-equivalence-ignorable-extensions-valid", "profile-equivalence-projection-digest-only-invalid",
+    "profile-equivalence-csv-adapter-rendering-valid", "profile-equivalence-invalid-csv-rendering-invalid",
+    "profile-equivalence-order-invalid", "profile-equivalence-standard-omission-invalid",
+    "message-presence-send-field-inline-code-condition-valid", "message-presence-send-header-condition-removed-invalid",
+    "message-presence-receive-header-lost-condition-invalid", "message-presence-receive-map-missing-child-invalid",
+    "message-presence-send-header-unknown-extension-valid", "message-presence-variant-null-ancestor-valid",
+    "message-presence-send-field-inline-code-comparison-valid", "message-presence-receive-field-unknown-meaning-valid",
+    "publication-example-source-selection-valid", "publication-example-illustrative-invalid-value-invalid",
+    "publication-example-protected-clone-copied-invalid", "publication-example-constraint-invalid-synthetic-copied-invalid",
+    "publication-metadata-selection-valid", "publication-metadata-revealing-marker-invalid",
+    "publication-metadata-policy-denied-override-invalid", "publication-metadata-paired-localized-valid",
+    "publication-metadata-paired-coverage-invalid",
+    "message-correlation-exact-locations-valid", "message-correlation-header-to-payload-invalid",
+    "message-correlation-inferred-reply-matching-invalid", "message-correlation-paired-meaning-drift-invalid",
+    "adapter-contract-selection-matrix-valid", "adapter-contract-header-compatible-target-in-string-invalid",
+    "adapter-contract-wire-normalization-digest-omitted-invalid", "adapter-contract-ordinary-reader-requires-source-rule-invalid",
+    "binding-scope-reply-message-outcomes-valid", "binding-scope-inline-failure-binding-moved-invalid",
+    "binding-scope-common-failure-replacement-valid", "binding-scope-common-failure-replacement-wrong-shape-invalid",
+    "profile-fallback-reader-decisions-valid", "profile-fallback-compact-only-invalid",
+    "profile-fallback-full-digest-ignored-invalid", "profile-fallback-full-only-valid",
+    "context-placement-workflow-and-inline-valid", "context-placement-required-demoted-invalid",
+    "context-placement-reference-denied-but-loaded-invalid", "context-placement-workflow-timeout-drift-invalid",
+    "convention-dependency-reader-decisions-valid", "convention-dependency-required-recovery-omitted-invalid",
+    "convention-dependency-supplemental-closure-assumed-invalid", "convention-dependency-direct-workflow-selective-invalid",
+    "schema-composed-variant-proofs-valid", "schema-composed-variant-required-tag-lost-invalid",
+    "schema-composed-variant-effective-domain-overlap-invalid", "schema-composed-variant-branch-required-field-omitted-invalid",
+    "schema-native-discriminator-named-hierarchy-valid", "schema-native-discriminator-duplicate-tag-invalid",
+    "schema-native-discriminator-transitive-descendant-omitted-invalid", "schema-native-discriminator-reference-object-is-not-inheritance-invalid",
+    "schema-field-mapping-direct-shapes-valid", "schema-field-mapping-exact-value-narrowed-invalid",
+    "schema-field-mapping-root-map-document-valid", "schema-field-mapping-root-map-constraint-drift-invalid",
+    "schema-field-mapping-draft-annotation-document-valid", "schema-field-mapping-draft-annotation-promoted-document-invalid",
+    "schema-intersection-field-lossless-valid", "schema-intersection-field-unavailable-valid",
+    "schema-intersection-field-cross-clause-additional-ignored-invalid", "schema-intersection-field-exact-bound-weakened-invalid",
+    "schema-intersection-field-large-exponent-divisibility-lost-invalid", "schema-intersection-field-mixed-format-roles-invalid",
+    "schema-variant-overlap-constraint-disjoint-valid", "schema-variant-overlap-explicit-rules-valid",
+    "schema-variant-overlap-unavailable-rules-valid", "schema-variant-overlap-second-match-lost-invalid",
+    "schema-variant-overlap-disjoint-unrepresentable-branch-invalid", "schema-variant-overlap-tagged-unrepresentable-branch-invalid",
+    "schema-variant-overlap-all-matching-document-valid", "schema-variant-overlap-exactly-one-document-drift-invalid",
+    "schema-variant-overlap-null-domain-document-valid", "schema-variant-overlap-null-const-violation-invalid",
+    "schema-variant-overlap-null-missing-tag-invalid",
+    "schema-trait-resolution-resolved-valid", "schema-trait-resolution-target-overridden-invalid",
+    "schema-trait-resolution-unavailable-valid", "schema-trait-resolution-trait-cycle-invalid",
+    "schema-trait-resolution-header-document-valid", "schema-trait-resolution-header-document-drift-invalid",
     "raw-xml-invalid", "raw-yaml-invalid", "raw-parameterized-json-invalid",
     "binding-server-valid", "binding-server-invalid"]) {
     assert.equal(result.cases.find(item => item.id === id)?.passed, true, `${id}\n${result.report}`);
   }
   assert.equal(result.failed, 0, result.report);
-  assert.equal(result.coverage.open.length, 38);
+  for (const catalog of ["source", "operation", "workflow", "unprojected-operation"]) {
+    for (const difference of ["form", "shard-path"]) {
+      const id = `catalog-parity-${catalog}-${difference}-invalid`;
+      const witness = result.cases.find(item => item.id === id);
+      assert.equal(witness?.rules, "DM-PROFILE-002", id);
+      assert.equal(witness.cascades, "DM-PROFILE-001", id);
+    }
+  }
+  const reference = result.cases.find(item => item.id === "reference-malformed-utf8-invalid");
+  assert.equal(reference?.rules, "DM-ID-004");
+  assert.equal(reference.cascades, "DM-IDX-005");
+  assert.deepEqual(result.coverage.open.map(row => row.id), []);
 });

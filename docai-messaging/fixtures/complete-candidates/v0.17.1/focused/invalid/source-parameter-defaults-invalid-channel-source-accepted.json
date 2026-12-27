@@ -1,0 +1,46 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "parameter-defaults",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "channel-default-outside-enum",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "kind": "channel-parameter",
+        "name": "region",
+        "template": "orders/{region}",
+        "direction": "SEND",
+        "default": "north",
+        "enum": [
+          "east",
+          "west"
+        ],
+        "projected": {
+          "outcome": "default",
+          "reason": "invalid-default",
+          "placement": "Channel Parameters",
+          "defaultValue": null,
+          "resolvedTemplate": null,
+          "required": true,
+          "sendDefault": false
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/parameterDefaultExpectations/0",
+      "equals": {
+        "caseId": "channel-default-outside-enum",
+        "outcome": "generation-failure",
+        "reason": "invalid-default",
+        "placement": "Channel Parameters",
+        "defaultValue": null,
+        "resolvedTemplate": null,
+        "required": true,
+        "sendDefault": false
+      }
+    }
+  ]
+}

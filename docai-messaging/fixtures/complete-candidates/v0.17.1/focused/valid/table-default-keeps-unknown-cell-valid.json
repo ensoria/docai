@@ -1,0 +1,39 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| knowledge: complete |",
+      "to": "| knowledge: requires-input |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| knowledge: complete |",
+      "to": "| knowledge: requires-input |"
+    },
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| Name | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| message-id | string | always | no | `minLength=1`; Message identifier retained across redelivery. |",
+      "to": "| Name | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| message-id | string | always | unknown | `minLength=1`; Message identifier retained across redelivery. |\n**unknown**: Nullable for message-id requires the authoritative broker header contract"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| Name | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| message-id | string | always | no | `minLength=1`; Message identifier retained across redelivery. |",
+      "to": "**field_defaults**: Presence=always\n\n| Name | Type | Nullable | Meaning |\n|---|---|---|---|\n| message-id | string | unknown | `minLength=1`; Message identifier retained across redelivery. |\n**unknown**: Nullable for message-id requires the authoritative broker header contract"
+    }
+  ],
+  "assertions": [
+    {
+      "pointer": "/completeProfilePair/projection/docaiMessaging",
+      "equals": "0.17.1"
+    }
+  ]
+}

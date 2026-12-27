@@ -1,0 +1,23 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "compact",
+      "path": "INDEX.md",
+      "operation": "replace",
+      "from": "## Operation Shards\n\n| Tasks | Actions | First channel | Last channel | First operation | Last operation | First message | Last message | Summary | Details |\n|---|---|---|---|---|---|---|---|---|---|\n| alpha task; representation task; submit an order; update storefront order state; zeta task | SEND; RECEIVE | a.events | z.events | a-operation | z-operation | CreateOrder | z-message | Broad operation range | indexes/operations-broad.md |\n| middle task | SEND | m.events | m.events | m-operation | m-operation | m-message | m-message | Middle operation range | indexes/operations-middle.md |",
+      "to": "## Operations\n\n### channels/alpha.md\n\n| Action | Channel | Operation | Message | Task | Summary | Required context | Supplemental context | Conventions |\n|---|---|---|---|---|---|---|---|---|\n| SEND | a.events | a-operation | a-message | alpha task | Handles the alpha event range | workflows/alpha-delivery.md | workflows/alpha-observability.md, workflows/state-none.md, workflows/state-unknown.md, workflows/state-unsupported.md | none |\n\n### channels/middle.md\n\n| Action | Channel | Operation | Message | Task | Summary | Required context | Supplemental context | Conventions |\n|---|---|---|---|---|---|---|---|---|\n| SEND | m.events | m-operation | m-message | middle task | Handles the middle event range | none | references/middle-operations.md | none |\n\n### channels/orders.md\n\n| Action | Channel | Operation | Message | Task | Summary | Required context | Supplemental context | Conventions |\n|---|---|---|---|---|---|---|---|---|\n| RECEIVE | orders.events | receiveOrderCreated | OrderCreated | update storefront order state | Update storefront state after an order is created. | none | none | all |\n| SEND | orders.commands | sendCreateOrder | CreateOrder; reply:OrderAccepted | submit an order | Submit an order and receive its acceptance reply. | none | none | all |\n\n### channels/representations.md\n\n| Action | Channel | Operation | Message | Task | Summary | Required context | Supplemental context | Conventions |\n|---|---|---|---|---|---|---|---|---|\n| SEND | representations.csv | r-csv-operation | csv-message | representation task | Sends one adapter-defined CSV record | none | none | Data Representation |\n| SEND | representations.json-original | r-json-original-operation | json-original-message | representation task | Sends the canonical reusable JSON record | none | none | Data Representation |\n| SEND | representations.json-reuse | r-json-reuse-operation | json-reuse-message | representation task | Sends the reused JSON record | none | none | Data Representation |\n| SEND | representations.raw | r-raw-operation | raw-message | representation task | Sends an opaque raw receipt | none | none | Data Representation |\n| SEND | representations.tagged | r-tagged-operation | tagged-message | representation task | Sends a tagged lifecycle event | none | none | Data Representation |\n| RECEIVE | representations.untagged | r-untagged-operation | untagged-message | representation task | Receives an untagged lifecycle event | none | none | Data Representation |\n\n### channels/zeta.md\n\n| Action | Channel | Operation | Message | Task | Summary | Required context | Supplemental context | Conventions |\n|---|---|---|---|---|---|---|---|---|\n| RECEIVE | z.events | z-operation | z-message | zeta task | Handles the zeta event range | none | none | none |"
+    },
+    {
+      "profile": "compact",
+      "path": "indexes/operations-broad.md",
+      "operation": "remove"
+    },
+    {
+      "profile": "compact",
+      "path": "indexes/operations-middle.md",
+      "operation": "remove"
+    }
+  ],
+  "assertions": []
+}

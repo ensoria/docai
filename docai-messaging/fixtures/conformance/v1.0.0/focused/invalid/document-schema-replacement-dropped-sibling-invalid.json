@@ -1,0 +1,48 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "| coverage: complete | knowledge: complete | source_refs: complete-representations",
+      "to": "| coverage: requires-source | knowledge: complete | source_refs: complete-representations"
+    },
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "Sends a lifecycle event selected by its complete discriminator mapping.",
+      "to": "Sends synthetic event summaries and lifecycle records."
+    },
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**media_type**: application/json\n\n**payload_nullable**: no\n\n**variant**: kind = \"created\"\n\n```json\n{\"kind\":\"created\",\"id\":\"evt_01\"}\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| kind | string | yes | no | `const=\"created\"`; Variant discriminator |\n| id | string | yes | no | Synthetic event identifier |\n\n**variant**: kind = \"rejected\"\n\n```json\n{\"kind\":\"rejected\",\"reason\":\"invalid\"}\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| kind | string | yes | no | `const=\"rejected\"`; Variant discriminator |\n| reason | string | yes | no | Rejection reason |",
+      "to": "The sender selects application/vnd.fixture+json for summaries, application/json for recursive events, or the titled application/json representation for tuple events. The receiver branches on the wire media type.\n\n**unsupported**: replaces payload representation tagged-message 16:application/json: recursive schema at source.json#/definitions/node/properties/next\n\n**unsupported**: replaces payload representation tagged-message 35:application/json;title=\"雪: UTF-8\": tuple array at source.json#/payload/tuple/items\n\n**media_type**: application/vnd.fixture+json\n**payload_nullable**: no\n\n```json\n{\"status\":\"complete\"}\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| status | string | yes | no | Synthetic summary status. |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "| coverage: complete | knowledge: complete | source_refs: complete-representations",
+      "to": "| coverage: requires-source | knowledge: complete | source_refs: complete-representations"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "Sends a lifecycle event selected by its complete discriminator mapping.",
+      "to": "Sends synthetic event summaries and lifecycle records."
+    },
+    {
+      "profile": "compact",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "**media_type**: application/json\n\n**payload_nullable**: no\n\n**variant**: kind = \"created\"\n\n```json\n{\"kind\":\"created\",\"id\":\"evt_01\"}\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| kind | string | yes | no | `const=\"created\"`; Variant discriminator |\n| id | string | yes | no | Synthetic event identifier |\n\n**variant**: kind = \"rejected\"\n\n```json\n{\"kind\":\"rejected\",\"reason\":\"invalid\"}\n```\n\n| Field | Type | Required | Nullable | Constraints / Meaning |\n|---|---|---|---|---|\n| $ | object | yes | no | Additional properties are forbidden. |\n| kind | string | yes | no | `const=\"rejected\"`; Variant discriminator |\n| reason | string | yes | no | Rejection reason |",
+      "to": "The sender selects application/vnd.fixture+json for summaries, application/json for recursive events, or the titled application/json representation for tuple events. The receiver branches on the wire media type.\n\n**unsupported**: replaces payload representation tagged-message 16:application/json: recursive schema at source.json#/definitions/node/properties/next\n\n**unsupported**: replaces payload representation tagged-message 35:application/json;title=\"雪: UTF-8\": tuple array at source.json#/payload/tuple/items"
+    }
+  ],
+  "assertions": []
+}

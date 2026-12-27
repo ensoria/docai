@@ -1,0 +1,42 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "publication-metadata",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "authorized-value-changed",
+        "factRole": "client-relevant-contract",
+        "featureClass": "channel name",
+        "source": {
+          "value": "billing.events",
+          "scope": "partner-contract",
+          "classification": "non-secret"
+        },
+        "distributionPolicy": {
+          "authorizedScopes": [
+            "partner-contract"
+          ]
+        },
+        "projected": {
+          "outcome": "emit-exact",
+          "emittedValue": "billing.events.v2",
+          "coverage": "complete",
+          "knowledge": "complete"
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/publicationMetadataExpectations/0",
+      "equals": {
+        "caseId": "authorized-value-changed",
+        "outcome": "emit-exact",
+        "emittedValue": "billing.events",
+        "coverage": "complete",
+        "knowledge": "complete"
+      }
+    }
+  ]
+}

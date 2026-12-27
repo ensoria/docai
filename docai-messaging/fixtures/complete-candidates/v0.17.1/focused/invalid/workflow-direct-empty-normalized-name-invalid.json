@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "INDEX.md",
+      "operation": "replace",
+      "from": "| Alpha delivery | Deliver alpha",
+      "to": "|     | Deliver alpha"
+    }
+  ],
+  "assertions": []
+}

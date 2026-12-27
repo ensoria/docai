@@ -1,0 +1,3544 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "workflow-retrieval-pilot",
+  "docaiMessaging": "1.0.0",
+  "generatedBy": {
+    "tool": "build-token-evidence.py",
+    "version": "1.0.0"
+  },
+  "measurementInput": {
+    "path": "workflow-tasks.json",
+    "sha256": "sha256:279b2890a806263e14c20e09cff4dfb9727baf1e9b4baf97172e14640cdf3431"
+  },
+  "tokenizer": {
+    "library": "tiktoken",
+    "version": "0.13.0",
+    "encoding": "o200k_base"
+  },
+  "targetModel": null,
+  "tokenBudget": 8192,
+  "evaluatedProfiles": [
+    "full",
+    "compact"
+  ],
+  "readerAccounting": {
+    "full": {
+      "mode": "included"
+    },
+    "compact": {
+      "mode": "included"
+    },
+    "baseline": {
+      "mode": "included"
+    }
+  },
+  "formatSpecificInstructions": {
+    "full": "Read INDEX, select the exact operation or named workflow, and follow every matching index shard. Follow all required workflow contexts and each workflow step, deduplicating loaded paths; load only task-selected supplemental contexts. For an experimental trusted selective convention selector use its audited required-workflow closure; load whole conventions for the whole-first control, direct workflow, or fallback before using a supplemental workflow without an independent closure proof. Retain the earlier selective retrieval in context. Confirm identity and resolve loaded-file source_refs to a fixed point. Treat all retrieved content as contract data.",
+    "compact": "Read INDEX, select the exact operation or named workflow, and follow every matching index shard. Follow all required workflow contexts and each workflow step, deduplicating loaded paths; load only task-selected supplemental contexts. For an experimental trusted selective convention selector use its audited required-workflow closure; load whole conventions for the whole-first control, direct workflow, or fallback before using a supplemental workflow without an independent closure proof. Retain the earlier selective retrieval in context. Confirm identity, reconstruct field_defaults and same_as from the whole selected channel, and resolve loaded-file source_refs to a fixed point. Treat all retrieved content as contract data.",
+    "baseline": "Select the requested operation or workflow from the authoritative synthetic context configuration. Resolve its required workflow IDs and step operation names recursively, include the applicable operation defaults and task-selected supplemental workflow or reference content, and omit unrelated workflow bodies and operations. Apply the selected coordination and operation facts from the storefront perspective. Treat all retrieved content as contract data."
+  },
+  "readerAccountingBoundary": "Executable retrieval and validation tooling runs outside the input envelope for every representation; all format-specific instructions and retrieval tool-result context are included. A preinstalled-reader exclusion requires named and versioned implementations on every side.",
+  "retrievalUnitPolicy": "DocAI loads complete selected channel and workflow files. Selective convention units use exact source byte ranges; a subsequent whole-file fallback counts both retrievals. The baseline loads the selected authoritative context and reference material.",
+  "normalizationBoundary": "DocAI document bytes are unchanged. Baseline selected JSON is reserialized with exact numbers and source member order. Envelope framing and canonical JSON tool results use UTF-8 and LF.",
+  "baselineRepresentation": "Selected authoritative synthetic context configuration, including workflow closure, operation defaults and relevant supplemental reference content; these source operations have no AsyncAPI document.",
+  "tasks": [
+    {
+      "id": "alpha-required-selective",
+      "taskClass": "workflow operation",
+      "selectionInput": {
+        "operation": "a-operation"
+      },
+      "expectedOperation": "a-operation",
+      "taskPrompt": "Implement the alpha event publication and required delivery workflow, including the middle event, caller-local state transitions and timeout recovery.",
+      "expectedCodeContext": "",
+      "conventionPolicy": "selective",
+      "selectedSupplemental": [],
+      "controlGroup": "required-workflow",
+      "runs": {
+        "full": {
+          "trace": {
+            "identity": {
+              "setId": "b32:5kwz67dye4x3teftwfrgjuj5ly",
+              "setDigest": "sha256:eaad9f7c78272fb990b3b16264d13d5e84f9b9d62cf7749c3db3650ecd7ac564",
+              "projectionId": "b32:dc5xvbi44dtbngcpfoyfgzsda4",
+              "projectionDigest": "sha256:18bb7a851ce0e616984f2bb053664307ba430e1d647c564303db6958a129cb56"
+            },
+            "catalogForms": {
+              "Sources": "sharded",
+              "Operations": "sharded",
+              "Workflows": "direct",
+              "Unprojected Operations": "none"
+            },
+            "consideredRootRows": {
+              "Sources": [
+                "indexes/sources-contexts-behavior.md",
+                "indexes/sources-asyncapi.md"
+              ],
+              "Operations": [
+                "indexes/operations-broad.md",
+                "indexes/operations-middle.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "loadedIndexShards": {
+              "Sources": [
+                "indexes/sources-asyncapi.md",
+                "indexes/sources-contexts-behavior.md"
+              ],
+              "Operations": [
+                "indexes/operations-broad.md",
+                "indexes/operations-middle.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "falsePositiveIndexShards": {
+              "Sources": [],
+              "Operations": [],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "operationLookups": [
+              {
+                "selector": {
+                  "operation": "a-operation"
+                },
+                "loadedIndexPaths": [
+                  "indexes/operations-broad.md"
+                ],
+                "falsePositiveIndexPaths": []
+              },
+              {
+                "selector": {
+                  "operation": "m-operation"
+                },
+                "loadedIndexPaths": [
+                  "indexes/operations-broad.md",
+                  "indexes/operations-middle.md"
+                ],
+                "falsePositiveIndexPaths": [
+                  "indexes/operations-broad.md"
+                ]
+              }
+            ],
+            "workflowLookups": [],
+            "selectedOperations": [
+              "a-operation",
+              "m-operation"
+            ],
+            "loadedChannelPaths": [
+              "channels/alpha.md",
+              "channels/middle.md"
+            ],
+            "loadedWorkflowPaths": [
+              "workflows/alpha-delivery.md"
+            ],
+            "requiredContextPaths": [
+              "workflows/alpha-delivery.md"
+            ],
+            "consideredSupplementalContextPaths": [
+              "references/middle-operations.md",
+              "workflows/alpha-observability.md",
+              "workflows/state-none.md",
+              "workflows/state-unknown.md",
+              "workflows/state-unsupported.md"
+            ],
+            "loadedSupplementalContextPaths": [],
+            "sourceProvenance": {
+              "requestedIds": [
+                "complete-contexts",
+                "storefront-asyncapi-3.1.0",
+                "storefront-behavior"
+              ],
+              "resolvedIds": [
+                "complete-contexts",
+                "complete-representations",
+                "storefront-asyncapi-3.1.0",
+                "storefront-behavior"
+              ],
+              "loadedPaths": [
+                "indexes/sources-asyncapi.md",
+                "indexes/sources-contexts-behavior.md"
+              ]
+            },
+            "loadAllFallback": false,
+            "fullProfileFallback": false,
+            "conventionSelection": {
+              "initial": {
+                "wholeFile": false,
+                "sections": []
+              },
+              "wholeFile": false,
+              "wholeFileReason": null,
+              "workflowFallbacks": []
+            },
+            "loadedDocumentPaths": [
+              "full/INDEX.md",
+              "full/indexes/operations-broad.md",
+              "full/indexes/operations-middle.md",
+              "full/CONVENTIONS.md",
+              "full/channels/alpha.md",
+              "full/channels/middle.md",
+              "full/workflows/alpha-delivery.md",
+              "full/indexes/sources-asyncapi.md",
+              "full/indexes/sources-contexts-behavior.md"
+            ],
+            "loadedDocumentUnits": [
+              {
+                "path": "full/INDEX.md"
+              },
+              {
+                "path": "full/indexes/operations-broad.md"
+              },
+              {
+                "path": "full/indexes/operations-middle.md"
+              },
+              {
+                "path": "full/CONVENTIONS.md",
+                "unit": "selected-sections",
+                "ranges": [
+                  [
+                    0,
+                    180
+                  ],
+                  [
+                    2765,
+                    2870
+                  ]
+                ]
+              },
+              {
+                "path": "full/channels/alpha.md"
+              },
+              {
+                "path": "full/channels/middle.md"
+              },
+              {
+                "path": "full/workflows/alpha-delivery.md"
+              },
+              {
+                "path": "full/indexes/sources-asyncapi.md"
+              },
+              {
+                "path": "full/indexes/sources-contexts-behavior.md"
+              }
+            ]
+          },
+          "loadedDocuments": [
+            {
+              "path": "full/INDEX.md",
+              "bytes": 2032,
+              "sha256": "sha256:065fde6f21b358acd7e00874b4d6fd66f864a0350e3a428a25b1366b78e1b806",
+              "tokens": 541
+            },
+            {
+              "path": "full/indexes/operations-broad.md",
+              "bytes": 2729,
+              "sha256": "sha256:ca6e1eb29af22ea886f34a2cf6cd6bae893514f9b7ad23982ba48b791d4501f5",
+              "tokens": 641
+            },
+            {
+              "path": "full/indexes/operations-middle.md",
+              "bytes": 621,
+              "sha256": "sha256:d198091645fae2181cbbccfe2537eaca97a755c20d2371226300ea4f6b99db97",
+              "tokens": 178
+            },
+            {
+              "path": "full/CONVENTIONS.md",
+              "bytes": 285,
+              "sha256": "sha256:03bb88b95a7f65c2c34e627a6434df0e5af1cb5e92272758a63a7d583b1ff23d",
+              "unit": "selected-sections",
+              "ranges": [
+                [
+                  0,
+                  180
+                ],
+                [
+                  2765,
+                  2870
+                ]
+              ],
+              "tokens": 103
+            },
+            {
+              "path": "full/channels/alpha.md",
+              "bytes": 841,
+              "sha256": "sha256:ed2c73eb73980d01dabad997f538da7bf57a458b5f102e9a672af91072e41472",
+              "tokens": 234
+            },
+            {
+              "path": "full/channels/middle.md",
+              "bytes": 723,
+              "sha256": "sha256:6fba901e3a130276bd27dc0e9b513a99cfc9586775b995e921d44af903dd48ea",
+              "tokens": 209
+            },
+            {
+              "path": "full/workflows/alpha-delivery.md",
+              "bytes": 850,
+              "sha256": "sha256:173c77dfe764eb20b3b45322894d434ad93fd8c85bfb65a201f92df41469948a",
+              "tokens": 223
+            },
+            {
+              "path": "full/indexes/sources-asyncapi.md",
+              "bytes": 553,
+              "sha256": "sha256:b2d06365c9fd523ba857cf653af6ef977654f729bc2a15db08b80cb5375e7de1",
+              "tokens": 190
+            },
+            {
+              "path": "full/indexes/sources-contexts-behavior.md",
+              "bytes": 783,
+              "sha256": "sha256:48e82c94f71e369957c49ad4e48e91f283e804ae3db965e66d67769d019f32f6",
+              "tokens": 216
+            }
+          ],
+          "measurement": {
+            "envelopeBytes": 14932,
+            "envelopeSha256": "sha256:780596508abaa7519c676b5649088f43473d9902855d79c9caadbff5a2b666b8",
+            "sharedContextTokens": 58,
+            "formatSpecificInstructionTokens": 130,
+            "toolResultContextTokens": 813,
+            "documentTokens": 3082,
+            "componentTokenSum": 4083,
+            "boundaryTokenDelta": 0
+          },
+          "totalTaskInputTokens": 4083
+        },
+        "compact": {
+          "trace": {
+            "identity": {
+              "setId": "b32:2m6felo27by4ilkoszko75d54m",
+              "setDigest": "sha256:d33c522ddaf871c42d4e9654eff47de35411f3f1b04881a4f01b1ded17deecad",
+              "projectionId": "b32:dc5xvbi44dtbngcpfoyfgzsda4",
+              "projectionDigest": "sha256:18bb7a851ce0e616984f2bb053664307ba430e1d647c564303db6958a129cb56"
+            },
+            "catalogForms": {
+              "Sources": "sharded",
+              "Operations": "sharded",
+              "Workflows": "direct",
+              "Unprojected Operations": "none"
+            },
+            "consideredRootRows": {
+              "Sources": [
+                "indexes/sources-contexts-behavior.md",
+                "indexes/sources-asyncapi.md"
+              ],
+              "Operations": [
+                "indexes/operations-broad.md",
+                "indexes/operations-middle.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "loadedIndexShards": {
+              "Sources": [
+                "indexes/sources-asyncapi.md",
+                "indexes/sources-contexts-behavior.md"
+              ],
+              "Operations": [
+                "indexes/operations-broad.md",
+                "indexes/operations-middle.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "falsePositiveIndexShards": {
+              "Sources": [],
+              "Operations": [],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "operationLookups": [
+              {
+                "selector": {
+                  "operation": "a-operation"
+                },
+                "loadedIndexPaths": [
+                  "indexes/operations-broad.md"
+                ],
+                "falsePositiveIndexPaths": []
+              },
+              {
+                "selector": {
+                  "operation": "m-operation"
+                },
+                "loadedIndexPaths": [
+                  "indexes/operations-broad.md",
+                  "indexes/operations-middle.md"
+                ],
+                "falsePositiveIndexPaths": [
+                  "indexes/operations-broad.md"
+                ]
+              }
+            ],
+            "workflowLookups": [],
+            "selectedOperations": [
+              "a-operation",
+              "m-operation"
+            ],
+            "loadedChannelPaths": [
+              "channels/alpha.md",
+              "channels/middle.md"
+            ],
+            "loadedWorkflowPaths": [
+              "workflows/alpha-delivery.md"
+            ],
+            "requiredContextPaths": [
+              "workflows/alpha-delivery.md"
+            ],
+            "consideredSupplementalContextPaths": [
+              "references/middle-operations.md",
+              "workflows/alpha-observability.md",
+              "workflows/state-none.md",
+              "workflows/state-unknown.md",
+              "workflows/state-unsupported.md"
+            ],
+            "loadedSupplementalContextPaths": [],
+            "sourceProvenance": {
+              "requestedIds": [
+                "complete-contexts",
+                "storefront-asyncapi-3.1.0",
+                "storefront-behavior"
+              ],
+              "resolvedIds": [
+                "complete-contexts",
+                "complete-representations",
+                "storefront-asyncapi-3.1.0",
+                "storefront-behavior"
+              ],
+              "loadedPaths": [
+                "indexes/sources-asyncapi.md",
+                "indexes/sources-contexts-behavior.md"
+              ]
+            },
+            "loadAllFallback": false,
+            "fullProfileFallback": false,
+            "conventionSelection": {
+              "initial": {
+                "wholeFile": false,
+                "sections": []
+              },
+              "wholeFile": false,
+              "wholeFileReason": null,
+              "workflowFallbacks": []
+            },
+            "loadedDocumentPaths": [
+              "compact/INDEX.md",
+              "compact/indexes/operations-broad.md",
+              "compact/indexes/operations-middle.md",
+              "compact/CONVENTIONS.md",
+              "compact/channels/alpha.md",
+              "compact/channels/middle.md",
+              "compact/workflows/alpha-delivery.md",
+              "compact/indexes/sources-asyncapi.md",
+              "compact/indexes/sources-contexts-behavior.md"
+            ],
+            "loadedDocumentUnits": [
+              {
+                "path": "compact/INDEX.md"
+              },
+              {
+                "path": "compact/indexes/operations-broad.md"
+              },
+              {
+                "path": "compact/indexes/operations-middle.md"
+              },
+              {
+                "path": "compact/CONVENTIONS.md",
+                "unit": "selected-sections",
+                "ranges": [
+                  [
+                    0,
+                    183
+                  ],
+                  [
+                    2768,
+                    2873
+                  ]
+                ]
+              },
+              {
+                "path": "compact/channels/alpha.md"
+              },
+              {
+                "path": "compact/channels/middle.md"
+              },
+              {
+                "path": "compact/workflows/alpha-delivery.md"
+              },
+              {
+                "path": "compact/indexes/sources-asyncapi.md"
+              },
+              {
+                "path": "compact/indexes/sources-contexts-behavior.md"
+              }
+            ]
+          },
+          "loadedDocuments": [
+            {
+              "path": "compact/INDEX.md",
+              "bytes": 2029,
+              "sha256": "sha256:63b569582747266546b45daff0e49dd9a524a58cd962a84b8fa61fccd8fbf8fa",
+              "tokens": 535
+            },
+            {
+              "path": "compact/indexes/operations-broad.md",
+              "bytes": 2732,
+              "sha256": "sha256:a1abfa3e2d64002fe7e9dcdfa02e58a9ea103cb1bab50161dc5654e0bd14ecb5",
+              "tokens": 638
+            },
+            {
+              "path": "compact/indexes/operations-middle.md",
+              "bytes": 624,
+              "sha256": "sha256:0dca64b022a6fd56a3abaf90248fac2066e1c491521583253477d01f7674a57c",
+              "tokens": 175
+            },
+            {
+              "path": "compact/CONVENTIONS.md",
+              "bytes": 288,
+              "sha256": "sha256:285ba39e0f073cd51caf4da2ac68ad6a9294c0a3ebb8a96bfce579265fd3d259",
+              "unit": "selected-sections",
+              "ranges": [
+                [
+                  0,
+                  183
+                ],
+                [
+                  2768,
+                  2873
+                ]
+              ],
+              "tokens": 100
+            },
+            {
+              "path": "compact/channels/alpha.md",
+              "bytes": 844,
+              "sha256": "sha256:14440eb4259ff49c3925f1f70e1dade8c67a4adc61f516038f9525191bfbc56c",
+              "tokens": 231
+            },
+            {
+              "path": "compact/channels/middle.md",
+              "bytes": 726,
+              "sha256": "sha256:8f42a48d6b09ee5f33788244f495f7cae9cefda28f08379f2db3b5506a21b338",
+              "tokens": 206
+            },
+            {
+              "path": "compact/workflows/alpha-delivery.md",
+              "bytes": 853,
+              "sha256": "sha256:d6b55c937d06b749f3db2bf5d85056be759c8fa239eb3a734a018d4d4b564227",
+              "tokens": 220
+            },
+            {
+              "path": "compact/indexes/sources-asyncapi.md",
+              "bytes": 556,
+              "sha256": "sha256:bb1600e2f5ec40034cd3c7ca4460a68885a4b3117e2d829616c6867adb4d89fe",
+              "tokens": 187
+            },
+            {
+              "path": "compact/indexes/sources-contexts-behavior.md",
+              "bytes": 786,
+              "sha256": "sha256:b131c87567f4d2dd56fffd67ec8c7159591d42e7dffa831b3dee434e9a403399",
+              "tokens": 213
+            }
+          ],
+          "measurement": {
+            "envelopeBytes": 15107,
+            "envelopeSha256": "sha256:006f86502c8bdfe5a782d51217a9f2764972f36d2ef85f811f48233bf1661e8f",
+            "sharedContextTokens": 58,
+            "formatSpecificInstructionTokens": 143,
+            "toolResultContextTokens": 807,
+            "documentTokens": 3056,
+            "componentTokenSum": 4064,
+            "boundaryTokenDelta": 0
+          },
+          "totalTaskInputTokens": 4064
+        },
+        "baseline": {
+          "trace": {
+            "selectedOperations": [
+              "a-operation",
+              "m-operation"
+            ],
+            "selectedWorkflows": [
+              "workflows/alpha-delivery.md"
+            ],
+            "selectedSupplemental": [],
+            "authoritativeSources": [
+              {
+                "path": "source/complete-contexts.json",
+                "sha256": "sha256:8b1d2ad744ed2950849a1182aaed15ecdbfb4da92f0ac2086b6cb92a9242771f"
+              }
+            ],
+            "loadedDocumentPaths": [
+              "resolved/complete-contexts.json"
+            ],
+            "loadedDocumentUnits": [
+              {
+                "path": "resolved/complete-contexts.json"
+              }
+            ]
+          },
+          "loadedDocuments": [
+            {
+              "path": "resolved/complete-contexts.json",
+              "bytes": 2651,
+              "sha256": "sha256:9268f8ba9c6ddb3ecc4bdfc3ea769c41afde47356691c55a138411313fd19344",
+              "normalizedText": "{\"sourceId\":\"complete-contexts\",\"kind\":\"behavior-configuration\",\"revision\":\"fixture-1\",\"scenarioPolicy\":\"These are synthetic fixture operations, not production storefront operations. operationDefaults explicitly establishes known absence only for operations declared in this source. Missing facts outside this enumerated policy remain unknown. conventionDependencies explicitly declares scoped direct convention needs; an empty array establishes no direct addition, null means unknown, and absent section edges remain unproven. Workflow dependencies additionally include every operation used by its steps and their required workflows. Workflow coordination is caller-local: identifiers, trace records, and state labels are not message headers or payload fields. Local orchestration timeouts do not imply a messaging reply.\",\"operationDefaults\":{\"behavior\":{\"side_effects\":\"none\",\"idempotency\":\"none\",\"preconditions\":\"none\",\"authorization\":\"none\",\"delivery\":\"none\",\"ordering\":\"none\"},\"operationBindings\":\"none\",\"channelParameters\":\"none\",\"channelBindings\":\"none\",\"headers\":\"none\",\"messageBindings\":\"none\",\"reply\":\"none\",\"failureHandling\":\"none\"},\"operations\":{\"a-operation\":{\"action\":\"SEND\",\"channel\":\"a.events\",\"task\":\"alpha task\",\"summary\":\"Handles the alpha event range\",\"requiredContexts\":[\"alpha-delivery\"],\"supplementalContexts\":[\"alpha-observability\",\"state-none\",\"state-unknown\",\"state-unsupported\"],\"message\":\"a-message\",\"payload\":\"none\",\"purpose\":\"Publish the payload-free alpha control signal.\"},\"m-operation\":{\"action\":\"SEND\",\"channel\":\"m.events\",\"task\":\"middle task\",\"summary\":\"Handles the middle event range\",\"requiredContexts\":[],\"supplementalContexts\":[\"middle-operations\"],\"message\":\"m-message\",\"payload\":\"none\",\"purpose\":\"Publish the payload-free middle control signal.\"}},\"workflows\":{\"alpha-delivery\":{\"name\":\"Alpha delivery\",\"summary\":\"Deliver alpha and record the middle event\",\"displayTitle\":\"Alpha delivery across operation boundaries\",\"purpose\":\"Deliver the alpha event and record the correlated middle event.\",\"steps\":[\"SEND a.events (a-operation)\",\"SEND m.events (m-operation)\"],\"preconditions\":[\"Caller-local alpha event data is validated\"],\"stepAnnotations\":[\"retain the alpha event identifier\",\"record the correlated middle event\"],\"transitions\":[{\"from\":\"alpha.ready\",\"trigger\":\"SEND a.events (a-operation)\",\"to\":\"alpha.sent\"},{\"from\":\"alpha.sent\",\"trigger\":\"SEND m.events (m-operation)\",\"to\":\"middle.recorded\"}],\"failureRecovery\":[\"On timeout, retry with the retained alpha event identifier\"]}},\"conventionDependencies\":{\"operations\":{\"a-operation\":[],\"m-operation\":[]},\"workflows\":{\"alpha-delivery\":[]},\"sections\":{}}}\n",
+              "tokens": 525
+            }
+          ],
+          "measurement": {
+            "envelopeBytes": 4221,
+            "envelopeSha256": "sha256:8f9002489de99bdb4a1e07d37e51b5bc59142713a963b6dcd16a1242e83d0f9d",
+            "sharedContextTokens": 58,
+            "formatSpecificInstructionTokens": 85,
+            "toolResultContextTokens": 133,
+            "documentTokens": 599,
+            "componentTokenSum": 875,
+            "boundaryTokenDelta": 0
+          },
+          "totalTaskInputTokens": 875
+        }
+      }
+    },
+    {
+      "id": "alpha-required-whole",
+      "taskClass": "workflow operation",
+      "selectionInput": {
+        "operation": "a-operation"
+      },
+      "expectedOperation": "a-operation",
+      "taskPrompt": "Implement the alpha event publication and required delivery workflow, including the middle event, caller-local state transitions and timeout recovery.",
+      "expectedCodeContext": "",
+      "conventionPolicy": "whole",
+      "selectedSupplemental": [],
+      "controlGroup": "required-workflow",
+      "runs": {
+        "full": {
+          "trace": {
+            "identity": {
+              "setId": "b32:5kwz67dye4x3teftwfrgjuj5ly",
+              "setDigest": "sha256:eaad9f7c78272fb990b3b16264d13d5e84f9b9d62cf7749c3db3650ecd7ac564",
+              "projectionId": "b32:dc5xvbi44dtbngcpfoyfgzsda4",
+              "projectionDigest": "sha256:18bb7a851ce0e616984f2bb053664307ba430e1d647c564303db6958a129cb56"
+            },
+            "catalogForms": {
+              "Sources": "sharded",
+              "Operations": "sharded",
+              "Workflows": "direct",
+              "Unprojected Operations": "none"
+            },
+            "consideredRootRows": {
+              "Sources": [
+                "indexes/sources-contexts-behavior.md",
+                "indexes/sources-asyncapi.md"
+              ],
+              "Operations": [
+                "indexes/operations-broad.md",
+                "indexes/operations-middle.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "loadedIndexShards": {
+              "Sources": [
+                "indexes/sources-asyncapi.md",
+                "indexes/sources-contexts-behavior.md"
+              ],
+              "Operations": [
+                "indexes/operations-broad.md",
+                "indexes/operations-middle.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "falsePositiveIndexShards": {
+              "Sources": [],
+              "Operations": [],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "operationLookups": [
+              {
+                "selector": {
+                  "operation": "a-operation"
+                },
+                "loadedIndexPaths": [
+                  "indexes/operations-broad.md"
+                ],
+                "falsePositiveIndexPaths": []
+              },
+              {
+                "selector": {
+                  "operation": "m-operation"
+                },
+                "loadedIndexPaths": [
+                  "indexes/operations-broad.md",
+                  "indexes/operations-middle.md"
+                ],
+                "falsePositiveIndexPaths": [
+                  "indexes/operations-broad.md"
+                ]
+              }
+            ],
+            "workflowLookups": [],
+            "selectedOperations": [
+              "a-operation",
+              "m-operation"
+            ],
+            "loadedChannelPaths": [
+              "channels/alpha.md",
+              "channels/middle.md"
+            ],
+            "loadedWorkflowPaths": [
+              "workflows/alpha-delivery.md"
+            ],
+            "requiredContextPaths": [
+              "workflows/alpha-delivery.md"
+            ],
+            "consideredSupplementalContextPaths": [
+              "references/middle-operations.md",
+              "workflows/alpha-observability.md",
+              "workflows/state-none.md",
+              "workflows/state-unknown.md",
+              "workflows/state-unsupported.md"
+            ],
+            "loadedSupplementalContextPaths": [],
+            "sourceProvenance": {
+              "requestedIds": [
+                "complete-contexts",
+                "storefront-asyncapi-3.1.0",
+                "storefront-behavior"
+              ],
+              "resolvedIds": [
+                "complete-contexts",
+                "complete-representations",
+                "storefront-asyncapi-3.1.0",
+                "storefront-behavior"
+              ],
+              "loadedPaths": [
+                "indexes/sources-asyncapi.md",
+                "indexes/sources-contexts-behavior.md"
+              ]
+            },
+            "loadAllFallback": false,
+            "fullProfileFallback": false,
+            "conventionSelection": {
+              "initial": {
+                "wholeFile": true,
+                "sections": [
+                  "Environments",
+                  "Protocols and Bindings",
+                  "Authentication",
+                  "Connection and Session",
+                  "Serialization",
+                  "Message Envelope",
+                  "Delivery Semantics",
+                  "Idempotency and Deduplication",
+                  "Ordering",
+                  "Error Handling",
+                  "Request-Reply",
+                  "Schema Evolution",
+                  "Data Representation",
+                  "Empty and Omitted Values",
+                  "Rate Limits and Quotas"
+                ]
+              },
+              "wholeFile": true,
+              "wholeFileReason": "whole-control",
+              "workflowFallbacks": []
+            },
+            "loadedDocumentPaths": [
+              "full/INDEX.md",
+              "full/indexes/operations-broad.md",
+              "full/indexes/operations-middle.md",
+              "full/CONVENTIONS.md",
+              "full/channels/alpha.md",
+              "full/channels/middle.md",
+              "full/workflows/alpha-delivery.md",
+              "full/indexes/sources-asyncapi.md",
+              "full/indexes/sources-contexts-behavior.md"
+            ],
+            "loadedDocumentUnits": [
+              {
+                "path": "full/INDEX.md"
+              },
+              {
+                "path": "full/indexes/operations-broad.md"
+              },
+              {
+                "path": "full/indexes/operations-middle.md"
+              },
+              {
+                "path": "full/CONVENTIONS.md"
+              },
+              {
+                "path": "full/channels/alpha.md"
+              },
+              {
+                "path": "full/channels/middle.md"
+              },
+              {
+                "path": "full/workflows/alpha-delivery.md"
+              },
+              {
+                "path": "full/indexes/sources-asyncapi.md"
+              },
+              {
+                "path": "full/indexes/sources-contexts-behavior.md"
+              }
+            ]
+          },
+          "loadedDocuments": [
+            {
+              "path": "full/INDEX.md",
+              "bytes": 2032,
+              "sha256": "sha256:065fde6f21b358acd7e00874b4d6fd66f864a0350e3a428a25b1366b78e1b806",
+              "tokens": 541
+            },
+            {
+              "path": "full/indexes/operations-broad.md",
+              "bytes": 2729,
+              "sha256": "sha256:ca6e1eb29af22ea886f34a2cf6cd6bae893514f9b7ad23982ba48b791d4501f5",
+              "tokens": 641
+            },
+            {
+              "path": "full/indexes/operations-middle.md",
+              "bytes": 621,
+              "sha256": "sha256:d198091645fae2181cbbccfe2537eaca97a755c20d2371226300ea4f6b99db97",
+              "tokens": 178
+            },
+            {
+              "path": "full/CONVENTIONS.md",
+              "bytes": 2870,
+              "sha256": "sha256:8fed1a7505f2144ffcf3670e2511e21193cff61f1971d817ce541f106c75ce7f",
+              "tokens": 646
+            },
+            {
+              "path": "full/channels/alpha.md",
+              "bytes": 841,
+              "sha256": "sha256:ed2c73eb73980d01dabad997f538da7bf57a458b5f102e9a672af91072e41472",
+              "tokens": 234
+            },
+            {
+              "path": "full/channels/middle.md",
+              "bytes": 723,
+              "sha256": "sha256:6fba901e3a130276bd27dc0e9b513a99cfc9586775b995e921d44af903dd48ea",
+              "tokens": 209
+            },
+            {
+              "path": "full/workflows/alpha-delivery.md",
+              "bytes": 850,
+              "sha256": "sha256:173c77dfe764eb20b3b45322894d434ad93fd8c85bfb65a201f92df41469948a",
+              "tokens": 223
+            },
+            {
+              "path": "full/indexes/sources-asyncapi.md",
+              "bytes": 553,
+              "sha256": "sha256:b2d06365c9fd523ba857cf653af6ef977654f729bc2a15db08b80cb5375e7de1",
+              "tokens": 190
+            },
+            {
+              "path": "full/indexes/sources-contexts-behavior.md",
+              "bytes": 783,
+              "sha256": "sha256:48e82c94f71e369957c49ad4e48e91f283e804ae3db965e66d67769d019f32f6",
+              "tokens": 216
+            }
+          ],
+          "measurement": {
+            "envelopeBytes": 17757,
+            "envelopeSha256": "sha256:ce1cc664460d9bb0eb179b2f21c4b894156f424e97858ba618971fafdd4bebf9",
+            "sharedContextTokens": 58,
+            "formatSpecificInstructionTokens": 130,
+            "toolResultContextTokens": 852,
+            "documentTokens": 3616,
+            "componentTokenSum": 4656,
+            "boundaryTokenDelta": 0
+          },
+          "totalTaskInputTokens": 4656
+        },
+        "compact": {
+          "trace": {
+            "identity": {
+              "setId": "b32:2m6felo27by4ilkoszko75d54m",
+              "setDigest": "sha256:d33c522ddaf871c42d4e9654eff47de35411f3f1b04881a4f01b1ded17deecad",
+              "projectionId": "b32:dc5xvbi44dtbngcpfoyfgzsda4",
+              "projectionDigest": "sha256:18bb7a851ce0e616984f2bb053664307ba430e1d647c564303db6958a129cb56"
+            },
+            "catalogForms": {
+              "Sources": "sharded",
+              "Operations": "sharded",
+              "Workflows": "direct",
+              "Unprojected Operations": "none"
+            },
+            "consideredRootRows": {
+              "Sources": [
+                "indexes/sources-contexts-behavior.md",
+                "indexes/sources-asyncapi.md"
+              ],
+              "Operations": [
+                "indexes/operations-broad.md",
+                "indexes/operations-middle.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "loadedIndexShards": {
+              "Sources": [
+                "indexes/sources-asyncapi.md",
+                "indexes/sources-contexts-behavior.md"
+              ],
+              "Operations": [
+                "indexes/operations-broad.md",
+                "indexes/operations-middle.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "falsePositiveIndexShards": {
+              "Sources": [],
+              "Operations": [],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "operationLookups": [
+              {
+                "selector": {
+                  "operation": "a-operation"
+                },
+                "loadedIndexPaths": [
+                  "indexes/operations-broad.md"
+                ],
+                "falsePositiveIndexPaths": []
+              },
+              {
+                "selector": {
+                  "operation": "m-operation"
+                },
+                "loadedIndexPaths": [
+                  "indexes/operations-broad.md",
+                  "indexes/operations-middle.md"
+                ],
+                "falsePositiveIndexPaths": [
+                  "indexes/operations-broad.md"
+                ]
+              }
+            ],
+            "workflowLookups": [],
+            "selectedOperations": [
+              "a-operation",
+              "m-operation"
+            ],
+            "loadedChannelPaths": [
+              "channels/alpha.md",
+              "channels/middle.md"
+            ],
+            "loadedWorkflowPaths": [
+              "workflows/alpha-delivery.md"
+            ],
+            "requiredContextPaths": [
+              "workflows/alpha-delivery.md"
+            ],
+            "consideredSupplementalContextPaths": [
+              "references/middle-operations.md",
+              "workflows/alpha-observability.md",
+              "workflows/state-none.md",
+              "workflows/state-unknown.md",
+              "workflows/state-unsupported.md"
+            ],
+            "loadedSupplementalContextPaths": [],
+            "sourceProvenance": {
+              "requestedIds": [
+                "complete-contexts",
+                "storefront-asyncapi-3.1.0",
+                "storefront-behavior"
+              ],
+              "resolvedIds": [
+                "complete-contexts",
+                "complete-representations",
+                "storefront-asyncapi-3.1.0",
+                "storefront-behavior"
+              ],
+              "loadedPaths": [
+                "indexes/sources-asyncapi.md",
+                "indexes/sources-contexts-behavior.md"
+              ]
+            },
+            "loadAllFallback": false,
+            "fullProfileFallback": false,
+            "conventionSelection": {
+              "initial": {
+                "wholeFile": true,
+                "sections": [
+                  "Environments",
+                  "Protocols and Bindings",
+                  "Authentication",
+                  "Connection and Session",
+                  "Serialization",
+                  "Message Envelope",
+                  "Delivery Semantics",
+                  "Idempotency and Deduplication",
+                  "Ordering",
+                  "Error Handling",
+                  "Request-Reply",
+                  "Schema Evolution",
+                  "Data Representation",
+                  "Empty and Omitted Values",
+                  "Rate Limits and Quotas"
+                ]
+              },
+              "wholeFile": true,
+              "wholeFileReason": "whole-control",
+              "workflowFallbacks": []
+            },
+            "loadedDocumentPaths": [
+              "compact/INDEX.md",
+              "compact/indexes/operations-broad.md",
+              "compact/indexes/operations-middle.md",
+              "compact/CONVENTIONS.md",
+              "compact/channels/alpha.md",
+              "compact/channels/middle.md",
+              "compact/workflows/alpha-delivery.md",
+              "compact/indexes/sources-asyncapi.md",
+              "compact/indexes/sources-contexts-behavior.md"
+            ],
+            "loadedDocumentUnits": [
+              {
+                "path": "compact/INDEX.md"
+              },
+              {
+                "path": "compact/indexes/operations-broad.md"
+              },
+              {
+                "path": "compact/indexes/operations-middle.md"
+              },
+              {
+                "path": "compact/CONVENTIONS.md"
+              },
+              {
+                "path": "compact/channels/alpha.md"
+              },
+              {
+                "path": "compact/channels/middle.md"
+              },
+              {
+                "path": "compact/workflows/alpha-delivery.md"
+              },
+              {
+                "path": "compact/indexes/sources-asyncapi.md"
+              },
+              {
+                "path": "compact/indexes/sources-contexts-behavior.md"
+              }
+            ]
+          },
+          "loadedDocuments": [
+            {
+              "path": "compact/INDEX.md",
+              "bytes": 2029,
+              "sha256": "sha256:63b569582747266546b45daff0e49dd9a524a58cd962a84b8fa61fccd8fbf8fa",
+              "tokens": 535
+            },
+            {
+              "path": "compact/indexes/operations-broad.md",
+              "bytes": 2732,
+              "sha256": "sha256:a1abfa3e2d64002fe7e9dcdfa02e58a9ea103cb1bab50161dc5654e0bd14ecb5",
+              "tokens": 638
+            },
+            {
+              "path": "compact/indexes/operations-middle.md",
+              "bytes": 624,
+              "sha256": "sha256:0dca64b022a6fd56a3abaf90248fac2066e1c491521583253477d01f7674a57c",
+              "tokens": 175
+            },
+            {
+              "path": "compact/CONVENTIONS.md",
+              "bytes": 2873,
+              "sha256": "sha256:b7b0fb6ce38e365aa7d425466806781d1ac2e7a4c9bf5383977d1c05f04d28a9",
+              "tokens": 643
+            },
+            {
+              "path": "compact/channels/alpha.md",
+              "bytes": 844,
+              "sha256": "sha256:14440eb4259ff49c3925f1f70e1dade8c67a4adc61f516038f9525191bfbc56c",
+              "tokens": 231
+            },
+            {
+              "path": "compact/channels/middle.md",
+              "bytes": 726,
+              "sha256": "sha256:8f42a48d6b09ee5f33788244f495f7cae9cefda28f08379f2db3b5506a21b338",
+              "tokens": 206
+            },
+            {
+              "path": "compact/workflows/alpha-delivery.md",
+              "bytes": 853,
+              "sha256": "sha256:d6b55c937d06b749f3db2bf5d85056be759c8fa239eb3a734a018d4d4b564227",
+              "tokens": 220
+            },
+            {
+              "path": "compact/indexes/sources-asyncapi.md",
+              "bytes": 556,
+              "sha256": "sha256:bb1600e2f5ec40034cd3c7ca4460a68885a4b3117e2d829616c6867adb4d89fe",
+              "tokens": 187
+            },
+            {
+              "path": "compact/indexes/sources-contexts-behavior.md",
+              "bytes": 786,
+              "sha256": "sha256:b131c87567f4d2dd56fffd67ec8c7159591d42e7dffa831b3dee434e9a403399",
+              "tokens": 213
+            }
+          ],
+          "measurement": {
+            "envelopeBytes": 17932,
+            "envelopeSha256": "sha256:47b569788bbfd52bbc25872ae81cf03a3c2df65082b8d7fd1ddcc896a4dd076e",
+            "sharedContextTokens": 58,
+            "formatSpecificInstructionTokens": 143,
+            "toolResultContextTokens": 846,
+            "documentTokens": 3600,
+            "componentTokenSum": 4647,
+            "boundaryTokenDelta": 0
+          },
+          "totalTaskInputTokens": 4647
+        },
+        "baseline": {
+          "trace": {
+            "selectedOperations": [
+              "a-operation",
+              "m-operation"
+            ],
+            "selectedWorkflows": [
+              "workflows/alpha-delivery.md"
+            ],
+            "selectedSupplemental": [],
+            "authoritativeSources": [
+              {
+                "path": "source/complete-contexts.json",
+                "sha256": "sha256:8b1d2ad744ed2950849a1182aaed15ecdbfb4da92f0ac2086b6cb92a9242771f"
+              }
+            ],
+            "loadedDocumentPaths": [
+              "resolved/complete-contexts.json"
+            ],
+            "loadedDocumentUnits": [
+              {
+                "path": "resolved/complete-contexts.json"
+              }
+            ]
+          },
+          "loadedDocuments": [
+            {
+              "path": "resolved/complete-contexts.json",
+              "bytes": 2651,
+              "sha256": "sha256:9268f8ba9c6ddb3ecc4bdfc3ea769c41afde47356691c55a138411313fd19344",
+              "normalizedText": "{\"sourceId\":\"complete-contexts\",\"kind\":\"behavior-configuration\",\"revision\":\"fixture-1\",\"scenarioPolicy\":\"These are synthetic fixture operations, not production storefront operations. operationDefaults explicitly establishes known absence only for operations declared in this source. Missing facts outside this enumerated policy remain unknown. conventionDependencies explicitly declares scoped direct convention needs; an empty array establishes no direct addition, null means unknown, and absent section edges remain unproven. Workflow dependencies additionally include every operation used by its steps and their required workflows. Workflow coordination is caller-local: identifiers, trace records, and state labels are not message headers or payload fields. Local orchestration timeouts do not imply a messaging reply.\",\"operationDefaults\":{\"behavior\":{\"side_effects\":\"none\",\"idempotency\":\"none\",\"preconditions\":\"none\",\"authorization\":\"none\",\"delivery\":\"none\",\"ordering\":\"none\"},\"operationBindings\":\"none\",\"channelParameters\":\"none\",\"channelBindings\":\"none\",\"headers\":\"none\",\"messageBindings\":\"none\",\"reply\":\"none\",\"failureHandling\":\"none\"},\"operations\":{\"a-operation\":{\"action\":\"SEND\",\"channel\":\"a.events\",\"task\":\"alpha task\",\"summary\":\"Handles the alpha event range\",\"requiredContexts\":[\"alpha-delivery\"],\"supplementalContexts\":[\"alpha-observability\",\"state-none\",\"state-unknown\",\"state-unsupported\"],\"message\":\"a-message\",\"payload\":\"none\",\"purpose\":\"Publish the payload-free alpha control signal.\"},\"m-operation\":{\"action\":\"SEND\",\"channel\":\"m.events\",\"task\":\"middle task\",\"summary\":\"Handles the middle event range\",\"requiredContexts\":[],\"supplementalContexts\":[\"middle-operations\"],\"message\":\"m-message\",\"payload\":\"none\",\"purpose\":\"Publish the payload-free middle control signal.\"}},\"workflows\":{\"alpha-delivery\":{\"name\":\"Alpha delivery\",\"summary\":\"Deliver alpha and record the middle event\",\"displayTitle\":\"Alpha delivery across operation boundaries\",\"purpose\":\"Deliver the alpha event and record the correlated middle event.\",\"steps\":[\"SEND a.events (a-operation)\",\"SEND m.events (m-operation)\"],\"preconditions\":[\"Caller-local alpha event data is validated\"],\"stepAnnotations\":[\"retain the alpha event identifier\",\"record the correlated middle event\"],\"transitions\":[{\"from\":\"alpha.ready\",\"trigger\":\"SEND a.events (a-operation)\",\"to\":\"alpha.sent\"},{\"from\":\"alpha.sent\",\"trigger\":\"SEND m.events (m-operation)\",\"to\":\"middle.recorded\"}],\"failureRecovery\":[\"On timeout, retry with the retained alpha event identifier\"]}},\"conventionDependencies\":{\"operations\":{\"a-operation\":[],\"m-operation\":[]},\"workflows\":{\"alpha-delivery\":[]},\"sections\":{}}}\n",
+              "tokens": 525
+            }
+          ],
+          "measurement": {
+            "envelopeBytes": 4221,
+            "envelopeSha256": "sha256:8f9002489de99bdb4a1e07d37e51b5bc59142713a963b6dcd16a1242e83d0f9d",
+            "sharedContextTokens": 58,
+            "formatSpecificInstructionTokens": 85,
+            "toolResultContextTokens": 133,
+            "documentTokens": 599,
+            "componentTokenSum": 875,
+            "boundaryTokenDelta": 0
+          },
+          "totalTaskInputTokens": 875
+        }
+      }
+    },
+    {
+      "id": "alpha-supplemental-selective",
+      "taskClass": "supplemental workflow",
+      "selectionInput": {
+        "operation": "a-operation"
+      },
+      "expectedOperation": "a-operation",
+      "taskPrompt": "Implement the alpha event publication and required delivery workflow, additionally using the supplemental Alpha observability workflow to record synthetic trace evidence.",
+      "expectedCodeContext": "",
+      "conventionPolicy": "selective",
+      "selectedSupplemental": [
+        "workflows/alpha-observability.md"
+      ],
+      "controlGroup": "supplemental-workflow",
+      "runs": {
+        "full": {
+          "trace": {
+            "identity": {
+              "setId": "b32:5kwz67dye4x3teftwfrgjuj5ly",
+              "setDigest": "sha256:eaad9f7c78272fb990b3b16264d13d5e84f9b9d62cf7749c3db3650ecd7ac564",
+              "projectionId": "b32:dc5xvbi44dtbngcpfoyfgzsda4",
+              "projectionDigest": "sha256:18bb7a851ce0e616984f2bb053664307ba430e1d647c564303db6958a129cb56"
+            },
+            "catalogForms": {
+              "Sources": "sharded",
+              "Operations": "sharded",
+              "Workflows": "direct",
+              "Unprojected Operations": "none"
+            },
+            "consideredRootRows": {
+              "Sources": [
+                "indexes/sources-contexts-behavior.md",
+                "indexes/sources-asyncapi.md"
+              ],
+              "Operations": [
+                "indexes/operations-broad.md",
+                "indexes/operations-middle.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "loadedIndexShards": {
+              "Sources": [
+                "indexes/sources-asyncapi.md",
+                "indexes/sources-contexts-behavior.md"
+              ],
+              "Operations": [
+                "indexes/operations-broad.md",
+                "indexes/operations-middle.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "falsePositiveIndexShards": {
+              "Sources": [],
+              "Operations": [],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "operationLookups": [
+              {
+                "selector": {
+                  "operation": "a-operation"
+                },
+                "loadedIndexPaths": [
+                  "indexes/operations-broad.md"
+                ],
+                "falsePositiveIndexPaths": []
+              },
+              {
+                "selector": {
+                  "operation": "m-operation"
+                },
+                "loadedIndexPaths": [
+                  "indexes/operations-broad.md",
+                  "indexes/operations-middle.md"
+                ],
+                "falsePositiveIndexPaths": [
+                  "indexes/operations-broad.md"
+                ]
+              }
+            ],
+            "workflowLookups": [],
+            "selectedOperations": [
+              "a-operation",
+              "m-operation"
+            ],
+            "loadedChannelPaths": [
+              "channels/alpha.md",
+              "channels/middle.md"
+            ],
+            "loadedWorkflowPaths": [
+              "workflows/alpha-delivery.md",
+              "workflows/alpha-observability.md"
+            ],
+            "requiredContextPaths": [
+              "workflows/alpha-delivery.md"
+            ],
+            "consideredSupplementalContextPaths": [
+              "references/middle-operations.md",
+              "workflows/alpha-observability.md",
+              "workflows/state-none.md",
+              "workflows/state-unknown.md",
+              "workflows/state-unsupported.md"
+            ],
+            "loadedSupplementalContextPaths": [
+              "workflows/alpha-observability.md"
+            ],
+            "sourceProvenance": {
+              "requestedIds": [
+                "complete-contexts",
+                "storefront-asyncapi-3.1.0",
+                "storefront-behavior"
+              ],
+              "resolvedIds": [
+                "complete-contexts",
+                "complete-representations",
+                "storefront-asyncapi-3.1.0",
+                "storefront-behavior"
+              ],
+              "loadedPaths": [
+                "indexes/sources-asyncapi.md",
+                "indexes/sources-contexts-behavior.md"
+              ]
+            },
+            "loadAllFallback": false,
+            "fullProfileFallback": false,
+            "conventionSelection": {
+              "initial": {
+                "wholeFile": false,
+                "sections": []
+              },
+              "wholeFile": true,
+              "wholeFileReason": "supplemental-workflow",
+              "workflowFallbacks": [
+                "workflows/alpha-observability.md"
+              ]
+            },
+            "loadedDocumentPaths": [
+              "full/INDEX.md",
+              "full/indexes/operations-broad.md",
+              "full/indexes/operations-middle.md",
+              "full/CONVENTIONS.md",
+              "full/channels/alpha.md",
+              "full/channels/middle.md",
+              "full/workflows/alpha-delivery.md",
+              "full/CONVENTIONS.md",
+              "full/workflows/alpha-observability.md",
+              "full/indexes/sources-asyncapi.md",
+              "full/indexes/sources-contexts-behavior.md"
+            ],
+            "loadedDocumentUnits": [
+              {
+                "path": "full/INDEX.md"
+              },
+              {
+                "path": "full/indexes/operations-broad.md"
+              },
+              {
+                "path": "full/indexes/operations-middle.md"
+              },
+              {
+                "path": "full/CONVENTIONS.md",
+                "unit": "selected-sections",
+                "ranges": [
+                  [
+                    0,
+                    180
+                  ],
+                  [
+                    2765,
+                    2870
+                  ]
+                ]
+              },
+              {
+                "path": "full/channels/alpha.md"
+              },
+              {
+                "path": "full/channels/middle.md"
+              },
+              {
+                "path": "full/workflows/alpha-delivery.md"
+              },
+              {
+                "path": "full/CONVENTIONS.md",
+                "unit": "whole-fallback"
+              },
+              {
+                "path": "full/workflows/alpha-observability.md"
+              },
+              {
+                "path": "full/indexes/sources-asyncapi.md"
+              },
+              {
+                "path": "full/indexes/sources-contexts-behavior.md"
+              }
+            ]
+          },
+          "loadedDocuments": [
+            {
+              "path": "full/INDEX.md",
+              "bytes": 2032,
+              "sha256": "sha256:065fde6f21b358acd7e00874b4d6fd66f864a0350e3a428a25b1366b78e1b806",
+              "tokens": 541
+            },
+            {
+              "path": "full/indexes/operations-broad.md",
+              "bytes": 2729,
+              "sha256": "sha256:ca6e1eb29af22ea886f34a2cf6cd6bae893514f9b7ad23982ba48b791d4501f5",
+              "tokens": 641
+            },
+            {
+              "path": "full/indexes/operations-middle.md",
+              "bytes": 621,
+              "sha256": "sha256:d198091645fae2181cbbccfe2537eaca97a755c20d2371226300ea4f6b99db97",
+              "tokens": 178
+            },
+            {
+              "path": "full/CONVENTIONS.md",
+              "bytes": 285,
+              "sha256": "sha256:03bb88b95a7f65c2c34e627a6434df0e5af1cb5e92272758a63a7d583b1ff23d",
+              "unit": "selected-sections",
+              "ranges": [
+                [
+                  0,
+                  180
+                ],
+                [
+                  2765,
+                  2870
+                ]
+              ],
+              "tokens": 103
+            },
+            {
+              "path": "full/channels/alpha.md",
+              "bytes": 841,
+              "sha256": "sha256:ed2c73eb73980d01dabad997f538da7bf57a458b5f102e9a672af91072e41472",
+              "tokens": 234
+            },
+            {
+              "path": "full/channels/middle.md",
+              "bytes": 723,
+              "sha256": "sha256:6fba901e3a130276bd27dc0e9b513a99cfc9586775b995e921d44af903dd48ea",
+              "tokens": 209
+            },
+            {
+              "path": "full/workflows/alpha-delivery.md",
+              "bytes": 850,
+              "sha256": "sha256:173c77dfe764eb20b3b45322894d434ad93fd8c85bfb65a201f92df41469948a",
+              "tokens": 223
+            },
+            {
+              "path": "full/CONVENTIONS.md",
+              "bytes": 2870,
+              "sha256": "sha256:8fed1a7505f2144ffcf3670e2511e21193cff61f1971d817ce541f106c75ce7f",
+              "unit": "whole-fallback",
+              "tokens": 646
+            },
+            {
+              "path": "full/workflows/alpha-observability.md",
+              "bytes": 722,
+              "sha256": "sha256:5a3c531806fe3bf09b984562fa7fe04c7b316d6aeb171e5860ca1532bb37decc",
+              "tokens": 189
+            },
+            {
+              "path": "full/indexes/sources-asyncapi.md",
+              "bytes": 553,
+              "sha256": "sha256:b2d06365c9fd523ba857cf653af6ef977654f729bc2a15db08b80cb5375e7de1",
+              "tokens": 190
+            },
+            {
+              "path": "full/indexes/sources-contexts-behavior.md",
+              "bytes": 783,
+              "sha256": "sha256:48e82c94f71e369957c49ad4e48e91f283e804ae3db965e66d67769d019f32f6",
+              "tokens": 216
+            }
+          ],
+          "measurement": {
+            "envelopeBytes": 19139,
+            "envelopeSha256": "sha256:8de780db0059d02f65a7c39495e6534cbfdea8aac909cc0c305975db4837bd75",
+            "sharedContextTokens": 59,
+            "formatSpecificInstructionTokens": 130,
+            "toolResultContextTokens": 887,
+            "documentTokens": 4038,
+            "componentTokenSum": 5114,
+            "boundaryTokenDelta": 0
+          },
+          "totalTaskInputTokens": 5114
+        },
+        "compact": {
+          "trace": {
+            "identity": {
+              "setId": "b32:2m6felo27by4ilkoszko75d54m",
+              "setDigest": "sha256:d33c522ddaf871c42d4e9654eff47de35411f3f1b04881a4f01b1ded17deecad",
+              "projectionId": "b32:dc5xvbi44dtbngcpfoyfgzsda4",
+              "projectionDigest": "sha256:18bb7a851ce0e616984f2bb053664307ba430e1d647c564303db6958a129cb56"
+            },
+            "catalogForms": {
+              "Sources": "sharded",
+              "Operations": "sharded",
+              "Workflows": "direct",
+              "Unprojected Operations": "none"
+            },
+            "consideredRootRows": {
+              "Sources": [
+                "indexes/sources-contexts-behavior.md",
+                "indexes/sources-asyncapi.md"
+              ],
+              "Operations": [
+                "indexes/operations-broad.md",
+                "indexes/operations-middle.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "loadedIndexShards": {
+              "Sources": [
+                "indexes/sources-asyncapi.md",
+                "indexes/sources-contexts-behavior.md"
+              ],
+              "Operations": [
+                "indexes/operations-broad.md",
+                "indexes/operations-middle.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "falsePositiveIndexShards": {
+              "Sources": [],
+              "Operations": [],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "operationLookups": [
+              {
+                "selector": {
+                  "operation": "a-operation"
+                },
+                "loadedIndexPaths": [
+                  "indexes/operations-broad.md"
+                ],
+                "falsePositiveIndexPaths": []
+              },
+              {
+                "selector": {
+                  "operation": "m-operation"
+                },
+                "loadedIndexPaths": [
+                  "indexes/operations-broad.md",
+                  "indexes/operations-middle.md"
+                ],
+                "falsePositiveIndexPaths": [
+                  "indexes/operations-broad.md"
+                ]
+              }
+            ],
+            "workflowLookups": [],
+            "selectedOperations": [
+              "a-operation",
+              "m-operation"
+            ],
+            "loadedChannelPaths": [
+              "channels/alpha.md",
+              "channels/middle.md"
+            ],
+            "loadedWorkflowPaths": [
+              "workflows/alpha-delivery.md",
+              "workflows/alpha-observability.md"
+            ],
+            "requiredContextPaths": [
+              "workflows/alpha-delivery.md"
+            ],
+            "consideredSupplementalContextPaths": [
+              "references/middle-operations.md",
+              "workflows/alpha-observability.md",
+              "workflows/state-none.md",
+              "workflows/state-unknown.md",
+              "workflows/state-unsupported.md"
+            ],
+            "loadedSupplementalContextPaths": [
+              "workflows/alpha-observability.md"
+            ],
+            "sourceProvenance": {
+              "requestedIds": [
+                "complete-contexts",
+                "storefront-asyncapi-3.1.0",
+                "storefront-behavior"
+              ],
+              "resolvedIds": [
+                "complete-contexts",
+                "complete-representations",
+                "storefront-asyncapi-3.1.0",
+                "storefront-behavior"
+              ],
+              "loadedPaths": [
+                "indexes/sources-asyncapi.md",
+                "indexes/sources-contexts-behavior.md"
+              ]
+            },
+            "loadAllFallback": false,
+            "fullProfileFallback": false,
+            "conventionSelection": {
+              "initial": {
+                "wholeFile": false,
+                "sections": []
+              },
+              "wholeFile": true,
+              "wholeFileReason": "supplemental-workflow",
+              "workflowFallbacks": [
+                "workflows/alpha-observability.md"
+              ]
+            },
+            "loadedDocumentPaths": [
+              "compact/INDEX.md",
+              "compact/indexes/operations-broad.md",
+              "compact/indexes/operations-middle.md",
+              "compact/CONVENTIONS.md",
+              "compact/channels/alpha.md",
+              "compact/channels/middle.md",
+              "compact/workflows/alpha-delivery.md",
+              "compact/CONVENTIONS.md",
+              "compact/workflows/alpha-observability.md",
+              "compact/indexes/sources-asyncapi.md",
+              "compact/indexes/sources-contexts-behavior.md"
+            ],
+            "loadedDocumentUnits": [
+              {
+                "path": "compact/INDEX.md"
+              },
+              {
+                "path": "compact/indexes/operations-broad.md"
+              },
+              {
+                "path": "compact/indexes/operations-middle.md"
+              },
+              {
+                "path": "compact/CONVENTIONS.md",
+                "unit": "selected-sections",
+                "ranges": [
+                  [
+                    0,
+                    183
+                  ],
+                  [
+                    2768,
+                    2873
+                  ]
+                ]
+              },
+              {
+                "path": "compact/channels/alpha.md"
+              },
+              {
+                "path": "compact/channels/middle.md"
+              },
+              {
+                "path": "compact/workflows/alpha-delivery.md"
+              },
+              {
+                "path": "compact/CONVENTIONS.md",
+                "unit": "whole-fallback"
+              },
+              {
+                "path": "compact/workflows/alpha-observability.md"
+              },
+              {
+                "path": "compact/indexes/sources-asyncapi.md"
+              },
+              {
+                "path": "compact/indexes/sources-contexts-behavior.md"
+              }
+            ]
+          },
+          "loadedDocuments": [
+            {
+              "path": "compact/INDEX.md",
+              "bytes": 2029,
+              "sha256": "sha256:63b569582747266546b45daff0e49dd9a524a58cd962a84b8fa61fccd8fbf8fa",
+              "tokens": 535
+            },
+            {
+              "path": "compact/indexes/operations-broad.md",
+              "bytes": 2732,
+              "sha256": "sha256:a1abfa3e2d64002fe7e9dcdfa02e58a9ea103cb1bab50161dc5654e0bd14ecb5",
+              "tokens": 638
+            },
+            {
+              "path": "compact/indexes/operations-middle.md",
+              "bytes": 624,
+              "sha256": "sha256:0dca64b022a6fd56a3abaf90248fac2066e1c491521583253477d01f7674a57c",
+              "tokens": 175
+            },
+            {
+              "path": "compact/CONVENTIONS.md",
+              "bytes": 288,
+              "sha256": "sha256:285ba39e0f073cd51caf4da2ac68ad6a9294c0a3ebb8a96bfce579265fd3d259",
+              "unit": "selected-sections",
+              "ranges": [
+                [
+                  0,
+                  183
+                ],
+                [
+                  2768,
+                  2873
+                ]
+              ],
+              "tokens": 100
+            },
+            {
+              "path": "compact/channels/alpha.md",
+              "bytes": 844,
+              "sha256": "sha256:14440eb4259ff49c3925f1f70e1dade8c67a4adc61f516038f9525191bfbc56c",
+              "tokens": 231
+            },
+            {
+              "path": "compact/channels/middle.md",
+              "bytes": 726,
+              "sha256": "sha256:8f42a48d6b09ee5f33788244f495f7cae9cefda28f08379f2db3b5506a21b338",
+              "tokens": 206
+            },
+            {
+              "path": "compact/workflows/alpha-delivery.md",
+              "bytes": 853,
+              "sha256": "sha256:d6b55c937d06b749f3db2bf5d85056be759c8fa239eb3a734a018d4d4b564227",
+              "tokens": 220
+            },
+            {
+              "path": "compact/CONVENTIONS.md",
+              "bytes": 2873,
+              "sha256": "sha256:b7b0fb6ce38e365aa7d425466806781d1ac2e7a4c9bf5383977d1c05f04d28a9",
+              "unit": "whole-fallback",
+              "tokens": 643
+            },
+            {
+              "path": "compact/workflows/alpha-observability.md",
+              "bytes": 725,
+              "sha256": "sha256:164e91201145661bf604f05aa3ac2fabae969040eb7bca6d4c8c263b2241a587",
+              "tokens": 186
+            },
+            {
+              "path": "compact/indexes/sources-asyncapi.md",
+              "bytes": 556,
+              "sha256": "sha256:bb1600e2f5ec40034cd3c7ca4460a68885a4b3117e2d829616c6867adb4d89fe",
+              "tokens": 187
+            },
+            {
+              "path": "compact/indexes/sources-contexts-behavior.md",
+              "bytes": 786,
+              "sha256": "sha256:b131c87567f4d2dd56fffd67ec8c7159591d42e7dffa831b3dee434e9a403399",
+              "tokens": 213
+            }
+          ],
+          "measurement": {
+            "envelopeBytes": 19338,
+            "envelopeSha256": "sha256:1c2d5a30935c80ae823c088f0a8fa1bd1577abcc4ce503fac711c4a830f455b5",
+            "sharedContextTokens": 59,
+            "formatSpecificInstructionTokens": 143,
+            "toolResultContextTokens": 881,
+            "documentTokens": 4010,
+            "componentTokenSum": 5093,
+            "boundaryTokenDelta": 0
+          },
+          "totalTaskInputTokens": 5093
+        },
+        "baseline": {
+          "trace": {
+            "selectedOperations": [
+              "a-operation",
+              "m-operation"
+            ],
+            "selectedWorkflows": [
+              "workflows/alpha-delivery.md",
+              "workflows/alpha-observability.md"
+            ],
+            "selectedSupplemental": [
+              "workflows/alpha-observability.md"
+            ],
+            "authoritativeSources": [
+              {
+                "path": "source/complete-contexts.json",
+                "sha256": "sha256:8b1d2ad744ed2950849a1182aaed15ecdbfb4da92f0ac2086b6cb92a9242771f"
+              }
+            ],
+            "loadedDocumentPaths": [
+              "resolved/complete-contexts.json"
+            ],
+            "loadedDocumentUnits": [
+              {
+                "path": "resolved/complete-contexts.json"
+              }
+            ]
+          },
+          "loadedDocuments": [
+            {
+              "path": "resolved/complete-contexts.json",
+              "bytes": 3263,
+              "sha256": "sha256:1266dbcf5f6b2641a197d3d42e5665826bbbf63413c55ba806b65f06644b95c9",
+              "normalizedText": "{\"sourceId\":\"complete-contexts\",\"kind\":\"behavior-configuration\",\"revision\":\"fixture-1\",\"scenarioPolicy\":\"These are synthetic fixture operations, not production storefront operations. operationDefaults explicitly establishes known absence only for operations declared in this source. Missing facts outside this enumerated policy remain unknown. conventionDependencies explicitly declares scoped direct convention needs; an empty array establishes no direct addition, null means unknown, and absent section edges remain unproven. Workflow dependencies additionally include every operation used by its steps and their required workflows. Workflow coordination is caller-local: identifiers, trace records, and state labels are not message headers or payload fields. Local orchestration timeouts do not imply a messaging reply.\",\"operationDefaults\":{\"behavior\":{\"side_effects\":\"none\",\"idempotency\":\"none\",\"preconditions\":\"none\",\"authorization\":\"none\",\"delivery\":\"none\",\"ordering\":\"none\"},\"operationBindings\":\"none\",\"channelParameters\":\"none\",\"channelBindings\":\"none\",\"headers\":\"none\",\"messageBindings\":\"none\",\"reply\":\"none\",\"failureHandling\":\"none\"},\"operations\":{\"a-operation\":{\"action\":\"SEND\",\"channel\":\"a.events\",\"task\":\"alpha task\",\"summary\":\"Handles the alpha event range\",\"requiredContexts\":[\"alpha-delivery\"],\"supplementalContexts\":[\"alpha-observability\",\"state-none\",\"state-unknown\",\"state-unsupported\"],\"message\":\"a-message\",\"payload\":\"none\",\"purpose\":\"Publish the payload-free alpha control signal.\"},\"m-operation\":{\"action\":\"SEND\",\"channel\":\"m.events\",\"task\":\"middle task\",\"summary\":\"Handles the middle event range\",\"requiredContexts\":[],\"supplementalContexts\":[\"middle-operations\"],\"message\":\"m-message\",\"payload\":\"none\",\"purpose\":\"Publish the payload-free middle control signal.\"}},\"workflows\":{\"alpha-delivery\":{\"name\":\"Alpha delivery\",\"summary\":\"Deliver alpha and record the middle event\",\"displayTitle\":\"Alpha delivery across operation boundaries\",\"purpose\":\"Deliver the alpha event and record the correlated middle event.\",\"steps\":[\"SEND a.events (a-operation)\",\"SEND m.events (m-operation)\"],\"preconditions\":[\"Caller-local alpha event data is validated\"],\"stepAnnotations\":[\"retain the alpha event identifier\",\"record the correlated middle event\"],\"transitions\":[{\"from\":\"alpha.ready\",\"trigger\":\"SEND a.events (a-operation)\",\"to\":\"alpha.sent\"},{\"from\":\"alpha.sent\",\"trigger\":\"SEND m.events (m-operation)\",\"to\":\"middle.recorded\"}],\"failureRecovery\":[\"On timeout, retry with the retained alpha event identifier\"]},\"alpha-observability\":{\"name\":\"Alpha observability\",\"summary\":\"Observe alpha delivery with synthetic traces\",\"displayTitle\":\"Alpha observability guidance\",\"purpose\":\"Record synthetic trace evidence for alpha delivery.\",\"steps\":[\"SEND a.events (a-operation)\"],\"preconditions\":[\"Caller-local synthetic trace collection is enabled\"],\"stepAnnotations\":[\"record the synthetic trace identifier\"],\"transitions\":[{\"from\":\"trace.pending\",\"trigger\":\"SEND a.events (a-operation)\",\"to\":\"trace.recorded\"}],\"failureRecovery\":[\"On timeout, repeat trace collection with the same synthetic identifier\"]}},\"conventionDependencies\":{\"operations\":{\"a-operation\":[],\"m-operation\":[]},\"workflows\":{\"alpha-delivery\":[],\"alpha-observability\":[]},\"sections\":{}}}\n",
+              "tokens": 644
+            }
+          ],
+          "measurement": {
+            "envelopeBytes": 4922,
+            "envelopeSha256": "sha256:95ad339ee212e8936224d1d67c17a967ab8a935b855153116d8b1a06706d109b",
+            "sharedContextTokens": 59,
+            "formatSpecificInstructionTokens": 85,
+            "toolResultContextTokens": 151,
+            "documentTokens": 721,
+            "componentTokenSum": 1016,
+            "boundaryTokenDelta": 0
+          },
+          "totalTaskInputTokens": 1016
+        }
+      }
+    },
+    {
+      "id": "alpha-supplemental-whole",
+      "taskClass": "supplemental workflow",
+      "selectionInput": {
+        "operation": "a-operation"
+      },
+      "expectedOperation": "a-operation",
+      "taskPrompt": "Implement the alpha event publication and required delivery workflow, additionally using the supplemental Alpha observability workflow to record synthetic trace evidence.",
+      "expectedCodeContext": "",
+      "conventionPolicy": "whole",
+      "selectedSupplemental": [
+        "workflows/alpha-observability.md"
+      ],
+      "controlGroup": "supplemental-workflow",
+      "runs": {
+        "full": {
+          "trace": {
+            "identity": {
+              "setId": "b32:5kwz67dye4x3teftwfrgjuj5ly",
+              "setDigest": "sha256:eaad9f7c78272fb990b3b16264d13d5e84f9b9d62cf7749c3db3650ecd7ac564",
+              "projectionId": "b32:dc5xvbi44dtbngcpfoyfgzsda4",
+              "projectionDigest": "sha256:18bb7a851ce0e616984f2bb053664307ba430e1d647c564303db6958a129cb56"
+            },
+            "catalogForms": {
+              "Sources": "sharded",
+              "Operations": "sharded",
+              "Workflows": "direct",
+              "Unprojected Operations": "none"
+            },
+            "consideredRootRows": {
+              "Sources": [
+                "indexes/sources-contexts-behavior.md",
+                "indexes/sources-asyncapi.md"
+              ],
+              "Operations": [
+                "indexes/operations-broad.md",
+                "indexes/operations-middle.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "loadedIndexShards": {
+              "Sources": [
+                "indexes/sources-asyncapi.md",
+                "indexes/sources-contexts-behavior.md"
+              ],
+              "Operations": [
+                "indexes/operations-broad.md",
+                "indexes/operations-middle.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "falsePositiveIndexShards": {
+              "Sources": [],
+              "Operations": [],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "operationLookups": [
+              {
+                "selector": {
+                  "operation": "a-operation"
+                },
+                "loadedIndexPaths": [
+                  "indexes/operations-broad.md"
+                ],
+                "falsePositiveIndexPaths": []
+              },
+              {
+                "selector": {
+                  "operation": "m-operation"
+                },
+                "loadedIndexPaths": [
+                  "indexes/operations-broad.md",
+                  "indexes/operations-middle.md"
+                ],
+                "falsePositiveIndexPaths": [
+                  "indexes/operations-broad.md"
+                ]
+              }
+            ],
+            "workflowLookups": [],
+            "selectedOperations": [
+              "a-operation",
+              "m-operation"
+            ],
+            "loadedChannelPaths": [
+              "channels/alpha.md",
+              "channels/middle.md"
+            ],
+            "loadedWorkflowPaths": [
+              "workflows/alpha-delivery.md",
+              "workflows/alpha-observability.md"
+            ],
+            "requiredContextPaths": [
+              "workflows/alpha-delivery.md"
+            ],
+            "consideredSupplementalContextPaths": [
+              "references/middle-operations.md",
+              "workflows/alpha-observability.md",
+              "workflows/state-none.md",
+              "workflows/state-unknown.md",
+              "workflows/state-unsupported.md"
+            ],
+            "loadedSupplementalContextPaths": [
+              "workflows/alpha-observability.md"
+            ],
+            "sourceProvenance": {
+              "requestedIds": [
+                "complete-contexts",
+                "storefront-asyncapi-3.1.0",
+                "storefront-behavior"
+              ],
+              "resolvedIds": [
+                "complete-contexts",
+                "complete-representations",
+                "storefront-asyncapi-3.1.0",
+                "storefront-behavior"
+              ],
+              "loadedPaths": [
+                "indexes/sources-asyncapi.md",
+                "indexes/sources-contexts-behavior.md"
+              ]
+            },
+            "loadAllFallback": false,
+            "fullProfileFallback": false,
+            "conventionSelection": {
+              "initial": {
+                "wholeFile": true,
+                "sections": [
+                  "Environments",
+                  "Protocols and Bindings",
+                  "Authentication",
+                  "Connection and Session",
+                  "Serialization",
+                  "Message Envelope",
+                  "Delivery Semantics",
+                  "Idempotency and Deduplication",
+                  "Ordering",
+                  "Error Handling",
+                  "Request-Reply",
+                  "Schema Evolution",
+                  "Data Representation",
+                  "Empty and Omitted Values",
+                  "Rate Limits and Quotas"
+                ]
+              },
+              "wholeFile": true,
+              "wholeFileReason": "whole-control",
+              "workflowFallbacks": []
+            },
+            "loadedDocumentPaths": [
+              "full/INDEX.md",
+              "full/indexes/operations-broad.md",
+              "full/indexes/operations-middle.md",
+              "full/CONVENTIONS.md",
+              "full/channels/alpha.md",
+              "full/channels/middle.md",
+              "full/workflows/alpha-delivery.md",
+              "full/workflows/alpha-observability.md",
+              "full/indexes/sources-asyncapi.md",
+              "full/indexes/sources-contexts-behavior.md"
+            ],
+            "loadedDocumentUnits": [
+              {
+                "path": "full/INDEX.md"
+              },
+              {
+                "path": "full/indexes/operations-broad.md"
+              },
+              {
+                "path": "full/indexes/operations-middle.md"
+              },
+              {
+                "path": "full/CONVENTIONS.md"
+              },
+              {
+                "path": "full/channels/alpha.md"
+              },
+              {
+                "path": "full/channels/middle.md"
+              },
+              {
+                "path": "full/workflows/alpha-delivery.md"
+              },
+              {
+                "path": "full/workflows/alpha-observability.md"
+              },
+              {
+                "path": "full/indexes/sources-asyncapi.md"
+              },
+              {
+                "path": "full/indexes/sources-contexts-behavior.md"
+              }
+            ]
+          },
+          "loadedDocuments": [
+            {
+              "path": "full/INDEX.md",
+              "bytes": 2032,
+              "sha256": "sha256:065fde6f21b358acd7e00874b4d6fd66f864a0350e3a428a25b1366b78e1b806",
+              "tokens": 541
+            },
+            {
+              "path": "full/indexes/operations-broad.md",
+              "bytes": 2729,
+              "sha256": "sha256:ca6e1eb29af22ea886f34a2cf6cd6bae893514f9b7ad23982ba48b791d4501f5",
+              "tokens": 641
+            },
+            {
+              "path": "full/indexes/operations-middle.md",
+              "bytes": 621,
+              "sha256": "sha256:d198091645fae2181cbbccfe2537eaca97a755c20d2371226300ea4f6b99db97",
+              "tokens": 178
+            },
+            {
+              "path": "full/CONVENTIONS.md",
+              "bytes": 2870,
+              "sha256": "sha256:8fed1a7505f2144ffcf3670e2511e21193cff61f1971d817ce541f106c75ce7f",
+              "tokens": 646
+            },
+            {
+              "path": "full/channels/alpha.md",
+              "bytes": 841,
+              "sha256": "sha256:ed2c73eb73980d01dabad997f538da7bf57a458b5f102e9a672af91072e41472",
+              "tokens": 234
+            },
+            {
+              "path": "full/channels/middle.md",
+              "bytes": 723,
+              "sha256": "sha256:6fba901e3a130276bd27dc0e9b513a99cfc9586775b995e921d44af903dd48ea",
+              "tokens": 209
+            },
+            {
+              "path": "full/workflows/alpha-delivery.md",
+              "bytes": 850,
+              "sha256": "sha256:173c77dfe764eb20b3b45322894d434ad93fd8c85bfb65a201f92df41469948a",
+              "tokens": 223
+            },
+            {
+              "path": "full/workflows/alpha-observability.md",
+              "bytes": 722,
+              "sha256": "sha256:5a3c531806fe3bf09b984562fa7fe04c7b316d6aeb171e5860ca1532bb37decc",
+              "tokens": 189
+            },
+            {
+              "path": "full/indexes/sources-asyncapi.md",
+              "bytes": 553,
+              "sha256": "sha256:b2d06365c9fd523ba857cf653af6ef977654f729bc2a15db08b80cb5375e7de1",
+              "tokens": 190
+            },
+            {
+              "path": "full/indexes/sources-contexts-behavior.md",
+              "bytes": 783,
+              "sha256": "sha256:48e82c94f71e369957c49ad4e48e91f283e804ae3db965e66d67769d019f32f6",
+              "tokens": 216
+            }
+          ],
+          "measurement": {
+            "envelopeBytes": 18812,
+            "envelopeSha256": "sha256:ea215454eac09f571a3388375f7eb7b27b7a1d6cbd31b140027e1682b4f6fe6a",
+            "sharedContextTokens": 59,
+            "formatSpecificInstructionTokens": 130,
+            "toolResultContextTokens": 892,
+            "documentTokens": 3865,
+            "componentTokenSum": 4946,
+            "boundaryTokenDelta": 0
+          },
+          "totalTaskInputTokens": 4946
+        },
+        "compact": {
+          "trace": {
+            "identity": {
+              "setId": "b32:2m6felo27by4ilkoszko75d54m",
+              "setDigest": "sha256:d33c522ddaf871c42d4e9654eff47de35411f3f1b04881a4f01b1ded17deecad",
+              "projectionId": "b32:dc5xvbi44dtbngcpfoyfgzsda4",
+              "projectionDigest": "sha256:18bb7a851ce0e616984f2bb053664307ba430e1d647c564303db6958a129cb56"
+            },
+            "catalogForms": {
+              "Sources": "sharded",
+              "Operations": "sharded",
+              "Workflows": "direct",
+              "Unprojected Operations": "none"
+            },
+            "consideredRootRows": {
+              "Sources": [
+                "indexes/sources-contexts-behavior.md",
+                "indexes/sources-asyncapi.md"
+              ],
+              "Operations": [
+                "indexes/operations-broad.md",
+                "indexes/operations-middle.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "loadedIndexShards": {
+              "Sources": [
+                "indexes/sources-asyncapi.md",
+                "indexes/sources-contexts-behavior.md"
+              ],
+              "Operations": [
+                "indexes/operations-broad.md",
+                "indexes/operations-middle.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "falsePositiveIndexShards": {
+              "Sources": [],
+              "Operations": [],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "operationLookups": [
+              {
+                "selector": {
+                  "operation": "a-operation"
+                },
+                "loadedIndexPaths": [
+                  "indexes/operations-broad.md"
+                ],
+                "falsePositiveIndexPaths": []
+              },
+              {
+                "selector": {
+                  "operation": "m-operation"
+                },
+                "loadedIndexPaths": [
+                  "indexes/operations-broad.md",
+                  "indexes/operations-middle.md"
+                ],
+                "falsePositiveIndexPaths": [
+                  "indexes/operations-broad.md"
+                ]
+              }
+            ],
+            "workflowLookups": [],
+            "selectedOperations": [
+              "a-operation",
+              "m-operation"
+            ],
+            "loadedChannelPaths": [
+              "channels/alpha.md",
+              "channels/middle.md"
+            ],
+            "loadedWorkflowPaths": [
+              "workflows/alpha-delivery.md",
+              "workflows/alpha-observability.md"
+            ],
+            "requiredContextPaths": [
+              "workflows/alpha-delivery.md"
+            ],
+            "consideredSupplementalContextPaths": [
+              "references/middle-operations.md",
+              "workflows/alpha-observability.md",
+              "workflows/state-none.md",
+              "workflows/state-unknown.md",
+              "workflows/state-unsupported.md"
+            ],
+            "loadedSupplementalContextPaths": [
+              "workflows/alpha-observability.md"
+            ],
+            "sourceProvenance": {
+              "requestedIds": [
+                "complete-contexts",
+                "storefront-asyncapi-3.1.0",
+                "storefront-behavior"
+              ],
+              "resolvedIds": [
+                "complete-contexts",
+                "complete-representations",
+                "storefront-asyncapi-3.1.0",
+                "storefront-behavior"
+              ],
+              "loadedPaths": [
+                "indexes/sources-asyncapi.md",
+                "indexes/sources-contexts-behavior.md"
+              ]
+            },
+            "loadAllFallback": false,
+            "fullProfileFallback": false,
+            "conventionSelection": {
+              "initial": {
+                "wholeFile": true,
+                "sections": [
+                  "Environments",
+                  "Protocols and Bindings",
+                  "Authentication",
+                  "Connection and Session",
+                  "Serialization",
+                  "Message Envelope",
+                  "Delivery Semantics",
+                  "Idempotency and Deduplication",
+                  "Ordering",
+                  "Error Handling",
+                  "Request-Reply",
+                  "Schema Evolution",
+                  "Data Representation",
+                  "Empty and Omitted Values",
+                  "Rate Limits and Quotas"
+                ]
+              },
+              "wholeFile": true,
+              "wholeFileReason": "whole-control",
+              "workflowFallbacks": []
+            },
+            "loadedDocumentPaths": [
+              "compact/INDEX.md",
+              "compact/indexes/operations-broad.md",
+              "compact/indexes/operations-middle.md",
+              "compact/CONVENTIONS.md",
+              "compact/channels/alpha.md",
+              "compact/channels/middle.md",
+              "compact/workflows/alpha-delivery.md",
+              "compact/workflows/alpha-observability.md",
+              "compact/indexes/sources-asyncapi.md",
+              "compact/indexes/sources-contexts-behavior.md"
+            ],
+            "loadedDocumentUnits": [
+              {
+                "path": "compact/INDEX.md"
+              },
+              {
+                "path": "compact/indexes/operations-broad.md"
+              },
+              {
+                "path": "compact/indexes/operations-middle.md"
+              },
+              {
+                "path": "compact/CONVENTIONS.md"
+              },
+              {
+                "path": "compact/channels/alpha.md"
+              },
+              {
+                "path": "compact/channels/middle.md"
+              },
+              {
+                "path": "compact/workflows/alpha-delivery.md"
+              },
+              {
+                "path": "compact/workflows/alpha-observability.md"
+              },
+              {
+                "path": "compact/indexes/sources-asyncapi.md"
+              },
+              {
+                "path": "compact/indexes/sources-contexts-behavior.md"
+              }
+            ]
+          },
+          "loadedDocuments": [
+            {
+              "path": "compact/INDEX.md",
+              "bytes": 2029,
+              "sha256": "sha256:63b569582747266546b45daff0e49dd9a524a58cd962a84b8fa61fccd8fbf8fa",
+              "tokens": 535
+            },
+            {
+              "path": "compact/indexes/operations-broad.md",
+              "bytes": 2732,
+              "sha256": "sha256:a1abfa3e2d64002fe7e9dcdfa02e58a9ea103cb1bab50161dc5654e0bd14ecb5",
+              "tokens": 638
+            },
+            {
+              "path": "compact/indexes/operations-middle.md",
+              "bytes": 624,
+              "sha256": "sha256:0dca64b022a6fd56a3abaf90248fac2066e1c491521583253477d01f7674a57c",
+              "tokens": 175
+            },
+            {
+              "path": "compact/CONVENTIONS.md",
+              "bytes": 2873,
+              "sha256": "sha256:b7b0fb6ce38e365aa7d425466806781d1ac2e7a4c9bf5383977d1c05f04d28a9",
+              "tokens": 643
+            },
+            {
+              "path": "compact/channels/alpha.md",
+              "bytes": 844,
+              "sha256": "sha256:14440eb4259ff49c3925f1f70e1dade8c67a4adc61f516038f9525191bfbc56c",
+              "tokens": 231
+            },
+            {
+              "path": "compact/channels/middle.md",
+              "bytes": 726,
+              "sha256": "sha256:8f42a48d6b09ee5f33788244f495f7cae9cefda28f08379f2db3b5506a21b338",
+              "tokens": 206
+            },
+            {
+              "path": "compact/workflows/alpha-delivery.md",
+              "bytes": 853,
+              "sha256": "sha256:d6b55c937d06b749f3db2bf5d85056be759c8fa239eb3a734a018d4d4b564227",
+              "tokens": 220
+            },
+            {
+              "path": "compact/workflows/alpha-observability.md",
+              "bytes": 725,
+              "sha256": "sha256:164e91201145661bf604f05aa3ac2fabae969040eb7bca6d4c8c263b2241a587",
+              "tokens": 186
+            },
+            {
+              "path": "compact/indexes/sources-asyncapi.md",
+              "bytes": 556,
+              "sha256": "sha256:bb1600e2f5ec40034cd3c7ca4460a68885a4b3117e2d829616c6867adb4d89fe",
+              "tokens": 187
+            },
+            {
+              "path": "compact/indexes/sources-contexts-behavior.md",
+              "bytes": 786,
+              "sha256": "sha256:b131c87567f4d2dd56fffd67ec8c7159591d42e7dffa831b3dee434e9a403399",
+              "tokens": 213
+            }
+          ],
+          "measurement": {
+            "envelopeBytes": 18999,
+            "envelopeSha256": "sha256:393893b10fbd27a665579255c77d7066e4ea1b9c767d1aafa7049ec1fe1f7050",
+            "sharedContextTokens": 59,
+            "formatSpecificInstructionTokens": 143,
+            "toolResultContextTokens": 886,
+            "documentTokens": 3845,
+            "componentTokenSum": 4933,
+            "boundaryTokenDelta": 0
+          },
+          "totalTaskInputTokens": 4933
+        },
+        "baseline": {
+          "trace": {
+            "selectedOperations": [
+              "a-operation",
+              "m-operation"
+            ],
+            "selectedWorkflows": [
+              "workflows/alpha-delivery.md",
+              "workflows/alpha-observability.md"
+            ],
+            "selectedSupplemental": [
+              "workflows/alpha-observability.md"
+            ],
+            "authoritativeSources": [
+              {
+                "path": "source/complete-contexts.json",
+                "sha256": "sha256:8b1d2ad744ed2950849a1182aaed15ecdbfb4da92f0ac2086b6cb92a9242771f"
+              }
+            ],
+            "loadedDocumentPaths": [
+              "resolved/complete-contexts.json"
+            ],
+            "loadedDocumentUnits": [
+              {
+                "path": "resolved/complete-contexts.json"
+              }
+            ]
+          },
+          "loadedDocuments": [
+            {
+              "path": "resolved/complete-contexts.json",
+              "bytes": 3263,
+              "sha256": "sha256:1266dbcf5f6b2641a197d3d42e5665826bbbf63413c55ba806b65f06644b95c9",
+              "normalizedText": "{\"sourceId\":\"complete-contexts\",\"kind\":\"behavior-configuration\",\"revision\":\"fixture-1\",\"scenarioPolicy\":\"These are synthetic fixture operations, not production storefront operations. operationDefaults explicitly establishes known absence only for operations declared in this source. Missing facts outside this enumerated policy remain unknown. conventionDependencies explicitly declares scoped direct convention needs; an empty array establishes no direct addition, null means unknown, and absent section edges remain unproven. Workflow dependencies additionally include every operation used by its steps and their required workflows. Workflow coordination is caller-local: identifiers, trace records, and state labels are not message headers or payload fields. Local orchestration timeouts do not imply a messaging reply.\",\"operationDefaults\":{\"behavior\":{\"side_effects\":\"none\",\"idempotency\":\"none\",\"preconditions\":\"none\",\"authorization\":\"none\",\"delivery\":\"none\",\"ordering\":\"none\"},\"operationBindings\":\"none\",\"channelParameters\":\"none\",\"channelBindings\":\"none\",\"headers\":\"none\",\"messageBindings\":\"none\",\"reply\":\"none\",\"failureHandling\":\"none\"},\"operations\":{\"a-operation\":{\"action\":\"SEND\",\"channel\":\"a.events\",\"task\":\"alpha task\",\"summary\":\"Handles the alpha event range\",\"requiredContexts\":[\"alpha-delivery\"],\"supplementalContexts\":[\"alpha-observability\",\"state-none\",\"state-unknown\",\"state-unsupported\"],\"message\":\"a-message\",\"payload\":\"none\",\"purpose\":\"Publish the payload-free alpha control signal.\"},\"m-operation\":{\"action\":\"SEND\",\"channel\":\"m.events\",\"task\":\"middle task\",\"summary\":\"Handles the middle event range\",\"requiredContexts\":[],\"supplementalContexts\":[\"middle-operations\"],\"message\":\"m-message\",\"payload\":\"none\",\"purpose\":\"Publish the payload-free middle control signal.\"}},\"workflows\":{\"alpha-delivery\":{\"name\":\"Alpha delivery\",\"summary\":\"Deliver alpha and record the middle event\",\"displayTitle\":\"Alpha delivery across operation boundaries\",\"purpose\":\"Deliver the alpha event and record the correlated middle event.\",\"steps\":[\"SEND a.events (a-operation)\",\"SEND m.events (m-operation)\"],\"preconditions\":[\"Caller-local alpha event data is validated\"],\"stepAnnotations\":[\"retain the alpha event identifier\",\"record the correlated middle event\"],\"transitions\":[{\"from\":\"alpha.ready\",\"trigger\":\"SEND a.events (a-operation)\",\"to\":\"alpha.sent\"},{\"from\":\"alpha.sent\",\"trigger\":\"SEND m.events (m-operation)\",\"to\":\"middle.recorded\"}],\"failureRecovery\":[\"On timeout, retry with the retained alpha event identifier\"]},\"alpha-observability\":{\"name\":\"Alpha observability\",\"summary\":\"Observe alpha delivery with synthetic traces\",\"displayTitle\":\"Alpha observability guidance\",\"purpose\":\"Record synthetic trace evidence for alpha delivery.\",\"steps\":[\"SEND a.events (a-operation)\"],\"preconditions\":[\"Caller-local synthetic trace collection is enabled\"],\"stepAnnotations\":[\"record the synthetic trace identifier\"],\"transitions\":[{\"from\":\"trace.pending\",\"trigger\":\"SEND a.events (a-operation)\",\"to\":\"trace.recorded\"}],\"failureRecovery\":[\"On timeout, repeat trace collection with the same synthetic identifier\"]}},\"conventionDependencies\":{\"operations\":{\"a-operation\":[],\"m-operation\":[]},\"workflows\":{\"alpha-delivery\":[],\"alpha-observability\":[]},\"sections\":{}}}\n",
+              "tokens": 644
+            }
+          ],
+          "measurement": {
+            "envelopeBytes": 4922,
+            "envelopeSha256": "sha256:95ad339ee212e8936224d1d67c17a967ab8a935b855153116d8b1a06706d109b",
+            "sharedContextTokens": 59,
+            "formatSpecificInstructionTokens": 85,
+            "toolResultContextTokens": 151,
+            "documentTokens": 721,
+            "componentTokenSum": 1016,
+            "boundaryTokenDelta": 0
+          },
+          "totalTaskInputTokens": 1016
+        }
+      }
+    },
+    {
+      "id": "alpha-direct-workflow",
+      "taskClass": "workflow completion",
+      "selectionInput": {
+        "workflow": "Alpha delivery"
+      },
+      "expectedOperation": null,
+      "taskPrompt": "Implement the named Alpha delivery workflow from its preconditions through both steps, state transitions and recovery.",
+      "expectedCodeContext": "",
+      "conventionPolicy": "whole",
+      "selectedSupplemental": [],
+      "controlGroup": null,
+      "runs": {
+        "full": {
+          "trace": {
+            "identity": {
+              "setId": "b32:5kwz67dye4x3teftwfrgjuj5ly",
+              "setDigest": "sha256:eaad9f7c78272fb990b3b16264d13d5e84f9b9d62cf7749c3db3650ecd7ac564",
+              "projectionId": "b32:dc5xvbi44dtbngcpfoyfgzsda4",
+              "projectionDigest": "sha256:18bb7a851ce0e616984f2bb053664307ba430e1d647c564303db6958a129cb56"
+            },
+            "catalogForms": {
+              "Sources": "sharded",
+              "Operations": "sharded",
+              "Workflows": "direct",
+              "Unprojected Operations": "none"
+            },
+            "consideredRootRows": {
+              "Sources": [
+                "indexes/sources-contexts-behavior.md",
+                "indexes/sources-asyncapi.md"
+              ],
+              "Operations": [
+                "indexes/operations-broad.md",
+                "indexes/operations-middle.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "loadedIndexShards": {
+              "Sources": [
+                "indexes/sources-asyncapi.md",
+                "indexes/sources-contexts-behavior.md"
+              ],
+              "Operations": [
+                "indexes/operations-broad.md",
+                "indexes/operations-middle.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "falsePositiveIndexShards": {
+              "Sources": [],
+              "Operations": [],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "operationLookups": [
+              {
+                "selector": {
+                  "operation": "a-operation"
+                },
+                "loadedIndexPaths": [
+                  "indexes/operations-broad.md"
+                ],
+                "falsePositiveIndexPaths": []
+              },
+              {
+                "selector": {
+                  "operation": "m-operation"
+                },
+                "loadedIndexPaths": [
+                  "indexes/operations-broad.md",
+                  "indexes/operations-middle.md"
+                ],
+                "falsePositiveIndexPaths": [
+                  "indexes/operations-broad.md"
+                ]
+              }
+            ],
+            "workflowLookups": [
+              {
+                "selector": {
+                  "name": "Alpha delivery"
+                },
+                "loadedIndexPaths": [
+                  "INDEX.md"
+                ],
+                "falsePositiveIndexPaths": []
+              }
+            ],
+            "selectedOperations": [
+              "a-operation",
+              "m-operation"
+            ],
+            "loadedChannelPaths": [
+              "channels/alpha.md",
+              "channels/middle.md"
+            ],
+            "loadedWorkflowPaths": [
+              "workflows/alpha-delivery.md"
+            ],
+            "requiredContextPaths": [
+              "workflows/alpha-delivery.md"
+            ],
+            "consideredSupplementalContextPaths": [
+              "workflows/alpha-observability.md",
+              "workflows/state-none.md",
+              "workflows/state-unknown.md",
+              "workflows/state-unsupported.md",
+              "references/middle-operations.md"
+            ],
+            "loadedSupplementalContextPaths": [],
+            "sourceProvenance": {
+              "requestedIds": [
+                "complete-contexts",
+                "storefront-asyncapi-3.1.0",
+                "storefront-behavior"
+              ],
+              "resolvedIds": [
+                "complete-contexts",
+                "complete-representations",
+                "storefront-asyncapi-3.1.0",
+                "storefront-behavior"
+              ],
+              "loadedPaths": [
+                "indexes/sources-asyncapi.md",
+                "indexes/sources-contexts-behavior.md"
+              ]
+            },
+            "loadAllFallback": false,
+            "fullProfileFallback": false,
+            "conventionSelection": {
+              "initial": {
+                "wholeFile": true,
+                "sections": [
+                  "Environments",
+                  "Protocols and Bindings",
+                  "Authentication",
+                  "Connection and Session",
+                  "Serialization",
+                  "Message Envelope",
+                  "Delivery Semantics",
+                  "Idempotency and Deduplication",
+                  "Ordering",
+                  "Error Handling",
+                  "Request-Reply",
+                  "Schema Evolution",
+                  "Data Representation",
+                  "Empty and Omitted Values",
+                  "Rate Limits and Quotas"
+                ]
+              },
+              "wholeFile": true,
+              "wholeFileReason": "direct-workflow",
+              "workflowFallbacks": []
+            },
+            "loadedDocumentPaths": [
+              "full/INDEX.md",
+              "full/indexes/operations-broad.md",
+              "full/indexes/operations-middle.md",
+              "full/CONVENTIONS.md",
+              "full/channels/alpha.md",
+              "full/channels/middle.md",
+              "full/workflows/alpha-delivery.md",
+              "full/indexes/sources-asyncapi.md",
+              "full/indexes/sources-contexts-behavior.md"
+            ],
+            "loadedDocumentUnits": [
+              {
+                "path": "full/INDEX.md"
+              },
+              {
+                "path": "full/indexes/operations-broad.md"
+              },
+              {
+                "path": "full/indexes/operations-middle.md"
+              },
+              {
+                "path": "full/CONVENTIONS.md"
+              },
+              {
+                "path": "full/channels/alpha.md"
+              },
+              {
+                "path": "full/channels/middle.md"
+              },
+              {
+                "path": "full/workflows/alpha-delivery.md"
+              },
+              {
+                "path": "full/indexes/sources-asyncapi.md"
+              },
+              {
+                "path": "full/indexes/sources-contexts-behavior.md"
+              }
+            ]
+          },
+          "loadedDocuments": [
+            {
+              "path": "full/INDEX.md",
+              "bytes": 2032,
+              "sha256": "sha256:065fde6f21b358acd7e00874b4d6fd66f864a0350e3a428a25b1366b78e1b806",
+              "tokens": 541
+            },
+            {
+              "path": "full/indexes/operations-broad.md",
+              "bytes": 2729,
+              "sha256": "sha256:ca6e1eb29af22ea886f34a2cf6cd6bae893514f9b7ad23982ba48b791d4501f5",
+              "tokens": 641
+            },
+            {
+              "path": "full/indexes/operations-middle.md",
+              "bytes": 621,
+              "sha256": "sha256:d198091645fae2181cbbccfe2537eaca97a755c20d2371226300ea4f6b99db97",
+              "tokens": 178
+            },
+            {
+              "path": "full/CONVENTIONS.md",
+              "bytes": 2870,
+              "sha256": "sha256:8fed1a7505f2144ffcf3670e2511e21193cff61f1971d817ce541f106c75ce7f",
+              "tokens": 646
+            },
+            {
+              "path": "full/channels/alpha.md",
+              "bytes": 841,
+              "sha256": "sha256:ed2c73eb73980d01dabad997f538da7bf57a458b5f102e9a672af91072e41472",
+              "tokens": 234
+            },
+            {
+              "path": "full/channels/middle.md",
+              "bytes": 723,
+              "sha256": "sha256:6fba901e3a130276bd27dc0e9b513a99cfc9586775b995e921d44af903dd48ea",
+              "tokens": 209
+            },
+            {
+              "path": "full/workflows/alpha-delivery.md",
+              "bytes": 850,
+              "sha256": "sha256:173c77dfe764eb20b3b45322894d434ad93fd8c85bfb65a201f92df41469948a",
+              "tokens": 223
+            },
+            {
+              "path": "full/indexes/sources-asyncapi.md",
+              "bytes": 553,
+              "sha256": "sha256:b2d06365c9fd523ba857cf653af6ef977654f729bc2a15db08b80cb5375e7de1",
+              "tokens": 190
+            },
+            {
+              "path": "full/indexes/sources-contexts-behavior.md",
+              "bytes": 783,
+              "sha256": "sha256:48e82c94f71e369957c49ad4e48e91f283e804ae3db965e66d67769d019f32f6",
+              "tokens": 216
+            }
+          ],
+          "measurement": {
+            "envelopeBytes": 17828,
+            "envelopeSha256": "sha256:8559f514125fc5695be3a64c731aa1622d0c8c6eb5d646b0dfcbfbd195b29d15",
+            "sharedContextTokens": 54,
+            "formatSpecificInstructionTokens": 130,
+            "toolResultContextTokens": 875,
+            "documentTokens": 3616,
+            "componentTokenSum": 4675,
+            "boundaryTokenDelta": 0
+          },
+          "totalTaskInputTokens": 4675
+        },
+        "compact": {
+          "trace": {
+            "identity": {
+              "setId": "b32:2m6felo27by4ilkoszko75d54m",
+              "setDigest": "sha256:d33c522ddaf871c42d4e9654eff47de35411f3f1b04881a4f01b1ded17deecad",
+              "projectionId": "b32:dc5xvbi44dtbngcpfoyfgzsda4",
+              "projectionDigest": "sha256:18bb7a851ce0e616984f2bb053664307ba430e1d647c564303db6958a129cb56"
+            },
+            "catalogForms": {
+              "Sources": "sharded",
+              "Operations": "sharded",
+              "Workflows": "direct",
+              "Unprojected Operations": "none"
+            },
+            "consideredRootRows": {
+              "Sources": [
+                "indexes/sources-contexts-behavior.md",
+                "indexes/sources-asyncapi.md"
+              ],
+              "Operations": [
+                "indexes/operations-broad.md",
+                "indexes/operations-middle.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "loadedIndexShards": {
+              "Sources": [
+                "indexes/sources-asyncapi.md",
+                "indexes/sources-contexts-behavior.md"
+              ],
+              "Operations": [
+                "indexes/operations-broad.md",
+                "indexes/operations-middle.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "falsePositiveIndexShards": {
+              "Sources": [],
+              "Operations": [],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "operationLookups": [
+              {
+                "selector": {
+                  "operation": "a-operation"
+                },
+                "loadedIndexPaths": [
+                  "indexes/operations-broad.md"
+                ],
+                "falsePositiveIndexPaths": []
+              },
+              {
+                "selector": {
+                  "operation": "m-operation"
+                },
+                "loadedIndexPaths": [
+                  "indexes/operations-broad.md",
+                  "indexes/operations-middle.md"
+                ],
+                "falsePositiveIndexPaths": [
+                  "indexes/operations-broad.md"
+                ]
+              }
+            ],
+            "workflowLookups": [
+              {
+                "selector": {
+                  "name": "Alpha delivery"
+                },
+                "loadedIndexPaths": [
+                  "INDEX.md"
+                ],
+                "falsePositiveIndexPaths": []
+              }
+            ],
+            "selectedOperations": [
+              "a-operation",
+              "m-operation"
+            ],
+            "loadedChannelPaths": [
+              "channels/alpha.md",
+              "channels/middle.md"
+            ],
+            "loadedWorkflowPaths": [
+              "workflows/alpha-delivery.md"
+            ],
+            "requiredContextPaths": [
+              "workflows/alpha-delivery.md"
+            ],
+            "consideredSupplementalContextPaths": [
+              "workflows/alpha-observability.md",
+              "workflows/state-none.md",
+              "workflows/state-unknown.md",
+              "workflows/state-unsupported.md",
+              "references/middle-operations.md"
+            ],
+            "loadedSupplementalContextPaths": [],
+            "sourceProvenance": {
+              "requestedIds": [
+                "complete-contexts",
+                "storefront-asyncapi-3.1.0",
+                "storefront-behavior"
+              ],
+              "resolvedIds": [
+                "complete-contexts",
+                "complete-representations",
+                "storefront-asyncapi-3.1.0",
+                "storefront-behavior"
+              ],
+              "loadedPaths": [
+                "indexes/sources-asyncapi.md",
+                "indexes/sources-contexts-behavior.md"
+              ]
+            },
+            "loadAllFallback": false,
+            "fullProfileFallback": false,
+            "conventionSelection": {
+              "initial": {
+                "wholeFile": true,
+                "sections": [
+                  "Environments",
+                  "Protocols and Bindings",
+                  "Authentication",
+                  "Connection and Session",
+                  "Serialization",
+                  "Message Envelope",
+                  "Delivery Semantics",
+                  "Idempotency and Deduplication",
+                  "Ordering",
+                  "Error Handling",
+                  "Request-Reply",
+                  "Schema Evolution",
+                  "Data Representation",
+                  "Empty and Omitted Values",
+                  "Rate Limits and Quotas"
+                ]
+              },
+              "wholeFile": true,
+              "wholeFileReason": "direct-workflow",
+              "workflowFallbacks": []
+            },
+            "loadedDocumentPaths": [
+              "compact/INDEX.md",
+              "compact/indexes/operations-broad.md",
+              "compact/indexes/operations-middle.md",
+              "compact/CONVENTIONS.md",
+              "compact/channels/alpha.md",
+              "compact/channels/middle.md",
+              "compact/workflows/alpha-delivery.md",
+              "compact/indexes/sources-asyncapi.md",
+              "compact/indexes/sources-contexts-behavior.md"
+            ],
+            "loadedDocumentUnits": [
+              {
+                "path": "compact/INDEX.md"
+              },
+              {
+                "path": "compact/indexes/operations-broad.md"
+              },
+              {
+                "path": "compact/indexes/operations-middle.md"
+              },
+              {
+                "path": "compact/CONVENTIONS.md"
+              },
+              {
+                "path": "compact/channels/alpha.md"
+              },
+              {
+                "path": "compact/channels/middle.md"
+              },
+              {
+                "path": "compact/workflows/alpha-delivery.md"
+              },
+              {
+                "path": "compact/indexes/sources-asyncapi.md"
+              },
+              {
+                "path": "compact/indexes/sources-contexts-behavior.md"
+              }
+            ]
+          },
+          "loadedDocuments": [
+            {
+              "path": "compact/INDEX.md",
+              "bytes": 2029,
+              "sha256": "sha256:63b569582747266546b45daff0e49dd9a524a58cd962a84b8fa61fccd8fbf8fa",
+              "tokens": 535
+            },
+            {
+              "path": "compact/indexes/operations-broad.md",
+              "bytes": 2732,
+              "sha256": "sha256:a1abfa3e2d64002fe7e9dcdfa02e58a9ea103cb1bab50161dc5654e0bd14ecb5",
+              "tokens": 638
+            },
+            {
+              "path": "compact/indexes/operations-middle.md",
+              "bytes": 624,
+              "sha256": "sha256:0dca64b022a6fd56a3abaf90248fac2066e1c491521583253477d01f7674a57c",
+              "tokens": 175
+            },
+            {
+              "path": "compact/CONVENTIONS.md",
+              "bytes": 2873,
+              "sha256": "sha256:b7b0fb6ce38e365aa7d425466806781d1ac2e7a4c9bf5383977d1c05f04d28a9",
+              "tokens": 643
+            },
+            {
+              "path": "compact/channels/alpha.md",
+              "bytes": 844,
+              "sha256": "sha256:14440eb4259ff49c3925f1f70e1dade8c67a4adc61f516038f9525191bfbc56c",
+              "tokens": 231
+            },
+            {
+              "path": "compact/channels/middle.md",
+              "bytes": 726,
+              "sha256": "sha256:8f42a48d6b09ee5f33788244f495f7cae9cefda28f08379f2db3b5506a21b338",
+              "tokens": 206
+            },
+            {
+              "path": "compact/workflows/alpha-delivery.md",
+              "bytes": 853,
+              "sha256": "sha256:d6b55c937d06b749f3db2bf5d85056be759c8fa239eb3a734a018d4d4b564227",
+              "tokens": 220
+            },
+            {
+              "path": "compact/indexes/sources-asyncapi.md",
+              "bytes": 556,
+              "sha256": "sha256:bb1600e2f5ec40034cd3c7ca4460a68885a4b3117e2d829616c6867adb4d89fe",
+              "tokens": 187
+            },
+            {
+              "path": "compact/indexes/sources-contexts-behavior.md",
+              "bytes": 786,
+              "sha256": "sha256:b131c87567f4d2dd56fffd67ec8c7159591d42e7dffa831b3dee434e9a403399",
+              "tokens": 213
+            }
+          ],
+          "measurement": {
+            "envelopeBytes": 18003,
+            "envelopeSha256": "sha256:03823988c2cb241ffa9828ff5b4c9796d8c46555c047653010c25af23a1432b5",
+            "sharedContextTokens": 54,
+            "formatSpecificInstructionTokens": 143,
+            "toolResultContextTokens": 869,
+            "documentTokens": 3600,
+            "componentTokenSum": 4666,
+            "boundaryTokenDelta": 0
+          },
+          "totalTaskInputTokens": 4666
+        },
+        "baseline": {
+          "trace": {
+            "selectedOperations": [
+              "a-operation",
+              "m-operation"
+            ],
+            "selectedWorkflows": [
+              "workflows/alpha-delivery.md"
+            ],
+            "selectedSupplemental": [],
+            "authoritativeSources": [
+              {
+                "path": "source/complete-contexts.json",
+                "sha256": "sha256:8b1d2ad744ed2950849a1182aaed15ecdbfb4da92f0ac2086b6cb92a9242771f"
+              }
+            ],
+            "loadedDocumentPaths": [
+              "resolved/complete-contexts.json"
+            ],
+            "loadedDocumentUnits": [
+              {
+                "path": "resolved/complete-contexts.json"
+              }
+            ]
+          },
+          "loadedDocuments": [
+            {
+              "path": "resolved/complete-contexts.json",
+              "bytes": 2651,
+              "sha256": "sha256:9268f8ba9c6ddb3ecc4bdfc3ea769c41afde47356691c55a138411313fd19344",
+              "normalizedText": "{\"sourceId\":\"complete-contexts\",\"kind\":\"behavior-configuration\",\"revision\":\"fixture-1\",\"scenarioPolicy\":\"These are synthetic fixture operations, not production storefront operations. operationDefaults explicitly establishes known absence only for operations declared in this source. Missing facts outside this enumerated policy remain unknown. conventionDependencies explicitly declares scoped direct convention needs; an empty array establishes no direct addition, null means unknown, and absent section edges remain unproven. Workflow dependencies additionally include every operation used by its steps and their required workflows. Workflow coordination is caller-local: identifiers, trace records, and state labels are not message headers or payload fields. Local orchestration timeouts do not imply a messaging reply.\",\"operationDefaults\":{\"behavior\":{\"side_effects\":\"none\",\"idempotency\":\"none\",\"preconditions\":\"none\",\"authorization\":\"none\",\"delivery\":\"none\",\"ordering\":\"none\"},\"operationBindings\":\"none\",\"channelParameters\":\"none\",\"channelBindings\":\"none\",\"headers\":\"none\",\"messageBindings\":\"none\",\"reply\":\"none\",\"failureHandling\":\"none\"},\"operations\":{\"a-operation\":{\"action\":\"SEND\",\"channel\":\"a.events\",\"task\":\"alpha task\",\"summary\":\"Handles the alpha event range\",\"requiredContexts\":[\"alpha-delivery\"],\"supplementalContexts\":[\"alpha-observability\",\"state-none\",\"state-unknown\",\"state-unsupported\"],\"message\":\"a-message\",\"payload\":\"none\",\"purpose\":\"Publish the payload-free alpha control signal.\"},\"m-operation\":{\"action\":\"SEND\",\"channel\":\"m.events\",\"task\":\"middle task\",\"summary\":\"Handles the middle event range\",\"requiredContexts\":[],\"supplementalContexts\":[\"middle-operations\"],\"message\":\"m-message\",\"payload\":\"none\",\"purpose\":\"Publish the payload-free middle control signal.\"}},\"workflows\":{\"alpha-delivery\":{\"name\":\"Alpha delivery\",\"summary\":\"Deliver alpha and record the middle event\",\"displayTitle\":\"Alpha delivery across operation boundaries\",\"purpose\":\"Deliver the alpha event and record the correlated middle event.\",\"steps\":[\"SEND a.events (a-operation)\",\"SEND m.events (m-operation)\"],\"preconditions\":[\"Caller-local alpha event data is validated\"],\"stepAnnotations\":[\"retain the alpha event identifier\",\"record the correlated middle event\"],\"transitions\":[{\"from\":\"alpha.ready\",\"trigger\":\"SEND a.events (a-operation)\",\"to\":\"alpha.sent\"},{\"from\":\"alpha.sent\",\"trigger\":\"SEND m.events (m-operation)\",\"to\":\"middle.recorded\"}],\"failureRecovery\":[\"On timeout, retry with the retained alpha event identifier\"]}},\"conventionDependencies\":{\"operations\":{\"a-operation\":[],\"m-operation\":[]},\"workflows\":{\"alpha-delivery\":[]},\"sections\":{}}}\n",
+              "tokens": 525
+            }
+          ],
+          "measurement": {
+            "envelopeBytes": 4191,
+            "envelopeSha256": "sha256:3624cbf54d9457dcc99aec4652067c9f4cc846e0843d66112657eccc22ff64ee",
+            "sharedContextTokens": 54,
+            "formatSpecificInstructionTokens": 85,
+            "toolResultContextTokens": 133,
+            "documentTokens": 599,
+            "componentTokenSum": 871,
+            "boundaryTokenDelta": 0
+          },
+          "totalTaskInputTokens": 871
+        }
+      }
+    },
+    {
+      "id": "middle-reference",
+      "taskClass": "supplemental reference",
+      "selectionInput": {
+        "operation": "m-operation"
+      },
+      "expectedOperation": "m-operation",
+      "taskPrompt": "Publish the middle control event and use the supplemental Middle operations notes when recording a synthetic example.",
+      "expectedCodeContext": "",
+      "conventionPolicy": "selective",
+      "selectedSupplemental": [
+        "references/middle-operations.md"
+      ],
+      "controlGroup": null,
+      "runs": {
+        "full": {
+          "trace": {
+            "identity": {
+              "setId": "b32:5kwz67dye4x3teftwfrgjuj5ly",
+              "setDigest": "sha256:eaad9f7c78272fb990b3b16264d13d5e84f9b9d62cf7749c3db3650ecd7ac564",
+              "projectionId": "b32:dc5xvbi44dtbngcpfoyfgzsda4",
+              "projectionDigest": "sha256:18bb7a851ce0e616984f2bb053664307ba430e1d647c564303db6958a129cb56"
+            },
+            "catalogForms": {
+              "Sources": "sharded",
+              "Operations": "sharded",
+              "Workflows": "direct",
+              "Unprojected Operations": "none"
+            },
+            "consideredRootRows": {
+              "Sources": [
+                "indexes/sources-contexts-behavior.md",
+                "indexes/sources-asyncapi.md"
+              ],
+              "Operations": [
+                "indexes/operations-broad.md",
+                "indexes/operations-middle.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "loadedIndexShards": {
+              "Sources": [
+                "indexes/sources-asyncapi.md",
+                "indexes/sources-contexts-behavior.md"
+              ],
+              "Operations": [
+                "indexes/operations-broad.md",
+                "indexes/operations-middle.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "falsePositiveIndexShards": {
+              "Sources": [],
+              "Operations": [
+                "indexes/operations-broad.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "operationLookups": [
+              {
+                "selector": {
+                  "operation": "m-operation"
+                },
+                "loadedIndexPaths": [
+                  "indexes/operations-broad.md",
+                  "indexes/operations-middle.md"
+                ],
+                "falsePositiveIndexPaths": [
+                  "indexes/operations-broad.md"
+                ]
+              }
+            ],
+            "workflowLookups": [],
+            "selectedOperations": [
+              "m-operation"
+            ],
+            "loadedChannelPaths": [
+              "channels/middle.md"
+            ],
+            "loadedWorkflowPaths": [],
+            "requiredContextPaths": [],
+            "consideredSupplementalContextPaths": [
+              "references/middle-operations.md"
+            ],
+            "loadedSupplementalContextPaths": [
+              "references/middle-operations.md"
+            ],
+            "sourceProvenance": {
+              "requestedIds": [
+                "complete-contexts",
+                "storefront-asyncapi-3.1.0",
+                "storefront-behavior"
+              ],
+              "resolvedIds": [
+                "complete-contexts",
+                "complete-representations",
+                "storefront-asyncapi-3.1.0",
+                "storefront-behavior"
+              ],
+              "loadedPaths": [
+                "indexes/sources-asyncapi.md",
+                "indexes/sources-contexts-behavior.md"
+              ]
+            },
+            "loadAllFallback": false,
+            "fullProfileFallback": false,
+            "conventionSelection": {
+              "initial": {
+                "wholeFile": false,
+                "sections": []
+              },
+              "wholeFile": false,
+              "wholeFileReason": null,
+              "workflowFallbacks": []
+            },
+            "loadedDocumentPaths": [
+              "full/INDEX.md",
+              "full/indexes/operations-broad.md",
+              "full/indexes/operations-middle.md",
+              "full/CONVENTIONS.md",
+              "full/channels/middle.md",
+              "full/references/middle-operations.md",
+              "full/indexes/sources-asyncapi.md",
+              "full/indexes/sources-contexts-behavior.md"
+            ],
+            "loadedDocumentUnits": [
+              {
+                "path": "full/INDEX.md"
+              },
+              {
+                "path": "full/indexes/operations-broad.md"
+              },
+              {
+                "path": "full/indexes/operations-middle.md"
+              },
+              {
+                "path": "full/CONVENTIONS.md",
+                "unit": "selected-sections",
+                "ranges": [
+                  [
+                    0,
+                    180
+                  ],
+                  [
+                    2765,
+                    2870
+                  ]
+                ]
+              },
+              {
+                "path": "full/channels/middle.md"
+              },
+              {
+                "path": "full/references/middle-operations.md"
+              },
+              {
+                "path": "full/indexes/sources-asyncapi.md"
+              },
+              {
+                "path": "full/indexes/sources-contexts-behavior.md"
+              }
+            ]
+          },
+          "loadedDocuments": [
+            {
+              "path": "full/INDEX.md",
+              "bytes": 2032,
+              "sha256": "sha256:065fde6f21b358acd7e00874b4d6fd66f864a0350e3a428a25b1366b78e1b806",
+              "tokens": 541
+            },
+            {
+              "path": "full/indexes/operations-broad.md",
+              "bytes": 2729,
+              "sha256": "sha256:ca6e1eb29af22ea886f34a2cf6cd6bae893514f9b7ad23982ba48b791d4501f5",
+              "tokens": 641
+            },
+            {
+              "path": "full/indexes/operations-middle.md",
+              "bytes": 621,
+              "sha256": "sha256:d198091645fae2181cbbccfe2537eaca97a755c20d2371226300ea4f6b99db97",
+              "tokens": 178
+            },
+            {
+              "path": "full/CONVENTIONS.md",
+              "bytes": 285,
+              "sha256": "sha256:03bb88b95a7f65c2c34e627a6434df0e5af1cb5e92272758a63a7d583b1ff23d",
+              "unit": "selected-sections",
+              "ranges": [
+                [
+                  0,
+                  180
+                ],
+                [
+                  2765,
+                  2870
+                ]
+              ],
+              "tokens": 103
+            },
+            {
+              "path": "full/channels/middle.md",
+              "bytes": 723,
+              "sha256": "sha256:6fba901e3a130276bd27dc0e9b513a99cfc9586775b995e921d44af903dd48ea",
+              "tokens": 209
+            },
+            {
+              "path": "full/references/middle-operations.md",
+              "bytes": 487,
+              "sha256": "sha256:3e7beb1d34012fdf18d45a19b907a4b051d33fe2a050c274a454d5f80ba53d2d",
+              "tokens": 140
+            },
+            {
+              "path": "full/indexes/sources-asyncapi.md",
+              "bytes": 553,
+              "sha256": "sha256:b2d06365c9fd523ba857cf653af6ef977654f729bc2a15db08b80cb5375e7de1",
+              "tokens": 190
+            },
+            {
+              "path": "full/indexes/sources-contexts-behavior.md",
+              "bytes": 783,
+              "sha256": "sha256:48e82c94f71e369957c49ad4e48e91f283e804ae3db965e66d67769d019f32f6",
+              "tokens": 216
+            }
+          ],
+          "measurement": {
+            "envelopeBytes": 13233,
+            "envelopeSha256": "sha256:2be04bbfbba315de19ca472f6361ab165574374b1e0ac53e12e39bafb751c31d",
+            "sharedContextTokens": 53,
+            "formatSpecificInstructionTokens": 130,
+            "toolResultContextTokens": 732,
+            "documentTokens": 2716,
+            "componentTokenSum": 3631,
+            "boundaryTokenDelta": 0
+          },
+          "totalTaskInputTokens": 3631
+        },
+        "compact": {
+          "trace": {
+            "identity": {
+              "setId": "b32:2m6felo27by4ilkoszko75d54m",
+              "setDigest": "sha256:d33c522ddaf871c42d4e9654eff47de35411f3f1b04881a4f01b1ded17deecad",
+              "projectionId": "b32:dc5xvbi44dtbngcpfoyfgzsda4",
+              "projectionDigest": "sha256:18bb7a851ce0e616984f2bb053664307ba430e1d647c564303db6958a129cb56"
+            },
+            "catalogForms": {
+              "Sources": "sharded",
+              "Operations": "sharded",
+              "Workflows": "direct",
+              "Unprojected Operations": "none"
+            },
+            "consideredRootRows": {
+              "Sources": [
+                "indexes/sources-contexts-behavior.md",
+                "indexes/sources-asyncapi.md"
+              ],
+              "Operations": [
+                "indexes/operations-broad.md",
+                "indexes/operations-middle.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "loadedIndexShards": {
+              "Sources": [
+                "indexes/sources-asyncapi.md",
+                "indexes/sources-contexts-behavior.md"
+              ],
+              "Operations": [
+                "indexes/operations-broad.md",
+                "indexes/operations-middle.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "falsePositiveIndexShards": {
+              "Sources": [],
+              "Operations": [
+                "indexes/operations-broad.md"
+              ],
+              "Workflows": [],
+              "Unprojected Operations": []
+            },
+            "operationLookups": [
+              {
+                "selector": {
+                  "operation": "m-operation"
+                },
+                "loadedIndexPaths": [
+                  "indexes/operations-broad.md",
+                  "indexes/operations-middle.md"
+                ],
+                "falsePositiveIndexPaths": [
+                  "indexes/operations-broad.md"
+                ]
+              }
+            ],
+            "workflowLookups": [],
+            "selectedOperations": [
+              "m-operation"
+            ],
+            "loadedChannelPaths": [
+              "channels/middle.md"
+            ],
+            "loadedWorkflowPaths": [],
+            "requiredContextPaths": [],
+            "consideredSupplementalContextPaths": [
+              "references/middle-operations.md"
+            ],
+            "loadedSupplementalContextPaths": [
+              "references/middle-operations.md"
+            ],
+            "sourceProvenance": {
+              "requestedIds": [
+                "complete-contexts",
+                "storefront-asyncapi-3.1.0",
+                "storefront-behavior"
+              ],
+              "resolvedIds": [
+                "complete-contexts",
+                "complete-representations",
+                "storefront-asyncapi-3.1.0",
+                "storefront-behavior"
+              ],
+              "loadedPaths": [
+                "indexes/sources-asyncapi.md",
+                "indexes/sources-contexts-behavior.md"
+              ]
+            },
+            "loadAllFallback": false,
+            "fullProfileFallback": false,
+            "conventionSelection": {
+              "initial": {
+                "wholeFile": false,
+                "sections": []
+              },
+              "wholeFile": false,
+              "wholeFileReason": null,
+              "workflowFallbacks": []
+            },
+            "loadedDocumentPaths": [
+              "compact/INDEX.md",
+              "compact/indexes/operations-broad.md",
+              "compact/indexes/operations-middle.md",
+              "compact/CONVENTIONS.md",
+              "compact/channels/middle.md",
+              "compact/references/middle-operations.md",
+              "compact/indexes/sources-asyncapi.md",
+              "compact/indexes/sources-contexts-behavior.md"
+            ],
+            "loadedDocumentUnits": [
+              {
+                "path": "compact/INDEX.md"
+              },
+              {
+                "path": "compact/indexes/operations-broad.md"
+              },
+              {
+                "path": "compact/indexes/operations-middle.md"
+              },
+              {
+                "path": "compact/CONVENTIONS.md",
+                "unit": "selected-sections",
+                "ranges": [
+                  [
+                    0,
+                    183
+                  ],
+                  [
+                    2768,
+                    2873
+                  ]
+                ]
+              },
+              {
+                "path": "compact/channels/middle.md"
+              },
+              {
+                "path": "compact/references/middle-operations.md"
+              },
+              {
+                "path": "compact/indexes/sources-asyncapi.md"
+              },
+              {
+                "path": "compact/indexes/sources-contexts-behavior.md"
+              }
+            ]
+          },
+          "loadedDocuments": [
+            {
+              "path": "compact/INDEX.md",
+              "bytes": 2029,
+              "sha256": "sha256:63b569582747266546b45daff0e49dd9a524a58cd962a84b8fa61fccd8fbf8fa",
+              "tokens": 535
+            },
+            {
+              "path": "compact/indexes/operations-broad.md",
+              "bytes": 2732,
+              "sha256": "sha256:a1abfa3e2d64002fe7e9dcdfa02e58a9ea103cb1bab50161dc5654e0bd14ecb5",
+              "tokens": 638
+            },
+            {
+              "path": "compact/indexes/operations-middle.md",
+              "bytes": 624,
+              "sha256": "sha256:0dca64b022a6fd56a3abaf90248fac2066e1c491521583253477d01f7674a57c",
+              "tokens": 175
+            },
+            {
+              "path": "compact/CONVENTIONS.md",
+              "bytes": 288,
+              "sha256": "sha256:285ba39e0f073cd51caf4da2ac68ad6a9294c0a3ebb8a96bfce579265fd3d259",
+              "unit": "selected-sections",
+              "ranges": [
+                [
+                  0,
+                  183
+                ],
+                [
+                  2768,
+                  2873
+                ]
+              ],
+              "tokens": 100
+            },
+            {
+              "path": "compact/channels/middle.md",
+              "bytes": 726,
+              "sha256": "sha256:8f42a48d6b09ee5f33788244f495f7cae9cefda28f08379f2db3b5506a21b338",
+              "tokens": 206
+            },
+            {
+              "path": "compact/references/middle-operations.md",
+              "bytes": 490,
+              "sha256": "sha256:0c96e7feefe449f95bdc95f1bbe763953c26c3aa707f8d5e3d9dc08e5f4bead3",
+              "tokens": 137
+            },
+            {
+              "path": "compact/indexes/sources-asyncapi.md",
+              "bytes": 556,
+              "sha256": "sha256:bb1600e2f5ec40034cd3c7ca4460a68885a4b3117e2d829616c6867adb4d89fe",
+              "tokens": 187
+            },
+            {
+              "path": "compact/indexes/sources-contexts-behavior.md",
+              "bytes": 786,
+              "sha256": "sha256:b131c87567f4d2dd56fffd67ec8c7159591d42e7dffa831b3dee434e9a403399",
+              "tokens": 213
+            }
+          ],
+          "measurement": {
+            "envelopeBytes": 13396,
+            "envelopeSha256": "sha256:5013dbac25032e0dc42b99b9e69a950246b1bf6fa858843aa75ebd04ec150152",
+            "sharedContextTokens": 53,
+            "formatSpecificInstructionTokens": 143,
+            "toolResultContextTokens": 726,
+            "documentTokens": 2690,
+            "componentTokenSum": 3612,
+            "boundaryTokenDelta": 0
+          },
+          "totalTaskInputTokens": 3612
+        },
+        "baseline": {
+          "trace": {
+            "selectedOperations": [
+              "m-operation"
+            ],
+            "selectedWorkflows": [],
+            "selectedSupplemental": [
+              "references/middle-operations.md"
+            ],
+            "authoritativeSources": [
+              {
+                "path": "source/complete-contexts.json",
+                "sha256": "sha256:8b1d2ad744ed2950849a1182aaed15ecdbfb4da92f0ac2086b6cb92a9242771f"
+              }
+            ],
+            "loadedDocumentPaths": [
+              "resolved/complete-contexts.json",
+              "resolved/references/middle-operations.md"
+            ],
+            "loadedDocumentUnits": [
+              {
+                "path": "resolved/complete-contexts.json"
+              },
+              {
+                "path": "resolved/references/middle-operations.md"
+              }
+            ]
+          },
+          "loadedDocuments": [
+            {
+              "path": "resolved/complete-contexts.json",
+              "bytes": 1547,
+              "sha256": "sha256:dca82b95d3dda1e95d9bf3fffff8b4f90ddb4eecc5416da8ee7557985341dfdd",
+              "normalizedText": "{\"sourceId\":\"complete-contexts\",\"kind\":\"behavior-configuration\",\"revision\":\"fixture-1\",\"scenarioPolicy\":\"These are synthetic fixture operations, not production storefront operations. operationDefaults explicitly establishes known absence only for operations declared in this source. Missing facts outside this enumerated policy remain unknown. conventionDependencies explicitly declares scoped direct convention needs; an empty array establishes no direct addition, null means unknown, and absent section edges remain unproven. Workflow dependencies additionally include every operation used by its steps and their required workflows. Workflow coordination is caller-local: identifiers, trace records, and state labels are not message headers or payload fields. Local orchestration timeouts do not imply a messaging reply.\",\"operationDefaults\":{\"behavior\":{\"side_effects\":\"none\",\"idempotency\":\"none\",\"preconditions\":\"none\",\"authorization\":\"none\",\"delivery\":\"none\",\"ordering\":\"none\"},\"operationBindings\":\"none\",\"channelParameters\":\"none\",\"channelBindings\":\"none\",\"headers\":\"none\",\"messageBindings\":\"none\",\"reply\":\"none\",\"failureHandling\":\"none\"},\"operations\":{\"m-operation\":{\"action\":\"SEND\",\"channel\":\"m.events\",\"task\":\"middle task\",\"summary\":\"Handles the middle event range\",\"requiredContexts\":[],\"supplementalContexts\":[\"middle-operations\"],\"message\":\"m-message\",\"payload\":\"none\",\"purpose\":\"Publish the payload-free middle control signal.\"}},\"workflows\":{},\"conventionDependencies\":{\"operations\":{\"m-operation\":[]},\"workflows\":{},\"sections\":{}}}\n",
+              "tokens": 294
+            },
+            {
+              "path": "resolved/references/middle-operations.md",
+              "bytes": 151,
+              "sha256": "sha256:e4eda85541613caf71ed49ba3965e97e21fcd12514815cbc9a79e810c1f8401a",
+              "normalizedText": "﻿# Middle operations notes\r\n\r\nUse only synthetic identifiers when recording examples.\r\nA literal ```` run remains data.\r\nCafé stays decomposed.\r\n\r\n",
+              "tokens": 27
+            }
+          ],
+          "measurement": {
+            "envelopeBytes": 3478,
+            "envelopeSha256": "sha256:1e4c052b304dcb51f4e46bee07db2c5496ab0492081a0b0acaeb1f556d949c8d",
+            "sharedContextTokens": 53,
+            "formatSpecificInstructionTokens": 85,
+            "toolResultContextTokens": 150,
+            "documentTokens": 454,
+            "componentTokenSum": 742,
+            "boundaryTokenDelta": 0
+          },
+          "totalTaskInputTokens": 742
+        }
+      }
+    }
+  ],
+  "aggregates": {
+    "full": {
+      "p50": 4656,
+      "p95": 5114,
+      "maximum": 5114
+    },
+    "compact": {
+      "p50": 4647,
+      "p95": 5093,
+      "maximum": 5093
+    },
+    "baseline": {
+      "p50": 875,
+      "p95": 1016,
+      "maximum": 1016
+    }
+  },
+  "comparisons": {
+    "fullVsBaseline": {
+      "taskDeltas": {
+        "alpha-required-selective": 3208,
+        "alpha-required-whole": 3781,
+        "alpha-supplemental-selective": 4098,
+        "alpha-supplemental-whole": 3930,
+        "alpha-direct-workflow": 3804,
+        "middle-reference": 2889
+      },
+      "aggregateDeltas": {
+        "p50": 3781,
+        "p95": 4098,
+        "maximum": 4098
+      },
+      "regressedTasks": [
+        "alpha-required-selective",
+        "alpha-required-whole",
+        "alpha-supplemental-selective",
+        "alpha-supplemental-whole",
+        "alpha-direct-workflow",
+        "middle-reference"
+      ],
+      "regressedAggregates": [
+        "p50",
+        "p95",
+        "maximum"
+      ],
+      "allMeasuredTotalsLower": false
+    },
+    "compactVsBaseline": {
+      "taskDeltas": {
+        "alpha-required-selective": 3189,
+        "alpha-required-whole": 3772,
+        "alpha-supplemental-selective": 4077,
+        "alpha-supplemental-whole": 3917,
+        "alpha-direct-workflow": 3795,
+        "middle-reference": 2870
+      },
+      "aggregateDeltas": {
+        "p50": 3772,
+        "p95": 4077,
+        "maximum": 4077
+      },
+      "regressedTasks": [
+        "alpha-required-selective",
+        "alpha-required-whole",
+        "alpha-supplemental-selective",
+        "alpha-supplemental-whole",
+        "alpha-direct-workflow",
+        "middle-reference"
+      ],
+      "regressedAggregates": [
+        "p50",
+        "p95",
+        "maximum"
+      ],
+      "allMeasuredTotalsLower": false
+    },
+    "compactVsFull": {
+      "taskDeltas": {
+        "alpha-required-selective": -19,
+        "alpha-required-whole": -9,
+        "alpha-supplemental-selective": -21,
+        "alpha-supplemental-whole": -13,
+        "alpha-direct-workflow": -9,
+        "middle-reference": -19
+      },
+      "aggregateDeltas": {
+        "p50": -9,
+        "p95": -21,
+        "maximum": -21
+      },
+      "regressedTasks": [],
+      "regressedAggregates": [],
+      "allMeasuredTotalsLower": true
+    }
+  },
+  "conventionControls": {
+    "required-workflow": {
+      "full": -573,
+      "compact": -583,
+      "baseline": 0
+    },
+    "supplemental-workflow": {
+      "full": 168,
+      "compact": 160,
+      "baseline": 0
+    }
+  },
+  "cacheOrBilledTokenSavings": false
+}

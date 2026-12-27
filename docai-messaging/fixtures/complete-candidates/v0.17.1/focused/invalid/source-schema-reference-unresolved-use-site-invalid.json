@@ -1,0 +1,59 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-representation",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "unresolved-reference-under-two-uses",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"definitions\":{\"alias\":{\"$ref\":\"#/definitions/unavailable\"}},\"type\":\"object\",\"properties\":{\"a\":{\"$ref\":\"#/definitions/alias\"},\"b\":{\"$ref\":\"#/definitions/alias\"}}}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "schema-reference-resolution-unavailable",
+          "example": null,
+          "issues": [
+            {
+              "path": "#/definitions/alias",
+              "useSite": "#/properties/a",
+              "keyword": "$ref",
+              "reason": "unresolved-schema-reference",
+              "placement": "unresolved"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaRepresentationExpectations/0",
+      "equals": {
+        "caseId": "unresolved-reference-under-two-uses",
+        "outcome": "generation-failure",
+        "reason": "schema-reference-resolution-unavailable",
+        "example": null,
+        "issues": [
+          {
+            "path": "#/definitions/alias",
+            "useSite": "#/properties/a",
+            "keyword": "$ref",
+            "reason": "unresolved-schema-reference",
+            "placement": "unresolved"
+          },
+          {
+            "path": "#/definitions/alias",
+            "useSite": "#/properties/b",
+            "keyword": "$ref",
+            "reason": "unresolved-schema-reference",
+            "placement": "unresolved"
+          }
+        ]
+      }
+    }
+  ]
+}

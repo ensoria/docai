@@ -1,0 +1,57 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "adapter-publication",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "selectionCases": [
+      {
+        "schemaFormat": "application/vnd.apache.avro+json;version=1.11.3",
+        "caseId": "schema-unpublished-ruleid",
+        "adapterClass": "schema",
+        "publicationMappings": [
+          {
+            "sourceId": "adapter-scope-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "schema",
+            "target": "application/vnd.apache.avro+json;version=1.11.3",
+            "ruleVersion": "1.0.0",
+            "defines": [
+              "constraint-mapping",
+              "example-value-projection",
+              "logical-types",
+              "runtime-schema-resolution"
+            ]
+          }
+        ],
+        "projectedSelection": {
+          "caseId": "schema-unpublished-ruleid",
+          "ordinaryReaderRequirement": "normalized-contract-only",
+          "outcome": "supported",
+          "resolution": "publication-mapping",
+          "ruleId": "schema-mapping",
+          "ruleVersion": "1.0.0",
+          "mappingSourceIds": [
+            "adapter-scope-catalog"
+          ],
+          "projection": "emit-schema-projection",
+          "effectiveTarget": "application/vnd.apache.avro+json;version=1.11.3"
+        }
+      }
+    ],
+    "publicationCases": [],
+    "actorCases": []
+  },
+  "assertions": [
+    {
+      "pointer": "/adapterSelectionExpectations/0",
+      "equals": {
+        "caseId": "schema-unpublished-ruleid",
+        "ordinaryReaderRequirement": "normalized-contract-only",
+        "outcome": "emit-unsupported",
+        "resolution": "no-exact-mapping",
+        "projection": "smallest-applicable-unsupported",
+        "effectiveTarget": "application/vnd.apache.avro+json;version=1.11.3"
+      }
+    }
+  ]
+}

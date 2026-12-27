@@ -1,0 +1,43 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "asyncapi-payload-adapters",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "root-default-with-explicit-schema",
+        "source": {
+          "asyncapi": "3.1.0",
+          "message": {
+            "payload": {
+              "schemaFormat": "application/vnd.aai.asyncapi+yaml;version=3.1.0"
+            }
+          },
+          "defaultContentType": "application/json"
+        },
+        "projected": {
+          "outcome": "supported",
+          "wireSource": "root-default",
+          "wireTarget": "application/json",
+          "schemaTarget": "application/vnd.aai.asyncapi+yaml;version=3.1.0",
+          "schemaResolution": "direct",
+          "emittedMediaType": "application/vnd.aai.asyncapi+yaml;version=3.1.0"
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/payloadAdapterExpectations/0",
+      "equals": {
+        "caseId": "root-default-with-explicit-schema",
+        "outcome": "supported",
+        "wireSource": "root-default",
+        "wireTarget": "application/json",
+        "schemaTarget": "application/vnd.aai.asyncapi+yaml;version=3.1.0",
+        "schemaResolution": "direct",
+        "emittedMediaType": "application/json"
+      }
+    }
+  ]
+}

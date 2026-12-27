@@ -1,0 +1,307 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "binding-scope",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "common-failure-expanded",
+        "slot": "common-failure",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the common-failure role."
+        },
+        "sourceLocation": "source.json#/bindings/common-failure",
+        "publicationMappings": [
+          {
+            "sourceId": "fixture-binding-catalog",
+            "docaiMessagingVersion": "1.0.0",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "message",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "message-binding-rule",
+            "ruleVersion": "1.0.0"
+          }
+        ],
+        "owner": "broker-fault",
+        "projected": {
+          "slot": "common-failure",
+          "owner": "broker-fault",
+          "state": "expanded",
+          "coverage": "complete",
+          "knowledge": "complete",
+          "contract": {
+            "protocol": "kafka",
+            "property": "client-role",
+            "valueRule": "Use the common-failure role."
+          },
+          "marker": null,
+          "adapter": {
+            "sourceId": "fixture-binding-catalog",
+            "ruleId": "message-binding-rule",
+            "ruleVersion": "1.0.0"
+          },
+          "reason": null
+        }
+      },
+      {
+        "caseId": "common-failure-none",
+        "slot": "common-failure",
+        "binding": null,
+        "sourceLocation": "source.json#/bindings/common-failure",
+        "publicationMappings": [],
+        "owner": "broker-fault",
+        "projected": {
+          "slot": "common-failure",
+          "owner": "broker-fault",
+          "state": "none",
+          "coverage": "complete",
+          "knowledge": "complete",
+          "contract": null,
+          "marker": null,
+          "adapter": null,
+          "reason": null
+        }
+      },
+      {
+        "caseId": "common-failure-unknown",
+        "slot": "common-failure",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": null,
+          "property": "client-role",
+          "valueRule": "Use the common-failure role."
+        },
+        "sourceLocation": "source.json#/bindings/common-failure",
+        "publicationMappings": [],
+        "owner": "broker-fault",
+        "projected": {
+          "slot": "common-failure",
+          "owner": "broker-fault",
+          "state": "unknown",
+          "coverage": "complete",
+          "knowledge": "requires-input",
+          "contract": null,
+          "marker": "**unknown**: common-failure binding version requires source.json#/bindings/common-failure",
+          "adapter": null,
+          "reason": null
+        }
+      },
+      {
+        "caseId": "common-failure-unsupported",
+        "slot": "common-failure",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the common-failure role."
+        },
+        "sourceLocation": "source.json#/bindings/common-failure",
+        "publicationMappings": [],
+        "owner": "broker-fault",
+        "projected": {
+          "slot": "common-failure",
+          "owner": "broker-fault",
+          "state": "unsupported",
+          "coverage": "requires-source",
+          "knowledge": "complete",
+          "contract": null,
+          "marker": "**unsupported**: replaces failure shape broker-fault: kafka binding v0.5.0 at source.json#/bindings/common-failure",
+          "adapter": null,
+          "reason": null
+        }
+      },
+      {
+        "caseId": "common-failure-generation-failure",
+        "slot": "common-failure",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the common-failure role."
+        },
+        "sourceLocation": "source.json#/bindings/common-failure",
+        "publicationMappings": [
+          {
+            "sourceId": "fixture-binding-catalog",
+            "docaiMessagingVersion": "1.0.0",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "message",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "message-binding-rule",
+            "ruleVersion": "1.0.0"
+          },
+          {
+            "sourceId": "fixture-binding-catalog",
+            "docaiMessagingVersion": "1.0.0",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "message",
+              "bindingVersion": "0.5.0"
+            },
+            "ruleId": "duplicate-rule",
+            "ruleVersion": "1.0.0"
+          }
+        ],
+        "owner": "broker-fault",
+        "projected": {
+          "slot": "common-failure",
+          "owner": "broker-fault",
+          "state": "generation-failure",
+          "coverage": null,
+          "knowledge": null,
+          "contract": null,
+          "marker": null,
+          "adapter": null,
+          "reason": "duplicate-publication-mapping"
+        }
+      },
+      {
+        "caseId": "common-failure-incompatible-version",
+        "slot": "common-failure",
+        "binding": {
+          "protocol": "kafka",
+          "bindingVersion": "0.5.0",
+          "property": "client-role",
+          "valueRule": "Use the common-failure role."
+        },
+        "sourceLocation": "source.json#/bindings/common-failure",
+        "publicationMappings": [
+          {
+            "sourceId": "fixture-binding-catalog",
+            "docaiMessagingVersion": "1.0.0",
+            "adapterClass": "protocol-binding",
+            "target": {
+              "protocol": "kafka",
+              "scope": "message",
+              "bindingVersion": "0.4.0"
+            },
+            "ruleId": "message-binding-rule",
+            "ruleVersion": "1.0.0"
+          }
+        ],
+        "owner": "broker-fault",
+        "projected": {
+          "slot": "common-failure",
+          "owner": "broker-fault",
+          "state": "unsupported",
+          "coverage": "requires-source",
+          "knowledge": "complete",
+          "contract": null,
+          "marker": "**unsupported**: replaces failure shape broker-fault: kafka binding v0.5.0 at source.json#/bindings/common-failure",
+          "adapter": null,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/bindingScopeExpectations/0",
+      "equals": {
+        "caseId": "common-failure-expanded",
+        "slot": "common-failure",
+        "owner": "broker-fault",
+        "state": "expanded",
+        "coverage": "complete",
+        "knowledge": "complete",
+        "contract": {
+          "protocol": "kafka",
+          "property": "client-role",
+          "valueRule": "Use the common-failure role."
+        },
+        "marker": null,
+        "adapter": {
+          "sourceId": "fixture-binding-catalog",
+          "ruleId": "message-binding-rule",
+          "ruleVersion": "1.0.0"
+        },
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/bindingScopeExpectations/1",
+      "equals": {
+        "caseId": "common-failure-none",
+        "slot": "common-failure",
+        "owner": "broker-fault",
+        "state": "none",
+        "coverage": "complete",
+        "knowledge": "complete",
+        "contract": null,
+        "marker": null,
+        "adapter": null,
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/bindingScopeExpectations/2",
+      "equals": {
+        "caseId": "common-failure-unknown",
+        "slot": "common-failure",
+        "owner": "broker-fault",
+        "state": "unknown",
+        "coverage": "complete",
+        "knowledge": "requires-input",
+        "contract": null,
+        "marker": "**unknown**: common-failure binding version requires source.json#/bindings/common-failure",
+        "adapter": null,
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/bindingScopeExpectations/3",
+      "equals": {
+        "caseId": "common-failure-unsupported",
+        "slot": "common-failure",
+        "owner": "broker-fault",
+        "state": "unsupported",
+        "coverage": "requires-source",
+        "knowledge": "complete",
+        "contract": null,
+        "marker": "**unsupported**: replaces failure shape broker-fault: kafka binding v0.5.0 at source.json#/bindings/common-failure",
+        "adapter": null,
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/bindingScopeExpectations/4",
+      "equals": {
+        "caseId": "common-failure-generation-failure",
+        "slot": "common-failure",
+        "owner": "broker-fault",
+        "state": "generation-failure",
+        "coverage": null,
+        "knowledge": null,
+        "contract": null,
+        "marker": null,
+        "adapter": null,
+        "reason": "duplicate-publication-mapping"
+      }
+    },
+    {
+      "pointer": "/bindingScopeExpectations/5",
+      "equals": {
+        "caseId": "common-failure-incompatible-version",
+        "slot": "common-failure",
+        "owner": "broker-fault",
+        "state": "unsupported",
+        "coverage": "requires-source",
+        "knowledge": "complete",
+        "contract": null,
+        "marker": "**unsupported**: replaces failure shape broker-fault: kafka binding v0.5.0 at source.json#/bindings/common-failure",
+        "adapter": null,
+        "reason": null
+      }
+    }
+  ]
+}

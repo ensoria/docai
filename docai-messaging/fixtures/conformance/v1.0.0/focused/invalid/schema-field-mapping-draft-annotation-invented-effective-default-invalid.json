@@ -1,0 +1,62 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "draft-annotation-invented-effective-default",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"type\":\"string\",\"default\":1}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "string",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "default",
+                  "valueSource": "1"
+                }
+              ],
+              "defaultBehavior": "requiredness-unchanged"
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "draft-annotation-invented-effective-default",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "string",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "default_annotation",
+                "valueSource": "1"
+              }
+            ],
+            "defaultBehavior": "annotation-only"
+          }
+        ],
+        "reason": null
+      }
+    }
+  ]
+}

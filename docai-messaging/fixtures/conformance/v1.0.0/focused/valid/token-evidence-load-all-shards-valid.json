@@ -1,0 +1,97 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "token-evidence",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "load-all-shards",
+        "fact": "loadAllShards",
+        "projected": {
+          "value": {
+            "Operations": {
+              "task": "routing/operation-load-all",
+              "profile": "full",
+              "paths": [
+                "indexes/operations-broad.md",
+                "indexes/operations-middle.md"
+              ]
+            },
+            "Workflows": {
+              "task": "routing/workflow-overlap-load-all",
+              "profile": "full",
+              "paths": [
+                "indexes/workflows-inner.md",
+                "indexes/workflows-outer.md"
+              ]
+            },
+            "Unprojected Operations": {
+              "task": "routing/unprojected-overlap-load-all",
+              "profile": "full",
+              "paths": [
+                "indexes/unprojected-context.md",
+                "indexes/unprojected-legacy.md",
+                "indexes/unprojected-representation.md"
+              ]
+            },
+            "Sources": {
+              "task": "sourceShards/resolve-all-source-provenance",
+              "profile": "full",
+              "paths": [
+                "indexes/sources-a-c.md",
+                "indexes/sources-b.md",
+                "indexes/sources-d-y.md",
+                "indexes/sources-z.md"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/tokenEvidenceExpectations/0",
+      "equals": {
+        "caseId": "load-all-shards",
+        "value": {
+          "Operations": {
+            "task": "routing/operation-load-all",
+            "profile": "full",
+            "paths": [
+              "indexes/operations-broad.md",
+              "indexes/operations-middle.md"
+            ]
+          },
+          "Workflows": {
+            "task": "routing/workflow-overlap-load-all",
+            "profile": "full",
+            "paths": [
+              "indexes/workflows-inner.md",
+              "indexes/workflows-outer.md"
+            ]
+          },
+          "Unprojected Operations": {
+            "task": "routing/unprojected-overlap-load-all",
+            "profile": "full",
+            "paths": [
+              "indexes/unprojected-context.md",
+              "indexes/unprojected-legacy.md",
+              "indexes/unprojected-representation.md"
+            ]
+          },
+          "Sources": {
+            "task": "sourceShards/resolve-all-source-provenance",
+            "profile": "full",
+            "paths": [
+              "indexes/sources-a-c.md",
+              "indexes/sources-b.md",
+              "indexes/sources-d-y.md",
+              "indexes/sources-z.md"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

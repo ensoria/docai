@@ -1,0 +1,38 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "workflow-introduction",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "withheld-purpose",
+        "purpose": {
+          "publishable": false,
+          "sentence": "Synthetic withheld intent."
+        },
+        "successfulOutcome": {
+          "publishable": true,
+          "sentence": "The synthetic order is confirmed."
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "publication-prohibited",
+          "fact": "purpose",
+          "introduction": "A generated fallback would hide the source failure."
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/workflowIntroductionExpectations/0",
+      "equals": {
+        "caseId": "withheld-purpose",
+        "outcome": "generation-failure",
+        "reason": "publication-prohibited",
+        "fact": "purpose",
+        "introduction": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/orders.md",
+      "operation": "replace",
+      "from": "| message-id | string | always | no | `minLength=1`; Reply message identifier. |",
+      "to": "| message-id | string | always | no | `minLength=1`; Reply message identifier. |\n| audit-label | string | conditional | yes | Reply audit label. |"
+    }
+  ],
+  "assertions": []
+}

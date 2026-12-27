@@ -1,0 +1,44 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "asyncapi-source-catalog",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "both-api-facts-missing",
+        "sourceId": "storefront-asyncapi-3.1.0",
+        "source": {
+          "asyncapi": "3.0.0",
+          "info": {
+            "title": "Synthetic storefront"
+          }
+        },
+        "projected": {
+          "specification": "AsyncAPI 3.0.0",
+          "api": "unknown",
+          "contractVersion": "unknown",
+          "markers": [
+            "**unknown**: API identity for source storefront-asyncapi-3.1.0 requires authoritative logical API identity input"
+          ],
+          "knowledge": "requires-input"
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/sourceCatalogExpectations/0",
+      "equals": {
+        "caseId": "both-api-facts-missing",
+        "specification": "AsyncAPI 3.0.0",
+        "api": "unknown",
+        "contractVersion": "unknown",
+        "markers": [
+          "**unknown**: API contract version for source storefront-asyncapi-3.1.0 requires authoritative API contract version input",
+          "**unknown**: API identity for source storefront-asyncapi-3.1.0 requires authoritative logical API identity input"
+        ],
+        "knowledge": "requires-input"
+      }
+    }
+  ]
+}

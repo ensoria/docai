@@ -1,0 +1,11 @@
+{
+  "readerVersion": "1.0.0",
+  "documentVersion": "2.0.0",
+  "table": "failure",
+  "lines": [
+    "| Failure | Signal | Condition | Action |",
+    "| --- | --- | --- | --- |",
+    "| timeout | signal | condition | retry |"
+  ],
+  "equals": null
+}

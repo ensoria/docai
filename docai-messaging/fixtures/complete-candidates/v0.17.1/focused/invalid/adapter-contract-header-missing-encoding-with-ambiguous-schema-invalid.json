@@ -1,0 +1,65 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "adapter-publication",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "selectionCases": [
+      {
+        "target": null,
+        "schemaTarget": "application/vnd.apache.avro+json;version=1.11.3",
+        "caseId": "header-missing-encoding-with-ambiguous-schema",
+        "adapterClass": "header-encoding",
+        "publicationMappings": [
+          {
+            "sourceId": "adapter-scope-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "schema",
+            "target": "application/vnd.apache.avro+json;version=1.11.3",
+            "ruleId": "schema-mapping",
+            "ruleVersion": "1.0.0",
+            "defines": [
+              "constraint-mapping",
+              "example-value-projection",
+              "logical-types",
+              "runtime-schema-resolution"
+            ]
+          },
+          {
+            "sourceId": "adapter-scope-catalog",
+            "docaiMessagingVersion": "0.17.1",
+            "adapterClass": "schema",
+            "target": "application/vnd.apache.avro+json;version=1.11.3",
+            "ruleId": "other-schema-rule",
+            "ruleVersion": "1.0.0",
+            "defines": [
+              "constraint-mapping",
+              "example-value-projection",
+              "logical-types",
+              "runtime-schema-resolution"
+            ]
+          }
+        ],
+        "projectedSelection": {
+          "caseId": "header-missing-encoding-with-ambiguous-schema",
+          "ordinaryReaderRequirement": "normalized-contract-only",
+          "outcome": "emit-unknown",
+          "resolution": "missing-target",
+          "projection": "emit-header-encoding-unknown"
+        }
+      }
+    ],
+    "publicationCases": [],
+    "actorCases": []
+  },
+  "assertions": [
+    {
+      "pointer": "/adapterSelectionExpectations/0",
+      "equals": {
+        "caseId": "header-missing-encoding-with-ambiguous-schema",
+        "ordinaryReaderRequirement": "normalized-contract-only",
+        "outcome": "generation-failure",
+        "reason": "duplicate-publication-mapping"
+      }
+    }
+  ]
+}

@@ -1,0 +1,865 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "message-alias",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"asyncapi\":\"3.1.0\",\"components\":{\"messages\":{\"Selected\":{\"$ref\":\"#/components/messages/Actual\"},\"Actual\":{\"traits\":[{\"headers\":{\"$ref\":\"#/components/schemas/Header\"}}],\"headers\":{\"properties\":{\"local\":{\"type\":\"boolean\"}},\"required\":[\"local\"]}}},\"messageTraits\":{},\"schemas\":{\"Header\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"shared\":{\"type\":\"string\"}}}}}}",
+        "messageComponent": "Selected",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "object",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": {
+                "allowed": false,
+                "valueType": null
+              },
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "shared",
+              "type": "string",
+              "requiredness": "no",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "local",
+              "type": "bool",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      },
+      {
+        "caseId": "schema-pointer",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"asyncapi\":\"3.1.0\",\"components\":{\"messages\":{\"Selected\":{\"traits\":[{\"headers\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"id\":{\"$ref\":\"#/components/schemas/Outer/properties/id\"}}}}]}},\"messageTraits\":{},\"schemas\":{\"Outer\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":9007199254740993}}}}}}",
+        "messageComponent": "Selected",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "object",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": {
+                "allowed": false,
+                "valueType": null
+              },
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "id",
+              "type": "int",
+              "requiredness": "no",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minimum",
+                  "valueSource": "9007199254740993"
+                }
+              ],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      },
+      {
+        "caseId": "merge-send",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"asyncapi\":\"3.1.0\",\"components\":{\"messages\":{\"Selected\":{\"headers\":{\"required\":[\"trace\"],\"properties\":{\"trace\":{\"minLength\":3},\"extra\":{\"type\":[\"string\",\"null\"],\"default\":null}}},\"traits\":[{\"$ref\":\"#/components/messageTraits/Alias\"},{\"headers\":{\"required\":[\"sequence\"],\"properties\":{\"trace\":{\"minLength\":2},\"mode\":{\"default\":null},\"flag\":{\"default\":true}}}}]}},\"messageTraits\":{\"Common\":{\"headers\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"trace\"],\"properties\":{\"trace\":{\"type\":\"string\",\"minLength\":1},\"sequence\":{\"$ref\":\"#/components/schemas/Exact\"},\"mode\":{\"type\":\"string\",\"default\":\"old\"},\"flag\":{\"type\":\"boolean\"}}}},\"Alias\":{\"$ref\":\"#/components/messageTraits/Common\"}},\"schemas\":{\"Exact\":{\"type\":\"integer\",\"minimum\":9007199254740993}}}}",
+        "messageComponent": "Selected",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "object",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": {
+                "allowed": false,
+                "valueType": null
+              },
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "trace",
+              "type": "string",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minLength",
+                  "valueSource": "3"
+                }
+              ],
+              "defaultBehavior": null
+            },
+            {
+              "path": "sequence",
+              "type": "int",
+              "requiredness": "no",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minimum",
+                  "valueSource": "9007199254740993"
+                }
+              ],
+              "defaultBehavior": null
+            },
+            {
+              "path": "mode",
+              "type": "string",
+              "requiredness": "no",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "flag",
+              "type": "bool",
+              "requiredness": "no",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "default",
+                  "valueSource": "true"
+                }
+              ],
+              "defaultBehavior": "send-effective-value-when-omitted"
+            },
+            {
+              "path": "extra",
+              "type": "string",
+              "requiredness": "no",
+              "nullable": "yes",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "default",
+                  "valueSource": "null"
+                }
+              ],
+              "defaultBehavior": "send-effective-value-when-omitted"
+            }
+          ],
+          "reason": null
+        }
+      },
+      {
+        "caseId": "merge-receive",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"asyncapi\":\"3.1.0\",\"components\":{\"messages\":{\"Selected\":{\"headers\":{\"required\":[\"trace\"],\"properties\":{\"trace\":{\"minLength\":3},\"extra\":{\"type\":[\"string\",\"null\"],\"default\":null}}},\"traits\":[{\"$ref\":\"#/components/messageTraits/Alias\"},{\"headers\":{\"required\":[\"sequence\"],\"properties\":{\"trace\":{\"minLength\":2},\"mode\":{\"default\":null},\"flag\":{\"default\":true}}}}]}},\"messageTraits\":{\"Common\":{\"headers\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"trace\"],\"properties\":{\"trace\":{\"type\":\"string\",\"minLength\":1},\"sequence\":{\"$ref\":\"#/components/schemas/Exact\"},\"mode\":{\"type\":\"string\",\"default\":\"old\"},\"flag\":{\"type\":\"boolean\"}}}},\"Alias\":{\"$ref\":\"#/components/messageTraits/Common\"}},\"schemas\":{\"Exact\":{\"type\":\"integer\",\"minimum\":9007199254740993}}}}",
+        "messageComponent": "Selected",
+        "direction": "RECEIVE",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "object",
+              "requiredness": "always",
+              "nullable": "no",
+              "openness": {
+                "allowed": false,
+                "valueType": null
+              },
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "trace",
+              "type": "string",
+              "requiredness": "always",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minLength",
+                  "valueSource": "3"
+                }
+              ],
+              "defaultBehavior": null
+            },
+            {
+              "path": "sequence",
+              "type": "int",
+              "requiredness": "optional",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minimum",
+                  "valueSource": "9007199254740993"
+                }
+              ],
+              "defaultBehavior": null
+            },
+            {
+              "path": "mode",
+              "type": "string",
+              "requiredness": "optional",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "flag",
+              "type": "bool",
+              "requiredness": "optional",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "default",
+                  "valueSource": "true"
+                }
+              ],
+              "defaultBehavior": "receive-effective-value-when-absent"
+            },
+            {
+              "path": "extra",
+              "type": "string",
+              "requiredness": "optional",
+              "nullable": "yes",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "default",
+                  "valueSource": "null"
+                }
+              ],
+              "defaultBehavior": "receive-effective-value-when-absent"
+            }
+          ],
+          "reason": null
+        }
+      },
+      {
+        "caseId": "merge-v30",
+        "sourceSpecification": "AsyncAPI 3.0.0",
+        "schemaSource": "{\"asyncapi\":\"3.0.0\",\"components\":{\"messages\":{\"Selected\":{\"headers\":{\"required\":[\"trace\"],\"properties\":{\"trace\":{\"minLength\":3},\"extra\":{\"type\":[\"string\",\"null\"],\"default\":null}}},\"traits\":[{\"$ref\":\"#/components/messageTraits/Alias\"},{\"headers\":{\"required\":[\"sequence\"],\"properties\":{\"trace\":{\"minLength\":2},\"mode\":{\"default\":null},\"flag\":{\"default\":true}}}}]}},\"messageTraits\":{\"Common\":{\"headers\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"trace\"],\"properties\":{\"trace\":{\"type\":\"string\",\"minLength\":1},\"sequence\":{\"$ref\":\"#/components/schemas/Exact\"},\"mode\":{\"type\":\"string\",\"default\":\"old\"},\"flag\":{\"type\":\"boolean\"}}}},\"Alias\":{\"$ref\":\"#/components/messageTraits/Common\"}},\"schemas\":{\"Exact\":{\"type\":\"integer\",\"minimum\":9007199254740993}}}}",
+        "messageComponent": "Selected",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "object",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": {
+                "allowed": false,
+                "valueType": null
+              },
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "trace",
+              "type": "string",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minLength",
+                  "valueSource": "3"
+                }
+              ],
+              "defaultBehavior": null
+            },
+            {
+              "path": "sequence",
+              "type": "int",
+              "requiredness": "no",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minimum",
+                  "valueSource": "9007199254740993"
+                }
+              ],
+              "defaultBehavior": null
+            },
+            {
+              "path": "mode",
+              "type": "string",
+              "requiredness": "no",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "flag",
+              "type": "bool",
+              "requiredness": "no",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "default",
+                  "valueSource": "true"
+                }
+              ],
+              "defaultBehavior": "send-effective-value-when-omitted"
+            },
+            {
+              "path": "extra",
+              "type": "string",
+              "requiredness": "no",
+              "nullable": "yes",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "default",
+                  "valueSource": "null"
+                }
+              ],
+              "defaultBehavior": "send-effective-value-when-omitted"
+            }
+          ],
+          "reason": null
+        }
+      },
+      {
+        "caseId": "header-reference",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"asyncapi\":\"3.1.0\",\"components\":{\"messages\":{\"Selected\":{\"traits\":[{\"headers\":{\"$ref\":\"#/components/schemas/Header\"}}],\"headers\":{\"properties\":{\"local\":{\"type\":\"boolean\"}},\"required\":[\"local\"]}}},\"messageTraits\":{},\"schemas\":{\"Header\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"shared\":{\"type\":\"string\"}}}}}}",
+        "messageComponent": "Selected",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "object",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": {
+                "allowed": false,
+                "valueType": null
+              },
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "shared",
+              "type": "string",
+              "requiredness": "no",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "local",
+              "type": "bool",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      },
+      {
+        "caseId": "trait-order",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"asyncapi\":\"3.1.0\",\"components\":{\"messages\":{\"Selected\":{\"traits\":[{\"headers\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"x\":{\"type\":\"integer\",\"minimum\":1}},\"required\":[\"x\"]}},{\"headers\":{\"properties\":{\"x\":{\"minimum\":2}},\"required\":[]}}]}},\"messageTraits\":{},\"schemas\":{}}}",
+        "messageComponent": "Selected",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "object",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": {
+                "allowed": false,
+                "valueType": null
+              },
+              "fragments": [],
+              "defaultBehavior": null
+            },
+            {
+              "path": "x",
+              "type": "int",
+              "requiredness": "no",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minimum",
+                  "valueSource": "2"
+                }
+              ],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "message-alias",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "object",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": {
+              "allowed": false,
+              "valueType": null
+            },
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "shared",
+            "type": "string",
+            "requiredness": "no",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "local",
+            "type": "bool",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/1",
+      "equals": {
+        "caseId": "schema-pointer",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "object",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": {
+              "allowed": false,
+              "valueType": null
+            },
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "id",
+            "type": "int",
+            "requiredness": "no",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minimum",
+                "valueSource": "9007199254740993"
+              }
+            ],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/2",
+      "equals": {
+        "caseId": "merge-send",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "object",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": {
+              "allowed": false,
+              "valueType": null
+            },
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "trace",
+            "type": "string",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minLength",
+                "valueSource": "3"
+              }
+            ],
+            "defaultBehavior": null
+          },
+          {
+            "path": "sequence",
+            "type": "int",
+            "requiredness": "no",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minimum",
+                "valueSource": "9007199254740993"
+              }
+            ],
+            "defaultBehavior": null
+          },
+          {
+            "path": "mode",
+            "type": "string",
+            "requiredness": "no",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "flag",
+            "type": "bool",
+            "requiredness": "no",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "default",
+                "valueSource": "true"
+              }
+            ],
+            "defaultBehavior": "send-effective-value-when-omitted"
+          },
+          {
+            "path": "extra",
+            "type": "string",
+            "requiredness": "no",
+            "nullable": "yes",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "default",
+                "valueSource": "null"
+              }
+            ],
+            "defaultBehavior": "send-effective-value-when-omitted"
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/3",
+      "equals": {
+        "caseId": "merge-receive",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "object",
+            "requiredness": "always",
+            "nullable": "no",
+            "openness": {
+              "allowed": false,
+              "valueType": null
+            },
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "trace",
+            "type": "string",
+            "requiredness": "always",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minLength",
+                "valueSource": "3"
+              }
+            ],
+            "defaultBehavior": null
+          },
+          {
+            "path": "sequence",
+            "type": "int",
+            "requiredness": "optional",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minimum",
+                "valueSource": "9007199254740993"
+              }
+            ],
+            "defaultBehavior": null
+          },
+          {
+            "path": "mode",
+            "type": "string",
+            "requiredness": "optional",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "flag",
+            "type": "bool",
+            "requiredness": "optional",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "default",
+                "valueSource": "true"
+              }
+            ],
+            "defaultBehavior": "receive-effective-value-when-absent"
+          },
+          {
+            "path": "extra",
+            "type": "string",
+            "requiredness": "optional",
+            "nullable": "yes",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "default",
+                "valueSource": "null"
+              }
+            ],
+            "defaultBehavior": "receive-effective-value-when-absent"
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/4",
+      "equals": {
+        "caseId": "merge-v30",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "object",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": {
+              "allowed": false,
+              "valueType": null
+            },
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "trace",
+            "type": "string",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minLength",
+                "valueSource": "3"
+              }
+            ],
+            "defaultBehavior": null
+          },
+          {
+            "path": "sequence",
+            "type": "int",
+            "requiredness": "no",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minimum",
+                "valueSource": "9007199254740993"
+              }
+            ],
+            "defaultBehavior": null
+          },
+          {
+            "path": "mode",
+            "type": "string",
+            "requiredness": "no",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "flag",
+            "type": "bool",
+            "requiredness": "no",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "default",
+                "valueSource": "true"
+              }
+            ],
+            "defaultBehavior": "send-effective-value-when-omitted"
+          },
+          {
+            "path": "extra",
+            "type": "string",
+            "requiredness": "no",
+            "nullable": "yes",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "default",
+                "valueSource": "null"
+              }
+            ],
+            "defaultBehavior": "send-effective-value-when-omitted"
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/5",
+      "equals": {
+        "caseId": "header-reference",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "object",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": {
+              "allowed": false,
+              "valueType": null
+            },
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "shared",
+            "type": "string",
+            "requiredness": "no",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "local",
+            "type": "bool",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "pointer": "/schemaFieldMappingExpectations/6",
+      "equals": {
+        "caseId": "trait-order",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "object",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": {
+              "allowed": false,
+              "valueType": null
+            },
+            "fragments": [],
+            "defaultBehavior": null
+          },
+          {
+            "path": "x",
+            "type": "int",
+            "requiredness": "no",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minimum",
+                "valueSource": "2"
+              }
+            ],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "workflow-introduction",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "missing-purpose",
+        "purpose": null,
+        "successfulOutcome": {
+          "publishable": true,
+          "sentence": "The synthetic order is confirmed."
+        },
+        "projected": {
+          "outcome": "generation-failure",
+          "reason": "missing-fact",
+          "fact": "purpose",
+          "introduction": "A generated fallback would hide the source failure."
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/workflowIntroductionExpectations/0",
+      "equals": {
+        "caseId": "missing-purpose",
+        "outcome": "generation-failure",
+        "reason": "missing-fact",
+        "fact": "purpose",
+        "introduction": null
+      }
+    }
+  ]
+}

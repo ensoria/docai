@@ -1,0 +1,20 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "The receiver identifies the applicable lifecycle shape from the complete decoded value.\n\n**variant**: archived\n\n```json\n{\"reason\":\"expired\"}\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | object | always | no | Additional properties are forbidden. |\n| reason | string | always | no | Archival reason |\n\n**variant**: restored\n\n```json\n{\"id\":\"evt_02\"}\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | object | always | no | Additional properties are forbidden. |\n| id | string | always | no | Synthetic event identifier |",
+      "to": "The receiver selects quantity for an integer or state for a string.\n\n**variant**: quantity\n\n```json\n2\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | int | always | no | `minimum=1`; Synthetic count. |\n\n**variant**: state\n\n```json\n\"ready\"\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | string | always | no | `minLength=1`; Synthetic state. |"
+    },
+    {
+      "profile": "compact",
+      "path": "channels/representations.md",
+      "operation": "replace",
+      "from": "The receiver identifies the applicable lifecycle shape from the complete decoded value.\n\n**variant**: archived\n\n```json\n{\"reason\":\"expired\"}\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | object | always | no | Additional properties are forbidden. |\n| reason | string | always | no | Archival reason |\n\n**variant**: restored\n\n```json\n{\"id\":\"evt_02\"}\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | object | always | no | Additional properties are forbidden. |\n| id | string | always | no | Synthetic event identifier |",
+      "to": "The receiver selects quantity for an integer or state for a string.\n\n**variant**: quantity\n\n```json\n2\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | int | always | no | `minimum=1`; Synthetic count. |\n\n**variant**: quantity\n\n```json\n\"ready\"\n```\n\n| Field | Type | Presence | Nullable | Meaning |\n|---|---|---|---|---|\n| $ | string | always | no | `minLength=1`; Synthetic state. |"
+    }
+  ],
+  "assertions": []
+}

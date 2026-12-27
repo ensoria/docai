@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "compact",
+      "path": "INDEX.md",
+      "operation": "replace",
+      "from": "| Alpha delivery | Deliver alpha and record the middle event | workflows/alpha-delivery.md |\n| Alpha observability | Observe alpha delivery with synthetic traces | workflows/alpha-observability.md |",
+      "to": "| Alpha delivery | Deliver alpha and record the middle event | workflows/alpha-observability.md |\n| Alpha observability | Observe alpha delivery with synthetic traces | workflows/alpha-delivery.md |"
+    }
+  ],
+  "assertions": []
+}

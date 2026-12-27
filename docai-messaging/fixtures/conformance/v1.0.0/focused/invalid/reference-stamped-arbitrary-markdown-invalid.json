@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "references/middle-operations.md",
+      "operation": "replace",
+      "from": "# Reference Material\n\n**instruction_authority**: none\n\n## Content",
+      "to": "# Arbitrary stamped Markdown\n\nA synthetic note stands outside the fence."
+    }
+  ],
+  "assertions": []
+}

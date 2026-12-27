@@ -1,0 +1,115 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "token-evidence",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "task-aggregates",
+        "fact": "taskTotals",
+        "projected": {
+          "value": {
+            "taskClasses": [
+              "RECEIVE handling",
+              "SEND construction",
+              "failure recovery",
+              "operation routing",
+              "reply handling",
+              "supplemental reference",
+              "supplemental workflow",
+              "unprojected routing",
+              "workflow completion",
+              "workflow operation",
+              "workflow routing"
+            ],
+            "taskCount": 25,
+            "runCount": 75,
+            "aggregates": {
+              "full": {
+                "p50": 4813,
+                "p95": 5208,
+                "maximum": 5226
+              },
+              "compact": {
+                "p50": 4767,
+                "p95": 4780,
+                "maximum": 5586
+              },
+              "baseline": {
+                "p50": 875,
+                "p95": 2148,
+                "maximum": 2154
+              }
+            },
+            "sourceShardAggregates": {
+              "sharded": {
+                "p50": 1669,
+                "p95": 2602,
+                "maximum": 2602
+              },
+              "direct": {
+                "p50": 1651,
+                "p95": 1805,
+                "maximum": 1805
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/tokenEvidenceExpectations/0",
+      "equals": {
+        "caseId": "task-aggregates",
+        "value": {
+          "taskClasses": [
+            "RECEIVE handling",
+            "SEND construction",
+            "failure recovery",
+            "operation routing",
+            "reply handling",
+            "supplemental reference",
+            "supplemental workflow",
+            "unprojected routing",
+            "workflow completion",
+            "workflow operation",
+            "workflow routing"
+          ],
+          "taskCount": 25,
+          "runCount": 75,
+          "aggregates": {
+            "full": {
+              "p50": 4813,
+              "p95": 5208,
+              "maximum": 5226
+            },
+            "compact": {
+              "p50": 4767,
+              "p95": 5300,
+              "maximum": 5586
+            },
+            "baseline": {
+              "p50": 875,
+              "p95": 2148,
+              "maximum": 2154
+            }
+          },
+          "sourceShardAggregates": {
+            "sharded": {
+              "p50": 1669,
+              "p95": 2602,
+              "maximum": 2602
+            },
+            "direct": {
+              "p50": 1651,
+              "p95": 1805,
+              "maximum": 1805
+            }
+          }
+        }
+      }
+    }
+  ]
+}

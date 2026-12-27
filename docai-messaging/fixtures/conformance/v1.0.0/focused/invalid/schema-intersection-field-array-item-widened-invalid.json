@@ -1,0 +1,98 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "schema-field-mapping",
+  "scenario": {
+    "docaiMessagingVersion": "1.0.0",
+    "cases": [
+      {
+        "caseId": "array-item-widened",
+        "sourceSpecification": "JSON Schema Draft 07",
+        "schemaSource": "{\"allOf\":[{\"type\":\"array\",\"items\":{\"type\":[\"number\",\"null\"]},\"minItems\":1},{\"type\":[\"array\",\"null\"],\"items\":{\"type\":\"integer\",\"minimum\":3},\"maxItems\":5}]}",
+        "direction": "SEND",
+        "objectOpennessDefault": null,
+        "projected": {
+          "payloadNullable": "no",
+          "rows": [
+            {
+              "path": "$",
+              "type": "int[]",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minItems",
+                  "valueSource": "1"
+                },
+                {
+                  "keyword": "maxItems",
+                  "valueSource": "5"
+                }
+              ],
+              "defaultBehavior": null
+            },
+            {
+              "path": "$[]",
+              "type": "number",
+              "requiredness": "yes",
+              "nullable": "no",
+              "openness": null,
+              "fragments": [
+                {
+                  "keyword": "minimum",
+                  "valueSource": "3"
+                }
+              ],
+              "defaultBehavior": null
+            }
+          ],
+          "reason": null
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/schemaFieldMappingExpectations/0",
+      "equals": {
+        "caseId": "array-item-widened",
+        "payloadNullable": "no",
+        "rows": [
+          {
+            "path": "$",
+            "type": "int[]",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minItems",
+                "valueSource": "1"
+              },
+              {
+                "keyword": "maxItems",
+                "valueSource": "5"
+              }
+            ],
+            "defaultBehavior": null
+          },
+          {
+            "path": "$[]",
+            "type": "int",
+            "requiredness": "yes",
+            "nullable": "no",
+            "openness": null,
+            "fragments": [
+              {
+                "keyword": "minimum",
+                "valueSource": "3"
+              }
+            ],
+            "defaultBehavior": null
+          }
+        ],
+        "reason": null
+      }
+    }
+  ]
+}

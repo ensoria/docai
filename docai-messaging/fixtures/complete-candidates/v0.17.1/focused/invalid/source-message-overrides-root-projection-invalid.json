@@ -1,0 +1,42 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "asyncapi-payload-adapters",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "message-overrides-root",
+        "source": {
+          "asyncapi": "3.0.0",
+          "message": {
+            "payload": {},
+            "contentType": "application/vnd.example.order+json"
+          },
+          "defaultContentType": "text/csv"
+        },
+        "projected": {
+          "outcome": "supported",
+          "wireSource": "root-default",
+          "wireTarget": "application/vnd.example.order+json",
+          "schemaTarget": "application/vnd.aai.asyncapi+json;version=3.0.0",
+          "schemaResolution": "source-default",
+          "emittedMediaType": "application/vnd.example.order+json"
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/payloadAdapterExpectations/0",
+      "equals": {
+        "caseId": "message-overrides-root",
+        "outcome": "supported",
+        "wireSource": "message",
+        "wireTarget": "application/vnd.example.order+json",
+        "schemaTarget": "application/vnd.aai.asyncapi+json;version=3.0.0",
+        "schemaResolution": "source-default",
+        "emittedMediaType": "application/vnd.example.order+json"
+      }
+    }
+  ]
+}

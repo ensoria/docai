@@ -1,0 +1,13 @@
+{
+  "mode": "task-scoped",
+  "changes": [
+    {
+      "profile": "full",
+      "path": "workflows/state-unsupported.md",
+      "operation": "replace",
+      "from": "## Steps\n\n**unsupported**: replaces workflow Steps: parallel coordination graph at complete-contexts.json#/workflows/state-unsupported/sections/Steps",
+      "to": "## Steps\n\n**unsupported**: replaces workflow Steps: parallel coordination graph at complete-contexts.json#/workflows/state-unsupported/sections/Steps\n\n**deviation**: Ordering requires the correlated event to be recorded before the next alpha delivery"
+    }
+  ],
+  "assertions": []
+}

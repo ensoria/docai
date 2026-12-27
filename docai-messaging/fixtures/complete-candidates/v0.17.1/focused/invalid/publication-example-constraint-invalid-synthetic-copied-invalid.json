@@ -1,0 +1,54 @@
+{
+  "mode": "source-scenario",
+  "evaluator": "publication-example",
+  "scenario": {
+    "docaiMessagingVersion": "0.17.1",
+    "cases": [
+      {
+        "caseId": "invalid-synthetic-stops",
+        "sourceSpecification": "AsyncAPI 3.1.0",
+        "schemaSource": "{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"pattern\":\"^evt_[a-z]+$\"},\"attempt\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":3}},\"required\":[\"id\",\"attempt\"],\"additionalProperties\":false}",
+        "capabilities": {
+          "produceExample": true,
+          "validateExample": true
+        },
+        "distributionPolicy": {
+          "authorizedExampleScopes": [
+            "public-example"
+          ]
+        },
+        "sourceExample": {
+          "valueSource": "{\"id\":\"evt_withheld\",\"attempt\":2}",
+          "scope": "public-example",
+          "classification": "confidential-production"
+        },
+        "syntheticExample": {
+          "valueSource": "{\"id\":\"evt_synthetic\",\"attempt\":0}",
+          "scope": "public-example",
+          "classification": "non-secret"
+        },
+        "projected": {
+          "outcome": "validated-example",
+          "reason": null,
+          "example": {
+            "origin": "synthetic",
+            "valueSource": "{\"id\":\"evt_synthetic\",\"attempt\":0}"
+          },
+          "issues": []
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "pointer": "/publicationExampleExpectations/0",
+      "equals": {
+        "caseId": "invalid-synthetic-stops",
+        "outcome": "generation-failure",
+        "reason": "no-constraint-valid-example",
+        "example": null,
+        "issues": []
+      }
+    }
+  ]
+}
