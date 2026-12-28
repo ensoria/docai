@@ -442,7 +442,9 @@ Implementation plan:
   Refresh the packet and review the new numbers if the window expires.
 - [x] Prepare the exact candidate for the accepted `0f74526` draft.
   Rebuild at the recorded UTC timestamp and compare bytes.
-- [ ] Obtain independent candidate verification and separate approval.
+- [x] Independently verify all 94 entries and all 28,444 candidate bytes
+  at `12797ab`. Both digests and the draft runner revision matched.
+- [ ] Obtain explicit approval for this exact candidate.
   Recheck current models and rates before publication, publish once and
   verify the frozen package and complete suite.
 - [ ] Confirm TLS from the operator's terminal, obtain new Live approval

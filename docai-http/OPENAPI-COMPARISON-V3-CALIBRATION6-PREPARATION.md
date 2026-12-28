@@ -185,6 +185,20 @@ publication or Live state. Rebuild with the recorded timestamp and compare
 the complete candidate byte for byte. Report any discrepancy without
 overwriting the file. Do not print private input contents or API keys.
 
+## Independent candidate verification result
+
+The reviewer verified HEAD `12797abc282718eb263054f9e90506b43b4b6a3f`
+against the accepted draft. Only the three external records had changed.
+The two digests and runner revision above matched. All 94 entries matched,
+with no omissions, extras or duplicates. The independently computed seal
+for the 93 non-plan entries and Ruby/Psych identity was
+`5d8130d69c1077dad7d45610cc8c00944ca4ff0f9e4805ba43ef45a2d2da2b5e`.
+The in-memory reconstruction matched all 28,444 candidate bytes. The
+reviewer confirmed the draft plan, null authority and absence of publication
+and Live state. The rate window was valid at 2026-12-28T01:57:24Z.
+This review covered the candidate, not a new suite run. Explicit approval
+and a current catalog and pricing check are still required for publication.
+
 ## Before publication
 
 The regenerated estimate uses the December 25 catalog snapshot. It gives
