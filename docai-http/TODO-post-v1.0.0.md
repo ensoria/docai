@@ -188,8 +188,8 @@ post-freeze test failures block Live. The maintainer selected Option A:
 preserve .4 and correct the lifecycle tests in a new successor.
 Current status: calibration.5 is frozen and its approved Live batch stopped
 on the first attempt with unknown accounting. Do not resend.
-Current work: [calibration.6 draft](OPENAPI-COMPARISON-V3-CALIBRATION6-PREPARATION.md)
-for the maintainer's local terminal. No freeze or Live approval carries over.
+Current status: [calibration.6 is frozen](OPENAPI-COMPARISON-V3-CALIBRATION6-PREPARATION.md)
+for the maintainer's local terminal. Publication approval excludes Live.
 See the [successor checklist](OPENAPI-COMPARISON-V3-CALIBRATION5-PREPARATION.md),
 [runbook](OPENAPI-COMPARISON-V3-CALIBRATION-RUNBOOK.md) and
 [review record](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md).
@@ -444,9 +444,12 @@ Implementation plan:
   Rebuild at the recorded UTC timestamp and compare bytes.
 - [x] Independently verify all 94 entries and all 28,444 candidate bytes
   at `12797ab`. Both digests and the draft runner revision matched.
-- [ ] Obtain explicit approval for this exact candidate.
-  Recheck current models and rates before publication, publish once and
-  verify the frozen package and complete suite.
+- [x] Obtain explicit approval for this exact candidate. Recheck models and
+  rates, publish once and verify the frozen plan and 94 artifacts.
+- [x] Verify the complete post-publication suite and release readiness.
+  All 738 tests in 26 files, general readiness and four registration tests
+  passed. The frozen dry run made zero provider calls.
+- [ ] Obtain independent post-publication verification.
 - [ ] Confirm TLS from the operator's terminal, obtain new Live approval
   and execute the 24-request batch there only. Verify history and gate.
   Primary work stays blocked until a verified calibration gate passes.

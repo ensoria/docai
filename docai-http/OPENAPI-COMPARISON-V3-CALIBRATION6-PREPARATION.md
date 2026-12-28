@@ -1,10 +1,11 @@
-# Calibration .6: Draft and Independent Review
+# Calibration .6: Preparation, Publication and Independent Review
 
 ## Scope
 
-The maintainer authorized preparation only. The operator will use the
-designated local terminal. No new freeze, publication or Live approval
-has been granted. Preserve .5, including its private attempts, runs and
+The maintainer approved the exact reviewed candidate for publication only.
+The operator will use the designated local terminal. Live is not approved.
+The preparation and candidate review sections below are historical.
+Preserve .5, including its private attempts, runs and
 checkpoint. Do not use .5 to test connectivity or resume its batch.
 
 On 2026-12-27 at 23:26:54 UTC, the first .5 OpenAI call failed with
@@ -131,7 +132,7 @@ or private evidence. Use only disposable fixtures for simulated execution.
    Confirm the 94 artifacts include two private inputs, 26 tests, four
    helpers and the Stable sources and projections. The separate authority
    must also be covered by the runner revision.
-5. Run the offline commands in the [runbook](OPENAPI-COMPARISON-V3-CALIBRATION-RUNBOOK.md#calibration-6-offline-preparation)
+5. Run the applicable offline commands in the [runbook](OPENAPI-COMPARISON-V3-CALIBRATION-RUNBOOK.md#calibration-6-frozen-live-not-authorized)
    with provider credentials, approval variables and NODE_OPTIONS removed.
    Verify the full suite in a disposable checkout containing only the
    inventory and authority. Keep Git ignore rules available. Run general
@@ -216,3 +217,27 @@ full published suite, readiness and offline dry run. The operator can then
 check connectivity in the intended terminal. Obtain separate approval for
 the exact Live batch before providing the execution handoff. No primary
 schedule is authorized until a verified calibration gate passes.
+
+## Formal publication
+
+The maintainer approved the candidate for freeze and publication, not Live.
+Immediately before publication on 2026-12-28 UTC, the official model IDs,
+settings, limits and rates were rechecked against the linked sources.
+The rate window still ends on 2026-12-31 UTC. The exact 28,444-byte candidate
+was rebuilt at the reviewed timestamp and matched the recorded digests.
+The authority was pinned to the approved manifest digest and the publisher
+committed the plan and manifest once. The published files matched the
+candidate byte for byte. The recorded freeze time is 2026-12-28T01:50:30.104Z.
+
+The frozen plan, public and private-required freeze, parity, evidence ledger,
+cost and dry-run checks passed. All five generated inputs matched. There
+were zero provider calls and no Live stores or remaining publication lock.
+The published runner revision, distinct from the draft revision, is
+`sha256:d7dd92801594f3f0bca3b69d0a170ae02ad2a84427d5446128843aa7037434e2`.
+General readiness now includes four .6 checks alongside all prior checks.
+All four shared registration tests passed.
+
+The complete published suite passed 738/738 in 26 files at concurrency four,
+with zero failures, skips, cancellations or TODOs. The post-publication
+independent review is pending. The operator must not execute Live without
+separate approval for the exact frozen envelope.

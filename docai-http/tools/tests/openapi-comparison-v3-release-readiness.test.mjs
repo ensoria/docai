@@ -18,6 +18,7 @@ const CALIBRATION_2_PLAN_CHECK = "docai-http/tools/check-openapi-comparison-v3-c
 const CALIBRATION_3_ROOT = "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.3";
 const CALIBRATION_4_ROOT = "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.4";
 const CALIBRATION_5_ROOT = "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5";
+const CALIBRATION_6_ROOT = "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.6";
 
 test("release readiness separates historical artifact integrity from runtime reproduction", () => {
   assert.deepEqual(
@@ -40,6 +41,10 @@ test("release readiness separates historical artifact integrity from runtime rep
       ["check-openapi-comparison-v3-calibration5-freeze", `${CALIBRATION_5_ROOT}/runtime/freeze.mjs`, ["--check", "--private-required"]],
       ["check-openapi-comparison-v3-calibration5-parity", `${CALIBRATION_5_ROOT}/runtime/check-parity.mjs`],
       ["check-openapi-comparison-v3-calibration5-evidence-ledger", `${CALIBRATION_5_ROOT}/runtime/check-evidence-ledger.mjs`],
+      ["check-openapi-comparison-v3-calibration6-plan", `${CALIBRATION_6_ROOT}/runtime/check-plan.mjs`, ["--frozen"]],
+      ["check-openapi-comparison-v3-calibration6-freeze", `${CALIBRATION_6_ROOT}/runtime/freeze.mjs`, ["--check", "--private-required"]],
+      ["check-openapi-comparison-v3-calibration6-parity", `${CALIBRATION_6_ROOT}/runtime/check-parity.mjs`],
+      ["check-openapi-comparison-v3-calibration6-evidence-ledger", `${CALIBRATION_6_ROOT}/runtime/check-evidence-ledger.mjs`],
     ],
   );
 
@@ -75,14 +80,15 @@ test("release readiness separates historical artifact integrity from runtime rep
   assert.match(result.stdout, /3\.0\.0-calibration\.3 completed Live and failed its gate/);
   assert.match(result.stdout, /3\.0\.0-calibration\.4 is frozen; Live remains blocked/);
   assert.match(result.stdout, /3\.0\.0-calibration\.5 is frozen; Live stopped with unknown accounting\. Do not rerun it/);
-  for (const version of [4, 5]) {
+  assert.match(result.stdout, /3\.0\.0-calibration\.6 is frozen; Live is not authorized/);
+  for (const version of [4, 5, 6]) {
     for (const check of ["plan", "freeze", "parity", "evidence-ledger"]) {
       assert.ok(result.stdout.includes(`== check-openapi-comparison-v3-calibration${version}-${check} ==`));
     }
   }
 });
 
-test("current calibration handoff records completed .3, blocked .4 and stopped .5", () => {
+test("current calibration handoff records completed .3, blocked .4, stopped .5 and frozen .6", () => {
   const runbook = fs.readFileSync(RUNBOOK, "utf8");
   const todo = fs.readFileSync(TODO, "utf8");
   for (const command of ["check-plan.mjs --frozen", "freeze.mjs --check", "check-parity.mjs", "run-calibration.mjs --dry-run", "run-calibration.mjs --execute", "check-runs.mjs", "check-gate.mjs", "check-adjudication.mjs --require-complete"]) {
@@ -102,7 +108,9 @@ test("current calibration handoff records completed .3, blocked .4 and stopped .
   assert.match(todo, /calibration\.5 is frozen/);
   assert.match(runbook, /retained one exceptional run and stopped with `accounting-unknown`/);
   assert.match(todo, /on the first attempt with unknown accounting\. Do not resend/);
-  for (const root of [CALIBRATION_4_ROOT, CALIBRATION_5_ROOT]) {
+  assert.match(runbook, /calibration\.6 is frozen/);
+  assert.match(todo, /calibration\.6 is frozen/);
+  for (const root of [CALIBRATION_4_ROOT, CALIBRATION_5_ROOT, CALIBRATION_6_ROOT]) {
     const packageDir = path.join(REPOSITORY_ROOT, root);
     const plan = JSON.parse(fs.readFileSync(path.join(packageDir, "plan.json"), "utf8"));
     assert.equal(plan.status, "calibration-frozen");
@@ -115,7 +123,7 @@ test("current calibration handoff records completed .3, blocked .4 and stopped .
     assert.equal(CHECKS.filter(([, script]) => script.startsWith(root + "/")).length, 4);
   }
   // This shared current-status test is mutable, unlike versioned frozen tests.
-  for (const root of ["docai-http/benchmarks/openapi-comparison/v3", CALIBRATION_2_ROOT, CALIBRATION_3_ROOT, CALIBRATION_4_ROOT, CALIBRATION_5_ROOT]) {
+  for (const root of ["docai-http/benchmarks/openapi-comparison/v3", CALIBRATION_2_ROOT, CALIBRATION_3_ROOT, CALIBRATION_4_ROOT, CALIBRATION_5_ROOT, CALIBRATION_6_ROOT]) {
     const manifest = JSON.parse(fs.readFileSync(path.join(REPOSITORY_ROOT, root, "freeze-manifest.json"), "utf8"));
     assert.equal(manifest.artifacts.some(artifact => artifact.path === "docai-http/tools/tests/openapi-comparison-v3-release-readiness.test.mjs"), false);
   }

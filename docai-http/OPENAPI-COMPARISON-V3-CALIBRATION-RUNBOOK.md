@@ -2,21 +2,22 @@
 
 ## Current Status
 
-The current work is the [calibration.6 draft](OPENAPI-COMPARISON-V3-CALIBRATION6-PREPARATION.md).
-The draft passed independent review. The offline candidate passed independent
-byte verification and awaits explicit publication approval. It is not frozen or
-approved for Live. The maintainer will be the operator
+The current [calibration.6 is frozen](OPENAPI-COMPARISON-V3-CALIBRATION6-PREPARATION.md).
+The maintainer approved the exact reviewed candidate for publication only.
+Live is not authorized. The maintainer will be the operator
 in the designated local checkout. Keep .5 stopped. The earlier handoffs
 below document historical decisions only.
 
-## Calibration 6: Offline Preparation
+## Calibration 6: Frozen, Live Not Authorized
 
 Use the following commands from the repository root without real credentials
-or Live approval. The draft is not part of the published readiness registry.
+or Live approval. The published readiness registry checks the frozen plan,
+private-required freeze, parity and evidence ledger.
 
 ```sh
 runtime=docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.6/runtime
-node "$runtime/check-plan.mjs"
+node "$runtime/check-plan.mjs" --frozen
+node "$runtime/freeze.mjs" --check --private-required
 node "$runtime/check-parity.mjs"
 node "$runtime/check-evidence-ledger.mjs"
 node "$runtime/estimate-cost.mjs"
@@ -27,9 +28,10 @@ node --test --test-concurrency=4 docai-http/tools/tests/openapi-comparison-v3-ca
 Only the operator's explicit `--check-connectivity` diagnostic opens TLS
 connections without sending HTTP, keys or prompts. It is not a dry run or
 an authorization check. Use the same terminal for the eventual execution.
-Before any Live run, require independent review, a fresh model and price
-check, approval of the exact candidate, publication, post-freeze checks
-and new explicit Live approval. Check the report status, not just the exit
+Before any Live run, require independent publication review, a fresh model
+and price check, post-freeze checks and new explicit Live approval. The rate
+window ends on 2026-12-31 UTC. Do not execute after expiry.
+Check the report status, not just the exit
 code. Never retry an unknown charge or clear its evidence.
 
 ## Calibration 3: Historical Status

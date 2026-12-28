@@ -38,6 +38,10 @@ export const CHECKS = [
   ["check-openapi-comparison-v3-calibration5-freeze", "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/freeze.mjs", ["--check", "--private-required"]],
   ["check-openapi-comparison-v3-calibration5-parity", "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/check-parity.mjs"],
   ["check-openapi-comparison-v3-calibration5-evidence-ledger", "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/check-evidence-ledger.mjs"],
+  ["check-openapi-comparison-v3-calibration6-plan", "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.6/runtime/check-plan.mjs", ["--frozen"]],
+  ["check-openapi-comparison-v3-calibration6-freeze", "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.6/runtime/freeze.mjs", ["--check", "--private-required"]],
+  ["check-openapi-comparison-v3-calibration6-parity", "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.6/runtime/check-parity.mjs"],
+  ["check-openapi-comparison-v3-calibration6-evidence-ledger", "docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.6/runtime/check-evidence-ledger.mjs"],
 ];
 
 export function runReleaseReadiness(checks = CHECKS) {
@@ -64,6 +68,7 @@ function main() {
       + "3.0.0-calibration.3 completed Live and failed its gate; do not rerun it. "
       + "3.0.0-calibration.4 is frozen; Live remains blocked by post-freeze test failures. "
       + "3.0.0-calibration.5 is frozen; Live stopped with unknown accounting. Do not rerun it. "
+      + "3.0.0-calibration.6 is frozen; Live is not authorized. "
       + "Historical artifact integrity does not establish reproduction of a different recorded runtime. "
       + "A passing general readiness check is not authorization for Live execution; "
       + "see docai-http/OPENAPI-COMPARISON-V3-CALIBRATION-RUNBOOK.md.",
