@@ -8,6 +8,10 @@ Live is not authorized. The maintainer will be the operator
 in the designated local checkout. Keep .5 stopped. The earlier handoffs
 below document historical decisions only.
 
+Independent publication verification passed at `75a5a15`. The maintainer
+reported TLS OK for all three providers. The model settings and rates
+matched on 2026-12-28 UTC. Separate Live approval is still required.
+
 ## Calibration 6: Frozen, Live Not Authorized
 
 Use the following commands from the repository root without real credentials

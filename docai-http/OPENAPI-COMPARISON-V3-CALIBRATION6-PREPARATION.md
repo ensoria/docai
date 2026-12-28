@@ -239,5 +239,17 @@ All four shared registration tests passed.
 
 The complete published suite passed 738/738 in 26 files at concurrency four,
 with zero failures, skips, cancellations or TODOs. The post-publication
-independent review is pending. The operator must not execute Live without
+independent review is recorded below. The operator must not execute Live without
 separate approval for the exact frozen envelope.
+
+## Independent publication verification and operator preflight
+
+The independent reviewer verified `75a5a15cf44a510859445a151be10218d5d47821`.
+The approved candidate, published plan and manifest, authority and runner
+revision matched. All 94 entries, seven offline checks, 738 tests, 33
+readiness checks and four registration tests passed. No parser wait recurred.
+The maintainer reported TLS OK for OpenAI, Anthropic and Google in the
+intended terminal. This confirms connectivity, not account or model access.
+The private-required freeze passed again and no Live history was present.
+On 2026-12-28 UTC the linked official model settings and rates still
+matched. Live approval remains pending. Do not execute after 2026-12-31 UTC.

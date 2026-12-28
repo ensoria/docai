@@ -449,9 +449,12 @@ Implementation plan:
 - [x] Verify the complete post-publication suite and release readiness.
   All 738 tests in 26 files, general readiness and four registration tests
   passed. The frozen dry run made zero provider calls.
-- [ ] Obtain independent post-publication verification.
-- [ ] Confirm TLS from the operator's terminal, obtain new Live approval
-  and execute the 24-request batch there only. Verify history and gate.
+- [x] Obtain independent post-publication verification at `75a5a15`.
+  All 94 entries matched, 738 tests and 33 readiness checks passed.
+- [x] Confirm TLS for all three providers from the operator's terminal
+  and recheck the official model settings and rates on 2026-12-28 UTC.
+- [ ] Obtain separate Live approval and execute the 24-request batch
+  from that terminal only. Verify history and gate.
   Primary work stays blocked until a verified calibration gate passes.
 - [ ] Execute `3.0.0-calibration.2` Live only after separate explicit approval
   for its exact frozen envelope;
