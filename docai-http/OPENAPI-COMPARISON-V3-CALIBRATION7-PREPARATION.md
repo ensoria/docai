@@ -107,3 +107,38 @@ After independent acceptance, prepare and independently verify the exact
 candidate. Obtain explicit publication approval, verify the published suite
 and obtain independent publication review. Only after operator connectivity
 checks and separate Live approval may the maintainer run the new batch.
+
+## Independent acceptance and offline candidate
+
+The independent reviewer accepted `ab2f2d20c5489f4b02ce2d41393cc9529044720f`
+for candidate preparation. The previously misattributed answer and all
+additional ambiguous message cases were rejected. Both valid assistant
+formats passed. The reviewer independently confirmed the 740 tests, the
+five draft checks, 33 readiness checks, four registration tests, budget
+boundaries, 94 inputs and runner revision. The .6 charge remains unknown.
+
+On 2026-12-28 UTC the official model IDs, reasoning settings, limits and
+rates were checked again. The frozen proposal uses the January Google
+rate basis as planned. All five regenerated inputs matched and all five
+draft checks passed with zero provider calls. The local candidate was built
+at `2026-12-28T06:37:08.399Z` and reproduced byte for byte with that timestamp.
+The draft, null authority and absence of a manifest and Live state remain
+unchanged. The candidate is not a publication or Live authorization.
+
+- Ignored file: `docai-http/benchmarks/openapi-comparison/v3/private/calibration7-reviewed-freeze-candidate.json`
+- Size: 28444 bytes
+- Candidate SHA-256: `7412529322464a036cfaa86acf53d8c758330c1bfc30961e037dea9333405c65`
+- Proposed canonical manifest SHA-256: `23a873ef59b9cf66ae66a78cde7c9d616845c0934eeca799e716349093118bdd`
+- Artifact-set seal: `98f92e794712bc5e39e47720d9221de04847a58025dcd1260849fb1625a96511`
+- Draft runner revision: `sha256:c49f7629c757de514715752df427a87159140a610cce5302af196eebede0e265`
+
+## Independent candidate verification
+
+Verify the local file read-only against the accepted draft. Independently
+check its bytes, the canonical manifest and all 94 entries, including the
+proposed plan in place of the draft. Verify the 93 non-plan entries and
+Ruby/Psych identity in the artifact-set seal. Confirm that authority is
+outside the inventory but included in the runner revision. Rebuild the
+candidate in memory using the recorded timestamp and compare exact bytes.
+Do not overwrite missing or mismatched data. Check the rate window and
+report the outcome before requesting publication approval.

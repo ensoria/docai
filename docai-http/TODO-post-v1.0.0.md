@@ -470,8 +470,10 @@ Implementation plan:
   reject ambiguous message sequences. Verify the new regression.
 - [x] Rerun all 740 tests in isolation after correcting the missing role
   in the unknown-billing fixture. All passed.
-- [ ] Obtain independent draft acceptance. Verify the exact candidate and
-  obtain separate approval for publication and post-publication checks.
+- [x] Obtain independent draft acceptance at `ab2f2d2`, recheck rates and
+  prepare the exact offline candidate. Verify byte-for-byte regeneration.
+- [ ] Obtain independent candidate verification and separate approval for
+  publication and post-publication checks.
 - [ ] Complete independent publication review, operator TLS checks and
   separate Live approval before executing .7 and verifying history and gate.
   Primary work stays blocked until a verified calibration gate passes.

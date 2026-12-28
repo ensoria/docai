@@ -3,7 +3,8 @@
 ## Current Status
 
 The current [calibration.7 draft](OPENAPI-COMPARISON-V3-CALIBRATION7-PREPARATION.md)
-is offline only. No publication or Live approval carries over.
+is offline only. The reviewed draft has a candidate awaiting independent
+byte verification. No publication or Live approval carries over.
 
 ## Calibration 7: Offline Draft
 
