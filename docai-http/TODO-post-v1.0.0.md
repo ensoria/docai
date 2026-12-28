@@ -437,11 +437,14 @@ Implementation plan:
   The revised parser avoids bulk stdin, binds the source snapshot and has a
   15-second deadline. The isolated rerun passed 738/738 including two new
   regressions. The original cause remains unconfirmed.
-- [ ] Obtain independent follow-up acceptance of .6 and recheck models,
+- [x] Obtain independent follow-up acceptance of .6 and recheck models,
   settings and rates.
   Refresh the packet and review the new numbers if the window expires.
-- [ ] Prepare and independently verify the exact candidate. Obtain separate
-  approval, publish once and verify the frozen package and complete suite.
+- [x] Prepare the exact candidate for the accepted `0f74526` draft.
+  Rebuild at the recorded UTC timestamp and compare bytes.
+- [ ] Obtain independent candidate verification and separate approval.
+  Recheck current models and rates before publication, publish once and
+  verify the frozen package and complete suite.
 - [ ] Confirm TLS from the operator's terminal, obtain new Live approval
   and execute the 24-request batch there only. Verify history and gate.
   Primary work stays blocked until a verified calibration gate passes.

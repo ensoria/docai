@@ -143,6 +143,48 @@ accounting, approval, isolation or evidence, any preflight allowing
 transmission after a failed check, or an unreconciled test failure.
 Acceptance of this draft is not approval of an exact freeze candidate.
 
+## Independent acceptance and offline candidate
+
+The independent review of `0f74526393b2ec019acefa453f758986cb7a6339`
+accepted the draft for freeze preparation. It reproduced 738/738 isolated
+tests across 26 files at concurrency four without intervention, confirmed
+the transport and history protections, exercised the 15-second parser
+timeout, and verified the 94 inputs and separate authority. The original
+wait's cause remains unknown. The reviewer also verified the stopped .5
+history, all five draft checks, release readiness and four registration tests.
+
+On 2026-12-28 UTC the model IDs, reasoning settings, token limits and
+applicable text and cache rates were checked against the official sources
+in [model and cost preflight](benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.6/MODEL-COST-PREFLIGHT.md).
+The existing packet still matches. All five regenerated inputs matched by
+bytes and the five draft checks passed with zero provider calls.
+
+The local ignored candidate is
+`docai-http/benchmarks/openapi-comparison/v3/private/calibration6-reviewed-freeze-candidate.json`.
+It was built at `2026-12-28T01:50:30.104Z` and reproduced byte for byte
+using that timestamp. Its 94 entries include the proposed frozen plan.
+The production plan is still a draft, the authority is null, and there
+is no published manifest or Live state.
+
+- Candidate file SHA-256: `17aad3ff5263f08facc27d99abc26e7d509c072a6b86c7bd9d320e6bcfaffba0`
+- Proposed canonical manifest SHA-256 (including final LF): `7a356fd1fdf1cd82eaecd13bf2effae58242a88cdda71bb41d2be4769dad5976`
+- Draft runner revision: `sha256:97ab42226e0b8b01f659272947d75cdf2a36189dd0a2dc48edc11ac8267813e1`
+
+## Independent candidate verification request
+
+Verify this candidate read-only against the accepted draft. Do not publish,
+edit the authority, create run state, probe providers or send Live requests.
+Confirm that only external records changed since the accepted commit.
+Compare the exact candidate bytes and canonical manifest bytes (two-space
+JSON plus LF) against the two digests above. Independently reconstruct the
+proposed plan from the draft, changing only status, resolved model IDs and
+freeze metadata. Check all 94 entries, including the proposed plan in place
+of the on-disk draft and both private inputs. Confirm the artifact-set seal,
+Ruby/Psych identity, current runner revision, price window and absence of
+publication or Live state. Rebuild with the recorded timestamp and compare
+the complete candidate byte for byte. Report any discrepancy without
+overwriting the file. Do not print private input contents or API keys.
+
 ## Before publication
 
 The regenerated estimate uses the December 25 catalog snapshot. It gives
@@ -154,7 +196,6 @@ ends on December 31, 2026 UTC. Check the official model IDs, settings,
 limits and prices again immediately before publication. If the window
 expires, recalculate and independently review the new candidate first.
 
-After draft acceptance, prepare a candidate with the actual UTC timestamp.
 Require independent byte verification and explicit approval before setting
 the authority and publishing once. Verify the private-required freeze,
 full published suite, readiness and offline dry run. The operator can then

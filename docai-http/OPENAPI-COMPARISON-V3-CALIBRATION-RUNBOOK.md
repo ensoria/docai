@@ -3,7 +3,9 @@
 ## Current Status
 
 The current work is the [calibration.6 draft](OPENAPI-COMPARISON-V3-CALIBRATION6-PREPARATION.md).
-It is not frozen or approved for Live. The maintainer will be the operator
+The draft passed independent review. An offline candidate awaits independent
+byte verification and explicit publication approval. It is not frozen or
+approved for Live. The maintainer will be the operator
 in the designated local checkout. Keep .5 stopped. The earlier handoffs
 below document historical decisions only.
 
