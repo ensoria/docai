@@ -2,17 +2,18 @@
 
 ## Current Status
 
-The current [calibration.7 draft](OPENAPI-COMPARISON-V3-CALIBRATION7-PREPARATION.md)
-is offline only. The reviewed draft has a candidate awaiting independent
-byte verification. No publication or Live approval carries over.
+The current [calibration.7 is frozen](OPENAPI-COMPARISON-V3-CALIBRATION7-PREPARATION.md).
+The maintainer approved publication only. Live is not authorized.
 
-## Calibration 7: Offline Draft
+## Calibration 7: Frozen, Live Not Authorized
 
 Run from the repository root without credentials or Live approval:
 
 ```sh
 runtime=docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.7/runtime
-node "$runtime/check-plan.mjs"
+node "$runtime/check-plan.mjs" --frozen
+node "$runtime/freeze.mjs" --check
+node "$runtime/freeze.mjs" --check --private-required
 node "$runtime/check-parity.mjs"
 node "$runtime/check-evidence-ledger.mjs"
 node "$runtime/estimate-cost.mjs"
@@ -20,9 +21,12 @@ node "$runtime/run-calibration.mjs" --dry-run
 node --test --test-concurrency=4 docai-http/tools/tests/openapi-comparison-v3-calibration7-*.test.mjs
 ```
 
-The draft uses January Google rates through January 31, 2027 UTC.
+The package uses January Google rates through January 31, 2027 UTC.
 The 24-request budget stops are 648,540 tokens and USD 7.757864.
-The draft is not part of the published readiness registry.
+Readiness checks the frozen plan, private-required freeze, parity and
+evidence ledger. Before Live, require independent publication verification,
+operator TLS checks, current model and rate checks and separate approval.
+Keep .6 stopped. Do not reuse its approval or run state.
 
 ## Calibration 6: Historical Approval
 

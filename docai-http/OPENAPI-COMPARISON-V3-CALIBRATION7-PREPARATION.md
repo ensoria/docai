@@ -1,9 +1,11 @@
-# Calibration .7: Draft and Independent Review
+# Calibration .7: Preparation, Publication and Independent Review
 
-The maintainer authorized preparation only. Keep the frozen .6 package
+The maintainer approved publication of the exact reviewed candidate.
+The draft and candidate review sections below are historical.
+Keep the frozen .6 package
 and its stopped history unchanged. The .6 charge remains unknown; a
 separate account lookup may clarify it without revising the ledger.
-No .7 freeze, publication, Live call or primary schedule is authorized.
+No .7 Live call or primary schedule is authorized.
 
 ## Scope
 
@@ -95,7 +97,7 @@ February expiry and reproduce the exact budget stop. Verify both the
 matrix and the unchanged gate. Rebuild all five inputs in memory, compare
 their bytes and verify the 94-entry inventory and separate authority.
 
-Run the [offline checks](OPENAPI-COMPARISON-V3-CALIBRATION-RUNBOOK.md#calibration-7-offline-draft)
+Run the applicable [offline checks](OPENAPI-COMPARISON-V3-CALIBRATION-RUNBOOK.md#calibration-7-frozen-live-not-authorized)
 without credentials, Live approval or NODE_OPTIONS. Use disposable fixtures
 for simulated execution. Run the full suite with only the inventory and
 authority available, retaining read-only Git ignore rules. Check general
@@ -142,3 +144,38 @@ outside the inventory but included in the runner revision. Rebuild the
 candidate in memory using the recorded timestamp and compare exact bytes.
 Do not overwrite missing or mismatched data. Check the rate window and
 report the outcome before requesting publication approval.
+
+## Independent candidate verification result
+
+At `e9d8d3ad060f4921a9c2b2626f77c56f5497ce2c`, the reviewer confirmed
+that only three external records changed since the accepted draft. All
+94 entries matched, with no omissions, duplicates or extras. Independent
+calculation and in-memory regeneration matched all 28,444 candidate bytes
+and the 25,429-byte canonical manifest. Both digests, the artifact-set
+seal, Ruby/Psych identity and draft runner revision matched. The draft
+authority was null and no published manifest or Live state existed.
+The rate window was valid. This was a candidate check, not a new suite run.
+Publication still requires explicit approval and a current model and rate
+check. Live execution requires a separate decision.
+
+## Formal publication
+
+On 2026-12-28 UTC the maintainer approved freeze and publication, not Live.
+The official model IDs, settings, limits and rates were rechecked immediately
+before publication. The January rate basis remains valid through January 31,
+2027 UTC. The candidate was rebuilt at the recorded time
+`2026-12-28T06:37:08.399Z` and matched in full. The fixed authority was set
+to the reviewed manifest digest and the publisher committed the plan and
+manifest once. Both files matched the candidate byte for byte.
+
+All seven offline checks passed: frozen plan, public and private-required
+freeze, parity, evidence ledger, cost and dry run. All five generated
+inputs matched. No publication lock or Live state remained, and the dry
+run made zero provider calls. The published runner revision is
+`sha256:f140c6b65c728a699f3b65b70b7e69ec99de72a0bc010b732af6e4500eaf4e3f`.
+The readiness registry now includes four .7 checks in addition to the
+historical checks. All 37 checks and four registration tests passed.
+
+The full published suite passed 740/740 in 26 files at concurrency four,
+with no failures, skips, cancellations or TODOs. Independent verification
+of the published package remains pending. Live requires separate approval.

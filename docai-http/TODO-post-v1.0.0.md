@@ -190,7 +190,8 @@ Current status: calibration.5 is frozen and its approved Live batch stopped
 on the first attempt with unknown accounting. Do not resend.
 Current status: [calibration.6 is frozen](OPENAPI-COMPARISON-V3-CALIBRATION6-PREPARATION.md)
 and its one-time Live batch stopped on the first OpenAI response. Do not resend.
-Current work: [calibration.7 draft](OPENAPI-COMPARISON-V3-CALIBRATION7-PREPARATION.md).
+Current status: [calibration.7 is frozen](OPENAPI-COMPARISON-V3-CALIBRATION7-PREPARATION.md).
+Publication approval excludes Live.
 See the [successor checklist](OPENAPI-COMPARISON-V3-CALIBRATION5-PREPARATION.md),
 [runbook](OPENAPI-COMPARISON-V3-CALIBRATION-RUNBOOK.md) and
 [review record](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md).
@@ -472,8 +473,13 @@ Implementation plan:
   in the unknown-billing fixture. All passed.
 - [x] Obtain independent draft acceptance at `ab2f2d2`, recheck rates and
   prepare the exact offline candidate. Verify byte-for-byte regeneration.
-- [ ] Obtain independent candidate verification and separate approval for
-  publication and post-publication checks.
+- [x] Independently verify all 94 entries and 28,444 candidate bytes at
+  `e9d8d3a`. Confirm both digests, the artifact-set seal and runner revision.
+- [x] Obtain explicit approval for the exact candidate. Recheck the model
+  and rate basis, publish once and verify the frozen package.
+- [x] Verify the complete post-publication suite and general readiness.
+  All 740 tests, 37 readiness checks and four registration tests passed.
+  The frozen dry run made zero provider calls.
 - [ ] Complete independent publication review, operator TLS checks and
   separate Live approval before executing .7 and verifying history and gate.
   Primary work stays blocked until a verified calibration gate passes.
