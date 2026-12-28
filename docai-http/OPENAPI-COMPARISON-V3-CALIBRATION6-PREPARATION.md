@@ -72,6 +72,33 @@ produced the respective failures. The cause of the wait is unconfirmed.
 Resolve the wait and require an uninterrupted full pass before accepting
 the draft. Do not treat the earlier 735-test result as current acceptance.
 
+## Dependency parser follow-up
+
+The stalled children were V8 module parsers, not provider calls. The old
+parser transferred an approximately 851 KB JSON batch over synchronous
+stdin. A standalone replay completed 182 times without a stall, so the
+underlying cause is unconfirmed. The revised parser ignores stdin and
+passes only paths and source digests. It checks each file against the
+parent's snapshot before parsing, without evaluating modules. A 15-second
+child timeout terminates the parser. Errors, mismatches, missing rows and
+invalid output fail closed before the cache is updated.
+
+Review the changes against `470eed5` as well as the transport changes
+against `ff21c50`. Verify static imports, re-exports, dynamic import
+restrictions, cache invalidation and unchanged inventory. Check that the
+parser rejects changed sources, incomplete output and timeouts, and that
+it never executes module bodies. Report any repeated wait separately.
+
+The new parser returned identical results on 51 repeated batches of 58
+files. A disposable stalled child was terminated with a shortened test
+deadline. The isolated suite passed **738/738** at concurrency four,
+including the original 736 and two new parser regressions, with no
+failures, skips, cancellations or TODOs. Both previously interrupted CLI
+cases completed without intervention. The 94 inputs and separate authority
+produced the same runner revision as the working checkout. All five
+regenerated inputs matched; general readiness and four registration tests
+passed. This is not independent acceptance, publication or Live approval.
+
 ## Independent review request
 
 Review the .6 draft against the frozen .5 baseline `fade0ec`. Report the

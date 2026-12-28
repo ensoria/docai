@@ -11,6 +11,7 @@ import {
   REQUIRED_ARTIFACT_CLASSES,
   collectFreezeArtifacts,
   collectRubyRuntimeIdentity,
+  parseModuleDependencies,
   validateFrozenPackage as validateProductionFreeze,
 } from "../../benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.6/runtime/freeze.mjs";
 import { PACKAGE_DIR, readPlan } from "../../benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.6/runtime/paths.mjs";
@@ -22,6 +23,37 @@ const synthetic = await syntheticFreezeRuntime();
 after(synthetic.cleanup);
 const { buildCalibrationFreeze, buildFreezeManifest, publishFreezePair, validateFrozenPackage } = synthetic.freeze;
 // All November10 timestamps below are synthetic fixture data, not a .6 freeze.
+
+test("dependency parsing avoids bulk stdin, binds source snapshots and never evaluates modules", t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "calibration6-parser-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const file = path.join(root, "large module.mjs");
+  const source = 'import "./first.mjs"; export * from "./second.mjs"; throw Error("not evaluated");\n'
+    + "// " + "x".repeat(1024 * 1024);
+  fs.writeFileSync(file, source);
+  const sources = new Map([[file, source]]);
+  const imports = parseModuleDependencies(sources, (command, args, options) => {
+    assert.equal(options.stdio[0], "ignore");
+    assert.equal(options.input, undefined);
+    assert.ok(JSON.stringify(args).length < 4096);
+    return spawnSync(command, args, options);
+  });
+  assert.deepEqual(imports, [["./first.mjs", "./second.mjs"]]);
+  fs.writeFileSync(file, 'import "./changed.mjs";');
+  assert.throws(() => parseModuleDependencies(sources), /source changed during parsing/);
+});
+
+test("dependency parser timeout and incomplete output fail closed", () => {
+  const sources = new Map([["synthetic.mjs", "export {};"]]);
+  assert.throws(() => parseModuleDependencies(sources, (_command, _args, options) => {
+    assert.equal(options.timeout, 15000);
+    assert.equal(options.killSignal, "SIGKILL");
+    return { error: { code: "ETIMEDOUT" }, status: null, stdout: "[[]]" };
+  }), /timed out after 15000 ms/);
+  for (const stdout of ["[]", "[[42]]", "[null]"]) {
+    assert.throws(() => parseModuleDependencies(sources, () => ({ status: 0, stdout })), /invalid freeze dependency parser output/);
+  }
+});
 
 test("transitive helpers are manifest-bound and tampering is rejected", async () => {
   for (const helper of ["calibration6-stop-helpers.mjs", "calibration6-cli-helpers.mjs", "calibration6-evidence-helpers.mjs"]) {

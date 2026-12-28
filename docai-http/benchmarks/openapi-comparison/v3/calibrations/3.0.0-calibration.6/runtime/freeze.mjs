@@ -32,6 +32,7 @@ export const FREEZE_AUTHORITY_PATH = `${PACKAGE_RELATIVE_PATH}/runtime/freeze-au
 const AUTHORITY_FILE = fileURLToPath(new URL("./freeze-authority.mjs", import.meta.url));
 const MAX_MANIFEST_BYTES = 1024 * 1024;
 const MODULE_DEPENDENCIES = new Map();
+const DEPENDENCY_TIMEOUT_MS = 15000;
 
 function requireFreezeAnchor() {
   const authority = readAuthorityFile(path.dirname(AUTHORITY_FILE), AUTHORITY_FILE);
@@ -603,6 +604,41 @@ function addFiles(artifacts, root, artifactClass, files) {
   files.forEach((file) => addArtifact(artifacts, root, artifactClass, file, "public"));
 }
 
+// Avoid a large synchronous stdin transfer. Bind each file the child reads
+// to the exact source snapshot used by the parent and its dependency cache.
+export function parseModuleDependencies(sources, spawn = spawnSync) {
+  const entries = [...sources].map(([file, source]) => ({ file, sha256: sha256Bytes(source) }));
+  const parsed = spawn(process.execPath, ["--no-warnings", "--experimental-vm-modules", "--input-type=module", "-e", `
+    import crypto from "node:crypto";
+    import fs from "node:fs";
+    import vm from "node:vm";
+    const entries = JSON.parse(process.argv[1]);
+    const imports = entries.map(({ file, sha256 }) => {
+      const source = fs.readFileSync(file, "utf8");
+      if (crypto.createHash("sha256").update(source).digest("hex") !== sha256) {
+        throw new Error("dependency source changed during parsing");
+      }
+      return new vm.SourceTextModule(source, { identifier: file }).dependencySpecifiers;
+    });
+    console.log(JSON.stringify(imports));
+  `, JSON.stringify(entries)], {
+    stdio: ["ignore", "pipe", "pipe"], encoding: "utf8", maxBuffer: 8 * 1024 * 1024,
+    timeout: DEPENDENCY_TIMEOUT_MS, killSignal: "SIGKILL",
+  });
+  if (parsed.error?.code === "ETIMEDOUT") {
+    throw new Error(`freeze dependency parser timed out after ${DEPENDENCY_TIMEOUT_MS} ms`);
+  }
+  if (parsed.error || parsed.status !== 0) {
+    throw new Error(`unable to parse freeze dependency closure: ${parsed.error?.message ?? (parsed.stderr || parsed.signal || parsed.status)}`);
+  }
+  const imports = JSON.parse(parsed.stdout);
+  if (!Array.isArray(imports) || imports.length !== entries.length ||
+      imports.some(row => !Array.isArray(row) || row.some(specifier => typeof specifier !== "string"))) {
+    throw new Error("invalid freeze dependency parser output");
+  }
+  return imports;
+}
+
 function collectModuleDependencies(root, entrypoints) {
   const runtimeDir = path.join(root, PACKAGE_RELATIVE_PATH, "runtime");
   const found = new Set();
@@ -614,16 +650,12 @@ function collectModuleDependencies(root, entrypoints) {
     // V8 parses ESM imports/re-exports without evaluating any module or test.
     const sources = new Map(batch.map(file => [file, fs.readFileSync(file, "utf8")]));
     const uncached = batch.filter(file => MODULE_DEPENDENCIES.get(file)?.sha256 !== sha256Bytes(sources.get(file)));
-    const parsed = uncached.length === 0 ? null : spawnSync(process.execPath, ["--no-warnings", "--experimental-vm-modules", "--input-type=module", "-e", `
-      import fs from "node:fs";
-      import vm from "node:vm";
-      const files = JSON.parse(fs.readFileSync(0, "utf8"));
-      console.log(JSON.stringify(files.map(({ file, source }) => new vm.SourceTextModule(source, { identifier: file }).dependencySpecifiers)));
-    `], { input: JSON.stringify(uncached.map(file => ({ file, source: sources.get(file) }))), encoding: "utf8", maxBuffer: 8 * 1024 * 1024 });
-    if (parsed && (parsed.error || parsed.status !== 0)) throw new Error(`unable to parse freeze dependency closure: ${parsed.error?.message ?? parsed.stderr}`);
-    if (parsed) JSON.parse(parsed.stdout).forEach((specifiers, index) => MODULE_DEPENDENCIES.set(uncached[index], {
-      sha256: sha256Bytes(sources.get(uncached[index])), specifiers,
-    }));
+    if (uncached.length) {
+      const inputs = new Map(uncached.map(file => [file, sources.get(file)]));
+      parseModuleDependencies(inputs).forEach((specifiers, index) => MODULE_DEPENDENCIES.set(uncached[index], {
+        sha256: sha256Bytes(sources.get(uncached[index])), specifiers,
+      }));
+    }
     const imports = batch.map(file => MODULE_DEPENDENCIES.get(file).specifiers);
     pending = [];
     imports.forEach((specifiers, index) => {

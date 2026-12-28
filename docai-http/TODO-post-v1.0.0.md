@@ -431,9 +431,12 @@ Implementation plan:
   extending the mock CLI timeout. No provider calls were made.
 - [x] Record the independent review of `ff21c50` and correct the transport
   diagnostic leak. Check single reads, safe fallbacks and retained evidence.
-- [ ] Resolve the recurring dependency parser wait and rerun all 736 tests.
+- [x] Address the recurring dependency parser wait and rerun all 736 tests.
   Two isolated attempts passed 735/736 after terminating stalled subprocesses
   in different CLI tests. No freeze preparation until an uninterrupted pass.
+  The revised parser avoids bulk stdin, binds the source snapshot and has a
+  15-second deadline. The isolated rerun passed 738/738 including two new
+  regressions. The original cause remains unconfirmed.
 - [ ] Obtain independent follow-up acceptance of .6 and recheck models,
   settings and rates.
   Refresh the packet and review the new numbers if the window expires.
