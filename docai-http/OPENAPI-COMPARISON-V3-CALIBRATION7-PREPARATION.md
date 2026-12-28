@@ -5,7 +5,8 @@ The draft and candidate review sections below are historical.
 Keep the frozen .6 package
 and its stopped history unchanged. The .6 charge remains unknown; a
 separate account lookup may clarify it without revising the ledger.
-No .7 Live call or primary schedule is authorized.
+The one-time .7 Live authorization is recorded below. No primary schedule
+is authorized.
 
 ## Scope
 
@@ -199,4 +200,11 @@ candidate again. The private-required freeze passed and no Live state
 existed. The official model IDs, reasoning settings, limits and rates
 remained within the reviewed basis. The January Google rates cover the
 scheduled change without recalculation. The window ends on 2027-01-31 UTC.
-The 24-request batch still requires separate explicit Live approval.
+The 24-request batch required separate explicit Live approval.
+
+## Live authorization
+
+The maintainer approved one invocation of the frozen .7 batch in their
+local terminal, with 24 planned requests, eight per provider. No agent
+execution, resend, successor or primary benchmark is authorized. The
+operator's report, history verification and gate result are pending.

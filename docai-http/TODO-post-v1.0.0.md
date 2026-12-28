@@ -191,11 +191,11 @@ on the first attempt with unknown accounting. Do not resend.
 Current status: [calibration.6 is frozen](OPENAPI-COMPARISON-V3-CALIBRATION6-PREPARATION.md)
 and its one-time Live batch stopped on the first OpenAI response. Do not resend.
 Current status: [calibration.7 is frozen](OPENAPI-COMPARISON-V3-CALIBRATION7-PREPARATION.md).
-Publication approval excludes Live.
+Separate approval covers one maintainer-operated Live invocation only.
 See the [successor checklist](OPENAPI-COMPARISON-V3-CALIBRATION5-PREPARATION.md),
 [runbook](OPENAPI-COMPARISON-V3-CALIBRATION-RUNBOOK.md) and
 [review record](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md).
-No additional Live call is approved.
+No additional Live call is approved beyond that invocation.
 
 Earlier preparation: the calibration.4 design and implementation method were approved. Tasks1-3
 are complete and independently reviewed. Task4 provider accounting is complete
@@ -484,8 +484,9 @@ Implementation plan:
   matched and the reviewer reproduced 740/740 offline tests.
 - [x] Confirm TLS for all three providers from the operator's terminal.
 - [x] Recheck the frozen package, model settings and rates on 2026-12-28 UTC.
-- [ ] Obtain separate Live approval before executing .7 in the maintainer's
-  terminal and verifying history and gate.
+- [x] Obtain separate approval for one .7 Live invocation in the
+  maintainer's terminal only.
+- [ ] Record the operator's batch outcome and verify history and gate.
   Primary work stays blocked until a verified calibration gate passes.
 - [ ] Execute `3.0.0-calibration.2` Live only after separate explicit approval
   for its exact frozen envelope;
