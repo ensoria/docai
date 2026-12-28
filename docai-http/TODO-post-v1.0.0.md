@@ -482,9 +482,10 @@ Implementation plan:
   The frozen dry run made zero provider calls.
 - [x] Complete independent publication review at `0eb7a73`. All 94 entries
   matched and the reviewer reproduced 740/740 offline tests.
-- [ ] Confirm TLS for all three providers from the operator's terminal.
-- [ ] Recheck current model settings and rates and obtain separate Live
-  approval before executing .7 and verifying history and gate.
+- [x] Confirm TLS for all three providers from the operator's terminal.
+- [x] Recheck the frozen package, model settings and rates on 2026-12-28 UTC.
+- [ ] Obtain separate Live approval before executing .7 in the maintainer's
+  terminal and verifying history and gate.
   Primary work stays blocked until a verified calibration gate passes.
 - [ ] Execute `3.0.0-calibration.2` Live only after separate explicit approval
   for its exact frozen envelope;

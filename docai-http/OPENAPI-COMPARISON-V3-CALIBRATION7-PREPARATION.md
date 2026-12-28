@@ -189,3 +189,14 @@ identity and published runner revision matched. All seven offline checks,
 dry run made zero provider calls. No publication lock or Live state was
 present. The review did not check current provider rates or TLS. Operator
 connectivity checks and separate Live approval are still required.
+
+## Operator preflight
+
+The maintainer reported TLS OK for OpenAI, Anthropic and Google in the
+intended local terminal. This confirms connectivity, not account access.
+On 2026-12-28 UTC the published pair and authority matched the approved
+candidate again. The private-required freeze passed and no Live state
+existed. The official model IDs, reasoning settings, limits and rates
+remained within the reviewed basis. The January Google rates cover the
+scheduled change without recalculation. The window ends on 2027-01-31 UTC.
+The 24-request batch still requires separate explicit Live approval.

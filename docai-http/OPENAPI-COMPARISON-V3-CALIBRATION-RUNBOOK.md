@@ -25,8 +25,9 @@ The package uses January Google rates through January 31, 2027 UTC.
 The 24-request budget stops are 648,540 tokens and USD 7.757864.
 Readiness checks the frozen plan, private-required freeze, parity and
 evidence ledger. Independent publication verification passed at `0eb7a73`.
-Before Live, require operator TLS checks, current model and rate checks
-and separate approval. From the intended terminal, use only this diagnostic:
+The maintainer reported TLS OK for all three providers. Settings and rates
+were rechecked on 2026-12-28 UTC. Separate Live approval is still required.
+From the intended terminal, use only this diagnostic before approval:
 
 ```sh
 node "$runtime/run-calibration.mjs" --check-connectivity
