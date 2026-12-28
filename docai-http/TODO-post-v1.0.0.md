@@ -190,6 +190,7 @@ Current status: calibration.5 is frozen and its approved Live batch stopped
 on the first attempt with unknown accounting. Do not resend.
 Current status: [calibration.6 is frozen](OPENAPI-COMPARISON-V3-CALIBRATION6-PREPARATION.md)
 and its one-time Live batch stopped on the first OpenAI response. Do not resend.
+Current work: [calibration.7 draft](OPENAPI-COMPARISON-V3-CALIBRATION7-PREPARATION.md).
 See the [successor checklist](OPENAPI-COMPARISON-V3-CALIBRATION5-PREPARATION.md),
 [runbook](OPENAPI-COMPARISON-V3-CALIBRATION-RUNBOOK.md) and
 [review record](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md).
@@ -457,8 +458,18 @@ Implementation plan:
   maintainer's terminal only.
 - [x] Record the operator's batch outcome. History passed, the gate failed.
   One confirmed response, unknown accounting, 23 unattempted requests.
-- [ ] Reconcile the first attempt with OpenAI usage records and decide
-  whether to prepare a separately reviewed successor.
+- [ ] Reconcile the .6 first attempt with OpenAI account records separately.
+- [x] Obtain approval for .7 preparation only. Preserve .6 and its history.
+- [x] Regenerate the five inputs, verify the 94-entry inventory and pass
+  the five draft checks. Use the January budget basis through 2027-01-31 UTC.
+- [x] Reproduce the .6 response failure with synthetic data and correct
+  the OpenAI adapter and accounting checks. Verify the mock gate and no replay.
+- [x] Verify the full isolated .7 suite and general release readiness.
+  All 739 tests, 33 readiness checks and four registration tests passed.
+- [ ] Obtain independent draft acceptance. Verify the exact candidate and
+  obtain separate approval for publication and post-publication checks.
+- [ ] Complete independent publication review, operator TLS checks and
+  separate Live approval before executing .7 and verifying history and gate.
   Primary work stays blocked until a verified calibration gate passes.
 - [ ] Execute `3.0.0-calibration.2` Live only after separate explicit approval
   for its exact frozen envelope;

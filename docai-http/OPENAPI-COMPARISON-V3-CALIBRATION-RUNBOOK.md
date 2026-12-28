@@ -2,7 +2,30 @@
 
 ## Current Status
 
-The current [calibration.6 is frozen](OPENAPI-COMPARISON-V3-CALIBRATION6-PREPARATION.md).
+The current [calibration.7 draft](OPENAPI-COMPARISON-V3-CALIBRATION7-PREPARATION.md)
+is offline only. No publication or Live approval carries over.
+
+## Calibration 7: Offline Draft
+
+Run from the repository root without credentials or Live approval:
+
+```sh
+runtime=docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.7/runtime
+node "$runtime/check-plan.mjs"
+node "$runtime/check-parity.mjs"
+node "$runtime/check-evidence-ledger.mjs"
+node "$runtime/estimate-cost.mjs"
+node "$runtime/run-calibration.mjs" --dry-run
+node --test --test-concurrency=4 docai-http/tools/tests/openapi-comparison-v3-calibration7-*.test.mjs
+```
+
+The draft uses January Google rates through January 31, 2027 UTC.
+The 24-request budget stops are 648,540 tokens and USD 7.757864.
+The draft is not part of the published readiness registry.
+
+## Calibration 6: Historical Approval
+
+The [calibration.6 is frozen](OPENAPI-COMPARISON-V3-CALIBRATION6-PREPARATION.md).
 The maintainer approved the exact reviewed candidate for publication only.
 The maintainer separately approved one Live invocation for .6 only
 in the designated local checkout. Keep .5 stopped. The earlier handoffs
