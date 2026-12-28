@@ -189,7 +189,7 @@ preserve .4 and correct the lifecycle tests in a new successor.
 Current status: calibration.5 is frozen and its approved Live batch stopped
 on the first attempt with unknown accounting. Do not resend.
 Current status: [calibration.6 is frozen](OPENAPI-COMPARISON-V3-CALIBRATION6-PREPARATION.md)
-for the maintainer's local terminal. Publication approval excludes Live.
+and its one-time Live batch stopped on the first OpenAI response. Do not resend.
 See the [successor checklist](OPENAPI-COMPARISON-V3-CALIBRATION5-PREPARATION.md),
 [runbook](OPENAPI-COMPARISON-V3-CALIBRATION-RUNBOOK.md) and
 [review record](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md).
@@ -453,8 +453,12 @@ Implementation plan:
   All 94 entries matched, 738 tests and 33 readiness checks passed.
 - [x] Confirm TLS for all three providers from the operator's terminal
   and recheck the official model settings and rates on 2026-12-28 UTC.
-- [ ] Obtain separate Live approval and execute the 24-request batch
-  from that terminal only. Verify history and gate.
+- [x] Obtain separate Live approval for one .6 invocation in the
+  maintainer's terminal only.
+- [x] Record the operator's batch outcome. History passed, the gate failed.
+  One confirmed response, unknown accounting, 23 unattempted requests.
+- [ ] Reconcile the first attempt with OpenAI usage records and decide
+  whether to prepare a separately reviewed successor.
   Primary work stays blocked until a verified calibration gate passes.
 - [ ] Execute `3.0.0-calibration.2` Live only after separate explicit approval
   for its exact frozen envelope;

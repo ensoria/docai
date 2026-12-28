@@ -4,15 +4,21 @@
 
 The current [calibration.6 is frozen](OPENAPI-COMPARISON-V3-CALIBRATION6-PREPARATION.md).
 The maintainer approved the exact reviewed candidate for publication only.
-Live is not authorized. The maintainer will be the operator
+The maintainer separately approved one Live invocation for .6 only
 in the designated local checkout. Keep .5 stopped. The earlier handoffs
 below document historical decisions only.
 
 Independent publication verification passed at `75a5a15`. The maintainer
 reported TLS OK for all three providers. The model settings and rates
-matched on 2026-12-28 UTC. Separate Live approval is still required.
+matched on 2026-12-28 UTC. The one-time approval is consumed.
 
-## Calibration 6: Frozen, Live Not Authorized
+## Calibration 6: Frozen, Live Stopped
+
+The first OpenAI response was received, but the runner stopped with
+`accounting-unknown`. The retained history passed verification; the gate
+failed with zero automatic decisions and 23 unattempted requests. Preserve
+the frozen package and private records. Do not resume, resend or clear state.
+See the [diagnosis](OPENAPI-COMPARISON-V3-CALIBRATION6-PREPARATION.md#live-outcome).
 
 Use the following commands from the repository root without real credentials
 or Live approval. The published readiness registry checks the frozen plan,
@@ -29,14 +35,10 @@ node "$runtime/run-calibration.mjs" --dry-run
 node --test --test-concurrency=4 docai-http/tools/tests/openapi-comparison-v3-calibration6-*.test.mjs
 ```
 
-Only the operator's explicit `--check-connectivity` diagnostic opens TLS
-connections without sending HTTP, keys or prompts. It is not a dry run or
-an authorization check. Use the same terminal for the eventual execution.
-Before any Live run, require independent publication review, a fresh model
-and price check, post-freeze checks and new explicit Live approval. The rate
-window ends on 2026-12-31 UTC. Do not execute after expiry.
-Check the report status, not just the exit
-code. Never retry an unknown charge or clear its evidence.
+The historical approval covered 24 requests,
+with stopping thresholds of 648,540 tokens and USD 7.202513, not invoice
+guarantees. The rate window ends on 2026-12-31 UTC. Neither a valid
+price window nor a successful dry run authorizes another invocation.
 
 ## Calibration 3: Historical Status
 

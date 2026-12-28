@@ -3,7 +3,8 @@
 ## Scope
 
 The maintainer approved the exact reviewed candidate for publication only.
-The operator will use the designated local terminal. Live is not approved.
+The operator will use the designated local terminal. The separate Live
+approval is recorded at the end of this document.
 The preparation and candidate review sections below are historical.
 Preserve .5, including its private attempts, runs and
 checkpoint. Do not use .5 to test connectivity or resume its batch.
@@ -252,4 +253,34 @@ The maintainer reported TLS OK for OpenAI, Anthropic and Google in the
 intended terminal. This confirms connectivity, not account or model access.
 The private-required freeze passed again and no Live history was present.
 On 2026-12-28 UTC the linked official model settings and rates still
-matched. Live approval remains pending. Do not execute after 2026-12-31 UTC.
+matched. Do not execute after 2026-12-31 UTC.
+
+## Live authorization
+
+The maintainer approved one invocation of the frozen .6 batch in their
+local terminal: 24 planned requests, eight per provider. No agent execution,
+resend, successor or primary benchmark is authorized.
+
+## Live outcome
+
+The operator used the one-time approval on 2026-12-28 UTC. The first
+OpenAI attempt started at 05:39:30 UTC. The HTTP 200 response reported
+`completed` with no native error. The adapter classified it as
+`provider_response_format` because the strict extractor rejected
+`reasoning.content` and `message.phase`. Removing either field alone on a
+disposable in-memory copy did not restore extraction; removing both did.
+No retained bytes were changed and no answer was scored.
+
+The native usage ledger had no issues: 9,415 input tokens including 9,412
+30-minute cache writes, and 1,943 output tokens including 1,152 reasoning
+tokens. The separate envelope checks rejected unrecognized fields including
+`billing` and `tool_usage`, and unexpected echoes including
+`prompt_cache_retention`, `reasoning` and `top_p`. Pricing the usage alone
+at the frozen rates gives USD 0.117130 for diagnosis only. This is neither a
+confirmed charge nor a replacement for the unknown retained charge.
+
+The runner stopped with `accounting-unknown`: one attempt, one confirmed
+response, one exceptional run and 23 unattempted requests. Rechecking the
+history found no integrity failures. The gate failed on schedule coverage,
+condition pairs, terminal errors, accounting and zero automated decisions.
+No primary evaluation is authorized. Preserve .6 without retry or repair.
