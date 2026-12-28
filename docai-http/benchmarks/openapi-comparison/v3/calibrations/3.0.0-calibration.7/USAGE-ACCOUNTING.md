@@ -30,7 +30,12 @@ positive writes require explicit 30-minute and 12-hour counts.
 
 The .6 response demonstrated a final assistant message with
 `phase: final_answer` and reasoning items with empty `content`. Only that
-phase and empty reasoning content are accepted when supplied. The observed
+phase and empty reasoning content are accepted when supplied. The output
+array may contain at most one message, explicitly typed as a message with
+role assistant, with or without a phase. A final answer must contain
+nonblank text. Mixed or duplicate messages and missing or non-assistant
+roles are rejected, even beside an agreeing output_text. A standalone
+output_text remains supported. The observed
 medium reasoning settings and top_p 0.98 are response echoes, not new
 request parameters. Developer billing, disabled image compression, empty
 transformations and the exact zero image and web tool counters are accepted.

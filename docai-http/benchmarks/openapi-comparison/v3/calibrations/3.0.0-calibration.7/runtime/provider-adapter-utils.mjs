@@ -313,13 +313,21 @@ export function nativeProviderText(provider, response) {
   const representations = [];
   if (Object.hasOwn(response, "output_text")) representations.push(nativeText(response.output_text));
   if (provider === "openai" && Object.hasOwn(response, "output")) {
+    let hasMessage = false;
     representations.push(joinNativeText(nativeBlocks(response.output).map(item => {
-      if (item.type === "message" || !Object.hasOwn(item, "type")) {
+      if (item.type === "message") {
         checkNativeFields(item, ["id", "type", "role", "status", "content", "phase"]);
-        if (Object.hasOwn(item, "phase") && (item.phase !== "final_answer" || item.role !== "assistant" || item.type !== "message")) {
+        if (item.role !== "assistant") throw new Error("unsupported OpenAI message role");
+        // Do not concatenate separate messages or fill an empty final answer
+        // with text from an earlier, unphased message.
+        if (hasMessage) throw new Error("ambiguous OpenAI message sequence");
+        hasMessage = true;
+        if (Object.hasOwn(item, "phase") && item.phase !== "final_answer") {
           throw new Error("unsupported OpenAI message phase");
         }
-        return joinNativeText(nativeBlocks(item.content).map(checkedNativeTextBlock));
+        const text = joinNativeText(nativeBlocks(item.content).map(checkedNativeTextBlock));
+        if (item.phase === "final_answer" && !text.trim()) throw new Error("empty OpenAI final answer");
+        return text;
       }
       if (item.type !== "reasoning") throw new Error("unsupported OpenAI output item");
       checkNativeFields(item, ["id", "type", "status", "summary", "encrypted_content", "content"]);

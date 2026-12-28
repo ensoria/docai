@@ -141,6 +141,62 @@ test("OpenAI completed response with .6 envelope is priced and scored without re
   assert.equal(nativeProviderText("openai", raw), expected.content_text);
 });
 
+test("only an unambiguous assistant message can supply the OpenAI answer", async () => {
+  const { createOpenAIAdapter } = await f.load("openai-adapter");
+  const { nativeProviderText } = await f.load("provider-adapter-utils");
+  const { evaluateCalibrationGate } = await f.load("gate");
+  const expected = f.response(f.prompts[0]);
+  const raw = documentedNativeResponse("openai", expected.resolved_model, expected.content_text);
+  const message = raw.output[0];
+  const emptyFinal = { ...message, id: "empty-final", phase: "final_answer", content: [] };
+  const mixed = { ...raw, output: [{ ...message, role: "user" }, emptyFinal] };
+  let calls = 0;
+  const adapter = createOpenAIAdapter({ apiKey: "synthetic-key", fetchImpl: async () => {
+    calls++;
+    return new Response(JSON.stringify(mixed));
+  } });
+  const options = f.execution(input => input.prompt.calibration_ordinal === 1
+    ? adapter.execute(input) : f.response(input.prompt));
+  const result = await f.runner.runApprovedCalibration(options);
+  assert.equal(result.checkpoint.stop_reason, "accounting-unknown");
+  const ledger = f.ledger();
+  assert.equal(ledger.attempts[0].error.category, "provider_response_format");
+  assert.equal(ledger.attempts[0].accounting.charge.estimated_usd, null);
+  assert.equal(ledger.runs[0].accuracy_status, "not-evaluated");
+  assert.equal(ledger.runs[0].content_json, null);
+  const verified = f.verifier.verifyCalibrationEvidence(ledger);
+  assert.deepEqual(verified.failures, []);
+  assert.equal(evaluateCalibrationGate(verified.evidence).passed, false);
+  await f.runner.runApprovedCalibration(options);
+  assert.equal(calls, 1);
+
+  const forged = structuredClone(ledger);
+  const attempt = forged.attempts[0];
+  attempt.status = "response";
+  attempt.error = null;
+  attempt.response = { ...expected, raw_response: mixed };
+  attempt.accounting = (await f.load("record")).nativeAccountingForAttempt(attempt);
+  assert.throws(() => (nativeProviderText("openai", attempt.response.raw_response)), /message role/);
+  forged.runs[0].accuracy_status = "pass";
+  assert.equal(f.verifier.verifyCalibrationEvidence(forged).evidence, null);
+
+  const final = { ...message, phase: "final_answer" };
+  for (const output of [
+    [{ ...message, role: "user" }], [{ ...message, role: "system" }],
+    [{ ...message, role: "developer" }], [{ ...message, role: null }],
+    [{ ...message, role: undefined }], [{ ...message, type: undefined }],
+    [message, emptyFinal], [final, message], [final, final],
+    [emptyFinal], [{ ...final, content: [{ type: "output_text", text: "  " }] }],
+  ]) {
+    assert.throws(() => nativeProviderText("openai", { ...raw, output }));
+  }
+  const { role, ...noRole } = message;
+  assert.throws(() => nativeProviderText("openai", { ...raw, output: [noRole] }));
+  assert.throws(() => nativeProviderText("openai", { ...mixed, output_text: expected.content_text }));
+  assert.equal(nativeProviderText("openai", raw), expected.content_text);
+  assert.equal(nativeProviderText("openai", { ...raw, output: [final] }), expected.content_text);
+});
+
 test("Task7 accepts fixed OpenAI request echoes but not changed billing/settings fields", async () => {
   const echoes = { object: "response", background: false, instructions: "synthetic instructions", max_output_tokens: 16384,
     max_tool_calls: null, parallel_tool_calls: true, previous_response_id: null, prompt_cache_key: null, prompt_cache_retention: null,
@@ -204,7 +260,7 @@ test("Task7 exact native identity requires all supplied Google model aliases and
 });
 
 for (const extra of [{ model: null }, { model: "wrong" }, { modelVersion: "wrong" }, { service_tier: "priority" }, { iterations: [] }, { unknown_billing_feature: null },
-  { output: [{ type: "message", content: [{ type: "output_text", text: "safe", billing_addon: null }] }] }]) {
+  { output: [{ type: "message", role: "assistant", content: [{ type: "output_text", text: "safe", billing_addon: null }] }] }]) {
   test(`Task7 rejects whole-response/model policy ${JSON.stringify(extra)} without losing native response`, async () => {
     let calls = 0;
     const expected = f.response(f.prompts[0], undefined, structuredClone(extra));

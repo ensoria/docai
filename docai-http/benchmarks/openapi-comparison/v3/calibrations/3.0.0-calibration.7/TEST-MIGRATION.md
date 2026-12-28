@@ -24,7 +24,8 @@ requires a stop on attempt nine, no additional sends on resume and the
 same report after verification. Unit tests check order independence and
 amounts one nanodollar below and above the ceiling.
 
-The current draft has 739 tests, including the transport diagnostic
+The current draft has 740 tests, including the assistant-only extraction
+regression, the transport diagnostic
 regression and two dependency parser regressions. The parser checks source
 identity, avoids bulk stdin and fails closed on timeout or invalid output.
 

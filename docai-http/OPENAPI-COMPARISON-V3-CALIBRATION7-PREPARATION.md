@@ -37,7 +37,7 @@ publication and Live. No recalculation is needed for the scheduled January
 change or lower prices. Stop for unpriced categories, higher rates, changed
 model settings or expiry. Do not extend the window on a frozen identity.
 
-## Offline verification
+## Initial offline verification at 650a694
 
 The isolated suite passed 739/739 across 26 files at concurrency four,
 with no failures, skips, cancellations or TODOs. The 94 inputs plus the
@@ -47,6 +47,40 @@ All five regenerated inputs matched byte for byte. All five draft checks,
 33 readiness checks and four registration tests passed. Dry-run provider
 calls were zero. The .6 private-required freeze and history checks passed;
 the stopped run still has 23 unattempted requests.
+
+## Independent review follow-up
+
+The independent review of `650a6943ca3a9fdde28129fbd0df5c7856c0d05c`
+reproduced all 739 tests and confirmed the pricing and isolation checks.
+It withheld acceptance: an unphased user message containing the correct
+answer followed by an empty assistant final answer could pass grading.
+The regression reproduced the missing stop before the fix.
+
+The corrected extractor requires an explicitly typed assistant message
+when an OpenAI output message is present. It rejects ambiguous sequences,
+including mixed phased and unphased messages, and empty final answers.
+The regression covers the real adapter with mocked HTTP, unknown accounting,
+no score, verified retained evidence, a failed gate and no resend. A forged
+passing record is rejected. The single unphased assistant message and the
+ordinary final answer remain supported.
+
+The first isolated rerun passed 739/740. An existing unknown-billing test
+fixture omitted the role, so the new check rejected it before the intended
+billing check. Adding the assistant role to that fixture restored its
+original coverage. The corrected suite passed 740/740 in 26 files at
+concurrency four with no failures, skips, cancellations or TODOs.
+The 94 inputs and separate authority gave the same revision in isolation
+and in the working checkout:
+`sha256:c49f7629c757de514715752df427a87159140a610cce5302af196eebede0e265`.
+The five regenerated inputs matched. All five draft checks, general
+readiness and four registration tests passed. The .6 freeze and stopped
+history passed again. No Live calls were made.
+
+For the follow-up, compare to `650a694` and exercise these cases through
+the adapter and verifier. Confirm the correct role even without a phase,
+rejection of missing or non-assistant roles, and no fallback to an earlier
+message or an agreeing top-level answer. Recheck the inventory and runner
+revision. Do not accept the draft if mixed messages can supply an answer.
 
 ## Independent review
 

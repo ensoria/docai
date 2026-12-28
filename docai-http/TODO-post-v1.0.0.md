@@ -466,6 +466,10 @@ Implementation plan:
   the OpenAI adapter and accounting checks. Verify the mock gate and no replay.
 - [x] Verify the full isolated .7 suite and general release readiness.
   All 739 tests, 33 readiness checks and four registration tests passed.
+- [x] Record review of `650a694`. Correct OpenAI message attribution and
+  reject ambiguous message sequences. Verify the new regression.
+- [x] Rerun all 740 tests in isolation after correcting the missing role
+  in the unknown-billing fixture. All passed.
 - [ ] Obtain independent draft acceptance. Verify the exact candidate and
   obtain separate approval for publication and post-publication checks.
 - [ ] Complete independent publication review, operator TLS checks and
