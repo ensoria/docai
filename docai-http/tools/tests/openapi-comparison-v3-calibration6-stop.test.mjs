@@ -287,7 +287,7 @@ test("unqualified retained transport failure recovers unknown terminal stop with
   let calls = 0;
   const options = f.execution(async ({ prompt }) => { calls += 1; return f.response(prompt); });
   const ledger = fatalLedger("implementation-defect");
-  Object.assign(ledger.attempts[0], { status: "transport-error", error: { name: "ProviderTransportError", message: "synthetic disconnect", category: "transport_error", retryable: true, usable_response: false } });
+  Object.assign(ledger.attempts[0], { status: "transport-error", error: { name: "ProviderTransportError", message: "OpenAI transport failed: fetch (UNKNOWN)", category: "transport_error", retryable: true, usable_response: false } });
   ledger.attempts[0].accounting = accounting(ledger.attempts[0]);
   f.store.appendAttempt(ledger.attempts[0]);
   f.store.writeCheckpoint("calibration", predecessor(ledger));

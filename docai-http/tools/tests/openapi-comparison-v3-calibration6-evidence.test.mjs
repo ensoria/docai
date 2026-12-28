@@ -336,7 +336,7 @@ test("derives complete deterministic records for every terminal path", async (t)
     "transport-error",
     {
       name: "ProviderTransportError",
-      message: "transport failed",
+      message: "OpenAI transport failed: fetch (UNKNOWN)",
       category: "transport_error",
       retryable: true,
       usable_response: false,
@@ -349,7 +349,7 @@ test("derives complete deterministic records for every terminal path", async (t)
   );
   const transportRetryPrecursor = terminalAttempt(prompt, "transport-error", {
     name: "ProviderTransportError",
-    message: "first transport failure",
+    message: "OpenAI transport failed: fetch (UNKNOWN)",
     category: "transport_error",
     retryable: true,
     usable_response: false,
@@ -426,7 +426,7 @@ test("derives complete deterministic records for every terminal path", async (t)
       ...notEvaluatedFailure({
         transportStatus: "transport-error",
         failureCategories: ["transport-error"],
-        reasons: ["first transport failure"],
+        reasons: ["OpenAI transport failed: fetch (UNKNOWN)"],
       }),
       ended_at: "2026-09-08T00:00:01.000Z",
     }],
@@ -463,7 +463,7 @@ test("rejects inherited terminal-error sequences after an unknown-charge transpo
     response: null,
     error: {
       name: "ProviderTransportError",
-      message: "first transport failure",
+      message: "OpenAI transport failed: fetch (UNKNOWN)",
       category: "transport_error",
       retryable: true,
       usable_response: false,
@@ -542,7 +542,7 @@ test("rejects inherited terminal-error sequences after an unknown-charge transpo
       response: null,
       error: {
         name: "ProviderTransportError",
-        message: "second transport failure",
+        message: "OpenAI transport failed: fetch (UNKNOWN)",
         category: "transport_error",
         retryable: true,
         usable_response: false,
@@ -558,7 +558,7 @@ test("rejects inherited terminal-error sequences after an unknown-charge transpo
         accuracy_status: "not-evaluated",
         uncertainty_status: "not-evaluated",
         failure_categories: ["transport-error"],
-        reasons: ["second transport failure"],
+        reasons: ["OpenAI transport failed: fetch (UNKNOWN)"],
         manual_review_required: false,
         implementation_defect: false,
         content_text: null,
@@ -680,7 +680,7 @@ test("canonical derivation retains first unknown transport as terminal and rejec
   const task = taskFor(prompt);
   const firstTransportError = terminalAttempt(prompt, "transport-error", {
     name: "ProviderTransportError",
-    message: "retryable",
+    message: "OpenAI transport failed: fetch (UNKNOWN)",
     category: "transport_error",
     retryable: true,
     usable_response: false,
@@ -889,14 +889,14 @@ test("verifies terminal paths and rejects inherited ambiguous transport retries"
     ["transport-error retry", [
       terminalAttempt(prompt, "transport-error", {
         name: "ProviderTransportError",
-        message: "first transport failure",
+        message: "OpenAI transport failed: fetch (UNKNOWN)",
         category: "transport_error",
         retryable: true,
         usable_response: false,
       }),
       terminalAttempt(prompt, "transport-error", {
         name: "ProviderTransportError",
-        message: "second transport failure",
+        message: "OpenAI transport failed: fetch (UNKNOWN)",
         category: "transport_error",
         retryable: true,
         usable_response: false,
@@ -947,7 +947,7 @@ test("rejects duplicate, unknown, retry-drift, terminal, and checkpoint ledger t
       ledger.attempts[0].response = null;
       ledger.attempts[0].error = {
         name: "ProviderTransportError",
-        message: "transport",
+        message: "OpenAI transport failed: fetch (UNKNOWN)",
         category: "transport_error",
         retryable: true,
         usable_response: false,
@@ -998,7 +998,7 @@ test("rejects an unresolved T5 retry intent after its retained attempt ended at 
       response: null,
       error: {
         name: "ProviderTransportError",
-        message: "first transport failure",
+        message: "OpenAI transport failed: fetch (UNKNOWN)",
         category: "transport_error",
         retryable: true,
         usable_response: false,

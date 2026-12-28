@@ -25,10 +25,38 @@ const TRANSPORT_CODES = new Set([
 
 // Never persist arbitrary socket messages, addresses, headers or causes.
 function transportCode(error) {
-  for (const candidate of [error?.cause, error]) {
-    if (TRANSPORT_CODES.has(candidate?.code)) return candidate.code;
+  try {
+    const cause = error?.cause;
+    const nestedCode = cause?.code;
+    if (TRANSPORT_CODES.has(nestedCode)) return nestedCode;
+    if (cause !== error) {
+      const code = error?.code;
+      if (TRANSPORT_CODES.has(code)) return code;
+    }
+  } catch {
+    // A throwing accessor must not turn a transport failure into a raw error.
   }
   return "UNKNOWN";
+}
+
+const PROVIDER_LABELS = new Map([["openai", "OpenAI"], ["anthropic", "Anthropic"], ["google", "Google"]]);
+const TRANSPORT_MESSAGES = new Map([...PROVIDER_LABELS].map(([provider, label]) => [
+  provider, new Set(["fetch", "response-body"].flatMap(phase =>
+    [...TRANSPORT_CODES, "UNKNOWN"].map(code => `${label} transport failed: ${phase} (${code})`))),
+]));
+
+export function isTransportDiagnostic(provider, message) {
+  return TRANSPORT_MESSAGES.get(provider)?.has(message) === true;
+}
+
+export function retainedTransportDiagnostic(provider, error) {
+  try {
+    const message = error.message;
+    if (isTransportDiagnostic(provider, message)) return message;
+  } catch {
+    // Never propagate the original exception or an accessor's error.
+  }
+  return `${PROVIDER_LABELS.get(provider)} transport failed: fetch (UNKNOWN)`;
 }
 
 function probeTls(endpoint) {

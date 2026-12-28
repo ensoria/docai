@@ -59,7 +59,7 @@ test("terminal unknown transport and unresolved intent retain usage uncertainty 
   const retry = structuredClone(ledger);
   const attempt = retry.attempts[0];
   attempt.status = "transport-error"; attempt.response = null;
-  attempt.error = { name: "ProviderTransportError", message: "offline", category: "transport_error", retryable: true, usable_response: false };
+  attempt.error = { name: "ProviderTransportError", message: "OpenAI transport failed: fetch (UNKNOWN)", category: "transport_error", retryable: true, usable_response: false };
   attempt.accounting = (await f.load("record")).nativeAccountingForAttempt(attempt);
   retry.runs = [f.verifier.deriveCanonicalRun({ plan: retry.plan, prompt: retry.prompts[0], task: retry.tasks.find(t => t.id === attempt.task_id), attempts: [attempt], runnerRevision: retry.expectedRunnerRevision })];
   retry.checkpoint = { ...retry.checkpoint, status: "stopped", stop_reason: "accounting-unknown" };

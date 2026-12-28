@@ -13,7 +13,7 @@ import { collectFreezeArtifacts, collectFreezeAuthority, validateFrozenPackage, 
 import { buildCalibrationSchedule, PRIVATE_DIR, readPlan } from "./paths.mjs";
 import { buildCalibrationPrompts, validatePromptRecord } from "./prompt.mjs";
 import { accountingStopReason, isExceptionalRun, nativeAccountingForAttempt } from "./record.mjs";
-import { checkProviderConnectivity, providerCompletion } from "./provider-adapter-utils.mjs";
+import { checkProviderConnectivity, providerCompletion, retainedTransportDiagnostic } from "./provider-adapter-utils.mjs";
 import { assertPlainJson, clonePlainJson } from "./strict-json.mjs";
 import { ProviderResponseError, ProviderTransportError } from "./provider-errors.mjs";
 
@@ -425,7 +425,13 @@ function deepFreeze(value) {
   return Object.freeze(value);
 }
 function responseAttempt(plan, prompt, number, startedAt, endedAt, response, revision) { try { assertPlainJson(response, "adapter response"); validateResponse(response); return attemptRecord(plan, prompt, number, startedAt, endedAt, "response", true, response, null, revision); } catch (error) { return errorAttempt(plan, prompt, number, startedAt, endedAt, "implementation-defect", true, error, revision); } }
-function errorAttempt(plan, prompt, number, startedAt, endedAt, status, providerCall, error, revision) { return attemptRecord(plan, prompt, number, startedAt, endedAt, status, providerCall, null, safeError(error, status), revision); }
+function errorAttempt(plan, prompt, number, startedAt, endedAt, status, providerCall, error, revision) {
+  const detail = status === "transport-error"
+    ? { name: "ProviderTransportError", message: retainedTransportDiagnostic(prompt.target.provider, error),
+      category: "transport_error", retryable: true, usable_response: false }
+    : safeError(error, status);
+  return attemptRecord(plan, prompt, number, startedAt, endedAt, status, providerCall, null, detail, revision);
+}
 function attemptRecord(plan, prompt, number, startedAt, endedAt, status, providerCall, response, error, revision) {
   const attempt = { record_version: "2", benchmark_id: plan.benchmark_id, plan_version: plan.plan_version, batch_id: BATCH_ID, run_id: prompt.run_id, api_id: prompt.api_id, task_id: prompt.task_id, target_id: prompt.target.id, provider: prompt.target.provider, condition: prompt.condition, repetition: prompt.repetition, attempt_number: number, started_at: startedAt, ended_at: endedAt, status, provider_call: providerCall, response, error, runner_revision: revision };
   attempt.accounting = nativeAccountingForAttempt(attempt);
@@ -436,7 +442,7 @@ function attemptRecord(plan, prompt, number, startedAt, endedAt, status, provide
   return clonePlainJson(attempt, "attempt record");
 }
 function intentRecord(plan, prompt, number, startedAt, revision) { return { intent_version: "1", benchmark_id: plan.benchmark_id, plan_version: plan.plan_version, batch_id: BATCH_ID, run_id: prompt.run_id, api_id: prompt.api_id, task_id: prompt.task_id, target_id: prompt.target.id, provider: prompt.target.provider, condition: prompt.condition, repetition: prompt.repetition, attempt_number: number, started_at: startedAt, runner_revision: revision }; }
-function safeError(error, status) { const message = error instanceof Error ? error.message : "unexpected non-Error failure"; if (status === "transport-error") return { name: "ProviderTransportError", message, category: "transport_error", retryable: true, usable_response: false }; if (status === "provider-error") return { name: "ProviderResponseError", message, http_status: integerOrNull(error.http_status), category: providerCategory(error.category), stop_reason: stringOrNull(error.stop_reason), provider_request_id: stringOrNull(error.provider_request_id), response_body: jsonOrNull(error.response_body), retryable: false, usable_response: true }; return { name: providerErrorName(error), message }; }
+function safeError(error, status) { const message = error instanceof Error ? error.message : "unexpected non-Error failure"; if (status === "provider-error") return { name: "ProviderResponseError", message, http_status: integerOrNull(error.http_status), category: providerCategory(error.category), stop_reason: stringOrNull(error.stop_reason), provider_request_id: stringOrNull(error.provider_request_id), response_body: jsonOrNull(error.response_body), retryable: false, usable_response: true }; return { name: providerErrorName(error), message }; }
 function providerErrorName(error) { const name = error instanceof Error && typeof error.name === "string" ? error.name : "Error"; return ["ProviderTransportError", "ProviderResponseError"].includes(name) ? "Error" : name; }
 function providerCategory(value) { return ["authentication_error", "billing_error", "rate_limit", "model_unavailable", "provider_error", "provider_response_format"].includes(value) ? value : "provider_error"; }
 function integerOrNull(value) { return Number.isInteger(value) && value >= 100 && value <= 599 ? value : null; } function stringOrNull(value) { return typeof value === "string" ? value : null; } function jsonOrNull(value) { try { return value === undefined ? null : clonePlainJson(value, "provider response body"); } catch { return null; } }

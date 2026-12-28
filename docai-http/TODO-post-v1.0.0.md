@@ -429,7 +429,13 @@ Implementation plan:
 - [x] Verify the full .6 offline suite, draft checks and release readiness.
   The isolated rerun passed 735/735 after correcting message assertions and
   extending the mock CLI timeout. No provider calls were made.
-- [ ] Independently review .6 and recheck models, settings and rates.
+- [x] Record the independent review of `ff21c50` and correct the transport
+  diagnostic leak. Check single reads, safe fallbacks and retained evidence.
+- [ ] Resolve the recurring dependency parser wait and rerun all 736 tests.
+  Two isolated attempts passed 735/736 after terminating stalled subprocesses
+  in different CLI tests. No freeze preparation until an uninterrupted pass.
+- [ ] Obtain independent follow-up acceptance of .6 and recheck models,
+  settings and rates.
   Refresh the packet and review the new numbers if the window expires.
 - [ ] Prepare and independently verify the exact candidate. Obtain separate
   approval, publish once and verify the frozen package and complete suite.

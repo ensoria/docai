@@ -182,6 +182,60 @@ test("Task5 re-derives charges and rejects forged policy, rates, totals and opaq
   assert.throws(() => { evidence.attempts[0].accounting.charge.estimated_usd = 0; });
 });
 
+test("transport diagnostics read untrusted properties once and reject forged history", async () => {
+  const { createOpenAIAdapter } = await f.load("openai-adapter");
+  const { evaluateCalibrationGate } = await f.load("gate");
+  const marker = "synthetic-private-detail";
+  for (const mode of ["changing-code", "throwing-cause", "throwing-code"]) {
+    f.resetLedger();
+    let calls = 0, causeReads = 0, codeReads = 0;
+    const adapter = createOpenAIAdapter({ apiKey: "fake-key", fetchImpl: async () => {
+      calls++;
+      throw {
+        get cause() {
+          causeReads++;
+          if (mode === "throwing-cause") throw new Error(marker);
+          return {
+            get code() {
+              codeReads++;
+              if (mode === "throwing-code") throw new Error(marker);
+              return codeReads === 1 ? "ENOTFOUND" : marker;
+            },
+          };
+        },
+      };
+    } });
+    const options = f.execution(adapter.execute);
+    const result = await f.runner.runApprovedCalibration(options);
+    const ledger = f.ledger();
+    assert.equal(causeReads, 1);
+    assert.equal(codeReads, mode === "throwing-cause" ? 0 : 1);
+    assert.equal(ledger.attempts[0].status, "transport-error");
+    const code = mode === "changing-code" ? "ENOTFOUND" : "UNKNOWN";
+    const message = `OpenAI transport failed: fetch (${code})`;
+    assert.equal(ledger.attempts[0].error.message, message);
+    assert.deepEqual(ledger.runs[0].reasons, [message]);
+    assert.equal(JSON.stringify(ledger).includes(marker), false);
+    assert.equal(result.checkpoint.stop_reason, "accounting-unknown");
+    assert.equal(result.report.usage.estimated_usd, null);
+    const verified = f.verifier.verifyCalibrationEvidence(ledger);
+    assert.deepEqual(verified.failures, []);
+    assert.equal(evaluateCalibrationGate(verified.evidence).passed, false);
+    await f.runner.runApprovedCalibration(options);
+    assert.equal(calls, 1);
+    for (const invalid of [message + "\n", message.replace("OpenAI", "Google"),
+      message.replace("fetch", "other"), message.replace(code, marker)]) {
+      const forged = structuredClone(ledger);
+      forged.attempts[0].error.message = invalid;
+      forged.runs[0].reasons = [invalid];
+      const rejected = f.verifier.verifyCalibrationEvidence(forged);
+      assert.equal(rejected.evidence, null);
+      assert.match(rejected.failures.join("\n"), /transport diagnostic/);
+      assert.equal(rejected.failures.join("\n").includes(marker), false);
+    }
+  }
+});
+
 test("Task5 HTTP errors are charge-bearing; ambiguous transports stop unknown with no retry", async () => {
   for (const transport of [false, true]) {
     f.resetLedger();

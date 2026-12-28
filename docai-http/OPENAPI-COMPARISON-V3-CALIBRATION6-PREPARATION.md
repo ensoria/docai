@@ -38,6 +38,40 @@ concurrency four, with zero failures, skips, cancellations or TODOs. The
 isolated checkout contained 94 inputs and the separate authority. Its runner
 revision matched the working copy. No provider calls were made.
 
+## Independent review follow-up
+
+The independent review of `ff21c50d012ee356cf3a9c03cae031a95af4207f`
+reproduced 735/735 offline tests but withheld acceptance. A changing
+`code` getter bypassed the allowlist and a throwing `cause` getter
+leaked a raw message as an implementation defect. Both could pass history
+verification. The reviewer confirmed the remaining matrix, isolation, TLS,
+budget and stop behavior. A separate child-process wait was unexplained;
+the final review run completed with read-only Git metadata.
+
+For the follow-up, compare the corrected draft against that revision.
+Repeat the integration test for changing `code`, throwing `cause` and
+throwing `code` using synthetic errors. Verify single reads, ENOTFOUND
+for the first validated value, UNKNOWN for accessor failures, no raw details
+in either record, unknown accounting, a failed gate and no resend. Check
+that the runner normalizes noncanonical transport messages before storage
+and that history rejects a mismatched provider, phase, code or suffix even
+when both records agree. Recheck the full suite and the inventory. Do not
+accept the draft if the original leaks are reproducible.
+
+The new integration test reproduced two reads before the fix and passed
+afterward. The 213 related history, gate, report and stop tests passed.
+Release readiness and its four registration tests passed. The .5 history
+remains stopped. No Live requests were made.
+
+The corrected isolated suite is **not yet green**. Two runs each passed
+735/736, including the new regression. At concurrency four the mock CLI
+transport rejection test stalled, and at concurrency three the publication
+cleanup test stalled. Both had a waiting V8 dependency parser subprocess
+in `collectModuleDependencies`. Terminating only those subprocesses
+produced the respective failures. The cause of the wait is unconfirmed.
+Resolve the wait and require an uninterrupted full pass before accepting
+the draft. Do not treat the earlier 735-test result as current acceptance.
+
 ## Independent review request
 
 Review the .6 draft against the frozen .5 baseline `fade0ec`. Report the

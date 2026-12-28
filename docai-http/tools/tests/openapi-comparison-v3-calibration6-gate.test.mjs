@@ -149,7 +149,7 @@ function setTerminalStatus(ledger, index, status) {
   if (status === "transport-error") {
     attempt.status = "transport-error";
     attempt.response = null;
-    attempt.error = { name: "ProviderTransportError", message: "derived test transport error", category: "transport_error", retryable: true, usable_response: false };
+    attempt.error = { name: "ProviderTransportError", message: "Google transport failed: fetch (UNKNOWN)", category: "transport_error", retryable: true, usable_response: false };
     ledger.checkpoint.status = "stopped"; ledger.checkpoint.stop_reason = "accounting-unknown";
     rederive(ledger, index);
     return;
@@ -160,7 +160,7 @@ function setTerminalStatus(ledger, index, status) {
   attempt.error = status === "implementation-defect"
     ? { name: "Error", message: "derived test implementation defect" }
     : status === "transport-error"
-      ? { name: "ProviderTransportError", message: "derived test transport error", category: "transport_error", retryable: true, usable_response: false }
+      ? { name: "ProviderTransportError", message: "Google transport failed: fetch (UNKNOWN)", category: "transport_error", retryable: true, usable_response: false }
       : { name: "ProviderResponseError", message: "derived test provider error", http_status: 500, category: "provider_error", stop_reason: null, provider_request_id: "test-provider-request", response_body: raw, retryable: false, usable_response: true };
   rederive(ledger, index);
 }

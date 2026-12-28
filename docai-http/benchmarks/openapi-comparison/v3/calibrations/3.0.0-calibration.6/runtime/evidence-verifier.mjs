@@ -4,6 +4,7 @@ import { readTaskPacket } from "./contract.mjs";
 import { gradeParsedResponse } from "./grader.mjs";
 import { validatePlan } from "./check-plan.mjs";
 import { parseProviderText } from "./parser.mjs";
+import { isTransportDiagnostic } from "./provider-adapter-utils.mjs";
 import { buildCalibrationPrompts, buildPromptMetrics } from "./prompt.mjs";
 import { accountingStopReason, validateAttemptAccounting, validateEvaluationRecord } from "./record.mjs";
 import { buildCostEstimate, buildModelResolutions } from "./estimate-cost.mjs";
@@ -603,7 +604,7 @@ function validateAttempt(attempt, runnerRevision) {
     validateResponse(attempt.response);
   } else {
     if (attempt.response !== null) throw new Error(`${attempt.status} requires response null`);
-    validateError(attempt.error, attempt.status);
+    validateError(attempt.error, attempt.status, attempt.provider);
   }
   requireRunnerRevision(attempt.runner_revision, "attempt runner_revision");
   if (attempt.runner_revision !== runnerRevision) throw new Error("runner_revision does not match expectedRunnerRevision");
@@ -623,7 +624,7 @@ function validateResponse(response) {
   for (const field of ["resolved_model", "provider_request_id"]) if (response[field] !== null && typeof response[field] !== "string") throw new Error(`response ${field} must be string or null`);
 }
 
-function validateError(error, status) {
+function validateError(error, status, provider) {
   const requiredKeys = status === "provider-error"
     ? PROVIDER_ERROR_KEYS
     : status === "transport-error"
@@ -638,6 +639,7 @@ function validateError(error, status) {
     if (error.category !== "transport_error") throw new Error("transport-error error.category must be transport_error");
     if (error.retryable !== true) throw new Error("transport-error error.retryable must be true");
     if (error.usable_response !== false) throw new Error("transport-error error.usable_response must be false");
+    if (!isTransportDiagnostic(provider, error.message)) throw new Error("invalid transport diagnostic for provider");
     return;
   }
 
