@@ -480,8 +480,11 @@ Implementation plan:
 - [x] Verify the complete post-publication suite and general readiness.
   All 740 tests, 37 readiness checks and four registration tests passed.
   The frozen dry run made zero provider calls.
-- [ ] Complete independent publication review, operator TLS checks and
-  separate Live approval before executing .7 and verifying history and gate.
+- [x] Complete independent publication review at `0eb7a73`. All 94 entries
+  matched and the reviewer reproduced 740/740 offline tests.
+- [ ] Confirm TLS for all three providers from the operator's terminal.
+- [ ] Recheck current model settings and rates and obtain separate Live
+  approval before executing .7 and verifying history and gate.
   Primary work stays blocked until a verified calibration gate passes.
 - [ ] Execute `3.0.0-calibration.2` Live only after separate explicit approval
   for its exact frozen envelope;

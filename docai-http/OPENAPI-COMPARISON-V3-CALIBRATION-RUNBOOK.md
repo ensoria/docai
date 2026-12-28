@@ -24,8 +24,16 @@ node --test --test-concurrency=4 docai-http/tools/tests/openapi-comparison-v3-ca
 The package uses January Google rates through January 31, 2027 UTC.
 The 24-request budget stops are 648,540 tokens and USD 7.757864.
 Readiness checks the frozen plan, private-required freeze, parity and
-evidence ledger. Before Live, require independent publication verification,
-operator TLS checks, current model and rate checks and separate approval.
+evidence ledger. Independent publication verification passed at `0eb7a73`.
+Before Live, require operator TLS checks, current model and rate checks
+and separate approval. From the intended terminal, use only this diagnostic:
+
+```sh
+node "$runtime/run-calibration.mjs" --check-connectivity
+```
+
+This checks TLS without sending HTTP requests, keys or prompts. It does not
+confirm account access or authorize Live execution.
 Keep .6 stopped. Do not reuse its approval or run state.
 
 ## Calibration 6: Historical Approval

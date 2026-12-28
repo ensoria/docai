@@ -177,5 +177,15 @@ The readiness registry now includes four .7 checks in addition to the
 historical checks. All 37 checks and four registration tests passed.
 
 The full published suite passed 740/740 in 26 files at concurrency four,
-with no failures, skips, cancellations or TODOs. Independent verification
-of the published package remains pending. Live requires separate approval.
+with no failures, skips, cancellations or TODOs. Live requires separate approval.
+
+## Independent publication verification
+
+The independent review of `0eb7a7308589b27b0f284e09dfa5bced647f086a`
+matched the published plan and manifest to the approved candidate in both
+directions. All 94 entries, the authority, artifact-set seal, Ruby/Psych
+identity and published runner revision matched. All seven offline checks,
+740 tests, 37 readiness checks and four registration tests passed. The
+dry run made zero provider calls. No publication lock or Live state was
+present. The review did not check current provider rates or TLS. Operator
+connectivity checks and separate Live approval are still required.
