@@ -86,7 +86,7 @@ test("release readiness separates historical artifact integrity from runtime rep
   assert.match(result.stdout, /3\.0\.0-calibration\.4 is frozen; Live remains blocked/);
   assert.match(result.stdout, /3\.0\.0-calibration\.5 is frozen; Live stopped with unknown accounting\. Do not rerun it/);
   assert.match(result.stdout, /3\.0\.0-calibration\.6 is frozen; Live stopped with unknown accounting\. Do not rerun it/);
-  assert.match(result.stdout, /3\.0\.0-calibration\.7 is frozen; only one maintainer-operated Live invocation was approved/);
+  assert.match(result.stdout, /3\.0\.0-calibration\.7 is frozen; Live stopped with unknown accounting\. Do not rerun it/);
   for (const version of [4, 5, 6, 7]) {
     for (const check of ["plan", "freeze", "parity", "evidence-ledger"]) {
       assert.ok(result.stdout.includes(`== check-openapi-comparison-v3-calibration${version}-${check} ==`));

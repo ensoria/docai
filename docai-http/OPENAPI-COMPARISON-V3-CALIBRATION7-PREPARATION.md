@@ -5,8 +5,8 @@ The draft and candidate review sections below are historical.
 Keep the frozen .6 package
 and its stopped history unchanged. The .6 charge remains unknown; a
 separate account lookup may clarify it without revising the ledger.
-The one-time .7 Live authorization is recorded below. No primary schedule
-is authorized.
+The one-time .7 Live authorization was consumed. No primary schedule
+or further Live call is authorized.
 
 ## Scope
 
@@ -206,5 +206,32 @@ The 24-request batch required separate explicit Live approval.
 
 The maintainer approved one invocation of the frozen .7 batch in their
 local terminal, with 24 planned requests, eight per provider. No agent
-execution, resend, successor or primary benchmark is authorized. The
-operator's report, history verification and gate result are pending.
+execution, resend, successor or primary benchmark is authorized.
+
+## Live outcome
+
+The operator ran the batch on 2026-12-28 UTC. Five attempts received five
+responses, with 19 requests unattempted. The runner stopped with
+`accounting-unknown`. History verification reported no failures. The gate
+failed on schedule coverage, condition pairs, implementation defects,
+accounting and automatic coverage (4 of 23 required). There were no
+terminal transport or provider errors and no incomplete responses.
+
+The four OpenAI upload-document-request responses passed JSON and output
+contract checks but failed semantic grading in all four conditions. Shared
+failure categories were `common-create-idempotency`,
+`documents-metadata-content-type` and `documents-documented-validation`.
+The last compares a complete validation collection, so extra or missing
+entries can both cause a mismatch. These four runs do not establish a
+comparative result. Audit the source, task contract and grading predicates
+before changing the evaluation design.
+
+The fifth attempt, Anthropic with openapi-sliced, started at
+2026-12-28T07:18:41.773Z. Its stop reason was `end_turn`. All three
+unrecognized top-level fields (`container`, `stop_details`, `diagnostics`)
+were null. The usage ledger had no issues, but the envelope check rejected
+those fields, so the run was an unscored implementation defect. Pricing
+9,432 input and 5,125 output tokens alone yields USD 0.070114 for diagnosis
+only. The retained charge remains unknown. The four known estimates total
+USD 0.555685, not the full batch charge. Preserve .7 unchanged. Do not
+resume or resend it.

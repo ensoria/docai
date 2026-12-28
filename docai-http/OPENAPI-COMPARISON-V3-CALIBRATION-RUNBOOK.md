@@ -3,10 +3,15 @@
 ## Current Status
 
 The current [calibration.7 is frozen](OPENAPI-COMPARISON-V3-CALIBRATION7-PREPARATION.md).
-The maintainer separately approved one Live invocation in their local
-terminal only. The result is pending.
+The one-time operator approval was consumed. Keep .7 stopped and preserve
+its history and checkpoint. No further Live run is authorized.
 
-## Calibration 7: Frozen, One Operator Invocation Approved
+## Calibration 7: Frozen, Live Stopped
+
+The first four responses were automatically graded as semantic failures.
+The fifth response stopped the batch with unknown accounting. History
+passed verification, but the gate failed and 19 requests were not sent.
+See the [Live outcome](OPENAPI-COMPARISON-V3-CALIBRATION7-PREPARATION.md#live-outcome).
 
 Run from the repository root without credentials or Live approval:
 
@@ -27,17 +32,14 @@ The 24-request budget stops are 648,540 tokens and USD 7.757864.
 Readiness checks the frozen plan, private-required freeze, parity and
 evidence ledger. Independent publication verification passed at `0eb7a73`.
 The maintainer reported TLS OK for all three providers. Settings and rates
-were rechecked on 2026-12-28 UTC. Recheck connectivity in the intended
-terminal before executing:
+were rechecked on 2026-12-28 UTC. To verify the retained result offline:
 
 ```sh
-node "$runtime/run-calibration.mjs" --check-connectivity
+node "$runtime/check-runs.mjs"
+node "$runtime/check-gate.mjs"
 ```
 
-This checks TLS without sending HTTP requests, keys or prompts. It does not
-confirm account access or authorize Live execution. Check the report status
-even on exit zero. Do not repeat the invocation or clear state after a stop
-or error. Verify history and the gate separately after the invocation ends.
+The gate is expected to fail. Do not repeat the invocation or clear state.
 Keep .6 stopped. Do not reuse its approval or run state.
 
 ## Calibration 6: Historical Approval

@@ -73,7 +73,7 @@ function main() {
       + "3.0.0-calibration.4 is frozen; Live remains blocked by post-freeze test failures. "
       + "3.0.0-calibration.5 is frozen; Live stopped with unknown accounting. Do not rerun it. "
       + "3.0.0-calibration.6 is frozen; Live stopped with unknown accounting. Do not rerun it. "
-      + "3.0.0-calibration.7 is frozen; only one maintainer-operated Live invocation was approved. "
+      + "3.0.0-calibration.7 is frozen; Live stopped with unknown accounting. Do not rerun it. "
       + "Historical artifact integrity does not establish reproduction of a different recorded runtime. "
       + "A passing general readiness check is not authorization for Live execution; "
       + "see docai-http/OPENAPI-COMPARISON-V3-CALIBRATION-RUNBOOK.md.",
