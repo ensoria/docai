@@ -2,6 +2,36 @@
 
 ## Current Status
 
+The current work is the [calibration.6 draft](OPENAPI-COMPARISON-V3-CALIBRATION6-PREPARATION.md).
+It is not frozen or approved for Live. The maintainer will be the operator
+in the designated local checkout. Keep .5 stopped. The earlier handoffs
+below document historical decisions only.
+
+## Calibration 6: Offline Preparation
+
+Use the following commands from the repository root without real credentials
+or Live approval. The draft is not part of the published readiness registry.
+
+```sh
+runtime=docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.6/runtime
+node "$runtime/check-plan.mjs"
+node "$runtime/check-parity.mjs"
+node "$runtime/check-evidence-ledger.mjs"
+node "$runtime/estimate-cost.mjs"
+node "$runtime/run-calibration.mjs" --dry-run
+node --test --test-concurrency=4 docai-http/tools/tests/openapi-comparison-v3-calibration6-*.test.mjs
+```
+
+Only the operator's explicit `--check-connectivity` diagnostic opens TLS
+connections without sending HTTP, keys or prompts. It is not a dry run or
+an authorization check. Use the same terminal for the eventual execution.
+Before any Live run, require independent review, a fresh model and price
+check, approval of the exact candidate, publication, post-freeze checks
+and new explicit Live approval. Check the report status, not just the exit
+code. Never retry an unknown charge or clear its evidence.
+
+## Calibration 3: Historical Status
+
 `3.0.0-calibration.3` is frozen with the reviewed stopped-resume,
 verified-report, and execute-CLI corrections. Current model/cost inputs and
 77 artifacts were frozen on 2026-11-10. The freeze and final whole-package
@@ -23,13 +53,18 @@ was approved on 2026-11-10. The
 [implementation plan](OPENAPI-COMPARISON-V3-CALIBRATION4-PLAN.md) and task-by-task
 independent review were approved on 2026-11-10.
 
-## Calibration 5: Frozen, Not Authorized for Live
+## Calibration 5: Frozen, Live Stopped
 
 The maintainer chose to preserve .4 unchanged and correct the two lifecycle
 assumptions in .5. See the [successor review and publication checklist](OPENAPI-COMPARISON-V3-CALIBRATION5-PREPARATION.md).
 calibration.5 is frozen with 94 artifacts. The maintainer approved the exact
-candidate for publication, not Live execution. No Live call is authorized.
-There are no retained .5 runs. A successful dry run is not permission to execute.
+candidate for publication and later separately approved the 24-request Live
+batch. On 2026-12-27 at 23:26:54 UTC the first OpenAI attempt failed at
+transport (`fetch failed`). No provider response was confirmed. The runner
+retained one exceptional run and stopped with `accounting-unknown`. The
+charge is unknown, not zero. The remaining 23 requests were not attempted.
+The approval is consumed. Do not retry, clear the checkpoint or switch
+checkouts. A successful dry run is not permission to execute.
 The exact-budget correction passed 735/735 before the redundant .1 check
 was removed from the .5 suite. The current expectation is **734/734 across
 26 test files**. Independent review reproduced this result in isolation and
@@ -61,16 +96,27 @@ node docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.
 node docai-http/benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.5/runtime/run-calibration.mjs --dry-run
 ```
 
-Before any Live run, obtain separate approval for the exact frozen envelope
-and verify the eligibility window and provider availability. Keep all real
-credentials out of offline testing. No primary work is authorized.
+The retained evidence passed `check-runs.mjs`. The gate failed with zero
+automatic decisions: incomplete schedule and condition pairs, terminal
+transport error, unknown accounting and insufficient coverage. Check the
+provider's usage records for the first attempt without resending it.
+The maintainer found no matching OpenAI request or usage around
+2026-12-27 23:26:54 UTC. That does not prove a zero charge. The local
+terminal saw all three keys and reached the OpenAI TLS endpoint. The
+agent environment separately failed DNS lookup. This is consistent with
+an environment-specific issue, not proof of the original failure cause.
+The .5 history checker defaults missing invocation metadata to `absent`;
+it does not establish whether keys were present during the original run.
+The transport message alone does not establish the cause or billing status.
+Any future Live attempt requires a separately reviewed successor and new
+approval. No primary work is authorized.
 
 ## Calibration 4: Frozen, Execution Blocked
 
 calibration.4 is frozen at 2026-12-24T23:55:50.220Z. The independent
 review accepted draft `9929a60`; the exact manifest was independently
 checked before publication. All 94 artifacts passed private-required
-verification. No Live call is authorized. The post-freeze suite exposed
+verification. No Live call is authorized for .4. The post-freeze suite exposed
 two draft-only assertions in the cost tests. Do not edit frozen files,
 rebaseline the manifest, or start Live while this is unresolved. See the
 [review record](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md).

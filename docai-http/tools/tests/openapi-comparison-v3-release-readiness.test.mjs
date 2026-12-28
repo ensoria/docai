@@ -74,7 +74,7 @@ test("release readiness separates historical artifact integrity from runtime rep
   );
   assert.match(result.stdout, /3\.0\.0-calibration\.3 completed Live and failed its gate/);
   assert.match(result.stdout, /3\.0\.0-calibration\.4 is frozen; Live remains blocked/);
-  assert.match(result.stdout, /3\.0\.0-calibration\.5 is frozen; Live requires separate, explicit approval/);
+  assert.match(result.stdout, /3\.0\.0-calibration\.5 is frozen; Live stopped with unknown accounting\. Do not rerun it/);
   for (const version of [4, 5]) {
     for (const check of ["plan", "freeze", "parity", "evidence-ledger"]) {
       assert.ok(result.stdout.includes(`== check-openapi-comparison-v3-calibration${version}-${check} ==`));
@@ -82,7 +82,7 @@ test("release readiness separates historical artifact integrity from runtime rep
   }
 });
 
-test("current calibration handoff records completed .3 and frozen unauthorized .4 and .5", () => {
+test("current calibration handoff records completed .3, blocked .4 and stopped .5", () => {
   const runbook = fs.readFileSync(RUNBOOK, "utf8");
   const todo = fs.readFileSync(TODO, "utf8");
   for (const command of ["check-plan.mjs --frozen", "freeze.mjs --check", "check-parity.mjs", "run-calibration.mjs --dry-run", "run-calibration.mjs --execute", "check-runs.mjs", "check-gate.mjs", "check-adjudication.mjs --require-complete"]) {
@@ -100,6 +100,8 @@ test("current calibration handoff records completed .3 and frozen unauthorized .
   assert.match(todo, /No additional Live call is approved/);
   assert.match(runbook, /calibration\.5 is frozen/);
   assert.match(todo, /calibration\.5 is frozen/);
+  assert.match(runbook, /retained one exceptional run and stopped with `accounting-unknown`/);
+  assert.match(todo, /on the first attempt with unknown accounting\. Do not resend/);
   for (const root of [CALIBRATION_4_ROOT, CALIBRATION_5_ROOT]) {
     const packageDir = path.join(REPOSITORY_ROOT, root);
     const plan = JSON.parse(fs.readFileSync(path.join(packageDir, "plan.json"), "utf8"));

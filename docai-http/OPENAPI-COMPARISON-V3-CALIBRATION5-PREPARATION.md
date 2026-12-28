@@ -212,4 +212,11 @@ The review does not authorize Live use.
 - [x] Run the full suite on the published package: 734/734 passed.
 - [x] Register deterministic successor checks, verify historical readiness
   and review the frozen handoff.
-- [ ] Obtain separate explicit approval before any Live execution.
+- [x] Obtain separate explicit approval for the 24-request Live batch.
+- [x] Record the terminal outcome on 2026-12-27 UTC: one OpenAI transport
+  failure, no confirmed response, unknown cost, 23 requests not attempted.
+  Retained verification passed and the gate failed. Preserve the stopped
+  checkpoint; see the [runbook](OPENAPI-COMPARISON-V3-CALIBRATION-RUNBOOK.md#calibration-5-frozen-live-stopped).
+- [x] Record the maintainer's usage lookup: no matching OpenAI activity
+  was visible. Accounting remains unknown. Preserve .5 and prepare a
+  [separate .6 draft](OPENAPI-COMPARISON-V3-CALIBRATION6-PREPARATION.md).

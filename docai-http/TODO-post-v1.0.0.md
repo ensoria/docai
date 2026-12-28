@@ -186,7 +186,10 @@ Current status: calibration.3 Live is complete and its gate failed. The
 Current status: calibration.4 is frozen with 94 verified artifacts, but
 post-freeze test failures block Live. The maintainer selected Option A:
 preserve .4 and correct the lifecycle tests in a new successor.
-Current status: calibration.5 is frozen, with no Live authorization.
+Current status: calibration.5 is frozen and its approved Live batch stopped
+on the first attempt with unknown accounting. Do not resend.
+Current work: [calibration.6 draft](OPENAPI-COMPARISON-V3-CALIBRATION6-PREPARATION.md)
+for the maintainer's local terminal. No freeze or Live approval carries over.
 See the [successor checklist](OPENAPI-COMPARISON-V3-CALIBRATION5-PREPARATION.md),
 [runbook](OPENAPI-COMPARISON-V3-CALIBRATION-RUNBOOK.md) and
 [review record](OPENAPI-COMPARISON-V3-CALIBRATION4-REVIEW-FINDINGS.md).
@@ -413,9 +416,26 @@ Implementation plan:
   the frozen package, four shared registration tests and all deterministic
   readiness checks passed. Independent publication review confirmed the
   exact candidate bytes and runner revision.
-- [ ] Obtain separate explicit approval for the eligible successor's exact
-  Live request/token/cost envelope. Keep .3 unchanged and primary work
-  blocked until a verified calibration gate passes.
+- [x] Obtain separate explicit approval for the frozen .5 envelope and
+  execute once. One OpenAI transport failure, zero confirmed responses,
+  23 unattempted requests. Retained verification passed; the gate failed.
+- [x] Check .5 provider records and transport availability without resending.
+  No matching OpenAI usage was visible. The charge remains unknown. The
+  operator's TLS check passed; the agent's DNS lookup failed separately.
+- [x] Obtain approval to prepare .6 only. Preserve the stopped .5 batch.
+- [x] Regenerate all five .6 inputs and verify their bytes, private exclusions
+  and 94-entry inventory. Add a TLS preflight, safe transport diagnostics and
+  distinguish unobserved key status from absent keys.
+- [x] Verify the full .6 offline suite, draft checks and release readiness.
+  The isolated rerun passed 735/735 after correcting message assertions and
+  extending the mock CLI timeout. No provider calls were made.
+- [ ] Independently review .6 and recheck models, settings and rates.
+  Refresh the packet and review the new numbers if the window expires.
+- [ ] Prepare and independently verify the exact candidate. Obtain separate
+  approval, publish once and verify the frozen package and complete suite.
+- [ ] Confirm TLS from the operator's terminal, obtain new Live approval
+  and execute the 24-request batch there only. Verify history and gate.
+  Primary work stays blocked until a verified calibration gate passes.
 - [ ] Execute `3.0.0-calibration.2` Live only after separate explicit approval
   for its exact frozen envelope;
   currently blocked by provider model redirection. Retain this historical item

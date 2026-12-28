@@ -1,0 +1,102 @@
+# Calibration .6: Draft and Independent Review
+
+## Scope
+
+The maintainer authorized preparation only. The operator will use the
+designated local terminal. No new freeze, publication or Live approval
+has been granted. Preserve .5, including its private attempts, runs and
+checkpoint. Do not use .5 to test connectivity or resume its batch.
+
+On 2026-12-27 at 23:26:54 UTC, the first .5 OpenAI call failed with
+`fetch failed`. The runner stopped with unknown accounting and no
+confirmed response. The maintainer found no matching request or usage in
+the account. This is not evidence of zero billing. A separate DNS lookup
+failed in the agent environment; the maintainer's terminal saw all three
+keys and connected to OpenAI over TLS. The original failure is not proven.
+
+[Calibration .6](benchmarks/openapi-comparison/v3/calibrations/3.0.0-calibration.6/README.md)
+starts a new 24-request matrix, not a continuation of the remaining 23.
+It preserves .5's tasks, conditions, models, settings, scoring, gate and
+exact accounting. The plan version changes the run IDs and deterministic
+order. Each provider receives eight requests. The gate still requires all
+24 runs, at least 23 automatic decisions, at most one exception and no
+incomplete responses or unknown charges.
+
+## Offline verification
+
+The five regenerated inputs matched byte for byte. All five draft checks
+passed and the dry run made zero provider calls. General readiness and its
+four registration tests passed. The .5 private-required freeze and retained
+history checks passed, with .5 still stopped and 23 requests remaining.
+
+The first suite exposed stale transport-message assertions. After updating
+those assertions and consolidating duplicate cases, the isolated run passed
+734/735. The complete mock CLI run exceeded the test harness's 120-second
+child timeout. Only the fixture timeout changed to 300 seconds, with explicit
+child error reporting. The isolated rerun passed **735/735** in 26 files at
+concurrency four, with zero failures, skips, cancellations or TODOs. The
+isolated checkout contained 94 inputs and the separate authority. Its runner
+revision matched the working copy. No provider calls were made.
+
+## Independent review request
+
+Review the .6 draft against the frozen .5 baseline `fade0ec`. Report the
+reviewed revision, scope, findings with file references, test counts, any
+unverified assumptions and a verdict: ready for freeze preparation or
+revision required. Do not edit the checkout, publish, pin an authority,
+run a real connectivity probe, execute Live or disclose prompts, secrets
+or private evidence. Use only disposable fixtures for simulated execution.
+
+1. Compare the versioned runtime, tests and helpers to .5. Confirm the
+   same evaluation semantics, no historical execution dependencies, new
+   IDs and condition order, and no inherited approval or state. Verify
+   that .5 still passes private-required integrity and remains stopped.
+2. Confirm that the direct runner and CLI use the same TLS preflight under
+   the execution lock before the first new attempt. Check that the three
+   hosts match the adapters, TLS verifies certificates, failures and
+   timeouts fail closed, and there is no HTTP, key or prompt transmission
+   during the probe. A failed probe must leave no new attempt or intent.
+   A dry run must stay offline. A terminal checkpoint must not resend.
+3. Inspect the failure path after a send starts. Check safe phase and
+   allowlisted code extraction, UNKNOWN fallback, absence of raw exception
+   details, unknown charges and no retries. Check the retained evidence
+   and gate independently. Verify that history reports say `not-checked`
+   instead of inventing key absence, while invocation reports show the
+   current adapter status.
+4. Verify the draft status, null target IDs, null authority, absent
+   manifest and absence of live stores. Check private exclusions and
+   regenerate the schedule, prompts, metrics, model resolutions and cost
+   in memory. Compare all five files byte for byte without printing them.
+   Confirm the 94 artifacts include two private inputs, 26 tests, four
+   helpers and the Stable sources and projections. The separate authority
+   must also be covered by the runner revision.
+5. Run the offline commands in the [runbook](OPENAPI-COMPARISON-V3-CALIBRATION-RUNBOOK.md#calibration-6-offline-preparation)
+   with provider credentials, approval variables and NODE_OPTIONS removed.
+   Verify the full suite in a disposable checkout containing only the
+   inventory and authority. Keep Git ignore rules available. Run general
+   release readiness in the original checkout and verify the draft does
+   not replace published checks. Report any failures, skips or cancellations.
+
+Block freeze preparation for any discrepancy in the matrix, scope,
+accounting, approval, isolation or evidence, any preflight allowing
+transmission after a failed check, or an unreconciled test failure.
+Acceptance of this draft is not approval of an exact freeze candidate.
+
+## Before publication
+
+The regenerated estimate uses the December 25 catalog snapshot. It gives
+232,101 approximate input tokens, 255,324 with contingency and 393,216
+generated tokens. The stop thresholds are 648,540 tokens and USD 7.202513,
+not invoice guarantees. The December 28 rate cross-check found no change
+to the selected text and cache rates. The [Google pricing window](https://aistudio.google.com/docs/pricing#gemini-3.8-flash)
+ends on December 31, 2026 UTC. Check the official model IDs, settings,
+limits and prices again immediately before publication. If the window
+expires, recalculate and independently review the new candidate first.
+
+After draft acceptance, prepare a candidate with the actual UTC timestamp.
+Require independent byte verification and explicit approval before setting
+the authority and publishing once. Verify the private-required freeze,
+full published suite, readiness and offline dry run. The operator can then
+check connectivity in the intended terminal. Obtain separate approval for
+the exact Live batch before providing the execution handoff. No primary
+schedule is authorized until a verified calibration gate passes.
